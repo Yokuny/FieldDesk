@@ -69,7 +69,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] Google Cloud: rodar os prompts 1 a 5 de `.specs/features/google-agenda/google-cloud-prompts.md` (projeto, tela de consentimento, cliente OAuth, domínio) e trazer a classificação da permissão; o prompt 6 (publicar e verificar) só com o código em produção — `google-agenda`
+- [ ] Google Cloud: prompt 4 de `.specs/features/google-agenda/google-cloud-prompts.md` (verificar `fielddesk.com.br` no Search Console, registro TXT no DNS) e prompt 5 (conferência); o prompt 6 (publicar, com verificação de marca por causa da logo) só com o código em produção — `google-agenda`
+- [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk; trocar a senha dessa conta do Zoho, que foi colada numa conversa com o agente em 2026-12-12 — `acesso-email`
 - [ ] Google Agenda: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SECRET_ENC_KEY` (`openssl rand -base64 32`, a mesma nos dois) no `.env` local e na API e no worker da Railway (o Atlas de produção já é MongoDB 8, conferido em 2026-12-12) — `google-agenda`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
 - [ ] Asaas: confirmar que a troca do site da conta para `https://app.fielddesk.com.br` está valendo (enviada em 2026-12-08, dependia de código por SMS). `ASAAS_RETURN_URL` já existe na Railway com `https://app.fielddesk.com.br/billing`: enquanto o site novo não valer, o Asaas recusa as cobranças; testar uma cobrança pelo sistema — `nome-field-desk`
@@ -176,6 +177,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-12 — Google Cloud: prompts 1 a 3 (projeto `fielddesk-br` na conta `fielddeskbr@gmail.com`, tela de consentimento em teste, cliente OAuth "Field Desk Web"); os três escopos ficaram não sensíveis — `google-agenda`
 - [x] 2026-12-12 — Vínculo com o Google Agenda implementado (T1 a T7, AD-376), testado com o Google simulado — `google-agenda`
 - [x] 2026-12-12 — Google Agenda citado na política de privacidade — `google-agenda`
 - [x] 2026-12-12 — Google Agenda: e-mail da conta na tela de permissão (AD-374) e desconectado como faixa na agenda e na conta (AD-375) confirmados — `google-agenda`

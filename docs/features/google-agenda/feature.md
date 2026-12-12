@@ -60,7 +60,8 @@ de `apps/web/src/routes/_private/agenda/google/` e `account-calendar-feed`. Evid
 ## Pendências
 
 - [x] 2026-12-11 — Usuário aceitou os padrões das perguntas 1 a 12 da spec.
-- [ ] Usuário: rodar os prompts 1 a 5 de `.specs/features/google-agenda/google-cloud-prompts.md` na conta do Field Desk no Google (projeto, tela de consentimento, cliente OAuth, domínio) e trazer a classificação de cada permissão (três escopos, AD-374); o prompt 6 (publicar e verificar) só com o código em produção.
+- [x] 2026-12-12 — Usuário: prompts 1 a 3 do Google Cloud. Os três escopos (AD-374) ficaram **não sensíveis**: publicar não pede vídeo nem análise de escopo, só a verificação de marca (o app tem logo).
+- [ ] Usuário: prompt 4 (domínio `fielddesk.com.br` no Search Console) e prompt 5 (conferência); o prompt 6 (publicar e pedir a verificação de marca) só com o código em produção.
 - [x] 2026-12-12 — Google Agenda citado na política de privacidade (`apps/web/src/routes/_public/privacy/index.tsx`).
 - [x] 2026-12-11 — `design.md` e `tasks.md`.
 - [x] 2026-12-12 — Usuário confirmou as duas divergências do design (AD-374 e AD-375).
@@ -74,6 +75,7 @@ de `apps/web/src/routes/_private/agenda/google/` e `account-calendar-feed`. Evid
 
 ## Histórico
 
+- 2026-12-12 — Google Cloud configurado pelos prompts 1 a 3 com valores diferentes do roteiro: conta `fielddeskbr@gmail.com` e projeto `fielddesk-br` (número 194996818515), em vez de `fielddesk@gmail.com` e `fielddesk-app`; os prompts seguintes usam esses valores. Escopos não sensíveis; tela de consentimento em teste, com logo, usuário de teste `fielddeskbr@gmail.com`; cliente OAuth "Field Desk Web" com as origens e retornos do roteiro.
 - 2026-12-12 — T1 a T7 implementadas pelo roteiro de subagentes, com o Google simulado. Divergências do design: o item neutro de `externalCalendarItems` leva também `kind` e `id`; o `state` leva o hash do token da sessão (o `TenantUser` não traz o id da sessão); calendário apagado no Google também zera `calendarId` e `sent`, para o "Vincular de novo" criar outro; o link da descrição abre o dia (`?date=`) e, no compromisso, o próprio item (`&appointmentId=`); a confirmação de desvincular fica no componente pai (o menu desmonta o filho). A revisão do diff trouxe: troca do código exige o escopo do calendário, limpeza que apaga a credencial mesmo com chave trocada ou erro definitivo, quem perde a agenda na matriz sai do Google (AD-376), evento recusado é pulado, desvincular sem o Google configurado e a página de retorno tira o código usado da URL. Os Dockerfiles copiam o pacote novo.
 - 2026-12-12 — Usuário confirmou pedir o e-mail da conta na tela do Google (AD-374) e a faixa de desconectado na agenda e na conta (AD-375). Design ajustado: um envio por vínculo de cada vez, limpeza que não revoga com outro vínculo vivo da mesma conta, worker segue com uma tarefa por vez.
 - 2026-12-11 — Design e tasks escritos (AD-373 a AD-375), com o roteiro de subagentes em `.specs/features/google-agenda/plans/2026-12-11-execucao-subagentes.md`. Divergências da spec: escopos `openid` e e-mail além do calendário (os prompts 2 e 5 do Google Cloud foram ajustados) e desconectado como faixa na agenda e na conta em vez de aviso da Central. Termo `CalendarLink` no glossário.
