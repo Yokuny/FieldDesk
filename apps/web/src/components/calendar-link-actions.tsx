@@ -49,7 +49,11 @@ export function CalendarLinkActions({ variant, onUnlink }: CalendarLinkActionsPr
   if (!data?.available) return null;
   const link = data.link;
   const sync = link
-    ? [link.lastSyncAt && `${t('last_sync')}: ${formatDateTime(link.lastSyncAt)}`, link.pending && t('sync_pending')]
+    ? [
+        link.lastSyncAt && `${t('last_sync')}: ${formatDateTime(link.lastSyncAt)}`,
+        // Disconnected, nothing is on the way to Google: the banner already says why.
+        link.status === 'active' && link.pending && t('sync_pending'),
+      ]
         .filter(Boolean)
         .join(' · ')
     : '';

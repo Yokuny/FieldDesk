@@ -224,7 +224,8 @@ describe('vínculo com o Google Agenda (GAG-01, GAG-04, GAG-05)', () => {
     const found = await session
       .as(request(app).get(`/agenda/calendar-link/event-url?kind=appointment&id=${id}`))
       .expect(200);
-    expect(found.body.data).toEqual({ url: 'https://calendar.google.test/e1' });
+    // The account goes in the link: without it Google opens the browser's default account.
+    expect(found.body.data).toEqual({ url: 'https://calendar.google.test/e1?authuser=sub1%40gmail.com' });
     const missing = await session
       .as(request(app).get(`/agenda/calendar-link/event-url?kind=deadline&id=${id}`))
       .expect(200);

@@ -1555,6 +1555,8 @@ const translations: Record<string, string> = {
   calendar_link_not_configured: 'O vínculo com o Google Agenda está indisponível no momento.',
   calendar_link_state_invalid: 'O pedido de vínculo venceu. Tente vincular de novo.',
   calendar_link_failed: 'Não foi possível vincular o Google Agenda. Tente novamente em instantes.',
+  calendar_link_permission_missing:
+    'O Field Desk precisa da permissão para criar a agenda. Vincule de novo e deixe marcada a opção do Google Agenda.',
   notice_sent: 'Aviso enviado às partes.',
   // Office management (gestao-escritorio): matrix, activity log, phases, client and home.
   permissions: 'Permissões',

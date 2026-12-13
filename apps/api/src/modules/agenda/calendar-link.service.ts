@@ -1,5 +1,6 @@
 import { calendarEventId } from '@fielddesk/contracts';
 import { encrypt, enqueueWorkerJob, hashToken } from '@fielddesk/db';
+import { GoogleScopeError } from '@fielddesk/google-calendar';
 import jwt from 'jsonwebtoken';
 import { env } from '../../config/env.config.js';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
@@ -90,6 +91,7 @@ export const link = async (
   try {
     account = await client.exchangeCode({ code, redirectUri: redirectUri() });
   } catch (error) {
+    if (error instanceof GoogleScopeError) throw new CustomError('calendar_link_permission_missing', 400);
     throw new CustomError('calendar_link_failed', 502, error instanceof Error ? error.message : undefined);
   }
   const now = new Date();
@@ -127,8 +129,12 @@ export const eventUrl = async (
   { kind, id }: CalendarEventUrlQuery,
 ): Promise<{ url?: string }> => {
   configured(provider);
-  const url = await calendarLinkRepository.findEventLink(tenantId, userId, calendarEventId(kind, id));
-  return url ? { url } : {};
+  const event = await calendarLinkRepository.findEventLink(tenantId, userId, calendarEventId(kind, id));
+  if (!event) return {};
+  // Without the account, Google opens the browser's default one and does not find the event.
+  const url = new URL(event.htmlLink);
+  url.searchParams.set('authuser', event.googleEmail);
+  return { url: url.toString() };
 };
 
 // After every agenda change (design, "Quando pedir envio"): marks the active links of the office and enqueues one

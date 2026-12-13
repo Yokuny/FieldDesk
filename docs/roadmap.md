@@ -99,6 +99,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 ### Validar e confirmar — você (e a perita)
 
 - [ ] Google Agenda: validar com a conta real (T8 de `.specs/features/google-agenda/tasks.md`), incluindo se regravar um evento apagado o restaura, se a página de retorno segue em "vinculado" depois de tirar o código da URL e se vincular com o calendário desmarcado na tela do Google falha com a mensagem certa (depende de o Google devolver `scope` na troca) — `google-agenda`
+- [ ] Google Agenda: abrir um compromisso pelo link da descrição do evento no Google, editar e salvar; conferir se o título continua preenchido (no teste do agente ficou vazio, sem causa achada no código) — `google-agenda`
 - [ ] Google Agenda: conferir o rodapé do compromisso e do prazo em 360 px e no tema claro (o navegador do agente não abre a sessão local) — `google-agenda`
 - [ ] Perita: responder as questões 1 a 14 da spec das intimações (como reconhece que a publicação é para ela, tipos de intimação, prazo de cada um, dias úteis ou corridos, a partir de quando) — `intimacoes-djen`
 - [ ] Usuário: responder as questões 15 (plano que libera as sugestões de intimação) e 16 (quantos dias a leitura volta para ver publicação cancelada) da spec — `intimacoes-djen`

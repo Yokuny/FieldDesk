@@ -102,6 +102,7 @@ export const API_MESSAGE_KEYS = [
   'calendar_link_not_configured',
   'calendar_link_state_invalid',
   'calendar_link_failed',
+  'calendar_link_permission_missing',
   // Financeiro (AD-111)
   'parcel_exceeds_balance',
   'fee_cannot_be_removed',

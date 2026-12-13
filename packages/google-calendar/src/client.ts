@@ -5,6 +5,8 @@ export class GoogleAuthError extends Error {}
 export class GoogleNotFoundError extends Error {}
 export class GoogleRetryableError extends Error {}
 export class GoogleError extends Error {}
+// The person unchecked the calendar on the consent screen: the link needs it.
+export class GoogleScopeError extends GoogleError {}
 
 const AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
@@ -154,7 +156,7 @@ export const createGoogleCalendarClient = (options: {
       if (!answer.refresh_token) throw new GoogleError('Google exchange: sem refresh_token');
       // The person may uncheck the calendar on the consent screen: no link without it.
       if (!answer.scope?.split(' ').includes(CALENDAR_SCOPE))
-        throw new GoogleError('Google exchange: sem o calendário');
+        throw new GoogleScopeError('Google exchange: sem o calendário');
       const { sub, email } = idTokenClaims(answer.id_token ?? '');
       if (!sub || !email) throw new GoogleError('Google exchange: id_token sem sub ou email');
       return { refreshToken: answer.refresh_token, sub, email };

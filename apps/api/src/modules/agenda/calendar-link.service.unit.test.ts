@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { decrypt, enqueueWorkerJob } from '@fielddesk/db';
-import type { GoogleCalendarClient } from '@fielddesk/google-calendar';
+import { type GoogleCalendarClient, GoogleScopeError } from '@fielddesk/google-calendar';
 import jwt from 'jsonwebtoken';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { env } from '../../config/env.config.js';
@@ -95,6 +95,14 @@ describe('calendar-link.service', () => {
       await expect(link(provider, ctx, { code: 'c', state: stateOf() })).rejects.toMatchObject({
         message: 'calendar_link_failed',
         status: 502,
+      });
+    });
+
+    it('calendário desmarcado na tela do Google: calendar_link_permission_missing', async () => {
+      vi.mocked(client.exchangeCode).mockRejectedValue(new GoogleScopeError('Google exchange: sem o calendário'));
+      await expect(link(provider, ctx, { code: 'c', state: stateOf() })).rejects.toMatchObject({
+        message: 'calendar_link_permission_missing',
+        status: 400,
       });
     });
 

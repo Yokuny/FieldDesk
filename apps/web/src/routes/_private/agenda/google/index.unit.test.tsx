@@ -96,12 +96,36 @@ describe('AgendaGooglePage (GAG-01 AC-03)', () => {
     expect(postMock).toHaveBeenCalledTimes(1);
   });
 
-  it('aberta sem pedido (sem código): erro sem chamar a API', () => {
-    searchMock.mockReturnValue({});
+  it('erro: também tira o código usado da URL', async () => {
+    searchMock.mockReturnValue({ code: 'google-code', state: 'signed-state' });
+    postMock.mockResolvedValue({ success: false, message: 'Falhou.' });
 
     renderPage();
 
-    expect(screen.getByRole('alert')).toHaveTextContent('O pedido de vínculo venceu.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Falhou.');
+    expect(navigateMock).toHaveBeenCalledWith({ to: '/agenda/google', search: {}, replace: true });
+  });
+
+  it('recarregada depois de vincular (sem código): mostra o vínculo que já existe', async () => {
+    searchMock.mockReturnValue({});
+    getMock.mockResolvedValue({
+      success: true,
+      data: { available: true, link: { googleEmail: 'perita@gmail.com', status: 'active', pending: false } },
+    });
+
+    renderPage();
+
+    expect(await screen.findByText(/Google Agenda vinculado/)).toBeInTheDocument();
+    expect(postMock).not.toHaveBeenCalled();
+  });
+
+  it('aberta sem pedido e sem vínculo: erro sem trocar código', async () => {
+    searchMock.mockReturnValue({});
+    getMock.mockResolvedValue({ success: true, data: { available: true } });
+
+    renderPage();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('O pedido de vínculo venceu.');
     expect(postMock).not.toHaveBeenCalled();
   });
 });

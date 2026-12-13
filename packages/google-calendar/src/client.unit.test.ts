@@ -6,6 +6,7 @@ import {
   GoogleError,
   GoogleNotFoundError,
   GoogleRetryableError,
+  GoogleScopeError,
 } from './client.js';
 
 // Fake values only: no call reaches Google.
@@ -111,7 +112,7 @@ describe('exchangeCode', () => {
     const { fetch } = fakeFetch(
       Response.json({ refresh_token: REFRESH, id_token: idToken({ sub: '1', email: 'a@b.c' }), scope: 'openid email' }),
     );
-    await expect(client(fetch).exchangeCode({ code: CODE, redirectUri: 'r' })).rejects.toThrow(GoogleError);
+    await expect(client(fetch).exchangeCode({ code: CODE, redirectUri: 'r' })).rejects.toThrow(GoogleScopeError);
   });
 
   it('resposta ilegível é GoogleRetryableError, sem o corpo na mensagem', async () => {

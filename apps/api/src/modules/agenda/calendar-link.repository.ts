@@ -27,12 +27,17 @@ export const findLive = async (tenantId: string, userId: string): Promise<Calend
   });
 
 // Link of the item in Google, from what was already sent (`eventId` only has `a`–`v` and `0`–`9`).
-export const findEventLink = async (tenantId: string, userId: string, eventId: string): Promise<string | undefined> =>
+export const findEventLink = async (
+  tenantId: string,
+  userId: string,
+  eventId: string,
+): Promise<{ htmlLink: string; googleEmail: string } | undefined> =>
   withDbTiming('calendarLink.findEventLink', async () => {
     const doc = await CalendarLink.findOne(tenantScoped({ Tenant: tenantId, User: userId, status: 'active' as const }))
-      .select(`sent.${eventId}`)
+      .select(`googleEmail sent.${eventId}`)
       .lean();
-    return doc?.sent?.[eventId]?.htmlLink;
+    const htmlLink = doc?.sent?.[eventId]?.htmlLink;
+    return doc && htmlLink ? { htmlLink, googleEmail: doc.googleEmail } : undefined;
   });
 
 export const createLink = async (tenantId: string, userId: string, data: CalendarLinkWrite): Promise<string> =>
