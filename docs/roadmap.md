@@ -99,7 +99,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a perita)
 
-- [ ] Google Agenda: validar em produção com a conta real (T8 de `.specs/features/google-agenda/tasks.md`; localhost passou em 2026-12-15), incluindo se regravar um evento apagado o restaura, se a página de retorno segue em "vinculado" depois de tirar o código da URL e se vincular com o calendário desmarcado na tela do Google falha com a mensagem certa (depende de o Google devolver `scope` na troca) — `google-agenda`
+- [ ] Google Agenda: o ponto do AD-373 (regravar um evento apagado o restaura?) ficou sem teste, porque a tela não volta um compromisso cancelado para agendado — `google-agenda`
+- [ ] Google: apagar à mão, na conta `fielddeskbr@gmail.com`, o calendário "Field Desk" do teste local (lilás, itens de demonstração); o de produção tem a mesma cor — `google-agenda`
 - [ ] Google Agenda: conferir o rodapé do compromisso e do prazo em 360 px e no tema claro (o navegador do agente não abre a sessão local) — `google-agenda`
 - [ ] Perita: responder as questões 1 a 14 da spec das intimações (como reconhece que a publicação é para ela, tipos de intimação, prazo de cada um, dias úteis ou corridos, a partir de quando) — `intimacoes-djen`
 - [ ] Usuário: responder as questões 15 (plano que libera as sugestões de intimação) e 16 (quantos dias a leitura volta para ver publicação cancelada) da spec — `intimacoes-djen`
@@ -178,6 +179,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-15 — Google Agenda validado em produção (T8): criar, editar, abrir no Google, excluir, desvincular e vincular de novo pelo menu "…"; cada envio chegou ao Google em 9 a 16 s — `google-agenda`
 - [x] 2026-12-15 — Railway: `GOOGLE_CLIENT_SECRET` do worker corrigido (tinha o valor do ID); primeiro envio de produção ao Google Agenda feito (calendário criado, 10 itens) — `google-agenda`
 - [x] 2026-12-15 — Atlas: papel `fielddesk-worker` com `appointments` (find) e `calendarlinks` (find, update, remove), conferido pelos privilégios — `google-agenda`
 - [x] 2026-12-15 — Google Agenda: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SECRET_ENC_KEY` na API e no worker da Railway; deploy do `6c4ef67` ativo nos dois e `/health` 200 — `google-agenda`
