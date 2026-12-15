@@ -165,7 +165,8 @@ Parte 2: criar o projeto novo
 6. Em Network Access, crie as mesmas entradas anotadas no passo 3.
 7. Em Database Access > Custom Roles, crie o papel "fielddesk-worker" com estas permissões, todas no banco
    "fielddesk":
-   - find: collections tenants, users, prospect_areas, transactions, cases
+   - find: collections tenants, users, prospect_areas, transactions, cases, appointments
+   - find, update, remove: collection calendarlinks
    - find, insert, update: collection court_divisions
    - find, remove: collection leads
    - find, insert, update, createIndex, remove: collections workerjobs, djenpublications, courtprocesses,

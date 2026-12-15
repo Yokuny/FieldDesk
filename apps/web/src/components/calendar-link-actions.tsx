@@ -20,17 +20,16 @@ import {
   unlinkCalendarMutation,
 } from '@/query/calendar-link.js';
 
-// Asks the URL of the Google consent screen and goes there; Google brings the person back to /agenda/google.
+// Asks the URL of the Google consent screen and goes there; Google brings the person back to /agenda/google. The
+// callbacks live on the mutation, not on `mutate`: the "…" menu unmounts this component on click, and the callbacks of
+// `mutate` die with it.
 function useLinkGoogleCalendar() {
-  const request = useMutation(requestCalendarLinkMutation);
-  return {
-    isPending: request.isPending,
-    link: () =>
-      request.mutate(undefined, {
-        onSuccess: (url) => window.location.assign(url),
-        onError: (error) => toast.error(error.message),
-      }),
-  };
+  const request = useMutation({
+    ...requestCalendarLinkMutation,
+    onSuccess: (url) => window.location.assign(url),
+    onError: (error) => toast.error(error.message),
+  });
+  return { isPending: request.isPending, link: () => request.mutate() };
 }
 
 type CalendarLinkActionsProps = {

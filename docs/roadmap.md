@@ -71,6 +71,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 - [ ] Google Cloud: prompt 5 de `.specs/features/google-agenda/google-cloud-prompts.md` (conferência); o prompt 6 (publicar, com verificação de marca por causa da logo) só com o código em produção — `google-agenda`
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
+- [ ] Atlas: ampliar o papel `fielddesk-worker` com `appointments` (find) e `calendarlinks` (find, update, remove); sem isso o worker de produção não envia ao Google Agenda (erro `user is not allowed to do action [find] on [fielddesk.calendarlinks]`) — `google-agenda`
 - [ ] Railway: apagar o serviço `function-bun` (exemplo criado por engano, com endereço público) — `google-agenda`
 - [ ] Railway: regularizar o pagamento vencido da assinatura (aviso de risco de interrupção) — `producao-api`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
