@@ -72,7 +72,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
 - [ ] Google Agenda: desvincular e vincular de novo a `fielddeskbr@gmail.com` (o vínculo de 15/12 foi feito com o app em teste e vence em 7 dias) — `google-agenda`
 - [ ] Google Cloud: clicar em "Verificar marca" só depois de (1) uma marca só no app e no Google (o topo do app mostra o ícone marrom e verde; no Google está o azul e amarelo de `apps/web/public/icons/icon-512.png`), (2) a logo quadrada com o fundo até a borda (a de 120 px tem cantos brancos) e (3) privacidade e termos com o texto final. Na análise, o Branding fica travado para edição — `google-agenda`
-- [ ] Site de divulgação na raiz `fielddesk.com.br` (`apps/site`, AD-363): hoje a raiz não tem registro A; quando estiver no ar, voltar a página inicial do Google para ela — `google-agenda`
+- [ ] Site de divulgação: responder as perguntas 1 a 8 de `.specs/features/site-divulgacao/spec.md`; depois do site no ar, voltar a página inicial, a privacidade e os termos do Google para a raiz — `site-divulgacao`
 - [ ] Railway: apagar o serviço `function-bun` (exemplo criado por engano, com endereço público) — `google-agenda`
 - [ ] Railway: regularizar o pagamento vencido da assinatura (aviso de risco de interrupção) — `producao-api`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`

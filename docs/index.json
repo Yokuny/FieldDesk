@@ -2,6 +2,30 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "site-divulgacao",
+      "feature": "Site de divulgação na raiz do domínio",
+      "descricao": "A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva ao cadastro; as páginas públicas saem do app para o site",
+      "data": "2026-12-15",
+      "status": "planejado",
+      "areas": [
+        "apps/site",
+        "apps/web",
+        "apps/api",
+        "packages/contracts",
+        "packages/ui"
+      ],
+      "decisoes": [
+        "AD-308",
+        "AD-339",
+        "AD-363"
+      ],
+      "spec": [
+        ".specs/features/site-divulgacao"
+      ],
+      "planos": [],
+      "doc": "features/site-divulgacao/feature.md"
+    },
+    {
       "slug": "google-agenda",
       "feature": "Google Agenda na agenda",
       "descricao": "A pessoa vincula a conta do Google e os compromissos e prazos do escritório chegam ao Google Agenda dela na hora",
