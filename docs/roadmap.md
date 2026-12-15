@@ -71,7 +71,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 - [ ] Google Cloud: prompt 5 de `.specs/features/google-agenda/google-cloud-prompts.md` (conferência); o prompt 6 (publicar, com verificação de marca por causa da logo) só com o código em produção — `google-agenda`
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
-- [ ] Atlas: ampliar o papel `fielddesk-worker` com `appointments` (find) e `calendarlinks` (find, update, remove); sem isso o worker de produção não envia ao Google Agenda (erro `user is not allowed to do action [find] on [fielddesk.calendarlinks]`) — `google-agenda`
+- [ ] Railway: no worker, colar de novo `GOOGLE_CLIENT_SECRET` (e conferir `GOOGLE_CLIENT_ID`) com o mesmo valor da API; o Google recusa o worker com `401 invalid_client` ao renovar o acesso — `google-agenda`
 - [ ] Railway: apagar o serviço `function-bun` (exemplo criado por engano, com endereço público) — `google-agenda`
 - [ ] Railway: regularizar o pagamento vencido da assinatura (aviso de risco de interrupção) — `producao-api`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
@@ -179,6 +179,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-15 — Atlas: papel `fielddesk-worker` com `appointments` (find) e `calendarlinks` (find, update, remove), conferido pelos privilégios — `google-agenda`
 - [x] 2026-12-15 — Google Agenda: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SECRET_ENC_KEY` na API e no worker da Railway; deploy do `6c4ef67` ativo nos dois e `/health` 200 — `google-agenda`
 - [x] 2026-12-15 — Google Agenda validado em localhost com a conta real (vincular, recarregar o retorno, criar, editar pelo link do Google, abrir no Google, excluir, desvincular e vincular de novo) — `google-agenda`
 - [x] 2026-12-15 — Domínio `fielddesk.com.br` verificado no Search Console pela conta do Google Cloud (TXT na raiz; não remover) — `google-agenda`
