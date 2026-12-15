@@ -63,7 +63,9 @@ de `apps/web/src/routes/_private/agenda/google/` e `account-calendar-feed`. Evid
 - [x] 2026-12-12 — Usuário: prompts 1 a 3 do Google Cloud. Os três escopos (AD-374) ficaram **não sensíveis**: publicar não pede vídeo nem análise de escopo, só a verificação de marca (o app tem logo).
 - [x] 2026-12-15 — Usuário: domínio `fielddesk.com.br` verificado no Search Console (registro TXT `google-site-verification` na raiz, no DNS do registro.br; não remover).
 - [x] 2026-12-15 — Usuário: prompt 5 (conferência).
-- [ ] Usuário: publicar o app no Google sem logo (sem verificação, por ter só escopos não sensíveis); depois, logo e verificação de marca com a página inicial em `https://app.fielddesk.com.br/about` (a raiz não abre); pode ser recusada enquanto privacidade e termos estiverem "em elaboração".
+- [x] 2026-12-15 — Usuário: app publicado no Google (Em produção), logo enviada e página inicial em `https://app.fielddesk.com.br/about`.
+- [ ] Usuário: desvincular e vincular de novo a conta de teste (o vínculo de 15/12 é do modo de teste e vence em 7 dias).
+- [ ] Usuário: "Verificar marca" no Google só com uma marca única no app e no Google, logo quadrada sem cantos brancos e privacidade e termos finais.
 - [x] 2026-12-12 — Google Agenda citado na política de privacidade (`apps/web/src/routes/_public/privacy/index.tsx`).
 - [x] 2026-12-11 — `design.md` e `tasks.md`.
 - [x] 2026-12-12 — Usuário confirmou as duas divergências do design (AD-374 e AD-375).
@@ -79,6 +81,7 @@ de `apps/web/src/routes/_private/agenda/google/` e `account-calendar-feed`. Evid
 
 ## Histórico
 
+- 2026-12-15 — App publicado no Google (Em produção) sem verificação; depois, logo (do `icon-512.png`) e página inicial `https://app.fielddesk.com.br/about` salvas no Branding. O Google mostra o nome e a logo só depois de "Verificar marca", que ficou para depois: a logo do Google difere do ícone do topo do app, tem cantos brancos e a privacidade ainda está em elaboração.
 - 2026-12-15 — Prompt 5 (conferência): projeto, escopos (os três não sensíveis), público em teste e cliente como configurados. A logo não ficou salva na tela de consentimento, e `https://fielddesk.com.br` não abre (sem registro A). Pela documentação do Google, app externo só com escopos não sensíveis não precisa de verificação para ir a produção; a verificação de marca só serve para mostrar nome e logo e pede página inicial pública no domínio (não só login) e política de privacidade final. Decisão do plano: publicar sem logo agora e deixar a verificação de marca para depois.
 - 2026-12-15 — Validação em produção (T8) passou: criar, editar, abrir no Google na conta certa, excluir, desvincular (o calendário some) e vincular de novo pelo menu "…" (correção confirmada); envios em 9 a 16 s. Enquanto o app estiver em teste no Google, a tela mostra "O Google não verificou este app" e o vínculo vence em 7 dias: o prompt 6 (publicar) resolve.
 - 2026-12-15 — O `GOOGLE_CLIENT_SECRET` do worker tinha o valor do ID; corrigido, o worker novo fez o primeiro envio de produção (calendário "Field Desk" criado, 10 itens enviados, nada pendente).

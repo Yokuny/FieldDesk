@@ -69,9 +69,10 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] Google Cloud: publicar o app (status "Em produção") sem logo; com só escopos não sensíveis não há verificação, o vínculo deixa de vencer em 7 dias e a tela do Google mostra o domínio em vez do nome. Não enviar a logo antes: ela dispara a verificação de marca — `google-agenda`
-- [ ] Google Cloud: depois de publicar, enviar a logo (120 px, do `apps/web/public/icons/icon-512.png`), trocar a página inicial da tela de consentimento para `https://app.fielddesk.com.br/about` (a raiz `fielddesk.com.br` não abre) e pedir a verificação de marca; risco de recusa enquanto privacidade e termos estiverem "em elaboração" — `google-agenda`
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
+- [ ] Google Agenda: desvincular e vincular de novo a `fielddeskbr@gmail.com` (o vínculo de 15/12 foi feito com o app em teste e vence em 7 dias) — `google-agenda`
+- [ ] Google Cloud: clicar em "Verificar marca" só depois de (1) uma marca só no app e no Google (o topo do app mostra o ícone marrom e verde; no Google está o azul e amarelo de `apps/web/public/icons/icon-512.png`), (2) a logo quadrada com o fundo até a borda (a de 120 px tem cantos brancos) e (3) privacidade e termos com o texto final. Na análise, o Branding fica travado para edição — `google-agenda`
+- [ ] Site de divulgação na raiz `fielddesk.com.br` (`apps/site`, AD-363): hoje a raiz não tem registro A; quando estiver no ar, voltar a página inicial do Google para ela — `google-agenda`
 - [ ] Railway: apagar o serviço `function-bun` (exemplo criado por engano, com endereço público) — `google-agenda`
 - [ ] Railway: regularizar o pagamento vencido da assinatura (aviso de risco de interrupção) — `producao-api`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
@@ -180,6 +181,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-15 — Google Cloud: app publicado (Em produção, sem verificação), logo enviada e página inicial em `https://app.fielddesk.com.br/about`; verificação de marca ainda não enviada — `google-agenda`
 - [x] 2026-12-15 — Google Cloud: prompt 5 (conferência) — tudo como configurado, exceto a logo, que não ficou salva, e a página inicial `https://fielddesk.com.br`, que não abre — `google-agenda`
 - [x] 2026-12-15 — Google Agenda validado em produção (T8): criar, editar, abrir no Google, excluir, desvincular e vincular de novo pelo menu "…"; cada envio chegou ao Google em 9 a 16 s — `google-agenda`
 - [x] 2026-12-15 — Railway: `GOOGLE_CLIENT_SECRET` do worker corrigido (tinha o valor do ID); primeiro envio de produção ao Google Agenda feito (calendário criado, 10 itens) — `google-agenda`
