@@ -70,7 +70,7 @@ de `apps/web/src/routes/_private/agenda/google/` e `account-calendar-feed`. Evid
 - [x] 2026-12-15 — Usuário: variáveis `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SECRET_ENC_KEY` no `.env` local e na API e no worker da Railway (deploy do `6c4ef67` ativo nos dois, `/health` 200).
 - [x] 2026-12-12 — Atlas de produção é MongoDB 8.0 (o índice parcial do `CalendarLink` pede 6 ou mais novo).
 - [x] 2026-12-15 — Usuário: papel `fielddesk-worker` do Atlas ampliado com `appointments` (find) e `calendarlinks` (find, update, remove).
-- [ ] Usuário: no worker da Railway, colar de novo `GOOGLE_CLIENT_SECRET` (e conferir `GOOGLE_CLIENT_ID`) igual ao da API: o Google recusa a renovação do acesso com `401 invalid_client`.
+- [x] 2026-12-15 — Usuário: `GOOGLE_CLIENT_SECRET` do worker da Railway corrigido.
 - [ ] Usuário: validação em produção com a conta real (T8; em localhost passou em 2026-12-15). A `SECRET_ENC_KEY` igual na API e no worker só se confirma aqui: chave diferente faz o envio falhar ao abrir a credencial. Pontos ainda sem teste: se regravar um evento apagado o restaura (AD-373; se não restaurar, a saída do design é um sufixo de versão no id), se a página de retorno segue em "vinculado" depois de tirar o código da URL (o teste simula a navegação) e se vincular com o calendário desmarcado falha com a mensagem certa (depende de o Google devolver `scope` na troca).
 - [ ] Usuário: confirmar a AD-376 (quem perde a agenda na matriz de permissões tem o calendário do Google apagado e a autorização revogada), decidida pelo agente na revisão.
 - [ ] Agente: pular só o evento com 400 e desconectar no 401/403 (hoje qualquer erro definitivo pula o evento).
@@ -78,6 +78,7 @@ de `apps/web/src/routes/_private/agenda/google/` e `account-calendar-feed`. Evid
 
 ## Histórico
 
+- 2026-12-15 — O `GOOGLE_CLIENT_SECRET` do worker tinha o valor do ID; corrigido, o worker novo fez o primeiro envio de produção (calendário "Field Desk" criado, 10 itens enviados, nada pendente).
 - 2026-12-15 — Com o papel do Atlas ampliado, a tentativa seguinte do envio passou do banco e abriu a credencial (a `SECRET_ENC_KEY` é a mesma nos dois serviços), mas o Google recusou o worker com `401 invalid_client`: o par `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` do worker difere do da API, que trocou o código sem erro.
 - 2026-12-15 — Primeiro teste em produção: o vínculo pela Minha conta funcionou, mas o envio ficou parado em "Envio pendente" porque o papel `fielddesk-worker` do Atlas não tem `calendarlinks` nem `appointments` (o job falha com `user is not allowed to do action [find]`); o pedido do papel ampliado está no roadmap e na receita de `docs/features/nome-field-desk/infra.md`. "Vincular Google Agenda" no menu "…" da agenda não fazia nada: o menu desmonta o item no clique e o retorno do `mutate` morria junto; os callbacks passaram para a própria mutação. O calendário "Field Desk" cheio de itens que apareceu no Google é o do vínculo do teste local (banco local), não o de produção.
 - 2026-12-15 — Railway: as três variáveis criadas na API e no worker pelo agente no Chrome (os segredos colados pelo usuário), `CORS_ORIGIN` e `APP_URL` conferidos como `https://app.fielddesk.com.br`, deploy do `6c4ef67` ativo nos dois e `/health` 200. O agente criou por engano um serviço `function-bun` com endereço público, publicado no mesmo deploy (remoção pendente).
