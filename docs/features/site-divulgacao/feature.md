@@ -37,11 +37,12 @@ A definir no design.
 
 ## Pendências
 
-- [ ] Usuário: responder as perguntas 1 a 8 da spec ("Para o usuário").
+- [x] 2026-12-15 — Usuário aceitou os padrões das perguntas 1 a 8 da spec.
 - [ ] Agente: `design.md` e `tasks.md` depois das respostas.
 
 ## Histórico
 
+- 2026-12-15 — Usuário aceitou os padrões das perguntas 1 a 8 (a spec congelada segue com a coluna "Padrão proposto"; vale este registro). Design, tasks e código numa sessão nova.
 - 2026-12-15 — Spec escrita. O usuário confirmou a proposta (página única estática, planos do contrato, "Começar" para
   o cadastro, mesmo rodapé) e pediu que o rodapé do app leve às páginas do site.
 
