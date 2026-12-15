@@ -62,7 +62,8 @@ de `apps/web/src/routes/_private/agenda/google/` e `account-calendar-feed`. Evid
 - [x] 2026-12-11 — Usuário aceitou os padrões das perguntas 1 a 12 da spec.
 - [x] 2026-12-12 — Usuário: prompts 1 a 3 do Google Cloud. Os três escopos (AD-374) ficaram **não sensíveis**: publicar não pede vídeo nem análise de escopo, só a verificação de marca (o app tem logo).
 - [x] 2026-12-15 — Usuário: domínio `fielddesk.com.br` verificado no Search Console (registro TXT `google-site-verification` na raiz, no DNS do registro.br; não remover).
-- [ ] Usuário: prompt 5 (conferência); o prompt 6 (publicar e pedir a verificação de marca) só com o código em produção.
+- [x] 2026-12-15 — Usuário: prompt 5 (conferência).
+- [ ] Usuário: publicar o app no Google sem logo (sem verificação, por ter só escopos não sensíveis); a verificação de marca fica para quando a raiz `fielddesk.com.br` e os textos finais de privacidade e termos estiverem no ar.
 - [x] 2026-12-12 — Google Agenda citado na política de privacidade (`apps/web/src/routes/_public/privacy/index.tsx`).
 - [x] 2026-12-11 — `design.md` e `tasks.md`.
 - [x] 2026-12-12 — Usuário confirmou as duas divergências do design (AD-374 e AD-375).
@@ -78,6 +79,7 @@ de `apps/web/src/routes/_private/agenda/google/` e `account-calendar-feed`. Evid
 
 ## Histórico
 
+- 2026-12-15 — Prompt 5 (conferência): projeto, escopos (os três não sensíveis), público em teste e cliente como configurados. A logo não ficou salva na tela de consentimento, e `https://fielddesk.com.br` não abre (sem registro A). Pela documentação do Google, app externo só com escopos não sensíveis não precisa de verificação para ir a produção; a verificação de marca só serve para mostrar nome e logo e pede página inicial pública no domínio (não só login) e política de privacidade final. Decisão do plano: publicar sem logo agora e deixar a verificação de marca para depois.
 - 2026-12-15 — Validação em produção (T8) passou: criar, editar, abrir no Google na conta certa, excluir, desvincular (o calendário some) e vincular de novo pelo menu "…" (correção confirmada); envios em 9 a 16 s. Enquanto o app estiver em teste no Google, a tela mostra "O Google não verificou este app" e o vínculo vence em 7 dias: o prompt 6 (publicar) resolve.
 - 2026-12-15 — O `GOOGLE_CLIENT_SECRET` do worker tinha o valor do ID; corrigido, o worker novo fez o primeiro envio de produção (calendário "Field Desk" criado, 10 itens enviados, nada pendente).
 - 2026-12-15 — Com o papel do Atlas ampliado, a tentativa seguinte do envio passou do banco e abriu a credencial (a `SECRET_ENC_KEY` é a mesma nos dois serviços), mas o Google recusou o worker com `401 invalid_client`: o par `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` do worker difere do da API, que trocou o código sem erro.

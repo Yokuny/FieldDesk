@@ -69,7 +69,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] Google Cloud: prompt 5 de `.specs/features/google-agenda/google-cloud-prompts.md` (conferência); o prompt 6 (publicar, com verificação de marca por causa da logo) só com o código em produção — `google-agenda`
+- [ ] Google Cloud: publicar o app (status "Em produção") sem logo; com só escopos não sensíveis não há verificação, o vínculo deixa de vencer em 7 dias e a tela do Google mostra o domínio em vez do nome. Não enviar a logo antes: ela dispara a verificação de marca — `google-agenda`
+- [ ] Google Cloud: verificação de marca (nome e logo na tela do Google) só quando `https://fielddesk.com.br` tiver página pública que descreva o app e linke a privacidade (hoje a raiz não tem registro A e não abre; `apps/site`, AD-363) e os textos finais de privacidade e termos estiverem no ar — `google-agenda`
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
 - [ ] Railway: apagar o serviço `function-bun` (exemplo criado por engano, com endereço público) — `google-agenda`
 - [ ] Railway: regularizar o pagamento vencido da assinatura (aviso de risco de interrupção) — `producao-api`
@@ -179,6 +180,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-15 — Google Cloud: prompt 5 (conferência) — tudo como configurado, exceto a logo, que não ficou salva, e a página inicial `https://fielddesk.com.br`, que não abre — `google-agenda`
 - [x] 2026-12-15 — Google Agenda validado em produção (T8): criar, editar, abrir no Google, excluir, desvincular e vincular de novo pelo menu "…"; cada envio chegou ao Google em 9 a 16 s — `google-agenda`
 - [x] 2026-12-15 — Railway: `GOOGLE_CLIENT_SECRET` do worker corrigido (tinha o valor do ID); primeiro envio de produção ao Google Agenda feito (calendário criado, 10 itens) — `google-agenda`
 - [x] 2026-12-15 — Atlas: papel `fielddesk-worker` com `appointments` (find) e `calendarlinks` (find, update, remove), conferido pelos privilégios — `google-agenda`
