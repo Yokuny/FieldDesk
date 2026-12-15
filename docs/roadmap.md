@@ -71,7 +71,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 - [ ] Google Cloud: prompt 5 de `.specs/features/google-agenda/google-cloud-prompts.md` (conferência); o prompt 6 (publicar, com verificação de marca por causa da logo) só com o código em produção — `google-agenda`
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
-- [ ] Google Agenda: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SECRET_ENC_KEY` (`openssl rand -base64 32`, a mesma nos dois) no `.env` local e na API e no worker da Railway (o Atlas de produção já é MongoDB 8, conferido em 2026-12-12) — `google-agenda`
+- [ ] Railway: apagar o serviço `function-bun` (exemplo criado por engano, com endereço público) — `google-agenda`
+- [ ] Railway: regularizar o pagamento vencido da assinatura (aviso de risco de interrupção) — `producao-api`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
 - [ ] Asaas: confirmar que a troca do site da conta para `https://app.fielddesk.com.br` está valendo (enviada em 2026-12-08, dependia de código por SMS). `ASAAS_RETURN_URL` já existe na Railway com `https://app.fielddesk.com.br/billing`: enquanto o site novo não valer, o Asaas recusa as cobranças; testar uma cobrança pelo sistema — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
@@ -98,7 +99,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a perita)
 
-- [ ] Google Agenda: validar com a conta real (T8 de `.specs/features/google-agenda/tasks.md`), incluindo se regravar um evento apagado o restaura, se a página de retorno segue em "vinculado" depois de tirar o código da URL e se vincular com o calendário desmarcado na tela do Google falha com a mensagem certa (depende de o Google devolver `scope` na troca) — `google-agenda`
+- [ ] Google Agenda: validar em produção com a conta real (T8 de `.specs/features/google-agenda/tasks.md`; localhost passou em 2026-12-15), incluindo se regravar um evento apagado o restaura, se a página de retorno segue em "vinculado" depois de tirar o código da URL e se vincular com o calendário desmarcado na tela do Google falha com a mensagem certa (depende de o Google devolver `scope` na troca) — `google-agenda`
 - [ ] Google Agenda: conferir o rodapé do compromisso e do prazo em 360 px e no tema claro (o navegador do agente não abre a sessão local) — `google-agenda`
 - [ ] Perita: responder as questões 1 a 14 da spec das intimações (como reconhece que a publicação é para ela, tipos de intimação, prazo de cada um, dias úteis ou corridos, a partir de quando) — `intimacoes-djen`
 - [ ] Usuário: responder as questões 15 (plano que libera as sugestões de intimação) e 16 (quantos dias a leitura volta para ver publicação cancelada) da spec — `intimacoes-djen`
@@ -177,6 +178,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-15 — Google Agenda: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SECRET_ENC_KEY` na API e no worker da Railway; deploy do `6c4ef67` ativo nos dois e `/health` 200 — `google-agenda`
 - [x] 2026-12-15 — Google Agenda validado em localhost com a conta real (vincular, recarregar o retorno, criar, editar pelo link do Google, abrir no Google, excluir, desvincular e vincular de novo) — `google-agenda`
 - [x] 2026-12-15 — Domínio `fielddesk.com.br` verificado no Search Console pela conta do Google Cloud (TXT na raiz; não remover) — `google-agenda`
 - [x] 2026-12-12 — Google Cloud: prompts 1 a 3 (projeto `fielddesk-br` na conta `fielddeskbr@gmail.com`, tela de consentimento em teste, cliente OAuth "Field Desk Web"); os três escopos ficaram não sensíveis — `google-agenda`
