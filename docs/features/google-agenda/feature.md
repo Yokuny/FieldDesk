@@ -63,7 +63,7 @@ de `apps/web/src/routes/_private/agenda/google/` e `account-calendar-feed`. Evid
 - [x] 2026-12-12 — Usuário: prompts 1 a 3 do Google Cloud. Os três escopos (AD-374) ficaram **não sensíveis**: publicar não pede vídeo nem análise de escopo, só a verificação de marca (o app tem logo).
 - [x] 2026-12-15 — Usuário: domínio `fielddesk.com.br` verificado no Search Console (registro TXT `google-site-verification` na raiz, no DNS do registro.br; não remover).
 - [x] 2026-12-15 — Usuário: prompt 5 (conferência).
-- [ ] Usuário: publicar o app no Google sem logo (sem verificação, por ter só escopos não sensíveis); a verificação de marca fica para quando a raiz `fielddesk.com.br` e os textos finais de privacidade e termos estiverem no ar.
+- [ ] Usuário: publicar o app no Google sem logo (sem verificação, por ter só escopos não sensíveis); depois, logo e verificação de marca com a página inicial em `https://app.fielddesk.com.br/about` (a raiz não abre); pode ser recusada enquanto privacidade e termos estiverem "em elaboração".
 - [x] 2026-12-12 — Google Agenda citado na política de privacidade (`apps/web/src/routes/_public/privacy/index.tsx`).
 - [x] 2026-12-11 — `design.md` e `tasks.md`.
 - [x] 2026-12-12 — Usuário confirmou as duas divergências do design (AD-374 e AD-375).

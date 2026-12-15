@@ -70,7 +70,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 ### Ir ao ar — você
 
 - [ ] Google Cloud: publicar o app (status "Em produção") sem logo; com só escopos não sensíveis não há verificação, o vínculo deixa de vencer em 7 dias e a tela do Google mostra o domínio em vez do nome. Não enviar a logo antes: ela dispara a verificação de marca — `google-agenda`
-- [ ] Google Cloud: verificação de marca (nome e logo na tela do Google) só quando `https://fielddesk.com.br` tiver página pública que descreva o app e linke a privacidade (hoje a raiz não tem registro A e não abre; `apps/site`, AD-363) e os textos finais de privacidade e termos estiverem no ar — `google-agenda`
+- [ ] Google Cloud: depois de publicar, enviar a logo (120 px, do `apps/web/public/icons/icon-512.png`), trocar a página inicial da tela de consentimento para `https://app.fielddesk.com.br/about` (a raiz `fielddesk.com.br` não abre) e pedir a verificação de marca; risco de recusa enquanto privacidade e termos estiverem "em elaboração" — `google-agenda`
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
 - [ ] Railway: apagar o serviço `function-bun` (exemplo criado por engano, com endereço público) — `google-agenda`
 - [ ] Railway: regularizar o pagamento vencido da assinatura (aviso de risco de interrupção) — `producao-api`
