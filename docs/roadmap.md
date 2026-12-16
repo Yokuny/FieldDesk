@@ -64,7 +64,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
 - [ ] Google Agenda: desvincular e vincular de novo a `fielddeskbr@gmail.com` (o vínculo de 15/12 foi feito com o app em teste e vence em 7 dias) — `google-agenda`
-- [ ] Google Cloud: clicar em "Verificar marca" só depois de (1) uma marca só no app e no Google (o topo do app mostra o ícone marrom e verde; no Google está o azul e amarelo de `apps/web/public/icons/icon-512.png`), (2) a logo quadrada com o fundo até a borda (a de 120 px tem cantos brancos) e (3) privacidade e termos com o texto final. Na análise, o Branding fica travado para edição — `google-agenda`
+- [ ] Usuário: Google Cloud (Branding), trocar a logo por `brand/logo/png/field-desk-google-120.png` (marinho e âmbar, sem cantos, AD-384) e clicar em "Verificar marca" só quando privacidade e termos tiverem o texto final revisado pelo advogado. Na análise, o Branding fica travado para edição — `google-agenda`
 - [ ] Railway: apagar o serviço `function-bun` (exemplo criado por engano, com endereço público) — `google-agenda`
 - [ ] Railway: regularizar o pagamento vencido da assinatura (aviso de risco de interrupção) — `producao-api`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
@@ -147,7 +147,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores do Linho, já que e-mail não lê os tokens (AD-368) — `nome-field-desk`
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
-- [ ] Site: recriar a estética da página de marketing **partindo de um modelo base e de um site de referência** escolhidos com o usuário, nunca do zero; fica para depois do que falta para o lançamento. A estrutura (Astro, páginas, planos do contrato, contato, rodapé) continua; refazer o visual, as seções e as imagens — `site-divulgacao`
+- [ ] Site: recriar a estética da página de marketing **partindo de um modelo base e de um site de referência** escolhidos com o usuário, nunca do zero; fica para depois do que falta para o lançamento. A estrutura (Astro, páginas, planos do contrato, contato, rodapé) continua; refazer o visual, as seções e as imagens, tudo em marinho e âmbar (AD-384): as ilustrações e as capturas atuais têm detalhes violeta — `site-divulgacao`
 - [ ] Site: subir para o Astro 7 quando o monorepo sair do Vite 7 (o Astro 7 pede Vite 8, AD-377) — `site-divulgacao`
 - [ ] Contato pelo repasse da Vercel: conferir em produção se o limite por IP conta o visitante ou o IP da Vercel (`trust proxy` de um salto; com a Vercel na frente são dois) — `site-divulgacao`, `paginas-publicas`
 - [ ] Site: captura da Automação processual na apresentação quando o escritório de demonstração tiver consultas ao tribunal (hoje a tela sai zerada e o bloco usa Notificações) — `site-divulgacao`
@@ -177,6 +177,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-16 — Marca única marinho e âmbar: Linho como tema padrão do app e do site e logo quadrada de 120 px para o Google (AD-384) — `site-divulgacao`, `google-agenda`
 - [x] 2026-12-16 — Rascunho completo de Termos de uso e Política de privacidade publicado no site, com os dados do relato de problema citados; falta a revisão do advogado — `paginas-publicas`, `feedback-usuario`
 - [x] 2026-12-16 — Google Cloud (Branding): página inicial `https://fielddesk.com.br`, privacidade e termos em `fielddesk.com.br`, salvos e conferidos depois de recarregar; o painel avisa que a marca mudou e pede nova verificação ("Verificar marca" não clicado) — `site-divulgacao`, `google-agenda`
 - [x] 2026-12-16 — Vercel: `www.fielddesk.com.br` redireciona para a raiz com 308 (permanente) — `site-divulgacao`

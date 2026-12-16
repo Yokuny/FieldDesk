@@ -116,6 +116,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-384** (2026-12-16, active) — As cores da marca são sempre marinho e âmbar (as do tema Linho, AD-368), e o Linho passa a ser o tema padrão do app e do site: é o tema de `
 - **AD-383** (2026-12-16, active) — A página de apresentação do site usa ilustrações geradas pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) no topo, no bl
 - **AD-382** (2026-12-16, superseded by AD-383) — A página inicial do site tem uma narração curta da apresentação ("Ouça em 1 minuto"), gerada uma vez pelo MCP da ElevenLabs (plugin no harne
 - **AD-381** (2026-12-16, active) — Endereços e rodapé num lugar só: `packages/contracts/src/site.ts` com `SITE_URL`, `APP_URL` e `SITE_FOOTER` (colunas e caminhos), lidos pelo
@@ -125,7 +126,6 @@ _Nenhum._
 - **AD-377** (2026-12-16, active) — O site de divulgação (`apps/site`) é feito em Astro 6.4.8 com `@astrojs/react` 5.0.7 e Tailwind 4, saída estática (HTML pronto na publicação
 - **AD-376** (2026-12-12, active) — O vínculo com o Google Agenda segue as permissões da pessoa: o worker manda para a limpeza (apaga o calendário, revoga e some com o document
 - **AD-375** (2026-12-11, active) — Vínculo do Google desconectado (permissão tirada no Google ou calendário apagado lá) aparece como faixa de aviso em `/agenda` e na seção do
-- **AD-374** (2026-12-11, active) — O vínculo com o Google pede três escopos: `https://www.googleapis.com/auth/calendar.app.created`, `openid` e `email`. O pedido leva um `stat
 
 ## Outros documentos
 

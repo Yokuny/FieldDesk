@@ -22,9 +22,6 @@
    are the classes it uses while following the device, answered by the default theme of each mode.
    A new theme is one block here plus one option in user-menu.theme.tsx. */
 
-/* Snow: also the fallback and the default of a device in light mode. */
-:root,
-.light,
 .snow {
   color-scheme: light;
   --theme-main: #f8f7f4;
@@ -55,6 +52,9 @@
   --link: var(--theme-support);
 }
 
+/* Linen: the brand colors (AD-368), also the fallback and the default of a device in light mode. */
+:root,
+.light,
 .linen {
   color-scheme: light;
   --theme-main: #f1ece3;

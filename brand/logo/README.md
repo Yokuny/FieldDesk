@@ -17,6 +17,7 @@ Os arquivos SVG desta pasta são os originais. Tudo o mais é exportado a partir
 | Faixa do menu | `field-desk-banner.svg` | Só no topo do menu lateral do app. É uma cidade vista de cima, com rio, avenidas curvas e bairros de ruas irregulares, e a rota entra por baixo e sai pela direita. É gerada por `banner-map.py` (`python3 banner-map.py` grava o SVG e uma prévia); copie os caminhos para `FieldDeskBanner` em `apps/web/src/components/field-desk-mark.tsx` |
 | Rodapé | `field-desk-footer.svg` | Rodapé das páginas do app: a continuação do mapa da faixa, uma cidade densa vista de cima, com a rota chegando à entrega. É gerado por `footer-map.py` (`python3 footer-map.py` grava o SVG, a prévia e `city.json`); copie os caminhos para `FieldDeskFooter` em `apps/web/src/components/field-desk-footer.tsx` |
 | Ícone da aba e do app | `field-desk-tab.svg` (`-square` sem cantos) | Favicon, ícone do app instalado, apple-touch: placa cheia com as linhas internas do mapa, a rota e o check |
+| Logo do Google | `png/field-desk-google-120.png` | Branding da tela de consentimento do Google: o `-square` em 120 px, fundo até a borda |
 | Só o nome | `field-desk-wordmark.svg` | Texto corrido, rodapé, onde o símbolo não cabe |
 
 Cada versão também existe em negativo (`-reversed`, para fundo escuro) e em uma cor (`-black`, `-white` e, no símbolo, `-navy`).

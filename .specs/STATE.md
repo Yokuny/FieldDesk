@@ -2652,3 +2652,12 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Feature**: `importacao-processos` — concluída (AD-114 a AD-118, `validation.md` PASS, UAT no navegador). Pendências no `feature.md` (OCR, excluir/mesclar partes, atas de outros tribunais).
 - **Feature**: `prazos-recebimentos` — concluída (AD-109 a AD-112, `validation.md` PASS). Pendente só UAT visual e a trava por dia do aviso diário quando houver mais de uma réplica da API (`docs/features/prazos-recebimentos/feature.md`).
 - **Feature**: `fundacao-ethica` — base pronta (código + harness + docs).
+
+### AD-384
+- **Decision**: As cores da marca são sempre **marinho e âmbar** (as do tema Linho, AD-368), e o Linho passa a ser o tema padrão do app e do site: é o tema de `:root` e do modo claro do aparelho em `packages/ui/src/theme.css`, e as cores da barra do celular e do app instalado (`apps/web/index.html`, `apps/web/public/manifest.webmanifest`) passam para o fundo do Linho. O Neve (marinho e violeta) continua só como uma opção no menu de temas. A logo do Google é `brand/logo/png/field-desk-google-120.png`, o ícone da aba sem cantos (`field-desk-tab-square.svg`) em 120 px, com o fundo até a borda.
+- **Reason**: pedido do usuário em 2026-12-16 ("deve ser sempre o azul marinho e âmbar"). O app e o site abriam em violeta enquanto o favicon, o ícone do app e a logo do Google eram âmbar; a verificação de marca do Google pede uma marca só.
+- **Trade-off**: dentro do app o logo continua seguindo o tema escolhido (AD-367); quem escolher outro tema vê a marca nas cores dele. As ilustrações e as capturas do site têm detalhes violeta até o site ser refeito.
+- **Supersedes**: na AD-358, o Neve como tema padrão.
+- **Scope**: `packages/ui/src/theme.css`, `apps/web/index.html`, `apps/web/public/manifest.webmanifest`, `brand/logo/png/`.
+- **Date**: 2026-12-16
+- **Status**: active

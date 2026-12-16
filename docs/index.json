@@ -3549,6 +3549,12 @@
       "decisao": "A página de apresentação do site usa ilustrações geradas pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) no topo, no bl",
       "data": "2026-12-16",
       "status": "active"
+    },
+    {
+      "id": "AD-384",
+      "decisao": "As cores da marca são sempre marinho e âmbar (as do tema Linho, AD-368), e o Linho passa a ser o tema padrão do app e do site: é o tema de `",
+      "data": "2026-12-16",
+      "status": "active"
     }
   ]
 }

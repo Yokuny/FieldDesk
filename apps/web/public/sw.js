@@ -2,7 +2,7 @@
 // Navigation: network first, copy of index.html without network. Build-hashed files (fonts included):
 // cache first. Inspection media (immutable, new id for each file): cache first. The rest
 // (the API) passes straight through; the field offline data lives in IndexedDB, not here.
-const VERSION = 'fielddesk-v3';
+const VERSION = 'fielddesk-v4';
 const ESSENCIAIS = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {

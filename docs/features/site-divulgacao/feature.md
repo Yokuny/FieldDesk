@@ -74,6 +74,7 @@ sistema.
 
 ## Histórico
 
+- 2026-12-16 — Marca sempre marinho e âmbar (AD-384): o Linho virou o tema padrão do app e do site, e a logo quadrada de 120 px para o Google foi gerada do ícone da aba. As ilustrações e as capturas ainda têm violeta, para o refazer do site.
 - 2026-12-16 — `www` passou a redirecionar com 308 e o Branding do Google Cloud aponta para a raiz (inicial, privacidade e termos). O Google pede nova verificação da marca, que espera o texto final da privacidade e dos termos.
 - 2026-12-16 — Site no ar em `https://fielddesk.com.br` (Vercel e DNS pelo usuário). Conferido por fora: páginas, 404, imagens e o repasse `/api` chegando à API de produção. O `www` redireciona com 307; fica a troca para 308.
 - 2026-12-16 — Usuário reprovou a estética da página de marketing: ficou simples, crua e sem inspiração. Será recriada começando por um modelo base e por um site de referência, e não do zero; antes vem o resto do lançamento. A estrutura técnica do site continua.
