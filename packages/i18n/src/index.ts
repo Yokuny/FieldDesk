@@ -117,6 +117,11 @@ const translations: Record<string, string> = {
   product: 'Produto',
   help: 'Ajuda',
   legal: 'Legal',
+  // Promotional site (apps/site, AD-378).
+  get_started: 'Começar',
+  page_not_found: 'Página não encontrada',
+  page_not_found_text: 'O endereço pode ter mudado. Volte ao início para continuar.',
+  back_to_home: 'Voltar ao início',
   news: 'Novidades',
   security: 'Segurança',
   support: 'Suporte',

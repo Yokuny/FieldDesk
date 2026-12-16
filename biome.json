@@ -37,6 +37,12 @@
       "assist": { "enabled": false }
     },
     {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": { "correctness": { "noUnusedImports": "off", "noUnusedVariables": "off" } }
+      }
+    },
+    {
       "includes": [".agents/**", ".claude/skills/**", ".github/skills/**", ".github/agents/**", ".github/hooks/**"],
       "linter": { "enabled": false },
       "formatter": { "enabled": false },

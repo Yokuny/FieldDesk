@@ -1,0 +1,6 @@
+/* Same identity as the app (AD-379): tokens, fonts and scale from @fielddesk/ui/theme.css. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fielddesk/ui/theme.css";
+@source "../../../../packages/ui/src";

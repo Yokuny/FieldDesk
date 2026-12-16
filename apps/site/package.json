@@ -1,0 +1,35 @@
+{
+  "name": "site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@astrojs/react": "5.0.7",
+    "@fielddesk/contracts": "workspace:*",
+    "@fielddesk/i18n": "workspace:*",
+    "@fielddesk/ui": "workspace:*",
+    "@hookform/resolvers": "5.9.1",
+    "@tailwindcss/vite": "4.3.1",
+    "astro": "6.4.8",
+    "lucide-react": "^1.41.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-hook-form": "7.87.0",
+    "shadcn": "^4.21.0",
+    "tailwindcss": "4.3.1",
+    "tw-animate-css": "1.4.0",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.7",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "jsdom": "30.0.1"
+  }
+}

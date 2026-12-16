@@ -1,11 +1,33 @@
 # Site do Field Desk
 
-Página de divulgação e apresentação do produto, na raiz `fielddesk.com.br` (AD-363). Ainda não foi criada:
-esta pasta só reserva o lugar no monorepo.
+Página de divulgação e páginas públicas (Sobre, Novidades, Segurança, Suporte, Contato, Termos de uso, Política de
+privacidade), na raiz `fielddesk.com.br` (AD-363). Feature: `docs/features/site-divulgacao/feature.md`.
 
 - O sistema fica em `app.fielddesk.com.br` (`apps/web`) e a API em `api.fielddesk.com.br` (`apps/api`).
-- O site não tem login nem fala com a API; o que ele compartilha com o sistema vem de `packages/ui` (identidade
-  visual) e de `packages/contracts` (planos e preços).
-- Na Vercel é um projeto próprio, ligado a este mesmo repositório, com esta pasta como raiz.
-- Sem `package.json` a pasta não entra no workspace do pnpm. A escolha da tecnologia e a spec vêm antes do
-  primeiro arquivo de código (`docs/roadmap.md`, "Depois").
+- Astro 6 estático com ilhas React (AD-377): cada página sai como HTML pronto na publicação; só o formulário de
+  contato e as perguntas que abrem rodam JavaScript no navegador.
+- O que o site divide com o sistema vem dos pacotes, sem cópia: identidade visual, marca e componentes do
+  `packages/ui` (AD-379), textos do `packages/i18n` (AD-378), planos, preços, endereços e rodapé do
+  `packages/contracts` (`SITE_FOOTER`, AD-381).
+- O site não tem login. Fala com a API só para enviar o formulário de contato, por `/api/contact` na própria origem:
+  a Vercel repassa `/api/*` para a API (`vercel.json`, AD-380); em desenvolvimento o `astro.config.mjs` repassa para
+  a API local.
+- As páginas `.astro` ficam só com marcação; o conteúdo é componente React (`src/components/`), que o `tsc` confere.
+
+## Desenvolver
+
+```bash
+pnpm --filter site run dev     # http://localhost:14321 (com a API local em 18080 para o contato)
+pnpm --filter site run build   # gera dist/; também roda no CI
+```
+
+## Publicar na Vercel
+
+Projeto próprio, ligado a este repositório:
+
+1. Add New → Project → importar o repositório do Field Desk.
+2. **Root Directory**: `apps/site`. Framework: Astro (o `vercel.json` desta pasta já define build `pnpm run build`,
+   saída `dist`, `cleanUrls` e o repasse `/api`). A Vercel instala o workspace a partir da raiz.
+3. Sem variáveis de ambiente.
+4. Domains: `fielddesk.com.br` (principal) e `www.fielddesk.com.br` redirecionando para a raiz. No registro.br, o
+   registro A da raiz e o CNAME do `www` com os valores que a Vercel mostrar; o TXT `google-site-verification` fica.

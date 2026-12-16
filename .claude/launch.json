@@ -14,6 +14,12 @@
       "port": 15173
     },
     {
+      "name": "site",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "site", "run", "dev"],
+      "port": 14321
+    },
+    {
       "name": "worker",
       "runtimeExecutable": "env",
       "runtimeArgs": ["APP_URL=http://localhost:15173", "pnpm", "--filter", "worker", "run", "dev"],

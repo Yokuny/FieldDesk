@@ -3,9 +3,13 @@ import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 // AD-358: no component knows a theme. Color comes only from the semantic tokens of `packages/ui/src/theme.css`,
-// so `apps/web/src` and `packages/ui/src` carry no Tailwind palette class, no hex color and no `dark:` variant.
+// so `apps/web/src`, `apps/site/src` and `packages/ui/src` carry no Tailwind palette class, no hex color and no `dark:` variant.
 const REPO_ROOT = join(import.meta.dirname, '..', '..');
-const ROOTS = [join(REPO_ROOT, 'apps', 'web', 'src'), join(REPO_ROOT, 'packages', 'ui', 'src')];
+const ROOTS = [
+  join(REPO_ROOT, 'apps', 'web', 'src'),
+  join(REPO_ROOT, 'apps', 'site', 'src'),
+  join(REPO_ROOT, 'packages', 'ui', 'src'),
+];
 
 // Colors of an object of the world, not of the interface: they stay fixed in every theme.
 const FIXED = [
@@ -30,7 +34,9 @@ const sourceFiles = (dir: string): string[] =>
   readdirSync(dir).flatMap((entry) => {
     const full = join(dir, entry);
     if (statSync(full).isDirectory()) return sourceFiles(full);
-    return /\.(tsx?|css)$/.test(entry) && !/\.test\.tsx?$/.test(entry) && entry !== 'routeTree.gen.ts' ? [full] : [];
+    return /\.(tsx?|css|astro)$/.test(entry) && !/\.test\.tsx?$/.test(entry) && entry !== 'routeTree.gen.ts'
+      ? [full]
+      : [];
   });
 
 describe('theme tokens (AD-358)', () => {

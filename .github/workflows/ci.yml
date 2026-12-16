@@ -37,6 +37,8 @@ jobs:
       - run: pnpm run check
         env:
           MONGODB_URI: mongodb://localhost:37017/fielddesk?directConnection=true
+      # O tsc não lê os .astro: o build do site compila as páginas (AD-377).
+      - run: pnpm --filter site run build
       # Gateway de documentação (AGENTS.md): docs/index.* em dia com os
       # feature.md e frontmatter válido (áreas, decisões AD-NNN, specs).
       - run: pnpm docs:check

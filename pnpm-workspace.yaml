@@ -18,6 +18,7 @@ allowBuilds:
   bcrypt: true
   core-js: false
   esbuild: true
+  sharp: false
 
 minimumReleaseAgeExclude:
   - "@types/node@26.4.1"

@@ -23,7 +23,7 @@ Vale para **toda** tarefa, em qualquer área. Não é uma tarefa de "simplificar
 | --- | --- | --- |
 | `apps/api` | API (Express 5 + Mongoose), módulos em `src/modules/<module>/` (AD-038), eventos in-process (AD-039) | `apps/api/CLAUDE.md` |
 | `apps/web` | Front (React 19, Vite 7, TanStack Router/Query, Tailwind 4, shadcn/Base UI, recharts) | `apps/web/CLAUDE.md` + skill `fielddesk-web-standards` |
-| `apps/site` | Site de divulgação na raiz do domínio (AD-363). Só a pasta reservada: ainda sem código nem `package.json` | `apps/site/README.md` |
+| `apps/site` | Site de divulgação na raiz do domínio (AD-363): Astro estático com ilhas React (AD-377), página de apresentação e páginas públicas | `apps/site/README.md` |
 | `apps/worker` | Processo de rotinas: lembretes, e-mail diário e Datajud (AD-267, AD-277); não importa nada da API | — |
 | `packages/contracts` | Schemas Zod compartilhados entre API e web | — |
 | `packages/datajud` | Client da API Pública do Datajud (CNJ), usado pela API (busca na hora) e pelo worker (acompanhamento diário, AD-309) | — |
@@ -74,7 +74,7 @@ Todo trabalho é feito **direto na `main`**, sem branch nem Pull Request (AD-143
 
 Com tudo abaixo verde, commite e envie **sem pedir autorização**.
 
-1. **Gate técnico**: `pnpm run check` (tipos + Biome + testes) sem erro; `(cd apps/web && pnpm run build)` quando o web mudou. Falhou? Corrija; nunca commite vermelho nem pule teste.
+1. **Gate técnico**: `pnpm run check` (tipos + Biome + testes) sem erro; `(cd apps/web && pnpm run build)` quando o web mudou e `pnpm --filter site run build` quando o site mudou. Falhou? Corrija; nunca commite vermelho nem pule teste.
 2. **Conferência de padrão**: releia o diff contra as regras deste arquivo, o `CLAUDE.md` do app tocado e as skills da área (`fielddesk-web-standards`, `fielddesk-item-typography`, `fielddesk-permissions`, idioma e tradução abaixo). Itens que mais escapam: nome em português no código, texto de tela sem `t()` ou chave nova sem consultar o dicionário, erro da API como texto pronto, abstração ou helper novo sem necessidade, estrutura antiga deixada ao lado da nova, permissão checada só no web.
 3. **Registro** (skill `fielddesk-docs`): `feature.md` novo ou atualizado com linha no "Histórico", planos arquivados, `docs/roadmap.md` com toda ação que ficou para trás (sua ou do usuário) em "A fazer" e o que a tarefa resolveu marcado em "Resolvidos", `pnpm docs:sync` sem erro.
 4. **Commit e envio**: código e documentação no mesmo push (formato: skill `fielddesk-commit-standards`), `git push origin main`. Nunca `--force`, nunca reescrever histórico; se o CI da `main` falhar, corrija no commit seguinte.

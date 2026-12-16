@@ -1,0 +1,12 @@
+---
+import { t } from '@fielddesk/i18n';
+import Page from '../layouts/page.astro';
+---
+
+<Page title={`${t('page_not_found')} · Field Desk`} description={t('page_not_found_text')}>
+  <section class="flex flex-col items-start gap-4 py-24">
+    <h1 class="text-4xl font-semibold tracking-tight">{t('page_not_found')}</h1>
+    <p class="text-muted-foreground">{t('page_not_found_text')}</p>
+    <a href="/" class="underline">{t('back_to_home')}</a>
+  </section>
+</Page>

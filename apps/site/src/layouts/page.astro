@@ -1,0 +1,30 @@
+---
+// One layout for every page: language, title and description of its own (SIT-05), header and footer.
+import '../styles/site.css';
+import { SiteFooter } from '../components/site-footer.js';
+import { SiteHeader } from '../components/site-header.js';
+
+export type Props = { title: string; description: string };
+---
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{Astro.props.title}</title>
+    <meta name="description" content={Astro.props.description} />
+    <meta property="og:title" content={Astro.props.title} />
+    <meta property="og:description" content={Astro.props.description} />
+  </head>
+  <body class="bg-background text-foreground">
+    <div class="flex min-h-dvh w-full min-w-0 flex-col px-4 py-6 md:px-6">
+      <SiteHeader />
+      <main class="mx-auto flex w-full max-w-6xl flex-1 flex-col">
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+  </body>
+</html>
