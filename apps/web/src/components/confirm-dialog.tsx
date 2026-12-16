@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import type { ReactNode } from 'react';
 import { FormDialog } from '@/components/form-dialog.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Confirmation of an irreversible action (remove, archive, reject) in a Dialog:
 // nothing is deleted on the first click. Mounted = open, like FormDialog — the user

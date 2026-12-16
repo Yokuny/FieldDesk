@@ -1,4 +1,5 @@
 import { type RejectSuggestion, rejectSuggestionSchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
@@ -11,7 +12,6 @@ import { FormDialog } from '@/components/form-dialog.js';
 import { TextareaField } from '@/components/form-fields.js';
 import { SuggestionReceiptDialog } from '@/components/suggestion-receipt-dialog.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { decideSuggestionMutation, type NotificationRecord } from '@/query/notification.js';
 import { can, sessionQuery } from '@/query/session.js';
 

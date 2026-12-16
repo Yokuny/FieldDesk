@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Calendar } from '@fielddesk/ui/components/calendar';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -5,7 +6,6 @@ import { Popover, PopoverContent, PopoverTrigger } from '@fielddesk/ui/component
 import { Calendar as IconCalendar } from 'lucide-react';
 import { useState } from 'react';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 type DatePickerProps = {
   // Calendar date `YYYY-MM-DD` (display time zone), as it travels in the API.

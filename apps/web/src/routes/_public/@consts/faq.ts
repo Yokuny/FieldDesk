@@ -1,4 +1,4 @@
-import { t } from '@/lib/helpers/translate.helper.js';
+import { t } from '@fielddesk/i18n';
 
 // Questions about plans and payment: the plans page and the support page. `trial`: only while the trial
 // is offered.

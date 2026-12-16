@@ -1,4 +1,5 @@
 import { isDatedNotification, type NotificationKind } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { BadgeIndicator, type IndicatorVariant } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
@@ -20,7 +21,6 @@ import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import type { TableExportColumn } from '@/lib/helpers/tableExport.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type DatedNotificationRecord, markReadMutation, type NotificationRecord } from '@/query/notification.js';
 
 const day = (value: string) => formatDate(new Date(`${value}T12:00:00`));

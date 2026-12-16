@@ -1,5 +1,5 @@
 import { CONTACT_SUBJECTS, type ContactMessage, type ContactSubject } from '@fielddesk/contracts';
-import { t } from '@/lib/helpers/translate.helper.js';
+import { t } from '@fielddesk/i18n';
 
 const SUBJECT_LABELS: Record<ContactSubject, string> = {
   plans: t('support_billing_title'),

@@ -1,4 +1,5 @@
 import { type LeadStatus, OPEN_LEAD_STATUSES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import type { ColumnDef } from '@tanstack/react-table';
@@ -6,7 +7,6 @@ import { FileText } from 'lucide-react';
 import { TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { AssistanceItem, LeadView } from '@/query/prospecting.js';
 
 export const LEAD_STATUS_VARIANT: Record<LeadStatus, IndicatorVariant> = {

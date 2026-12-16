@@ -1,10 +1,10 @@
 import type { TrackedCase } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { ColumnDef } from '@tanstack/react-table';
 import { Gavel } from 'lucide-react';
 import { TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { TRACKED_CASE_VARIANT, trackedCaseLabel } from '@/components/tracked-case-labels.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 const day = (value?: string) => (value ? formatDate(new Date(value)) : '—');
 

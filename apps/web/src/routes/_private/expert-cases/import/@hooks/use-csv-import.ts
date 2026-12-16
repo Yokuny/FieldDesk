@@ -1,7 +1,7 @@
 import { CSV_IMPORT_MAX_BYTES, type CsvImportField } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { type ChangeEvent, useState } from 'react';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { csvColumnsMutation, importCsvMutation } from '../../@query/import.js';
 
 // Excel in pt-BR saves CSV in Windows-1252: what is not valid UTF-8 is read as it.

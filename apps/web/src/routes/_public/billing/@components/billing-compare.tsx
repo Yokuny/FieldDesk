@@ -1,11 +1,11 @@
 import { AUTOMATION_PLANS, type BillingPlan, PROSPECTING_PLANS } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { cn } from 'cn';
 import { BriefcaseBusinessIcon, CheckIcon, PuzzleIcon, UsersIcon, WalletIcon } from 'lucide-react';
 import { Fragment } from 'react';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { AUTOMATION_FEATURES, CORE_FEATURES, type PlanOption, PROSPECTING_FEATURES } from '../@consts/plans.js';
 
 type BillingCompareProps = {

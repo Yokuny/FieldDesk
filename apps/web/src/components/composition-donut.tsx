@@ -1,11 +1,11 @@
 import { useRender } from '@base-ui/react/use-render';
+import { t } from '@fielddesk/i18n';
 import { ChartContainer, ChartTooltip } from '@fielddesk/ui/components/chart';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { cn } from 'cn';
 import { ChevronRight } from 'lucide-react';
 import type { ReactElement } from 'react';
 import { Cell, Pie, PieChart } from 'recharts';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Identity of each part (no state): the series palette in order; what is grouped or unclassified stays gray.
 export const SERIES_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)'];

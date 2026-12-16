@@ -1,4 +1,5 @@
 import { PROFILE_PERMISSIONS, type UpdateMember, updateMemberSchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form, FormField } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -9,7 +10,6 @@ import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { SelectField, TextField } from '@/components/form-fields.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type UserDirectoryEntry, updateMemberMutation } from '../@query/user-directory.js';
 import { PermissionsMatrix } from './permissions-matrix.js';
 

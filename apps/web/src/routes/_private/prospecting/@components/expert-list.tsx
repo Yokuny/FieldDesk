@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ToggleGroup, ToggleGroupItem } from '@fielddesk/ui/components/toggle-group';
 import { useQuery } from '@tanstack/react-query';
@@ -5,7 +6,6 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { DataTable } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { expertQuery } from '@/query/prospecting.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { useProspectingSearch } from '../@hooks/use-prospecting-search.js';

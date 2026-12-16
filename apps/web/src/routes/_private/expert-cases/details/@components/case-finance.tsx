@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useQuery } from '@tanstack/react-query';
@@ -16,7 +17,6 @@ import { categoryLabel, STATE_VARIANT, stateLabel, transactionState } from '@/co
 import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CaseRecord } from '@/query/case.js';
 import type { NotificationRecord } from '@/query/notification.js';
 import { transactionsQuery } from '@/query/transaction.js';

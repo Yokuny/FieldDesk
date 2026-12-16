@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import type { ColumnDef } from '@tanstack/react-table';
 import { Briefcase, User } from 'lucide-react';
 import { TableIdentity, TableStack } from '@/components/data-table.js';
 import { partyIdentification } from '@/components/party-labels.js';
 import { WorkedTogether } from '@/components/worked-together.js';
 import type { TableExportColumn } from '@/lib/helpers/tableExport.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { PartyListItem } from '@/query/party.js';
 
 export const partyColumns: ColumnDef<PartyListItem, unknown>[] = [

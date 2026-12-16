@@ -1,4 +1,5 @@
 import { type CreateInstallment, createInstallmentSchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -11,7 +12,6 @@ import { FormDialog } from '@/components/form-dialog.js';
 import { DateField, MoneyField, TextField } from '@/components/form-fields.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { decideSuggestionMutation, type NotificationRecord } from '@/query/notification.js';
 import { type TransactionRecord, transactionsQuery } from '@/query/transaction.js';
 

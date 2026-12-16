@@ -1,8 +1,8 @@
 import { casePhases, defaultPhase, type ServiceType } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { COURT_TYPE_ITEMS, SERVICE_TYPE_ITEMS } from '@/components/case-labels.js';
 import { SelectField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CaseFormValues } from '../@interface/cases.interface.js';
 
 // "Tipo de serviço" (AD-310): the four fixed types; "Esfera" only in a perícia. Each type drops the fields of the

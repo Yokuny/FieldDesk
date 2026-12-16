@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -7,7 +8,6 @@ import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { calendarLinkQuery, completeCalendarLinkMutation, requestCalendarLinkMutation } from '@/query/calendar-link.js';
 
 // What Google puts in the URL on the way back; anything that is not text counts as missing.

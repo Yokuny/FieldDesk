@@ -1,4 +1,5 @@
 import { isTrackedNumber } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@fielddesk/ui/components/popover';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
@@ -7,7 +8,6 @@ import { LoaderCircle, Search } from 'lucide-react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { PlanOffer } from '@/components/plan-offer.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { lookupCourtProcess } from '@/query/automation.js';
 import { hasAutomationSession, sessionQuery } from '@/query/session.js';
 import type { CaseFormValues } from '../@interface/cases.interface.js';

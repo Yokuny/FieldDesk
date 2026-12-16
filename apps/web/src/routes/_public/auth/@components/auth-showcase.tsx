@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Item, ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Separator } from '@fielddesk/ui/components/separator';
 import { cn } from 'cn';
 import { useEffect, useState } from 'react';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { ShowcaseAgenda } from './showcase-agenda.js';
 import { ShowcaseCases } from './showcase-cases.js';
 import { ShowcaseExpenses } from './showcase-expenses.js';

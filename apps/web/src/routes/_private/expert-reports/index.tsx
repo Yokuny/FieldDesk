@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
@@ -6,7 +7,6 @@ import { HubIllustration } from '@/components/hub-illustration.js';
 import { LinkCard, LinkCardList } from '@/components/link-card.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { PageIntro } from '@/components/page-intro.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { can, sessionQuery } from '@/query/session.js';
 
 // Module hub: drafted reports and opinions and the office templates.

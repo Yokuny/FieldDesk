@@ -1,8 +1,8 @@
 import { CASE_ATTACHMENT_LIMIT } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { uploadCaseAttachmentMutation } from '@/query/case.js';
 
 // Files chosen in the service form (SPA-03): they wait on screen and go up, one at a time, after the service is

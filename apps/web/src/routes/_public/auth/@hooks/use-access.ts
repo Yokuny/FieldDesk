@@ -1,10 +1,10 @@
 import { type AccessKeyRequest, type AccessKeyVerify, accessKeyRequestSchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { browserSupportsWebAuthnAutofill } from '@simplewebauthn/browser';
 import { useNavigate } from '@tanstack/react-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { signinWithPasskey } from '@/query/passkey.js';
 import {
   type AccessCodeForm,

@@ -1,8 +1,8 @@
 import { ACTIVITY_LOG_ACTIONS, ACTIVITY_LOG_MODULES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { useQuery } from '@tanstack/react-query';
 import { periodSummary, type TableFilterItem } from '@/components/data-table.js';
 import { DatePicker } from '@/components/date-picker.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { usersQuery } from '@/query/user.js';
 import { ACTIVITY_LOG_ACTION_KEY, ACTIVITY_LOG_MODULE_KEY } from '../@consts/activity-log-labels.js';
 import type { ActivityLogSearch } from '../@interface/activityLog.interface.js';

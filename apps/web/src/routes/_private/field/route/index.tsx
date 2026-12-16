@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { createFileRoute } from '@tanstack/react-router';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { DayStrip } from '../@components/day-strip.js';
 import { FieldConnection } from '../@components/field-connection.js';
 import { FieldState } from '../@components/field-state.js';

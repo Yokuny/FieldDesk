@@ -5,6 +5,7 @@ import {
   type ReportLayout,
   reportLayoutSchema,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form, FormControl, FormField, FormItem, FormLabel } from '@fielddesk/ui/components/form';
 import { Input } from '@fielddesk/ui/components/input';
@@ -14,7 +15,6 @@ import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { NumberField, SelectField } from '@/components/form-fields.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // The select works with text: the line spacing travels as a number and is converted on saving.
 type LayoutForm = Omit<ReportLayout, 'lineHeight'> & { lineHeight: string };

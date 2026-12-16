@@ -1,4 +1,5 @@
 import type { InspectionData } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
@@ -8,7 +9,6 @@ import type { UseFormReturn } from 'react-hook-form';
 import { DataTable, TableIdentity, TableStatus } from '@/components/data-table.js';
 import { PdfPreviewDialog } from '@/components/pdf-preview-dialog.js';
 import { useFileDownload } from '@/hooks/useFileDownload.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { useStateSync } from '@/lib/offline/sync.js';
 import { CAPACITY_KEY } from '../../../@consts/field-labels.js';
 import { SignatureDialog } from './signature-dialog.js';

@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import { Input } from '@fielddesk/ui/components/input';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { CASE_PHASE_ITEMS, CASE_STATUS_ITEMS, COURT_TYPE_ITEMS, SERVICE_TYPE_ITEMS } from '@/components/case-labels.js';
 import { periodSummary, type TableFilterItem } from '@/components/data-table.js';
 import { DatePicker } from '@/components/date-picker.js';
 import { useDebouncedSearch } from '@/hooks/useDebouncedSearch.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CasesSearch } from '../@interface/cases.interface.js';
 
 type Patch = (patch: Partial<CasesSearch>) => void;

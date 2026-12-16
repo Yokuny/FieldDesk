@@ -1,4 +1,5 @@
 import { REPORT_TYPES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
@@ -7,7 +8,6 @@ import { useRef } from 'react';
 import { FormDialog } from '@/components/form-dialog.js';
 import { SelectField, TextField } from '@/components/form-fields.js';
 import { TEMPLATE_AREA_ITEMS } from '@/components/report-labels.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { TemplateRecord } from '@/query/report.js';
 import { useTemplateImportForm } from '../@hooks/use-template-import-form.js';
 

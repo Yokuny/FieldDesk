@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Input } from '@fielddesk/ui/components/input';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
@@ -6,7 +7,6 @@ import { useState } from 'react';
 import { CalendarLinkActions, CalendarUnlinkDialog } from '@/components/calendar-link-actions.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { calendarFeedQuery, generateCalendarFeedMutation, revokeCalendarFeedMutation } from '@/query/account.js';
 import { calendarLinkQuery } from '@/query/calendar-link.js';
 

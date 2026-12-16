@@ -1,4 +1,4 @@
-import { t } from '@/lib/helpers/translate.helper.js';
+import { t } from '@fielddesk/i18n';
 
 // Footer columns of every public page (shadcnblocks model of the plans page).
 export const FOOTER_SECTIONS = [

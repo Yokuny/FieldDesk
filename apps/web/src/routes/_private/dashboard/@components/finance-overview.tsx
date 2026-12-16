@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { RecordStat, RecordStats } from '@/components/record.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { FinanceSummary } from '@/query/transaction.js';
 
 const show = (value: number | undefined) => (value === undefined ? '—' : formatMoney(value));

@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -5,7 +6,6 @@ import { createFileRoute } from '@tanstack/react-router';
 import { FileUp } from 'lucide-react';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardFooter, CardHeader } from '@/components/page-card.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { CaseAttachmentsField } from '../@components/case-attachments-field.js';
 import { CaseFormFields } from '../@components/case-form-fields.js';
 import { PdfFillDialog } from './@components/pdf-fill-dialog.js';

@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ErrorComponentProps, SearchParamError, useRouter } from '@tanstack/react-router';
 import { useState } from 'react';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { FeedbackDialog } from '@/components/feedback-dialog.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { sessionQuery } from '@/query/session.js';
 
 // A link with a search the route refuses: the router keeps the Zod error as `cause`; the dialog shows (and the e-mail

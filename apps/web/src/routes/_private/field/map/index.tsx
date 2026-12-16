@@ -1,4 +1,5 @@
 import { caseLabel } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemTitle } from '@fielddesk/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
@@ -10,7 +11,6 @@ import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { formatDisplayTime } from '@/lib/helpers/displayTime.helper.js';
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { DayStrip } from '../@components/day-strip.js';
 import { FieldConnection } from '../@components/field-connection.js';
 import { FieldState } from '../@components/field-state.js';

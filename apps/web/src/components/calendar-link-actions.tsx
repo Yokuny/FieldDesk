@@ -1,4 +1,5 @@
 import type { CalendarEventKind } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenuGroup,
@@ -12,7 +13,6 @@ import { ArrowUpRight, TriangleAlert } from 'lucide-react';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import {
   calendarEventUrlQuery,
   calendarLinkQuery,

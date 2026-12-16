@@ -1,7 +1,7 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { cn } from 'cn';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { RevenueGoal } from '@/query/transaction.js';
 
 export type GoalTone = 'success' | 'warning' | 'error';

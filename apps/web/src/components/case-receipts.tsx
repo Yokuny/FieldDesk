@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { ItemTitle } from '@fielddesk/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
@@ -9,7 +10,6 @@ import { STATE_VARIANT, stateLabel, transactionState } from '@/components/transa
 import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { transactionsQuery } from '@/query/transaction.js';
 

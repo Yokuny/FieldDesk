@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { HeatCell, HeatTilesLegend } from '@/components/heat-tiles.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 const monthLabel = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const formatMonth = (month: string) => monthLabel.format(new Date(`${month}-15T12:00:00Z`));

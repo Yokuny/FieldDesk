@@ -1,4 +1,5 @@
 import { PDF_IMPORT_MAX_BYTES, reportTypeOf } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
@@ -12,7 +13,6 @@ import { Panel } from '@/components/panel.js';
 import { REPORT_STATUS_VARIANT, reportStatusLabel } from '@/components/report-labels.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CaseRecord } from '@/query/case.js';
 import { attachReportMutation, type ReportRecord, reportsQuery, saveReportAsTemplateMutation } from '@/query/report.js';
 import { can, sessionQuery } from '@/query/session.js';

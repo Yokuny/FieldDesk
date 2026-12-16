@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
@@ -5,7 +6,6 @@ import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { StepItem, StepList } from '@/components/step-list.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { OfficeExport } from './@components/office-export.js';
 import { OfficeLogo } from './@components/office-logo.js';
 import { OfficeName } from './@components/office-name.js';

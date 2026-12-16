@@ -1,8 +1,8 @@
 import type { AutomationDashboard } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Link } from '@tanstack/react-router';
 import { RecordStat, RecordStats } from '@/components/record.js';
 import { direction, percentChange, splitPeriod } from '@/lib/helpers/period.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 const number = new Intl.NumberFormat('pt-BR');
 const sum = <T,>(rows: T[], value: (row: T) => number) => rows.reduce((total, row) => total + value(row), 0);

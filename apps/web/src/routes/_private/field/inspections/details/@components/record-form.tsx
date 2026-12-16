@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@fielddesk/ui/components/tabs';
 import { useQueryClient } from '@tanstack/react-query';
 import { TextareaField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type Draft, storeMedia } from '@/lib/offline/store.js';
 import { runSync, updateIssues } from '@/lib/offline/sync.js';
 import type { DayInspection } from '@/query/inspection.js';

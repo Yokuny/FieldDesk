@@ -4,9 +4,9 @@ import type {
   NotificationPreferences,
   NotificationPreferenceTopic,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { type QueryClient, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 import { get, patch } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 
 // Mirrors UserPreferences of apps/api/src/modules/identity/preferences.schema.ts: delivery of the
 // notifications by kind × channel (CNT-05, in the account) and hidden home blocks (AD-136).

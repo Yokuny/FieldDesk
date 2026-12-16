@@ -1,7 +1,7 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { MonthHeatTable } from '@/components/month-heat-table.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { MonthlyFlow } from '@/query/transaction.js';
 
 const columns = [

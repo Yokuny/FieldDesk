@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useQuery } from '@tanstack/react-query';
@@ -9,7 +10,6 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { Panel } from '@/components/panel.js';
 import { apiUrl } from '@/lib/api/client.api.js';
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { caseInspectionsQuery } from '@/query/inspection.js';
 
 // Inspection records of the case (CAM-02.3) and the photo gallery (CAM-03.3).

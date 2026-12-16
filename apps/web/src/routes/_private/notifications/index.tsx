@@ -1,4 +1,5 @@
 import { NOTIFICATION_KINDS, NOTIFICATION_STATES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
 import { Tabs, TabsList, TabsTrigger } from '@fielddesk/ui/components/tabs';
@@ -12,7 +13,6 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { NotificationDialog } from '@/components/notification-dialog.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { PlanOffer } from '@/components/plan-offer.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type DatedNotificationRecord, notificationsQuery } from '@/query/notification.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { NewNotificationDialog } from './@components/new-notification-dialog.js';

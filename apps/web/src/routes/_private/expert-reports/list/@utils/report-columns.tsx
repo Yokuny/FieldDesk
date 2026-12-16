@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import type { ColumnDef } from '@tanstack/react-table';
 import { Download, FileSignature, Pencil, Trash2 } from 'lucide-react';
@@ -6,7 +7,6 @@ import { TableIdentity, TableStack, TableStatus } from '@/components/data-table.
 import { REPORT_STATUS_VARIANT, reportStatusLabel } from '@/components/report-labels.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import type { TableExportColumn } from '@/lib/helpers/tableExport.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { ReportListItem } from '@/query/report.js';
 
 type Actions = {

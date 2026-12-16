@@ -1,11 +1,11 @@
 import { INSPECTION_AGENTS, INSPECTION_DOCUMENTS, type InspectionData } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Input } from '@fielddesk/ui/components/input';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { ToggleGroup, ToggleGroupItem } from '@fielddesk/ui/components/toggle-group';
 import type { UseFormReturn } from 'react-hook-form';
 import { Checkbox } from '@/components/checkbox.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { AGENT_KEY, DOCUMENT_KEY } from '../../../@consts/field-labels.js';
 
 const NONE = 'none';

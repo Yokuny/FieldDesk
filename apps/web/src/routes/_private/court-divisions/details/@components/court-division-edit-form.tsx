@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { TextareaField } from '@/components/form-fields.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CourtDivisionRecord } from '@/query/court-division.js';
 import { CourtDivisionFields } from '../../@components/court-division-fields.js';
 import { useCourtDivisionForm } from '../../@hooks/use-court-division-form.js';

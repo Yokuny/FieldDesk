@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { DataTable, TableStack, TableStatus } from '@/components/data-table.js';
 import { RecordStat, RecordStats } from '@/components/record.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Spreadsheet import result (AD-118): skipped rows were already registered; `label` names the record.
 export type CsvImportReportData = {

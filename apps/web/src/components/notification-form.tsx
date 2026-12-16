@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -17,7 +18,6 @@ import { FormDialog } from '@/components/form-dialog.js';
 import { DateField, SelectField, TextareaField, TextField } from '@/components/form-fields.js';
 import { DEADLINE_KIND_ITEMS, deadlineSuggestions } from '@/components/notification-labels.js';
 import { useNotificationForm } from '@/hooks/useNotificationForm.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { caseQuery } from '@/query/case.js';
 import type { DatedNotificationRecord } from '@/query/notification.js';
 

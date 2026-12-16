@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
@@ -6,7 +7,6 @@ import { Landmark } from 'lucide-react';
 import { useState } from 'react';
 import { DataTable, TableIdentity } from '@/components/data-table.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { linkOrganMutation, type PendingOrganRecord } from '@/query/prospecting.js';
 import { type Municipality, MunicipalityPicker } from './municipality-picker.js';
 

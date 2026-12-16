@@ -1,7 +1,7 @@
 import type { CalendarEntrySource, CalendarEntryStatus, CalendarEntryType } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { queryOptions } from '@tanstack/react-query';
 import { get } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 
 // Mirrors CalendarEntryRecord of apps/api/src/modules/agenda/calendar-entry.schema.ts (AD-169): all-day
 // entries sent by the deadlines and by finance. Date `YYYY-MM-DD`.

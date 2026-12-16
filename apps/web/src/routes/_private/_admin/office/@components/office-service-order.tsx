@@ -5,6 +5,7 @@ import {
   type ServiceOrderSettings,
   serviceOrderSettingsSchema,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
@@ -15,7 +16,6 @@ import { useForm, useWatch } from 'react-hook-form';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { NumberField, TextField } from '@/components/form-fields.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { serviceOrderQuery, setServiceOrderMutation } from '../@query/office.js';
 
 const thisYear = (): number => new Date().getFullYear();

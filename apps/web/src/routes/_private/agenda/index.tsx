@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { DropdownMenuCheckboxItem, DropdownMenuGroup, DropdownMenuLabel } from '@fielddesk/ui/components/dropdown-menu';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
@@ -17,7 +18,6 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { PeriodNav } from '@/components/period-nav.js';
 import { addDaysToDisplayDate, formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { cn } from '@/lib/utils.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { AppointmentDetail } from './@components/appointment-detail.js';

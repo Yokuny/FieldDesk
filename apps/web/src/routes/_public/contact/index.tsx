@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { createFileRoute } from '@tanstack/react-router';
 import { CircleCheckIcon } from 'lucide-react';
 import { Card, CardContent } from '@/components/page-card.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { PublicNav } from '../@components/public-nav.js';
 import { ContactForm } from './@components/contact-form.js';
 import { useContactForm } from './@hooks/use-contact-form.js';

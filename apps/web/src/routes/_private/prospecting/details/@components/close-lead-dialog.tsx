@@ -1,9 +1,9 @@
 import { SIDES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { useNavigate } from '@tanstack/react-router';
 import { FormDialog } from '@/components/form-dialog.js';
 import { sideLabel } from '@/components/party-labels.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { ProcessDetail } from '@/query/prospecting.js';
 
 // "Fechar": which side hired the assistant; the service registration opens filled with the process.

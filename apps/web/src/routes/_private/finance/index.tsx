@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
@@ -7,7 +8,6 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { ReceiptForm } from '@/components/receipt-form.js';
 import { categoryItems, KIND_ITEMS } from '@/components/transaction-labels.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { transactionsQuery } from '@/query/transaction.js';
 import { PaymentForm } from './@components/payment-form.js';

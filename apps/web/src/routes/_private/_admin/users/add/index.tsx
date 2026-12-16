@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { createFileRoute } from '@tanstack/react-router';
 import { Card } from '@/components/page-card.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { InviteForm } from './@components/invite-form.js';
 import { usersAddSearchSchema } from './@interface/users-add.interface.js';
 

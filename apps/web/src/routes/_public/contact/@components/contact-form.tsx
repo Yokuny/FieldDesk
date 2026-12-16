@@ -1,4 +1,5 @@
 import type { ContactMessage } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
 import { Input } from '@fielddesk/ui/components/input';
@@ -7,7 +8,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@fielddesk/ui/components/textarea';
 import { SendIcon } from 'lucide-react';
 import type { UseFormReturn } from 'react-hook-form';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { SUBJECT_ITEMS } from '../@consts/contact.js';
 
 type ContactFormProps = {

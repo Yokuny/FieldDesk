@@ -1,6 +1,6 @@
 import type { CreateInvite } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { post } from '@/lib/api/client.api.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 export const inviteMutation = () => ({
   mutationFn: async (data: CreateInvite) => {

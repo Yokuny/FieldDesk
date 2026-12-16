@@ -1,9 +1,9 @@
 import type { ListStats } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Link } from '@tanstack/react-router';
 import { ListTrendStat } from '@/components/list-trend-stat.js';
 import { RecordStat, RecordStats } from '@/components/record.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { statCount } from '@/query/listStats.js';
 import type { FinanceSummary } from '@/query/transaction.js';
 

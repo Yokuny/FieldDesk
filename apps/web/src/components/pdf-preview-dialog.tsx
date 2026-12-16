@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { type ReactNode, useEffect, useState } from 'react';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { getFile } from '@/lib/api/client.api.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 type PdfPreviewDialogProps = {
   path: string;

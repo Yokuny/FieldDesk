@@ -1,9 +1,9 @@
 import { DISPLAY_TIMEZONE } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { ScrollArea } from '@fielddesk/ui/components/scroll-area';
 import { Time12h } from '@/components/time12h.js';
 import { formatDisplayTime, weekdayIndexOfDisplayDate } from '@/lib/helpers/displayTime.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { cn } from '@/lib/utils.js';
 import type { AppointmentRecord } from '@/query/appointment.js';
 import type { CalendarEntryRecord } from '@/query/calendar-entry.js';

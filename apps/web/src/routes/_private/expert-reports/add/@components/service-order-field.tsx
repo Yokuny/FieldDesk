@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Input } from '@fielddesk/ui/components/input';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type CaseRecord, updateCaseMutation } from '@/query/case.js';
 
 // OS linked to the report (NLA-03): the one of the service or, when it has none, typed here and saved on it.

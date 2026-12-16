@@ -1,4 +1,5 @@
 import { numberSections, sectionTitle } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
 import {
@@ -23,7 +24,6 @@ import { RecordHeader, RecordHeading } from '@/components/record.js';
 import { plainText, TEMPLATE_AREA_ITEMS, templateAreaLabel } from '@/components/report-labels.js';
 import { RichTextEditor } from '@/components/rich-text-editor.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import {
   deleteTemplateMutation,
   moveTemplateSectionMutation,

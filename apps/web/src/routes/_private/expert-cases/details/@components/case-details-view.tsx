@@ -1,4 +1,5 @@
 import { type CaseProposal, caseFillOf, caseLabel, isCaseClosed, usesContractor } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { ArrowUpRight, Building2, FileText, Scale, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -19,7 +20,6 @@ import { SuggestionButton, SuggestionPreview, suggestionsFor } from '@/component
 import { useFileDownload } from '@/hooks/useFileDownload.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { attachmentPath, type CaseRecord } from '@/query/case.js';
 import type { NotificationRecord } from '@/query/notification.js';
 

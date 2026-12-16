@@ -5,8 +5,8 @@ import {
   TEMPLATE_AREAS,
   type TemplateArea,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Label of each report variable with a sample value (LAU-01.3).
 const VARIABLE_KEY: Record<ReportVariable, string> = {

@@ -17,10 +17,10 @@ import type {
   UpdateTemplate,
 } from '@fielddesk/contracts';
 import { DOCX_MIME } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, patch, post, put, sendFile, uploadFile } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 import { caseKeys } from './case.js';
 import { notificationKeys } from './notification.js';
 

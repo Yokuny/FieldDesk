@@ -1,9 +1,9 @@
+import { t, WEEKDAY_KEYS } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { Item, ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Separator } from '@fielddesk/ui/components/separator';
 import { cn } from 'cn';
 import { addDaysToDisplayDate, currentDisplayWeekStart } from '@/lib/helpers/displayTime.helper.js';
-import { t, WEEKDAY_KEYS } from '@/lib/helpers/translate.helper.js';
 
 // APA-10: the week view from Sunday to Thursday. Monday to Wednesday whole; Sunday and Thursday fade at
 // the edges, as if the week went on beyond the frame.

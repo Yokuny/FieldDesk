@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { FormDialog } from '@/components/form-dialog.js';
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { InspectionRecord } from '@/query/inspection.js';
 
 type ConflictDialogProps = {

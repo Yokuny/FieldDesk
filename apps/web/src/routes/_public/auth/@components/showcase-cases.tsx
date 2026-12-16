@@ -1,4 +1,5 @@
 import type { CasePhase } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
 import { Item, ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
@@ -7,7 +8,6 @@ import { ChevronRight, ListFilter, Search } from 'lucide-react';
 import { casePhaseLabel } from '@/components/case-labels.js';
 import { addDaysToDisplayDate, formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // APA-10: the Filters menu open, the subject of the piece; the list behind it stays faint.
 

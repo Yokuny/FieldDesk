@@ -4,6 +4,7 @@ import {
   TRACKED_CASE_STATUSES,
   type TrackedCaseStatus,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenuGroup,
@@ -27,7 +28,6 @@ import { PlanOffer } from '@/components/plan-offer.js';
 import { TRACKED_CASE_VARIANT, trackedCaseLabel } from '@/components/tracked-case-labels.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { PERIOD_LABEL, PERIOD_SCOPE, PERIODS } from '@/lib/helpers/period.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { automationDashboardQuery, trackedCasesQuery } from '@/query/automation.js';
 import { hasAutomationSession, sessionQuery } from '@/query/session.js';
 import { ActivityMonthTable } from './@components/activity-month-table.js';

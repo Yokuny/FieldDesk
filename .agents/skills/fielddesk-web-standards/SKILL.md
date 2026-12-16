@@ -73,7 +73,7 @@ src/routes/
 | `query/<entidade>.ts` | chamadas à API de entidades compartilhadas por 2+ rotas: `xKeys`, `xQuery` (`queryOptions`), `xMutation(queryClient)`; factories locais em `routes/**/@query/` — ver `references/data-layer.md` |
 | `hooks/` | hooks de UI reaproveitáveis (`useDebouncedSearch`, `useTextSize`) — procure antes de criar |
 | `lib/api/` | cliente HTTP (`get/post/patch/del`) |
-| `lib/helpers/` | `translate.helper` (`t`), `formatDate.helper`, `money.helper`, `displayTime.helper` |
+| `lib/helpers/` | `formatDate.helper`, `money.helper`, `displayTime.helper` |
 | `packages/ui` (`@fielddesk/ui/components/*`) | primitivos shadcn/Base UI; se existe wrapper em `@/components/`, use o wrapper |
 
 Schemas de payload vêm de `@fielddesk/contracts`; tipos de resposta são espelhados em `query/<entidade>.ts`.

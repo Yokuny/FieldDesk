@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { StepItem, StepList } from '@/components/step-list.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { FinanceReportForm } from './@components/finance-report-form.js';
 import { PdfActions } from './@components/pdf-actions.js';

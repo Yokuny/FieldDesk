@@ -1,9 +1,9 @@
 import type { BrazilianState } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Input } from '@fielddesk/ui/components/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { useQuery } from '@tanstack/react-query';
 import { useId, useState } from 'react';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { municipalitiesQuery } from '@/query/prospecting.js';
 
 export type Municipality = { ibgeCode: number; name: string; state: BrazilianState };

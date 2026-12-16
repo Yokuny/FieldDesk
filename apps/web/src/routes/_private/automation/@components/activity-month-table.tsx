@@ -1,6 +1,6 @@
 import type { AutomationMonth } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 const monthLong = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 

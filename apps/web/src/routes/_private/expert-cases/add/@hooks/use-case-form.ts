@@ -1,11 +1,11 @@
 import { type CreateCase, createCaseSchema, validContractor, validNominationDate } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { type Resolver, useForm } from 'react-hook-form';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { createCaseMutation } from '@/query/case.js';
 import { closeLeadMutation, leadPrefillQuery } from '@/query/prospecting.js';
 import { useCaseAttachments } from '../../@hooks/use-case-attachments.js';

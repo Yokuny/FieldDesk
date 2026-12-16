@@ -1,4 +1,5 @@
 import type { BillingPlan } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@fielddesk/ui/components/card';
@@ -15,7 +16,6 @@ import { Separator } from '@fielddesk/ui/components/separator';
 import { cn } from 'cn';
 import { useEffect, useState } from 'react';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { PLAN_OPTIONS, type PlanOption, YEARLY_SAVING_CENTS } from '../@consts/plans.js';
 
 type BillingPlansProps = {

@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenu,
@@ -9,7 +10,6 @@ import {
 import { Ellipsis } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { FeedbackDialog, type FeedbackDraft } from '@/components/feedback-dialog.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Page header "…" menu, mounted by `CardHeader` on every signed-in page (AD-357): the secondary actions of the page
 // (`children`, as `DropdownMenuItem`) and, always, the two feedback items (AD-354).

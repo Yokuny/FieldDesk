@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { ExpenseCategoryField } from '@/components/expense-category-field.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { DateField, MoneyField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { useExpenseForm } from '../@hooks/use-expense-form.js';
 
 export function ExpenseForm({ caseId, onClose }: { caseId: string; onClose: () => void }) {

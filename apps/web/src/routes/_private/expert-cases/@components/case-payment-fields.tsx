@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { Field, FieldLabel } from '@fielddesk/ui/components/field';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { useEffect, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { DateField, MoneyField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CaseFormValues } from '../@interface/cases.interface.js';
 
 type PaymentState = 'yes' | 'no' | 'partial';

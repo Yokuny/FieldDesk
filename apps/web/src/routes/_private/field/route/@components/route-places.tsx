@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Card, CardContent } from '@fielddesk/ui/components/card';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
@@ -7,7 +8,6 @@ import { BedDouble, Fuel, Hotel, LifeBuoy, type LucideIcon, Search, Signpost, Ut
 import { useState } from 'react';
 import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js';
 import { DefaultLoading } from '@/components/default-loading.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { cn } from '@/lib/utils.js';
 import { GoogleMapsIcon, WazeIcon } from '../../@components/navigation-icons.js';
 import type { Point } from '../../@utils/itinerary.js';

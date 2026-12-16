@@ -1,4 +1,5 @@
 import type { Side } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
 import { Input } from '@fielddesk/ui/components/input';
@@ -11,7 +12,6 @@ import { Checkbox } from '@/components/checkbox.js';
 import { SelectField, TextField } from '@/components/form-fields.js';
 import { partyIdentification, sideItems } from '@/components/party-labels.js';
 import { useDebouncedSearch } from '@/hooks/useDebouncedSearch.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { partiesQuery } from '@/query/party.js';
 import type { CaseFormValues } from '../@interface/cases.interface.js';
 

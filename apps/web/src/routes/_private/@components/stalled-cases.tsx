@@ -1,9 +1,9 @@
 import { caseLabel, STALLED_CASE_DAYS } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useNavigate } from '@tanstack/react-router';
 import { AppLink } from '@/components/app-link.js';
 import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { StalledCases } from '@/query/case.js';
 
 // "Stalled cases" block (GES-05): the oldest ones without movement and the way to the PDF.

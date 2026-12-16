@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Spinner } from '@fielddesk/ui/components/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
@@ -5,7 +6,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { MapPinned } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type DayInspection, geocodeMutation } from '@/query/inspection.js';
 
 // Addresses still without a point on the map (AD-131): geocoded one by one by the API. The spinner covers the whole

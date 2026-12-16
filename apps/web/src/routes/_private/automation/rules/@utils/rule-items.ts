@@ -5,8 +5,8 @@ import {
   type CaseProposal,
   PAYMENT_RULE,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { casePhaseLabel, caseStatusLabel } from '@/components/case-labels.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 export type RuleItem = { key: string; kind: 'notice' | 'suggestion'; title: string; description: string };
 

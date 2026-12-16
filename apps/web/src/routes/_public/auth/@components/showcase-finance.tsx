@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import { type ChartConfig, ChartContainer } from '@fielddesk/ui/components/chart';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { Bar, BarChart, XAxis, YAxis } from 'recharts';
 import { courtTypeLabel } from '@/components/case-labels.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // APA-10: a made-up finance dashboard with the receivable first — figures, amounts by sphere (shaded by
 // amount) and the receivable of the last six months.

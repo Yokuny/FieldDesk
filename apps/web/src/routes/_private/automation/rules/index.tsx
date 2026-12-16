@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { createFileRoute } from '@tanstack/react-router';
 import { DataTable, TableIdentity, TableStatus } from '@/components/data-table.js';
 import { Card, CardContent, CardHeader } from '@/components/page-card.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { RULE_ITEMS } from './@utils/rule-items.js';
 
 // What each court movement brings (AD-268), reached from the "…" menu of the Automação page.

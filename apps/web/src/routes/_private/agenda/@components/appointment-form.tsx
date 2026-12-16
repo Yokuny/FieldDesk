@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -5,7 +6,6 @@ import { APPOINTMENT_TYPE_ITEMS } from '@/components/appointment-labels.js';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { DateField, NumberField, SelectField, TextareaField, TextField, TimeField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { AppointmentRecord } from '@/query/appointment.js';
 import { useAppointmentForm } from '../@hooks/use-appointment-form.js';
 

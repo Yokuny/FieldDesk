@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -7,7 +8,6 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { InfoCard, InfoCardList } from '@/components/info-card.js';
 import { SignatoryDialog } from '@/components/signatory-dialog.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { deleteSignatoryMutation, type SignatoryRecord, signatoriesQuery } from '@/query/signatory.js';
 
 // Technical responsibles who sign reports besides the account owner (NLA-02).

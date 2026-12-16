@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { cn } from '@fielddesk/ui/lib/utils';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -8,7 +9,6 @@ import {
   weekdayIndexOfDisplayDate,
 } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate, formatShortMonth, formatShortWeekday } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { rangeOf } from '../@utils/range.js';
 
 type DayStripProps = {

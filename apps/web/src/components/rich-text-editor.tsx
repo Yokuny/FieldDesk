@@ -1,4 +1,5 @@
 import { REPORT_VARIABLES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import Image from '@tiptap/extension-image';
@@ -11,7 +12,6 @@ import { cn } from 'cn';
 import { Bold, Heading3, Italic, LayoutGrid, List, ListOrdered, type LucideIcon, Table, Underline } from 'lucide-react';
 import { useState } from 'react';
 import { apiUrl } from '@/lib/api/client.api.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { PhotoGridDialog } from './photo-grid-dialog.js';
 import { variableItems } from './report-labels.js';
 

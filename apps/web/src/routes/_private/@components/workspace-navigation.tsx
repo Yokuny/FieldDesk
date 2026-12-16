@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Kbd } from '@fielddesk/ui/components/kbd';
 import {
@@ -21,7 +22,6 @@ import { Home, PanelLeft, Search } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { FieldDeskBanner } from '@/components/field-desk-mark.js';
 import { UserMenu } from '@/components/user-menu.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { notificationCountQuery } from '@/query/notification.js';
 import { useHomePage } from '../@hooks/use-home-page.js';
 import type { HomeSection } from '../@interface/home.interface.js';

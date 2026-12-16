@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -5,7 +6,6 @@ import { useState } from 'react';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { cancelInviteMutation, type PendingInvite, resendInviteMutation } from '../@query/user-directory.js';
 
 // MEM-03: invites not yet accepted, under the team; only shown when there is one.

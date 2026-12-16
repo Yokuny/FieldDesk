@@ -1,4 +1,5 @@
 import type { CaseProposal } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { DropdownMenuItem } from '@fielddesk/ui/components/dropdown-menu';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
@@ -14,7 +15,6 @@ import {
   useCaseSuggestions,
 } from '@/components/suggestion-button.js';
 import { useFileDownload } from '@/hooks/useFileDownload.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { caseQuery } from '@/query/case.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { CaseCourtDivision } from './@components/case-court-division.js';

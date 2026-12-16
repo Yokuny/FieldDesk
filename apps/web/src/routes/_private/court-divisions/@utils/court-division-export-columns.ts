@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { courtTypeLabel } from '@/components/case-labels.js';
 import type { TableExportColumn } from '@/lib/helpers/tableExport.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CourtDivisionRecord } from '@/query/court-division.js';
 
 // Columns of the exported file (CSV, Excel, PDF): each division with its contacts.

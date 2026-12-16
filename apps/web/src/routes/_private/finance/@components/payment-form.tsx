@@ -1,4 +1,5 @@
 import { calendarDateSchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -9,7 +10,6 @@ import { z } from 'zod';
 import { FormDialog } from '@/components/form-dialog.js';
 import { DateField } from '@/components/form-fields.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type TransactionRecord, updateTransactionMutation } from '@/query/transaction.js';
 
 const paymentSchema = z.object({ settledDate: calendarDateSchema });

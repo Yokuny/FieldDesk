@@ -1,4 +1,4 @@
-import { t } from './translate.helper.js';
+import { t } from '@fielddesk/i18n';
 
 const number = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 // A unit proportional to the duration, keeping sub-minute minutes.

@@ -1,4 +1,5 @@
 import type { CourtDivisionSuggestionField } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
@@ -8,7 +9,6 @@ import { DataTable, TableStack } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Panel } from '@/components/panel.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { courtDivisionSuggestionsQuery, voteCourtDivisionSuggestionMutation } from '@/query/court-division.js';
 
 const FIELD_LABELS: Record<CourtDivisionSuggestionField, string> = {

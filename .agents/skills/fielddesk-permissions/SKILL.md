@@ -125,7 +125,7 @@ Custa caro: exige AD e toca todos os pontos abaixo. Atualize juntos:
 
 - enum em `packages/db/src/models/user.model.ts` e `invite.model.ts`;
 - `Role` em `packages/contracts/src/types.ts` e `createInvite.schema.ts`;
-- `INVITE_ROLES` e o tipo do diretório em `apps/web/src/routes/_private/_admin/users/**`, e a chave de tradução do papel em `apps/web/src/lib/helpers/translate.helper.ts`;
+- `INVITE_ROLES` e o tipo do diretório em `apps/web/src/routes/_private/_admin/users/**`, e a chave de tradução do papel em `packages/i18n/src/index.ts`;
 - **cada** `checkRole([...])` e cada `role.some/includes` (rode o script) — decidir, rota a rota, se o papel novo entra;
 - matriz em `apps/api/src/middlewares/authorization.middleware.unit.test.ts`.
 

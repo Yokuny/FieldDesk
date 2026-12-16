@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import type { ReactNode } from 'react';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Frameless empty state: illustration, title, description and at most one
 // action. Each screen passes `title`/`description`/`action` directly — without `title` it becomes

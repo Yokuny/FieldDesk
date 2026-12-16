@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Card, CardContent } from '@fielddesk/ui/components/card';
 import { Form } from '@fielddesk/ui/components/form';
@@ -14,7 +15,6 @@ import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js
 import { MoneyField, NumberField } from '@/components/form-fields.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { cn } from '@/lib/utils.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { type RouteCase, type RouteDays, useTravelCost } from '../@hooks/use-travel-cost.js';

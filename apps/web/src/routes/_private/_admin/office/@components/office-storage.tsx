@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Progress } from '@/components/progress.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { OfficeView } from '../@query/office.js';
 
 const UNITS = ['B', 'KB', 'MB', 'GB'];

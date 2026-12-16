@@ -11,8 +11,8 @@ import {
   type ServiceType,
   TECHNICAL_ASSISTANCE_PHASES,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Service phase (AD-178): labels shared by listing, detail, home and charts. The key is not the value:
 // several values read differently in other domains (`report_delivered`, `removal`).

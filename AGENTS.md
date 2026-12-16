@@ -28,6 +28,7 @@ Vale para **toda** tarefa, em qualquer área. Não é uma tarefa de "simplificar
 | `packages/contracts` | Schemas Zod compartilhados entre API e web | — |
 | `packages/datajud` | Client da API Pública do Datajud (CNJ), usado pela API (busca na hora) e pelo worker (acompanhamento diário, AD-309) | — |
 | `packages/db` | Models Mongoose — único lugar que importa `mongoose` | — |
+| `packages/i18n` | Dicionário pt-BR e `t()` do `apps/web` e do `apps/site` (AD-378) | — |
 | `packages/google-calendar` | Client da Calendar API e do OAuth do Google, usado pela API (troca do código) e pelo worker (envio do calendário "Field Desk", AD-373) | — |
 | `packages/mail` | Provedores de e-mail (Resend, Nodemailer, log) usados pela API e pelo worker | — |
 | `packages/ui` | Componentes de UI compartilhados (primitivos shadcn/Base UI + `chart`) | `packages/ui/README.md` |
@@ -85,8 +86,8 @@ Código em inglês, texto do usuário em pt-BR. Vale para back-end, front-end, c
 - **Todo nome definido no código é inglês** (AD-139): campo, model, collection, pasta, arquivo, rota, parâmetro de URL, evento, schema, tipo, função, variável, chave de query e comentário. Valor de domínio gravado e devolvido pela API também (AD-113).
 - **Um termo por conceito**, igual em todas as camadas, pelo glossário de `docs/glossary.md` (AD-140): perícia `Case`, notificação `Notification` (prazo, alerta, sugestão, aviso), parte `Party`, compromisso `Appointment`, vistoria `Inspection`, lançamento `Transaction`, laudo `Report`… Termo novo entra no glossário antes de ir para o código.
 - **Fica em pt-BR só o que o usuário lê**: texto de tela (sempre por `t()`), e-mail, iCal, PDF e Word montados no servidor, marcadores do laudo (`[NOME_PERITO]`) e colunas dos CSVs. Dado de API externa (Datajud) é lido como vem e traduzido no client do provedor.
-- **Chave de tradução: consulte antes de criar.** Busque no dicionário (`apps/web/src/lib/helpers/translate.helper.ts`) pelo texto e pelo conceito e reaproveite. Chave nova é **genérica e ampla**, nomeia o texto e não a tela (`create_error`, `details`, `not_found`), para servir a vários lugares; evite chave que só serve a um contexto. Regras completas: `.agents/skills/fielddesk-web-standards/references/i18n-dates.md`.
-- **Erro da API é chave de tradução**: `message` de toda resposta é uma chave de `API_MESSAGE_KEYS` (`packages/contracts/src/response/messages.ts`), nunca texto pronto; o detalhe técnico vai só no log. O front traduz uma vez, no `apps/web/src/lib/api/client.api.ts`, e a tela mostra `error.message` já em pt-BR. Chave nova de erro = entrada em `API_MESSAGE_KEYS` + no dicionário (o teste `translate.helper.unit.test.ts` trava a falta).
+- **Chave de tradução: consulte antes de criar.** Busque no dicionário (`packages/i18n/src/index.ts`) pelo texto e pelo conceito e reaproveite. Chave nova é **genérica e ampla**, nomeia o texto e não a tela (`create_error`, `details`, `not_found`), para servir a vários lugares; evite chave que só serve a um contexto. Regras completas: `.agents/skills/fielddesk-web-standards/references/i18n-dates.md`.
+- **Erro da API é chave de tradução**: `message` de toda resposta é uma chave de `API_MESSAGE_KEYS` (`packages/contracts/src/response/messages.ts`), nunca texto pronto; o detalhe técnico vai só no log. O front traduz uma vez, no `apps/web/src/lib/api/client.api.ts`, e a tela mostra `error.message` já em pt-BR. Chave nova de erro = entrada em `API_MESSAGE_KEYS` + no dicionário (o teste `packages/i18n/src/index.unit.test.ts` trava a falta).
 
 ## Acesso à produção (temporário: MVP em validação)
 

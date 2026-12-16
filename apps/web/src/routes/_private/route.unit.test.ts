@@ -7,7 +7,7 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   return { ...actual, redirect: redirectMock };
 });
 
-const { t } = await import('../../lib/helpers/translate.helper.js');
+const { t } = await import('@fielddesk/i18n');
 const { beforeLoad } = await import('./route.js');
 
 describe('_private beforeLoad guard (FND-10/AC3)', () => {

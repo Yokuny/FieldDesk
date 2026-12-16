@@ -1,9 +1,9 @@
 import type { AutomationMonth } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@fielddesk/ui/components/chart';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Identity of each series (not a state): the first two of the chart palette, as in the other panels.
 const config = {

@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useRef } from 'react';
 import { apiUrl } from '@/lib/api/client.api.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { useLogoUpload } from '../@hooks/use-logo-upload.js';
 
 export function OfficeLogo({ logo }: { logo?: string }) {

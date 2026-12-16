@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import type { CSSProperties } from 'react';
 import { calendarEntryStatusLabel } from '@/components/calendar-entry-labels.js';
 import { Time12h } from '@/components/time12h.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { cn } from '@/lib/utils.js';
 import type { AppointmentRecord } from '@/query/appointment.js';
 import type { CalendarEntryRecord } from '@/query/calendar-entry.js';

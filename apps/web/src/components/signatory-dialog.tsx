@@ -1,4 +1,5 @@
 import { DOCUMENT_MARKERS, type SignatoryInput, signatorySchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -12,7 +13,6 @@ import { TextareaField, TextField } from '@/components/form-fields.js';
 import { apiUrl } from '@/lib/api/client.api.js';
 import { resizeLogo } from '@/lib/helpers/resizeLogo.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type SignatoryRecord, saveSignatoryMutation, setSignatoryLogoMutation } from '@/query/signatory.js';
 
 type SignatoryDialogProps = {

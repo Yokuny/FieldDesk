@@ -1,7 +1,7 @@
 import type { ListStats } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { ListTrendStat } from '@/components/list-trend-stat.js';
 import { RecordStats } from '@/components/record.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { statCount } from '@/query/listStats.js';
 
 const number = new Intl.NumberFormat('pt-BR');

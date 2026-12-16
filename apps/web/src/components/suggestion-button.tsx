@@ -1,4 +1,5 @@
 import { type CaseProposal, proposalFits } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
@@ -7,7 +8,6 @@ import type { ReactNode } from 'react';
 import { notificationText } from '@/components/notification-labels.js';
 import { SuggestionActions } from '@/components/suggestions-list.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CaseRecord } from '@/query/case.js';
 import { type NotificationRecord, notificationsQuery } from '@/query/notification.js';
 import { can, hasAutomationSession, sessionQuery } from '@/query/session.js';

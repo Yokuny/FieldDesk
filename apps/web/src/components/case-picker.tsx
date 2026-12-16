@@ -1,4 +1,5 @@
 import { caseLabel } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useQuery } from '@tanstack/react-query';
@@ -8,7 +9,6 @@ import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { useDebouncedSearch } from '@/hooks/useDebouncedSearch.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { casesQuery } from '@/query/case.js';
 
 // Find the case by number or by parties: first step of a new report (LAU-02) and of a deadline in

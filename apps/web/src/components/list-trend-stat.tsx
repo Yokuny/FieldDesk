@@ -1,8 +1,8 @@
 import type { ListStatsTrend } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
 import { CircleHelp } from 'lucide-react';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { RecordStat } from './record.js';
 
 const decimal = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });

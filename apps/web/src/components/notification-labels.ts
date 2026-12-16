@@ -5,12 +5,12 @@ import {
   USER_NOTIFICATION_KINDS,
   type UserNotificationKind,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
 import { casePhaseLabel } from '@/components/case-labels.js';
 import { addDaysToDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 const day = (value: string) => formatDate(new Date(`${value}T12:00:00`));
 

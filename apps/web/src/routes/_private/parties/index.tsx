@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { DropdownMenuItem } from '@fielddesk/ui/components/dropdown-menu';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -9,7 +10,6 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { PARTY_TYPE_ITEMS } from '@/components/party-labels.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { mergeDuplicatePartiesMutation, partiesQuery } from '@/query/party.js';
 import { can, isAdminSession, sessionQuery } from '@/query/session.js';
 import { PartiesTable } from './@components/parties-table.js';

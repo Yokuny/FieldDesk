@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { serviceTypeLabel } from '@/components/case-labels.js';
 import { MonthHeatTable } from '@/components/month-heat-table.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CaseDashboard } from '../@query/dashboard.js';
 
 const number = new Intl.NumberFormat('pt-BR');

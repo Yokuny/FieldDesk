@@ -1,7 +1,7 @@
+import { DEFAULT_LANGUAGE, type Language } from '@fielddesk/i18n';
 import { formatDistanceToNow as dateFnsFormatDistanceToNow, format, type Locale } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { formatDisplayDate, formatDisplayTime } from './displayTime.helper.js';
-import { DEFAULT_LANGUAGE, type Language } from './translate.helper.js';
 
 // The only place in the app that imports date-fns: every date/time DISPLAYED on screen
 // goes through here, in the user's language format. The "data" formats

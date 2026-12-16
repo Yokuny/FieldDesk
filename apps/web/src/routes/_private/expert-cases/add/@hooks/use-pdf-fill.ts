@@ -1,8 +1,8 @@
 import { PDF_IMPORT_MAX_BYTES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { useMutation } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CaseFormValues } from '../../@interface/cases.interface.js';
 import { importPdfMutation, type PdfExtraction } from '../../@query/import.js';
 import { PDF_MAX_SIZE_TEXT } from '../@consts/pdf-max-size.js';

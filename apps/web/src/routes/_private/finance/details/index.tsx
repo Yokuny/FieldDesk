@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Separator } from '@fielddesk/ui/components/separator';
 import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
@@ -21,7 +22,6 @@ import { categoryLabel, STATE_VARIANT, stateLabel, transactionState } from '@/co
 import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { transactionKeys, transactionQuery } from '@/query/transaction.js';
 import { InstallmentsList } from '../@components/installments-list.js';

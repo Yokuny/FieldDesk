@@ -8,9 +8,9 @@ import {
   type PlanModule,
   type Role,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { queryOptions } from '@tanstack/react-query';
 import { get } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 import { readSession, saveSession } from '../lib/offline/store.js';
 
 // Mirrors SessionView of apps/api/src/modules/identity/auth.service.ts — the

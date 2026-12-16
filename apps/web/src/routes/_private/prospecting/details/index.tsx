@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Separator } from '@fielddesk/ui/components/separator';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
@@ -9,7 +10,6 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardFooter, CardHeader } from '@/components/page-card.js';
 import { RecordHeader, RecordHeading, RecordStat, RecordStats, RecordStatus } from '@/components/record.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { processQuery } from '@/query/prospecting.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { type ProspectingDetailsSearch, prospectingDetailsSearchSchema } from '../@interface/prospecting.interface.js';

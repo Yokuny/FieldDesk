@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -5,7 +6,6 @@ import { useWatch } from 'react-hook-form';
 import { FormDialog } from '@/components/form-dialog.js';
 import { SelectField, TextField } from '@/components/form-fields.js';
 import { PARTY_TYPE_ITEMS } from '@/components/party-labels.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { PartyRecord } from '@/query/party.js';
 import { usePartyForm } from '../@hooks/use-party-form.js';
 

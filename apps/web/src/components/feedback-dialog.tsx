@@ -6,6 +6,7 @@ import {
   type FeedbackType,
   feedbackSchema,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
@@ -17,7 +18,6 @@ import { useForm, useWatch } from 'react-hook-form';
 import { FormDialog } from '@/components/form-dialog.js';
 import { TextareaField } from '@/components/form-fields.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { sendFeedback } from '@/query/feedback.js';
 
 // What opens the dialog: the type picked in the page menu, or the system failure that offered the send.

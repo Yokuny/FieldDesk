@@ -1,8 +1,8 @@
 import { type ContactMessage, contactMessageSchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { CONTACT_DEFAULTS } from '../@consts/contact.js';
 import { sendContactMessage } from '../@query/contact.js';
 

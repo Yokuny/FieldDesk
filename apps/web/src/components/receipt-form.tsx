@@ -1,4 +1,5 @@
 import { type CreateInstallment, createInstallmentSchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -9,7 +10,6 @@ import { useForm } from 'react-hook-form';
 import { FormDialog } from '@/components/form-dialog.js';
 import { DateField, MoneyField, TextField } from '@/components/form-fields.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { addInstallmentMutation, type TransactionRecord } from '@/query/transaction.js';
 
 // Registers a receipt on a fee (AD-111): it is an installment of that income, so it lowers its balance.

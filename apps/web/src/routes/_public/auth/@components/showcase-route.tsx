@@ -1,7 +1,7 @@
+import { t } from '@fielddesk/i18n';
 import { Item, ItemContent, ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { RadioGroup, RadioGroupItem } from '@fielddesk/ui/components/radio-group';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // APA-10: the field route of the day (start + 3 inspections) and its travel cost split among the
 // service orders of the route, as in field/route/@components/travel-cost.tsx.

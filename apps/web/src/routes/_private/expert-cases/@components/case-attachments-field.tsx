@@ -1,4 +1,5 @@
 import { CASE_ATTACHMENT_LIMIT } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -6,7 +7,6 @@ import { Paperclip, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type CaseAttachment, deleteCaseAttachmentMutation } from '@/query/case.js';
 import type { CaseAttachmentsForm } from '../@hooks/use-case-attachments.js';
 

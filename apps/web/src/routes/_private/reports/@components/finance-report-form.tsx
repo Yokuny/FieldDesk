@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { DateField } from '@/components/form-fields.js';
 import { PdfPreviewDialog } from '@/components/pdf-preview-dialog.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { useFinanceReportForm } from '../@hooks/use-finance-report-form.js';
 
 export function FinanceReportForm() {

@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { addDaysToDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import {
   createTransactionMutation,
   deleteTransactionMutation,

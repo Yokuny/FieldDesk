@@ -1,7 +1,7 @@
 import type { AcceptInvite } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { queryOptions } from '@tanstack/react-query';
 import { get, post } from '@/lib/api/client.api.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { InvitePeek } from '../@interface/invite.interface.js';
 
 export const invitePeekQuery = (token: string) =>

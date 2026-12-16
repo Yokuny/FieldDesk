@@ -1,8 +1,8 @@
 import { BRAZILIAN_STATES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { useQuery } from '@tanstack/react-query';
 import { COURT_TYPE_ITEMS } from '@/components/case-labels.js';
 import type { TableFilterItem } from '@/components/data-table.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { courtDivisionCitiesQuery } from '@/query/court-division.js';
 import type { CourtDivisionsSearch } from '../@interface/court-divisions.interface.js';
 

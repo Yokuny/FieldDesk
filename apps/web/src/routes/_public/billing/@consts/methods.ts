@@ -1,5 +1,5 @@
+import { t } from '@fielddesk/i18n';
 import { BarcodeIcon, CreditCardIcon, type LucideIcon, QrCodeIcon } from 'lucide-react';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 export type BillingMethod = 'pix' | 'boleto' | 'card';
 

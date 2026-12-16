@@ -1,10 +1,10 @@
 import type { ReportVariable } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { variableLabel } from '@/components/report-labels.js';
 import { type PhotoEditor, RichTextEditor } from '@/components/rich-text-editor.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { ReportSectionRecord } from '@/query/report.js';
 
 type ReportSectionEditorProps = {

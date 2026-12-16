@@ -1,10 +1,10 @@
 import { CSV_IMPORT_FIELDS, type CsvImportField } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { DataTable, TableIdentity, TableStatus } from '@/components/data-table.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CsvColumn } from '../../@query/import.js';
 import { CSV_FIELD_LABEL } from '../@consts/field-labels.js';
 

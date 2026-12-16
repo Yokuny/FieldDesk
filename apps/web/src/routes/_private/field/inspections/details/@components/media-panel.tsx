@@ -1,4 +1,5 @@
 import { INSPECTION_MEDIA_LIMITS } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Input } from '@fielddesk/ui/components/input';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
@@ -7,7 +8,6 @@ import { Camera, Mic, Square, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { apiUrl, del, patch } from '@/lib/api/client.api.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { preparePhoto } from '@/lib/offline/photo.js';
 import { deleteMedia, listMedia, type PendingMedia, storeMedia } from '@/lib/offline/store.js';
 import { runSync, updateIssues } from '@/lib/offline/sync.js';

@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useRef, useState } from 'react';
 import { FormDialog } from '@/components/form-dialog.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 type SignatureDialogProps = { name: string; onConfirm: (png: Blob) => Promise<void>; onClose: () => void };
 

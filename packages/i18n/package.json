@@ -1,0 +1,11 @@
+{
+  "name": "@fielddesk/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "devDependencies": {
+    "@fielddesk/contracts": "workspace:*",
+    "@types/node": "26.4.1"
+  }
+}

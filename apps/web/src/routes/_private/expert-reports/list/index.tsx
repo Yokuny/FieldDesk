@@ -1,4 +1,5 @@
 import { REPORT_STATUS } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
 import { Tabs, TabsList, TabsTrigger } from '@fielddesk/ui/components/tabs';
@@ -14,7 +15,6 @@ import { Card, CardAction, CardContent, CardHeader } from '@/components/page-car
 import { REPORT_STATUS_VARIANT, reportStatusLabel } from '@/components/report-labels.js';
 import { useFileDownload } from '@/hooks/useFileDownload.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { deleteReportMutation, type ReportListItem, reportsQuery } from '@/query/report.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { ReportsTable } from './@components/reports-table.js';

@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@fielddesk/ui/components/collapsible';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { ChevronDown } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Progressive disclosure (AD-255): the exact values month by month stay one click below the chart.
 export function MonthDetails({ children }: { children: ReactNode }) {

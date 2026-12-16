@@ -1,9 +1,9 @@
 import type { InspectionData } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemTitle } from '@fielddesk/ui/components/item';
 import { type UseFormReturn, useFieldArray } from 'react-hook-form';
 import { NumberField, TextareaField, TextField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { FieldList } from './field-list.js';
 
 // Job history with each party's version (CAM-02): [FUNCOES_AUTOR]/[FUNCOES_REU].

@@ -1,4 +1,5 @@
 import { BILLING_PLAN_CENTS, type BillingPlan } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import {
   BellRingIcon,
   CalendarCheckIcon,
@@ -15,7 +16,6 @@ import {
   WalletIcon,
 } from 'lucide-react';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 export type PlanFeature = { icon: LucideIcon; text: string };
 

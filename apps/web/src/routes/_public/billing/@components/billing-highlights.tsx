@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { CreditCardIcon, ShieldCheckIcon, UsersIcon } from 'lucide-react';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 const HIGHLIGHTS = [
   { icon: CreditCardIcon, title: t('billing_highlight_methods_title'), text: t('billing_highlight_methods_text') },

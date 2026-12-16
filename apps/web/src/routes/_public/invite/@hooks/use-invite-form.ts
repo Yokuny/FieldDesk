@@ -1,8 +1,8 @@
 import { type AcceptInvite, acceptInviteSchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { acceptInvite } from '../@query/invite.js';
 
 // APA-04 (AD-220): accepting hands over the ticket for the passkey of this device.

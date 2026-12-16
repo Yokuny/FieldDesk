@@ -1,19 +1,20 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { API_MESSAGE_KEYS } from '@fielddesk/contracts';
 import { describe, expect, it } from 'vitest';
-import { t, translationKeys, WEEKDAY_KEYS } from './translate.helper.js';
+import { t, translationKeys, WEEKDAY_KEYS } from './index.js';
 
 // Guard test of the apps/web/CLAUDE.md rules ("Tradução (t()) e datas"):
-// scans all of apps/web/src (except this file itself) and locks (1) key
+// scans the sources of every app that uses the dictionary and locks (1) key
 // format, (2) `t('literal')`/`titleKey: '...'` pointing to a
 // missing key — `t()` returns the key itself when it is missing (`?? key`),
 // so that error NEVER shows up as a runtime exception — and (3) a dynamic
 // key built by template (`t(\`prefix.${x}\`)`), forbidden by rule 8.
 
-const SRC_DIR = join(import.meta.dirname, '../../');
+const ROOT_DIR = join(import.meta.dirname, '../../../');
+const APP_DIRS = ['apps/web/src', 'apps/site/src'].map((dir) => join(ROOT_DIR, dir)).filter((dir) => existsSync(dir));
 const KEY_FORMAT = /^[a-z0-9]+(_[a-z0-9]+)*$/;
-const EXCLUDED_NAMES = new Set(['translate.helper.ts', 'translate.helper.unit.test.ts', 'routeTree.gen.ts']);
+const EXCLUDED_NAMES = new Set(['routeTree.gen.ts']);
 
 function collectSourceFiles(dir: string): string[] {
   const files: string[] = [];
@@ -24,14 +25,14 @@ function collectSourceFiles(dir: string): string[] {
       files.push(...collectSourceFiles(full));
       continue;
     }
-    if (!/\.tsx?$/.test(entry)) continue;
+    if (!/\.(tsx?|astro)$/.test(entry)) continue;
     if (EXCLUDED_NAMES.has(entry)) continue;
     files.push(full);
   }
   return files;
 }
 
-const SOURCE_FILES = collectSourceFiles(SRC_DIR);
+const SOURCE_FILES = APP_DIRS.flatMap(collectSourceFiles);
 
 describe('translate.helper — regras de chave (apps/web/CLAUDE.md)', () => {
   it('toda chave do dicionário é snake_case plana, sem ponto/namespace', () => {
@@ -53,7 +54,7 @@ describe('translate.helper — regras de chave (apps/web/CLAUDE.md)', () => {
     const offenders: string[] = [];
     for (const file of SOURCE_FILES) {
       const text = readFileSync(file, 'utf-8');
-      if (/\bt\(`/.test(text)) offenders.push(relative(SRC_DIR, file));
+      if (/\bt\(`/.test(text)) offenders.push(relative(ROOT_DIR, file));
     }
     expect(offenders).toEqual([]);
   });
@@ -69,7 +70,7 @@ describe('translate.helper — regras de chave (apps/web/CLAUDE.md)', () => {
     const missing: string[] = [];
     for (const file of SOURCE_FILES) {
       const text = readFileSync(file, 'utf-8');
-      const rel = relative(SRC_DIR, file);
+      const rel = relative(ROOT_DIR, file);
       for (const m of text.matchAll(directCallRe)) {
         if (!translationKeys.has(m[2])) missing.push(`${rel}: t('${m[2]}')`);
       }

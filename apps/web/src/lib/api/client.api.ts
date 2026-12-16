@@ -1,5 +1,5 @@
 import type { ApiResponse, DownloadLink, UploadLink } from '@fielddesk/contracts';
-import { t } from '../helpers/translate.helper.js';
+import { t } from '@fielddesk/i18n';
 import { noteSystemFailure } from './system-failure.js';
 
 // No access token/Zustand (AD-014) — the only credential is the httpOnly cookie

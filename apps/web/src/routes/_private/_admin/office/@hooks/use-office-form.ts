@@ -1,9 +1,9 @@
 import { type UpdateOffice, updateOfficeSchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type OfficeView, updateOfficeMutation } from '../@query/office.js';
 
 const textsOf = ({ header, footer, headerStyle, footerStyle, city }: OfficeView): UpdateOffice => ({

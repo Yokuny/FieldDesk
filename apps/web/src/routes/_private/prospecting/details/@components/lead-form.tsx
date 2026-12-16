@@ -1,4 +1,5 @@
 import { OPEN_LEAD_STATUSES, PROSPECT_STAGES, SPECIALTIES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -7,7 +8,6 @@ import { useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
 import { useState } from 'react';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { DateField, MoneyField, SelectField, TextareaField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { ProcessDetail } from '@/query/prospecting.js';
 import { activeUsersQuery } from '@/query/user.js';
 import { useLeadForm } from '../@hooks/use-lead-form.js';

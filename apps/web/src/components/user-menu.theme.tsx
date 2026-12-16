@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import {
   DropdownMenuGroup,
   DropdownMenuLabel,
@@ -5,7 +6,6 @@ import {
   DropdownMenuRadioItem,
 } from '@fielddesk/ui/components/dropdown-menu';
 import { useTheme } from 'next-themes';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // The themes (AD-358), by group of the menu. Each name is the class of its block in theme.css and its
 // key in the dictionary; this is the only list of themes in the code.

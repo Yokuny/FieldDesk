@@ -1,4 +1,5 @@
 import type { UpdateRevenueGoal } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -7,7 +8,6 @@ import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { InfoCard, InfoCardList } from '@/components/info-card.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type OfficeView, updateRevenueGoalMutation } from '../@query/office.js';
 import { RevenueGoalDialog } from './revenue-goal-dialog.js';
 

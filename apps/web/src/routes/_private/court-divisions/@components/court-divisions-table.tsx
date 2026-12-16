@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useNavigate } from '@tanstack/react-router';
 import { Landmark } from 'lucide-react';
 import { courtTypeLabel } from '@/components/case-labels.js';
 import { TableIdentity, TableStack } from '@/components/data-table.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CourtDivisionRecord } from '@/query/court-division.js';
 
 // The API returns the whole filtered list (AD-151), so there is no pagination; the row opens the division page

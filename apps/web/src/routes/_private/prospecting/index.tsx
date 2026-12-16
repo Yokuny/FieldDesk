@@ -1,11 +1,11 @@
 import type { Practice } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Tabs, TabsList, TabsTrigger } from '@fielddesk/ui/components/tabs';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { profileQuery } from '@/query/account.js';
 import { AssistanceList } from './@components/assistance-list.js';
 import { ExpertList } from './@components/expert-list.js';

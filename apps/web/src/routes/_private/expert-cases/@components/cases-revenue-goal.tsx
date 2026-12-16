@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
 import { CircleHelp } from 'lucide-react';
 import { GoalProgress } from '@/components/goal-progress.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { RevenueGoal } from '@/query/transaction.js';
 
 // Revenue goal on the services page (MRA-04, AD-291): only "? Dados da meta"; the numbers open in the tooltip.

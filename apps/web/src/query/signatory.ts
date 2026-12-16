@@ -1,8 +1,8 @@
 import type { SignatoryInput } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, post, put, sendFile } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 
 // Technical responsible who signs reports (NLA-02). Mirrors SignatoryRecord of
 // apps/api/src/modules/documents/signatory.schema.ts; `logo` is the versioned path of the image.

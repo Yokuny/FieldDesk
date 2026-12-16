@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { StepItem, StepList } from '@/components/step-list.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { profileQuery } from '@/query/account.js';
 import { sessionQuery } from '@/query/session.js';
 import { AccountCalendarFeed } from './@components/account-calendar-feed.js';

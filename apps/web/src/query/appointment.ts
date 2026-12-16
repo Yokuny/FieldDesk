@@ -5,10 +5,10 @@ import type {
   CreateAppointment,
   UpdateAppointment,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, patch, post } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 
 // Mirrors AppointmentRecord of apps/api/src/modules/agenda/appointment.schema.ts.
 export type AppointmentRecord = {

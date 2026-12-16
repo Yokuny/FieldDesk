@@ -4,8 +4,8 @@ import {
   type TransactionCategory,
   type TransactionKind,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { TransactionRecord, TransactionState } from '@/query/transaction.js';
 
 // `overdue` is derived on screen: expected or partial with a due date before today.

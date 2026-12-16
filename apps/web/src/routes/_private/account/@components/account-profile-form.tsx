@@ -1,7 +1,7 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { TextField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { AccountView } from '@/query/account.js';
 import { useProfileForm } from '../@hooks/use-profile-form.js';
 

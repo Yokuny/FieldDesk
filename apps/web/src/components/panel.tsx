@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { cn } from 'cn';
 import { ChevronDown } from 'lucide-react';
@@ -11,7 +12,6 @@ import {
   useId,
   useState,
 } from 'react';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Last "Expandir tudo"/"Recolher tudo" click of the group; `count` tells a new click from the first render.
 const ExpandAllContext = createContext({ open: false, count: 0 });

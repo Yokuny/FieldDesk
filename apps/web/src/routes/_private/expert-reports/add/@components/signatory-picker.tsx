@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
@@ -6,7 +7,6 @@ import { useState } from 'react';
 import { AppLink } from '@/components/app-link.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { SignatoryDialog } from '@/components/signatory-dialog.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { profileQuery } from '@/query/account.js';
 import { signatoriesQuery } from '@/query/signatory.js';
 

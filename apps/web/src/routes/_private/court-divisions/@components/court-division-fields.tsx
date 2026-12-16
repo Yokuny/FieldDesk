@@ -1,7 +1,7 @@
 import { BRAZILIAN_STATES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { COURT_TYPE_ITEMS } from '@/components/case-labels.js';
 import { SelectField, TextField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CourtDivisionForm } from '../@hooks/use-court-division-form.js';
 
 const STATE_ITEMS = BRAZILIAN_STATES.map((value) => ({ value, label: value }));

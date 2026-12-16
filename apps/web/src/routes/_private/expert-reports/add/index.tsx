@@ -1,4 +1,5 @@
 import { caseArea, caseLabel, defaultTemplateOf, reportTypeOf } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -12,7 +13,6 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/page-card.js';
 import { RecordHeader, RecordHeading } from '@/components/record.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { caseQuery } from '@/query/case.js';
 import { createReportMutation, templateQuery } from '@/query/report.js';
 import { type Choices, SectionsPicker } from '../@components/sections-picker.js';

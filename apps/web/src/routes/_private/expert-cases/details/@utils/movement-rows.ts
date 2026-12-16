@@ -8,7 +8,7 @@ import {
   isPaymentAvailable,
   isPaymentIntent,
 } from '@fielddesk/contracts';
-import { t } from '@/lib/helpers/translate.helper.js';
+import { t } from '@fielddesk/i18n';
 import type { CaseRecord } from '@/query/case.js';
 
 export type CourtMovementRow = {

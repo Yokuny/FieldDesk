@@ -1,10 +1,10 @@
 import { type InspectionData, SIDES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { FormField } from '@fielddesk/ui/components/form';
 import { type UseFormReturn, useFieldArray } from 'react-hook-form';
 import { Checkbox } from '@/components/checkbox.js';
 import { SelectField, TextField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { INDICATED_SIDE_KEY } from '../../../@consts/field-labels.js';
 import { FieldList } from './field-list.js';
 

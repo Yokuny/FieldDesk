@@ -1,4 +1,5 @@
 import type { CreateTransaction } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { useQuery } from '@tanstack/react-query';
@@ -6,7 +7,6 @@ import { useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { TextField } from '@/components/form-fields.js';
 import { expenseCategoryItems, expenseCategoryValue, NEW_EXPENSE_CATEGORY } from '@/components/transaction-labels.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { expenseNamesQuery } from '@/query/transaction.js';
 
 // Expense category (AD-159): the fixed ones, the ones the office already created and "Cadastrar nova

@@ -1,8 +1,8 @@
 import { INSPECTION_CAPACITIES, type InspectionData } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { type UseFormReturn, useFieldArray } from 'react-hook-form';
 import { SelectField, TextField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { FieldCase } from '@/query/inspection.js';
 import { CAPACITY_KEY } from '../../../@consts/field-labels.js';
 import { FieldList } from './field-list.js';

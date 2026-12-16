@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Dialog, DialogContent } from '@fielddesk/ui/components/dialog';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
@@ -6,7 +7,6 @@ import { useSidebar } from '@fielddesk/ui/components/sidebar';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLayoutEffect, useMemo, useState } from 'react';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { preferencesQuery, updatePreferencesMutation } from '@/query/preferences.js';
 import { isAdminSession } from '@/query/session.js';
 import { TOUR_ACCOUNT, TOUR_OFFICE, TOUR_SECTIONS, TOUR_WELCOME, type TourStep } from '../@consts/tour-steps.js';

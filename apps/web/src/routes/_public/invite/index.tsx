@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
@@ -5,7 +6,6 @@ import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { PasskeySetup } from '@/components/passkey-setup.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { InviteForm } from './@components/invite-form.js';
 import { useInviteForm } from './@hooks/use-invite-form.js';
 import { inviteSearchSchema } from './@interface/invite.interface.js';

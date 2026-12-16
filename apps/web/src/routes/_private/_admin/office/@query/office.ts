@@ -5,10 +5,10 @@ import type {
   UpdateOfficeName,
   UpdateRevenueGoal,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, put, sendFile } from '@/lib/api/client.api.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { sessionKeys } from '@/query/session.js';
 import { transactionKeys } from '@/query/transaction.js';
 

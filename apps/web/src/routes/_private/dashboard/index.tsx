@@ -1,4 +1,5 @@
 import type { TransactionKind } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenuGroup,
@@ -20,7 +21,6 @@ import { MonthDetails } from '@/components/month-details.js';
 import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
 import { PERIOD_LABEL, PERIOD_SCOPE, PERIODS, percentChange } from '@/lib/helpers/period.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { can, sessionQuery } from '@/query/session.js';
 import {
   type CategoryTotal,

@@ -1,4 +1,5 @@
 import { CSV_IMPORT_EXAMPLE, CSV_IMPORT_MAX_ROWS } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { createFileRoute } from '@tanstack/react-router';
@@ -8,7 +9,6 @@ import { CsvImportReport } from '@/components/csv-import-report.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { downloadCsvTemplate } from '@/lib/helpers/csvTemplate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { CsvColumnsReview } from './@components/csv-columns-review.js';
 import { useCsvImport } from './@hooks/use-csv-import.js';
 

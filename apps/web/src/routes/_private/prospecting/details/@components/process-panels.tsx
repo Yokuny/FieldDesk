@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { FileText, Gavel, ListChecks, Scale, Users } from 'lucide-react';
@@ -6,7 +7,6 @@ import { Panel, PanelGroup } from '@/components/panel.js';
 import { sideLabel } from '@/components/party-labels.js';
 import { WorkedTogether } from '@/components/worked-together.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { ProcessDetail } from '@/query/prospecting.js';
 
 const day = (value: string) => formatDate(new Date(`${value}T12:00:00`));

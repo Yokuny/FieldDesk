@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
 import { ButtonGroup } from '@fielddesk/ui/components/button-group';
@@ -14,7 +15,6 @@ import { Panel, PanelGroup } from '@/components/panel.js';
 import { ProductSpecs } from '@/components/product-specs.js';
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { AppointmentRecord } from '@/query/appointment.js';
 import { sendNoticeMutation } from '@/query/inspection.js';
 import { useAppointmentActions } from '../@hooks/use-appointment-actions.js';

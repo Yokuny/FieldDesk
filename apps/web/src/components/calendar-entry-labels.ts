@@ -4,7 +4,7 @@ import {
   type CalendarEntryType,
   FINANCE_ENTRY_TYPES,
 } from '@fielddesk/contracts';
-import { t } from '@/lib/helpers/translate.helper.js';
+import { t } from '@fielddesk/i18n';
 
 // Agenda entries sent by the other modules (AD-169). The type key is the value itself.
 export const calendarEntryTypeItems = (canSeeFinance: boolean) =>

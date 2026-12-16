@@ -6,10 +6,10 @@ import type {
   CreateCourtDivision,
   UpdateCourtDivision,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { get, patch, post, put, sendFile } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 
 // Mirrors CourtDivisionRecord of apps/api/src/modules/case/court-division.schema.ts (AD-151).
 export type CourtDivisionRecord = {

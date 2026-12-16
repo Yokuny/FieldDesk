@@ -1,7 +1,7 @@
 import type { TrackedCase, TrackedCaseStatus } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // A case in court as the perita reads it (PAC-02); the API says the situation, `stale` included (PAT-03).
 export const TRACKED_CASE_VARIANT = {

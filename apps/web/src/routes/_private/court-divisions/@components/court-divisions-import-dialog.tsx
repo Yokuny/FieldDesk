@@ -1,4 +1,5 @@
 import { COURT_DIVISION_CSV_COLUMNS, COURT_DIVISION_CSV_EXAMPLE, CSV_IMPORT_MAX_BYTES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -8,7 +9,6 @@ import { CsvImportReport } from '@/components/csv-import-report.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { downloadCsvTemplate } from '@/lib/helpers/csvTemplate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { importCourtDivisionsMutation } from '@/query/court-division.js';
 
 // VAR-02: template to download, file to send and the report by line.

@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { PdfPreviewDialog } from '@/components/pdf-preview-dialog.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 type ReportPreviewDialogProps = {
   reportId: string;

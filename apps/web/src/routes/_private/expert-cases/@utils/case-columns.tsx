@@ -1,4 +1,5 @@
 import { caseLabel, type Side, usesContractor } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { BadgeIndicator } from '@fielddesk/ui/components/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
 import type { ColumnDef } from '@tanstack/react-table';
@@ -10,7 +11,6 @@ import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
 import type { TableExportColumn } from '@/lib/helpers/tableExport.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CaseListItem } from '@/query/case.js';
 
 const toDate = (day: string) => new Date(`${day}T12:00:00`);

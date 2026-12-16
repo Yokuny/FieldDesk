@@ -1,7 +1,7 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import type { ReactNode } from 'react';
 import { Card, CardContent } from '@/components/page-card.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { PublicNav } from './public-nav.js';
 
 export type DocumentSection = { title: string; text?: string; children?: ReactNode };

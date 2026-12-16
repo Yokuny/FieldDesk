@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useQueryClient } from '@tanstack/react-query';
 import { useFileDownload } from '@/hooks/useFileDownload.js';
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type OfficeView, officeKeys } from '../@query/office.js';
 
 const EXPORT_PATH = '/documents/export';

@@ -1,11 +1,11 @@
 import type { AccessKeyRequest } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@fielddesk/ui/components/form';
 import { Input } from '@fielddesk/ui/components/input';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Fingerprint } from 'lucide-react';
 import type { UseFormReturn } from 'react-hook-form';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 type AccessEmailFormProps = {
   form: UseFormReturn<AccessKeyRequest>;

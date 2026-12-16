@@ -1,7 +1,7 @@
 import type { ActivityLogAction, ActivityLogModule } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { queryOptions } from '@tanstack/react-query';
 import { get } from '@/lib/api/client.api.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { ActivityLogSearch } from '../@interface/activityLog.interface.js';
 
 // Mirrors ActivityRecord of apps/api/src/modules/identity/activityLog.schema.ts (AD-134).

@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -13,7 +14,6 @@ import { cn } from 'cn';
 import { HouseIcon, type LucideIcon } from 'lucide-react';
 import * as React from 'react';
 import { PageMenu } from '@/components/page-menu.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { HOME_SECTIONS } from '@/routes/_private/@consts/home-sections.js';
 
 function routeTitle(staticData: { getTitle?: () => string; title?: string } | undefined) {

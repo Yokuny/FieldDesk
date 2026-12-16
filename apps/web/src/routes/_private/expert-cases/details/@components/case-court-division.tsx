@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { useQuery } from '@tanstack/react-query';
 import { Landmark } from 'lucide-react';
 import { AppLink } from '@/components/app-link.js';
 import { CourtDivisionContacts } from '@/components/court-division-contacts.js';
 import { Panel } from '@/components/panel.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CaseRecord } from '@/query/case.js';
 import { courtDivisionsQuery } from '@/query/court-division.js';
 

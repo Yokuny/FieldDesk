@@ -1,6 +1,6 @@
 import { APPOINTMENT_STATUS, APPOINTMENT_TYPES, type AppointmentType } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 export const APPOINTMENT_TYPE_VARIANT: Record<AppointmentType, IndicatorVariant> = {
   inspection: 'violet',

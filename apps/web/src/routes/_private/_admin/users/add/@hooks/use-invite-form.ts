@@ -1,9 +1,9 @@
 import { type CreateInvite, createInviteSchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { DEFAULT_VALUES } from '../@consts/default-values.js';
 
 import { inviteMutation } from '../@query/invite.js';

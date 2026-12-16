@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import type { ColumnDef } from '@tanstack/react-table';
 import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 import { TableIdentity, TableRowAction, TableRowActions, TableStack, TableStatus } from '@/components/data-table.js';
@@ -6,7 +7,6 @@ import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
 import type { TableExportColumn } from '@/lib/helpers/tableExport.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { TransactionRecord } from '@/query/transaction.js';
 
 type Actions = {

@@ -1,7 +1,7 @@
 import type { CreateCase, CsvImportField } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { sendFile } from '@/lib/api/client.api.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { caseKeys } from '@/query/case.js';
 
 // Mirror apps/api/src/modules/case/import.schema.ts. `warnings` and `reason` are

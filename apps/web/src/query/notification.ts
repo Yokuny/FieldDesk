@@ -7,10 +7,10 @@ import type {
   UpdateNotification,
 } from '@fielddesk/contracts';
 import { isDatedNotification } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, patch, post } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 import { caseKeys } from './case.js';
 
 export type { DatedNotificationRecord, NotificationRecord };

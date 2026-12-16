@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { BadgeIndicator } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
@@ -14,7 +15,6 @@ import { Panel } from '@/components/panel.js';
 import { SuggestionPreview } from '@/components/suggestion-button.js';
 import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { caseNotificationsQuery, type DatedNotificationRecord, type NotificationRecord } from '@/query/notification.js';
 
 const day = (value: string) => formatDate(new Date(`${value}T12:00:00`));

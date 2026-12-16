@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Link } from '@tanstack/react-router';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { FaqList } from '../../@components/faq-list.js';
 import { BILLING_FAQ } from '../../@consts/faq.js';
 

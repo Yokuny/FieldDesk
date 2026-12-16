@@ -1,7 +1,7 @@
+import { t } from '@fielddesk/i18n';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ChangeEvent } from 'react';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { setAvatarMutation } from '@/query/account.js';
 import { resizeAvatar } from '../@utils/resize-avatar.js';
 

@@ -1,4 +1,5 @@
 import { SPECIALTIES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -10,7 +11,6 @@ import { DataTable, TableIdentity, TableRowAction, TableRowActions, TableStack }
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { deleteProspectAreaMutation, type ProspectAreaRecord, prospectAreasQuery } from '@/query/prospecting.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { AreaInvitation } from '../@components/area-invitation.js';

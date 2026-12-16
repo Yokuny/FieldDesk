@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
@@ -9,7 +10,6 @@ import { Card, CardAction, CardContent, CardHeader } from '@/components/page-car
 import { partyIdentification } from '@/components/party-labels.js';
 import { RecordHeader, RecordHeading, RecordStat, RecordStats } from '@/components/record.js';
 import { WorkedTogether } from '@/components/worked-together.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { partyProcessesQuery, partyQuery } from '@/query/party.js';
 import { PartyForm } from '../@components/party-form.js';
 import { PartyCases } from './@components/party-cases.js';

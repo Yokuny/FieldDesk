@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemTitle } from '@fielddesk/ui/components/item';
 import { Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Repeatable record block: one item per row, with remove and add.
 export function FieldList({

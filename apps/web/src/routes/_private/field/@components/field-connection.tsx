@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useQueryClient } from '@tanstack/react-query';
 import { CloudOff, RefreshCw } from 'lucide-react';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { runSync, useStateSync } from '@/lib/offline/sync.js';
 
 // Field screen connection strip (AD-128): what is only on the device and the sending.

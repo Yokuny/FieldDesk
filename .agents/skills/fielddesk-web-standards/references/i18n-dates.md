@@ -1,6 +1,6 @@
 # Tradução (`t()`) e datas
 
-Dicionário: `apps/web/src/lib/helpers/translate.helper.ts` (objeto TS pt-BR, sem lib de i18n).
+Dicionário: `packages/i18n/src/index.ts` (`import { t } from '@fielddesk/i18n'`; objeto TS pt-BR, sem lib de i18n), o mesmo do `apps/web` e do `apps/site` (AD-378).
 `t(key)` devolve a própria `key` se ela não existir — chave errada aparece crua na tela.
 
 ## Regras de chave
@@ -19,7 +19,7 @@ Dicionário: `apps/web/src/lib/helpers/translate.helper.ts` (objeto TS pt-BR, se
    snake_case (`expert-cases` → `expert_cases`, `agenda`…): o breadcrumb resolve o segmento sem
    `staticData` por `t()` com `-` trocado por `_` (`apps/web/src/components/page-card.tsx`).
 9. Remova a chave junto com o último uso.
-10. `translate.helper.unit.test.ts` trava 2, 7 e chave inexistente — rode `pnpm run check`.
+10. `packages/i18n/src/index.unit.test.ts` trava 2, 7 e chave inexistente — rode `pnpm run check`.
 11. **`message` da API é chave** (`API_MESSAGE_KEYS`, `packages/contracts/src/response/messages.ts`);
     o cliente já traduz → `toast.error(error.message)`, nunca `t(res.message)` de novo. Chave nova
     na API = entrada em `API_MESSAGE_KEYS` + no dicionário.

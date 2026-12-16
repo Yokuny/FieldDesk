@@ -6,6 +6,7 @@ import {
   TEXT_ALIGNMENTS,
   type UpdateOffice,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenu,
@@ -22,7 +23,6 @@ import { Textarea } from '@fielddesk/ui/components/textarea';
 import { ALargeSmall, AlignCenter, AlignLeft, AlignRight, type LucideIcon, Type } from 'lucide-react';
 import { type Control, useController } from 'react-hook-form';
 import { TextField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { useOfficeForm } from '../@hooks/use-office-form.js';
 import type { OfficeView } from '../@query/office.js';
 

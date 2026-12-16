@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { useState } from 'react';
 import { PdfPreviewDialog } from '@/components/pdf-preview-dialog.js';
 import { useFileDownload } from '@/hooks/useFileDownload.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Preview and download of a report without filters; two equal buttons on the phone.
 export function PdfActions({ path }: { path: string }) {

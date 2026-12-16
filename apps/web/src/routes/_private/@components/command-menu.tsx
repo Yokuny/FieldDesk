@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@fielddesk/ui/components/dialog';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useNavigate } from '@tanstack/react-router';
 import { cn } from 'cn';
 import { CornerDownLeft, Home, Search } from 'lucide-react';
 import { type KeyboardEvent, useEffect, useId, useMemo, useState } from 'react';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { HomeSection } from '../@interface/home.interface.js';
 
 type Destination = Pick<HomeSection, 'titleKey' | 'icon'> & { to: '/' | HomeSection['to'] };

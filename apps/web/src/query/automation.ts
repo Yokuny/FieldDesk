@@ -7,9 +7,9 @@ import type {
   TrackedCaseStatus,
   TrackedCasesList,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { queryOptions } from '@tanstack/react-query';
 import { get } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 
 // Automação (AD-270, AD-360): what the worker brought from the court for the case, empty until the first reading.
 export const automationKeys = {

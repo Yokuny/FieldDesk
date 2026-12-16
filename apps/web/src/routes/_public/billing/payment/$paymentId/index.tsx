@@ -1,4 +1,5 @@
 import { billingPaymentQuerySchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Spinner } from '@fielddesk/ui/components/spinner';
@@ -11,7 +12,6 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardContent } from '@/components/page-card.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { sessionKeys } from '@/query/session.js';
 import { Brand } from '../../../@components/brand.js';
 import { billingPaymentQuery, billingQuery } from '../../@query/billing.js';

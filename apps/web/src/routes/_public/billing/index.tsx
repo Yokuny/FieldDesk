@@ -1,4 +1,5 @@
 import { AUTOMATION_PLANS, type BillingPlan, type PlanModule, PROSPECTING_PLANS } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -8,7 +9,6 @@ import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardContent } from '@/components/page-card.js';
 import { post } from '@/lib/api/client.api.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { clearDevice } from '@/lib/offline/store.js';
 import { sessionKeys } from '@/query/session.js';
 import { Brand } from '../@components/brand.js';

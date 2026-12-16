@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { ImageUp, Trash2 } from 'lucide-react';
 import { useRef } from 'react';
 import { UserAvatar } from '@/components/user-chip.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { useAvatarUpload } from '../@hooks/use-avatar-upload.js';
 
 export function AccountPhoto({ name, avatar }: { name: string; avatar?: string }) {

@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Link } from '@tanstack/react-router';
 import { cn } from 'cn';
 import { ChevronRight, CircleAlert, TriangleAlert } from 'lucide-react';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 const TONE = {
   error: 'border-status-error-border bg-status-error text-status-error-foreground',

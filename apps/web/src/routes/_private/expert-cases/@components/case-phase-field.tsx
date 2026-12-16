@@ -1,4 +1,5 @@
 import type { CasePhase } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
 import {
   Select,
@@ -16,7 +17,6 @@ import {
   serviceTypeLabel,
   TECHNICAL_ASSISTANCE_PHASE_ITEMS,
 } from '@/components/case-labels.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CaseFormValues } from '../@interface/cases.interface.js';
 
 // "Fase do serviço" (AD-178, AD-310): the list of the service type — the perícia one in groups, the assistance one

@@ -1,4 +1,5 @@
 import { LEAD_STATUSES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ToggleGroup, ToggleGroupItem } from '@fielddesk/ui/components/toggle-group';
 import { useQuery } from '@tanstack/react-query';
@@ -7,7 +8,6 @@ import { Checkbox } from '@/components/checkbox.js';
 import { DataTable } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { assistanceQuery } from '@/query/prospecting.js';
 import { useProspectingSearch } from '../@hooks/use-prospecting-search.js';
 import type { ProspectingSearch } from '../@interface/prospecting.interface.js';

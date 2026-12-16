@@ -1,8 +1,8 @@
 import type { AppointmentReason, AppointmentStatus } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { useQueryClient } from '@tanstack/react-query';
 import { patch } from '@/lib/api/client.api.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { storeStatus } from '@/lib/offline/store.js';
 import { updateIssues } from '@/lib/offline/sync.js';
 import { appointmentKeys } from '@/query/appointment.js';

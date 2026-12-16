@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { queryOptions } from '@tanstack/react-query';
 import { get } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 
 // Mirrors UserSummary of apps/api/src/modules/identity/auth.schema.ts
 // — the truth lives in the back-end. `avatar` is the versioned photo path,

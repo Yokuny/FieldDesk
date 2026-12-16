@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ChangeEvent } from 'react';
 import { resizeLogo } from '@/lib/helpers/resizeLogo.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { setLogoMutation } from '../@query/office.js';
 
 export function useLogoUpload() {

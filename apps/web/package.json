@@ -11,6 +11,7 @@
   "dependencies": {
     "@base-ui/react": "1.8.0",
     "@fielddesk/contracts": "workspace:*",
+    "@fielddesk/i18n": "workspace:*",
     "@fielddesk/ui": "workspace:*",
     "@hookform/resolvers": "5.9.1",
     "@simplewebauthn/browser": "14.0.0",

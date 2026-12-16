@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -5,7 +6,6 @@ import { Checkbox } from '@/components/checkbox.js';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { apiUrl } from '@/lib/api/client.api.js';
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CaseRecord } from '@/query/case.js';
 import { caseInspectionsQuery } from '@/query/inspection.js';
 import { reportsQuery } from '@/query/report.js';

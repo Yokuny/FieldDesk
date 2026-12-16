@@ -1,7 +1,7 @@
 import { PRACTICES, type Practice } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { Control, FieldPath, FieldValues } from 'react-hook-form';
 import { SelectField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Practice of the person (AD-322): required in the office signup, the invite acceptance and /account.
 // The assistant label is the same `technical_assistant` of the glossary; the others have their own key.

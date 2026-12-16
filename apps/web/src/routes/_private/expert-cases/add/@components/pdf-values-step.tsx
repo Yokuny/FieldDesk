@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { Checkbox } from '@/components/checkbox.js';
 import { sideLabel } from '@/components/party-labels.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { FIELD_LABEL } from '../@consts/field-label.js';
 import type { PdfFill } from '../@hooks/use-pdf-fill.js';
 import { CHOICE_FIELDS, displayValue, fieldOptions, partyKey, uniqueParties } from '../@utils/pdf-choices.js';

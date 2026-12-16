@@ -1,10 +1,10 @@
 import type { NotificationPreferenceTopic } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { Checkbox } from '@/components/checkbox.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { preferencesQuery, updatePreferencesMutation } from '@/query/preferences.js';
 import { currentPushSubscription, pushPublicKey, pushSupported, turnPushOff, turnPushOn } from '@/query/push.js';
 import { can, sessionQuery } from '@/query/session.js';

@@ -1,7 +1,7 @@
+import { t } from '@fielddesk/i18n';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@fielddesk/ui/components/dialog';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { ChevronRightIcon } from 'lucide-react';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { BILLING_METHODS, type BillingMethod } from '../@consts/methods.js';
 
 type BillingMethodDialogProps = {

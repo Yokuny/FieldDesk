@@ -1,10 +1,10 @@
 import { MOVEMENT_TYPES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { FormDialog } from '@/components/form-dialog.js';
 import { DateField, SelectField, TextareaField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { useMovementForm } from '../@hooks/use-movement-form.js';
 
 const TYPES = MOVEMENT_TYPES.map((type) => ({ value: type, label: t(type) }));

@@ -1,4 +1,5 @@
 import { PDF_IMPORT_MAX_BYTES } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { DropdownMenuItem, DropdownMenuSeparator } from '@fielddesk/ui/components/dropdown-menu';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -15,7 +16,6 @@ import { RecordHeader, RecordHeading, RecordStatus } from '@/components/record.j
 import { REPORT_STATUS_VARIANT, reportStatusLabel } from '@/components/report-labels.js';
 import { useFileDownload } from '@/hooks/useFileDownload.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { caseInspectionsQuery } from '@/query/inspection.js';
 import {
   addReportSectionMutation,

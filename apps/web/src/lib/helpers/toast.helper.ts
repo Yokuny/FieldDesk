@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { toast as sonner } from 'sonner';
 import { systemFailureOf } from '../api/system-failure.js';
-import { t } from './translate.helper.js';
 
 // The toast of the app (AD-357): the `sonner` one, except that an error the HTTP client marked as a system failure
 // gets "Enviar erro", which opens the feedback dialog with the failure data (AD-354). The `Toaster` lives outside the

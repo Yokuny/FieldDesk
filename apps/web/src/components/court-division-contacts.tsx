@@ -1,7 +1,7 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Globe, Mail, MapPin, Phone, StickyNote } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CourtDivisionRecord } from '@/query/court-division.js';
 
 type Row = { key: string; icon: ReactNode; content: ReactNode };

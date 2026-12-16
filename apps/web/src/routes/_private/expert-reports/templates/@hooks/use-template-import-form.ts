@@ -1,10 +1,10 @@
 import { createTemplateSchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import type { z } from 'zod';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { importTemplateMutation, type TemplateRecord } from '@/query/report.js';
 
 const importTemplateFormSchema = createTemplateSchema.pick({ name: true, type: true, area: true });

@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenu,
@@ -8,7 +9,6 @@ import {
 } from '@fielddesk/ui/components/dropdown-menu';
 import { Type } from 'lucide-react';
 import { type TextSize, useTextSize } from '@/hooks/useTextSize.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Text size options, reused by the user menu and the public menu.
 export function TextSizeOptions() {

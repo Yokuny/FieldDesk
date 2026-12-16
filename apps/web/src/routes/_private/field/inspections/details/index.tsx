@@ -1,4 +1,5 @@
 import { caseLabel } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
@@ -11,7 +12,6 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { RecordHeader, RecordHeading } from '@/components/record.js';
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { readDraft } from '@/lib/offline/store.js';
 import { startSync } from '@/lib/offline/sync.js';
 import { inspectionQuery } from '@/query/inspection.js';

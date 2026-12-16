@@ -1,4 +1,5 @@
 import type { TransactionKind } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { BadgeIndicator } from '@fielddesk/ui/components/badge';
 import { ToggleGroup, ToggleGroupItem } from '@fielddesk/ui/components/toggle-group';
 import {
@@ -8,7 +9,6 @@ import {
   STATE_ITEMS,
   STATE_VARIANT,
 } from '@/components/transaction-labels.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { TransactionsSearch } from '../@interface/transactions.interface.js';
 
 const ALL = '__all__';

@@ -1,7 +1,7 @@
 import type { Permissions, Practice, Role, UpdateMember } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { type QueryClient, queryOptions } from '@tanstack/react-query';
 import { del, get, patch, post } from '@/lib/api/client.api.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { userKeys } from '@/query/user.js';
 
 // REG-07/08 (AD-071): users screen directory and pending invites, admin only. Single

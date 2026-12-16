@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@fielddesk/ui/components/chart';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Area, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from 'recharts';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { MonthlyFlow } from '@/query/transaction.js';
 
 // Indicative colors, the same on every panel (AD-255): green is money in, red is money out, purple is expected.

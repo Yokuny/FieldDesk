@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@fielddesk/ui/components/chart';
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import { serviceTypeLabel } from '@/components/case-labels.js';
 import { NEUTRAL_COLOR, SERIES_COLORS } from '@/components/composition-donut.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { CaseDashboard } from '../@query/dashboard.js';
 import { rankTypes } from '../@utils/rank-types.js';
 

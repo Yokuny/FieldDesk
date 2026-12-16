@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { DropdownMenuItem } from '@fielddesk/ui/components/dropdown-menu';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { PendingInvites } from './@components/pending-invites.js';
 import { UsersList } from './@components/users-list.js';
 

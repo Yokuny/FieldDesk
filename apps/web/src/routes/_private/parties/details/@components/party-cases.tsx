@@ -1,4 +1,5 @@
 import { caseLabel } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
@@ -7,7 +8,6 @@ import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { sideLabel } from '@/components/party-labels.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { partyProcessesQuery } from '@/query/party.js';
 
 // Cases the party appears in (IMP-03.3), with its side and role in each one.

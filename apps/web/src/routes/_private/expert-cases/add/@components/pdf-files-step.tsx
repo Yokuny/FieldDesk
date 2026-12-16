@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { CircleAlert, FileText, Loader2, Upload, X } from 'lucide-react';
 import { type DragEvent, useRef } from 'react';
 import { AppLink } from '@/components/app-link.js';
 import { Progress } from '@/components/progress.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { PDF_MAX_SIZE_TEXT } from '../@consts/pdf-max-size.js';
 import type { PdfFill } from '../@hooks/use-pdf-fill.js';
 

@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import type { ColumnDef } from '@tanstack/react-table';
 import { AppLink } from '@/components/app-link.js';
 import { TableStack } from '@/components/data-table.js';
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
 import type { TableExportColumn } from '@/lib/helpers/tableExport.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import {
   ACTIVITY_LOG_ACTION_KEY,
   ACTIVITY_LOG_MODULE_KEY,

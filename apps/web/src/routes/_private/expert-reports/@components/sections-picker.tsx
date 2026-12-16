@@ -1,11 +1,11 @@
 import type { ReportVariant } from '@fielddesk/contracts';
 import { numberSections, sectionFamily, sectionTitle } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { ToggleGroup, ToggleGroupItem } from '@fielddesk/ui/components/toggle-group';
 import { cn } from 'cn';
 import { Checkbox } from '@/components/checkbox.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { TemplateSectionRecord } from '@/query/report.js';
 
 export type Choices = Record<string, ReportVariant | undefined>;

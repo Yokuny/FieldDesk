@@ -1,4 +1,5 @@
 import { caseLabel } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
 import { ButtonGroup } from '@fielddesk/ui/components/button-group';
@@ -9,7 +10,6 @@ import { AppLink } from '@/components/app-link.js';
 import { APPOINTMENT_TYPE_VARIANT } from '@/components/appointment-labels.js';
 import { formatDisplayDate, formatDisplayTime } from '@/lib/helpers/displayTime.helper.js';
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { DayInspection } from '@/query/inspection.js';
 import { GoogleMapsIcon, WazeIcon } from '../../@components/navigation-icons.js';
 

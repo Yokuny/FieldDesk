@@ -1,5 +1,5 @@
+import { t } from '@fielddesk/i18n';
 import { createFileRoute } from '@tanstack/react-router';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { PublicDocument } from '../@components/public-document.js';
 
 // Structure only: the final text comes from the lawyer (roadmap).

@@ -5,9 +5,9 @@ import {
   OWN_SERVICE_PHASES,
   TECHNICAL_ASSISTANCE_PHASES,
 } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { casePhaseGroupLabel } from '@/components/case-labels.js';
 import { HeatTiles } from '@/components/heat-tiles.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Cases by phase group (AD-178), in flow order, plus the technical assistance phases (AD-186) and the ones of
 // partnership and private service (AD-310); a group without cases shows as zero.

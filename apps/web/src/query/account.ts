@@ -1,8 +1,8 @@
 import type { Practice, UpdateProfile } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { apiUrl, del, get, patch, post, put } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 import { sessionKeys } from './session.js';
 import { userKeys } from './user.js';
 

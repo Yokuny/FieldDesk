@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Input } from '@fielddesk/ui/components/input';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
@@ -7,7 +8,6 @@ import { type ChangeEvent, useRef, useState } from 'react';
 import { FormDialog } from '@/components/form-dialog.js';
 import { apiUrl } from '@/lib/api/client.api.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { preparePhoto } from '@/lib/offline/photo.js';
 import type { PhotoEditor } from './rich-text-editor.js';
 

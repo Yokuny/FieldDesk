@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { CardAction, CardContent, CardFooter, CardHeader } from '@/components/page-card.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { CaseAttachmentsField } from '../../@components/case-attachments-field.js';
 import { CaseFormFields } from '../../@components/case-form-fields.js';
 import { useCaseEditForm } from '../@hooks/use-case-edit-form.js';

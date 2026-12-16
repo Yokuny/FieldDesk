@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import type { ColumnDef } from '@tanstack/react-table';
 import { Check, FileText } from 'lucide-react';
 import { TableIdentity, TableRowAction, TableRowActions, TableStack, TableStatus } from '@/components/data-table.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { ExpertItem } from '@/query/prospecting.js';
 
 const ROLE_LABEL = { nominated: 'nominated_person', reserve: 'in_reserve' } as const;

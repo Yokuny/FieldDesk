@@ -1,4 +1,5 @@
 import { type UpdateRevenueGoal, updateRevenueGoalSchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
@@ -9,7 +10,6 @@ import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { MoneyField } from '@/components/form-fields.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type OfficeView, updateRevenueGoalMutation } from '../@query/office.js';
 
 // Years offered: five back and five ahead of the current one, besides any year already saved.

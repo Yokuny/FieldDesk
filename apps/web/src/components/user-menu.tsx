@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,7 +22,6 @@ import { TextSizeOptions } from '@/components/user-menu.text-size.js';
 import { ThemeOptions } from '@/components/user-menu.theme.js';
 import { post } from '@/lib/api/client.api.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { clearDevice } from '@/lib/offline/store.js';
 import { updatePreferencesMutation } from '@/query/preferences.js';
 import { turnPushOff } from '@/query/push.js';

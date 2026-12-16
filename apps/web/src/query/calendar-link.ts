@@ -1,8 +1,8 @@
 import type { CalendarEventKind, CalendarLinkCode, CalendarLinkState } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, post } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 
 // GAG-01: the signed-in person's link to the Google Calendar (routes of apps/api/src/modules/agenda/calendar-link.*).
 export const calendarLinkKeys = {

@@ -1,11 +1,11 @@
 import { SCHEDULE_NOTICE_MARKERS } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { TextareaField, TextField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { useScheduleNoticeForm } from '../@hooks/use-schedule-notice-form.js';
 import { type ScheduleNotice, scheduleNoticeQuery } from '../@query/office.js';
 

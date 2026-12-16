@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Calendar } from '@fielddesk/ui/components/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@fielddesk/ui/components/popover';
@@ -10,7 +11,6 @@ import {
   displayWeekStartOf,
   startOfDisplayMonth,
 } from '@/lib/helpers/displayTime.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { rangeLabel, rangeOf } from '../@utils/range.js';
 
 type RangePickerProps = {

@@ -1,4 +1,5 @@
 import { caseLabel } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { InputGroup, InputGroupInput } from '@fielddesk/ui/components/input-group';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
@@ -13,7 +14,6 @@ import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { formatDisplayDate, formatDisplayTime } from '@/lib/helpers/displayTime.helper.js';
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type DayInspection, geocodeAddressMutation, sendNoticeMutation } from '@/query/inspection.js';
 import { LocateAddresses } from '../../@components/locate-addresses.js';
 import { MapLeaflet } from '../../@components/map-leaflet.js';

@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { browserSupportsWebAuthn } from '@simplewebauthn/browser';
 import { useNavigate } from '@tanstack/react-router';
 import { Fingerprint } from 'lucide-react';
 import { useState } from 'react';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { createPasskey } from '@/query/passkey.js';
 
 // APA-03/04 (AD-220): last step of the e-mail key, the office creation and the invite. The passkey is

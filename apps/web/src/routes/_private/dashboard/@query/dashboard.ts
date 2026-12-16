@@ -1,7 +1,7 @@
 import type { ServiceType } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { queryOptions } from '@tanstack/react-query';
 import { get } from '@/lib/api/client.api.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { caseKeys } from '@/query/case.js';
 import { transactionKeys } from '@/query/transaction.js';
 

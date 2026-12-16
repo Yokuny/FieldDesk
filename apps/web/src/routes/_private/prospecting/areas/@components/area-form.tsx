@@ -1,4 +1,5 @@
 import { AREA_KINDS, BRAZILIAN_STATES, SPECIALTIES, type Specialty } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -6,7 +7,6 @@ import { useWatch } from 'react-hook-form';
 import { Checkbox } from '@/components/checkbox.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { NumberField, SelectField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { ProspectAreaRecord } from '@/query/prospecting.js';
 import { AREA_KIND_LABELS } from '../@consts/area-kinds.js';
 import { DEFAULT_RADIUS_KM, useAreaForm } from '../@hooks/use-area-form.js';

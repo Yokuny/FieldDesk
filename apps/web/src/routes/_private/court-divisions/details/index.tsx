@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemTitle } from '@fielddesk/ui/components/item';
 import { Separator } from '@fielddesk/ui/components/separator';
@@ -11,7 +12,6 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardFooter, CardHeader } from '@/components/page-card.js';
 import { PanelGroup } from '@/components/panel.js';
 import { RecordHeader, RecordHeading, RecordStat, RecordStats } from '@/components/record.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { courtDivisionQuery } from '@/query/court-division.js';
 import { can, sessionQuery } from '@/query/session.js';
 import {

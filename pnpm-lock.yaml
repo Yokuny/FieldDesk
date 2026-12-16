@@ -147,6 +147,9 @@ importers:
       '@fielddesk/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@fielddesk/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
       '@fielddesk/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -383,6 +386,15 @@ importers:
 
   packages/google-calendar:
     devDependencies:
+      '@types/node':
+        specifier: 26.4.1
+        version: 26.4.1
+
+  packages/i18n:
+    devDependencies:
+      '@fielddesk/contracts':
+        specifier: workspace:*
+        version: link:../contracts
       '@types/node':
         specifier: 26.4.1
         version: 26.4.1

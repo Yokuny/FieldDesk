@@ -1,4 +1,5 @@
 import { PROFILE_PERMISSIONS } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
 import { Input } from '@fielddesk/ui/components/input';
@@ -6,7 +7,6 @@ import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { CardAction, CardContent, CardFooter, CardHeader } from '@/components/page-card.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { PermissionsMatrix } from '../../@components/permissions-matrix.js';
 import { INVITE_ROLES } from '../@consts/roles.js';
 import { useInviteForm } from '../@hooks/use-invite-form.js';

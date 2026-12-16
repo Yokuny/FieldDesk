@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenu,
@@ -14,7 +15,6 @@ import { practiceLabel } from '@/components/practice-field.js';
 import { apiUrl } from '@/lib/api/client.api.js';
 import { initials } from '@/lib/helpers/initials.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { sessionQuery } from '@/query/session.js';
 import { deleteMemberMutation, memberActiveMutation, type UserDirectoryEntry } from '../@query/user-directory.js';
 import { MemberDialog } from './member-dialog.js';

@@ -1,7 +1,7 @@
+import { t } from '@fielddesk/i18n';
 import { useSidebar } from '@fielddesk/ui/components/sidebar';
 import { Link, useLocation } from '@tanstack/react-router';
 import { BriefcaseBusiness, CalendarDays, Home, MapPinned, Menu } from 'lucide-react';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { cn } from '@/lib/utils.js';
 
 const tileClassName = cn(

@@ -1,4 +1,5 @@
 import type { PasskeyView } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import {
   type AuthenticationResponseJSON,
   type PublicKeyCredentialCreationOptionsJSON,
@@ -10,7 +11,6 @@ import {
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, post } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 
 // AD-220: every session is born from the passkey of the device (WebAuthn). Each call returns the
 // error message to show, or undefined when the session cookie was set.

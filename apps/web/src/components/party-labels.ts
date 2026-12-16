@@ -1,5 +1,5 @@
 import { type CourtType, PARTY_TYPES, type PartyType, SIDES, type Side } from '@fielddesk/contracts';
-import { t } from '@/lib/helpers/translate.helper.js';
+import { t } from '@fielddesk/i18n';
 
 // Party and side labels (AD-117), used by the case and by the party registry.
 // The translation key is the enum value itself.

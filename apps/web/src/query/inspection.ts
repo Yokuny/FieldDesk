@@ -1,8 +1,8 @@
 import type { AppointmentType, InspectionData, MediaType } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { get, post } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 import { readPeriod, readRecord, savePeriod } from '../lib/offline/store.js';
 import { type AppointmentRecord, appointmentKeys } from './appointment.js';
 

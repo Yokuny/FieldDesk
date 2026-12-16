@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel } from '@fielddesk/ui/components/dropdown-menu';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -6,7 +7,6 @@ import { DataTable } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardContent, CardHeader } from '@/components/page-card.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { ActivityLogTable } from './@components/activity-log-table.js';
 import { activityLogPresets } from './@consts/activity-log-presets.js';
 import { useActivityLogFilters } from './@hooks/use-activity-log-filters.js';

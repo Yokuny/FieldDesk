@@ -1,8 +1,8 @@
 import type { CreateParty, PartyListSort, PartyType, SortOrder, UpdateParty } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { get, patch, post } from '../lib/api/client.api.js';
-import { t } from '../lib/helpers/translate.helper.js';
 import { type CaseRecord, caseKeys } from './case.js';
 
 // Mirrors PartyRecord of apps/api/src/modules/case/party.schema.ts (AD-117).

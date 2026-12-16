@@ -1,7 +1,7 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { ChevronLeft as IconLeft, ChevronRight as IconRight } from 'lucide-react';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 type TablePaginationProps = {
   pageIndex: number;

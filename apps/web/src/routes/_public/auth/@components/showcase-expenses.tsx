@@ -1,4 +1,5 @@
 import type { TransactionCategory } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Separator } from '@fielddesk/ui/components/separator';
@@ -6,7 +7,6 @@ import { categoryLabel, STATE_VARIANT, stateLabel } from '@/components/transacti
 import { addDaysToDisplayDate, formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // APA-10: the money of one service — fee, payment, expenses and net fee, with its entries — as in
 // expert-cases/details/@components/case-finance.tsx.

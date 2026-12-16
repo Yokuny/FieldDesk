@@ -1,4 +1,5 @@
 import { isTrackedNumber } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
@@ -13,7 +14,6 @@ import { Panel } from '@/components/panel.js';
 import { PlanOffer } from '@/components/plan-offer.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { courtTimelineQuery } from '@/query/automation.js';
 import { type CaseRecord, removeMovementMutation } from '@/query/case.js';
 import { hasAutomationSession, sessionQuery } from '@/query/session.js';

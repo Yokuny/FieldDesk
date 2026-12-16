@@ -1,9 +1,9 @@
 import type { PlanModule } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { Sparkles } from 'lucide-react';
 import { AppLink } from '@/components/app-link.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { hasModuleSession, isAdminSession, sessionQuery } from '@/query/session.js';
 
 const TEXTS: Record<PlanModule, { title: string; description: string }> = {

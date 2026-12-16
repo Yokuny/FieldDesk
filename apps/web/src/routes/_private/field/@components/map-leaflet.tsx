@@ -1,7 +1,7 @@
 import 'leaflet/dist/leaflet.css';
+import { t } from '@fielddesk/i18n';
 import L from 'leaflet';
 import { type ReactNode, useEffect, useRef } from 'react';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { Point } from '../@utils/itinerary.js';
 import type { Place } from '../@utils/route-places.js';
 

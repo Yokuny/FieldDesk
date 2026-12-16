@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { createFileRoute } from '@tanstack/react-router';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { PublicDocument } from '../@components/public-document.js';
 import { NEWS } from './@consts/news.js';
 

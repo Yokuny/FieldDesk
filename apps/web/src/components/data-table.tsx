@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Avatar, AvatarFallback } from '@fielddesk/ui/components/avatar';
 import { Badge, type IndicatorVariant } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
@@ -34,7 +35,6 @@ import { useState } from 'react';
 import { AppLink } from '@/components/app-link.js';
 import { exportTable, type TableExportColumn, type TableExportFormat } from '@/lib/helpers/tableExport.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 type DataTableProps<T> = React.ComponentProps<'div'> & {
   // Free search: frameless field at the top of the table, as in the reference.

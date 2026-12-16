@@ -1,9 +1,9 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { FormDialog } from '@/components/form-dialog.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { useTransactionForm } from '../@hooks/use-transaction-form.js';
 import { TransactionFields } from './transaction-fields.js';
 

@@ -1,7 +1,7 @@
+import { t } from '@fielddesk/i18n';
 import { useState } from 'react';
 import { Checkbox } from '@/components/checkbox.js';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 type CompleteReportDialogProps = {
   pending: boolean;

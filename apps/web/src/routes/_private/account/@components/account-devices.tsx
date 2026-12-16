@@ -1,3 +1,4 @@
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -8,7 +9,6 @@ import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { InfoCard, InfoCardList } from '@/components/info-card.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { passkeysQuery, removePasskeyMutation } from '@/query/passkey.js';
 
 // APA-08 (AD-220): one computer and one phone at a time. Removing the device in use ends this

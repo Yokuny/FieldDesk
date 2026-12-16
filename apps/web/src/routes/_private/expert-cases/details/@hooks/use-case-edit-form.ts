@@ -1,9 +1,9 @@
 import { type UpdateCase, updateCaseSchema, validNominationDate } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { type Resolver, useForm } from 'react-hook-form';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { updateCaseMutation } from '@/query/case.js';
 import { useCaseAttachments } from '../../@hooks/use-case-attachments.js';
 import type { CaseFormValues } from '../../@interface/cases.interface.js';

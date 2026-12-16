@@ -1,4 +1,5 @@
 import { numberSections, REPORT_LEVEL_MAX, sectionFamily, sectionTitle } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
 import {
@@ -13,7 +14,6 @@ import { Checkbox } from '@/components/checkbox.js';
 import { NumberedList } from '@/components/numbered-list.js';
 import { INSPECTION_VARIABLES, plainText } from '@/components/report-labels.js';
 import type { PhotoEditor } from '@/components/rich-text-editor.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { ReportRecord } from '@/query/report.js';
 import { ReportSectionEditor } from './report-section-editor.js';
 

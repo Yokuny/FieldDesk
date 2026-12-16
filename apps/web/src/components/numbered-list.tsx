@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@fielddesk/ui/components/collapsible';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Separator } from '@fielddesk/ui/components/separator';
 import { cn } from 'cn';
 import { ChevronDown } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // shadcnblocks/feature207 block (numbered rows between rules: number, title and text side by side)
 // mixed with the expand/collapse of PanelGroup: "Expandir tudo · Recolher tudo" and one by one (NLA-07).

@@ -1,11 +1,11 @@
 import { addReportSectionSchema } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { FormDialog } from '@/components/form-dialog.js';
 import { TextField } from '@/components/form-fields.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 const titleSchema = addReportSectionSchema.pick({ title: true });
 

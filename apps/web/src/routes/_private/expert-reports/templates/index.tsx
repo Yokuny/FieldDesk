@@ -1,4 +1,5 @@
 import { TEMPLATE_AREAS, type TemplateArea } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
 import { DropdownMenuItem } from '@fielddesk/ui/components/dropdown-menu';
@@ -13,7 +14,6 @@ import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { templateAreaLabel } from '@/components/report-labels.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { type TemplateSummary, templatesQuery } from '@/query/report.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { TemplateCreateForm } from './@components/template-create-form.js';

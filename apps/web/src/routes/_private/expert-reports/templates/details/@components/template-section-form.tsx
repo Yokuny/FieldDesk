@@ -1,4 +1,5 @@
 import { REPORT_LEVEL_MAX } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form, FormControl, FormField, FormItem, FormLabel } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
@@ -7,7 +8,6 @@ import { Checkbox } from '@/components/checkbox.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { TextField } from '@/components/form-fields.js';
 import { RichTextEditor } from '@/components/rich-text-editor.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { TemplateSectionRecord } from '@/query/report.js';
 import { useTemplateSectionForm } from '../@hooks/use-template-section-form.js';
 

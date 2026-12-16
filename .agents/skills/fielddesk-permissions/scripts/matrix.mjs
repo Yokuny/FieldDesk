@@ -87,7 +87,7 @@ const api = () => {
 
 const web = () => {
   console.log('# Web — checagens de papel (apps/web/src)\n');
-  for (const file of walk('apps/web/src').filter((f) => !f.includes('translate.helper')).sort()) {
+  for (const file of walk('apps/web/src').sort()) {
     read(file)
       .split('\n')
       .forEach((line, i) => {

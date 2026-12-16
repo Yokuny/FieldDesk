@@ -1,6 +1,6 @@
+import { t } from '@fielddesk/i18n';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { cn } from 'cn';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 const number = new Intl.NumberFormat('pt-BR');
 

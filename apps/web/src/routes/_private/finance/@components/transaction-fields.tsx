@@ -1,7 +1,7 @@
+import { t } from '@fielddesk/i18n';
 import { ExpenseCategoryField } from '@/components/expense-category-field.js';
 import { DateField, MoneyField, SelectField, TextField } from '@/components/form-fields.js';
 import { categoryItems, KIND_ITEMS } from '@/components/transaction-labels.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { TransactionRecord } from '@/query/transaction.js';
 import type { useTransactionForm } from '../@hooks/use-transaction-form.js';
 

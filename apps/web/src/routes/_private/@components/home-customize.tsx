@@ -1,11 +1,11 @@
 import type { HomeBlock } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Checkbox } from '@/components/checkbox.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { updatePreferencesMutation } from '@/query/preferences.js';
 import { HOME_BLOCK_KEY } from '../@consts/home-blocks.js';
 

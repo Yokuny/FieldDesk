@@ -1,10 +1,10 @@
+import { t } from '@fielddesk/i18n';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { CalendarCheck, ClipboardList, Map as MapIcon, Route as RouteIcon, Truck } from 'lucide-react';
 import { HubIllustration } from '@/components/hub-illustration.js';
 import { LinkCard, LinkCardList } from '@/components/link-card.js';
 import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { PageIntro } from '@/components/page-intro.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // Logistics hub (AD-239): one page per intention — see the map, plan the route, follow the scheduled services.
 export function FieldPage() {

@@ -1,4 +1,5 @@
 import { COURTTYPES, type CourtType, HOME_BLOCKS, type HomeBlock } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { DropdownMenuItem } from '@fielddesk/ui/components/dropdown-menu';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
@@ -13,7 +14,6 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { HeatTilesLegend } from '@/components/heat-tiles.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { UpcomingAppointments } from '@/components/upcoming-appointments.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { upcomingAppointmentsQuery } from '@/query/appointment.js';
 import { caseDistributionQuery, stalledCasesQuery } from '@/query/case.js';
 import { listStatsQuery } from '@/query/listStats.js';

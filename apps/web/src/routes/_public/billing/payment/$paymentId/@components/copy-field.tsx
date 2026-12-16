@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { CopyIcon } from 'lucide-react';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 
 // A code to paste in the bank app (PIX copia e cola, boleto line), with the copy button.
 export function CopyField({ label, value }: { label: string; value: string }) {

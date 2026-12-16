@@ -1,4 +1,4 @@
-import { t } from '@/lib/helpers/translate.helper.js';
+import { t } from '@fielddesk/i18n';
 
 // What changed in the Field Desk, newest first. A delivery the office notices gets a line here
 // (date = the day it reached the main branch).

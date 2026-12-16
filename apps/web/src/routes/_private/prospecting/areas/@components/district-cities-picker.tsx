@@ -1,11 +1,11 @@
 import type { BrazilianState } from '@fielddesk/contracts';
+import { t } from '@fielddesk/i18n';
 import { Input } from '@fielddesk/ui/components/input';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Checkbox } from '@/components/checkbox.js';
 import { DefaultLoading } from '@/components/default-loading.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { districtCitiesQuery, type MunicipalityOption } from '@/query/prospecting.js';
 import { fold } from './municipality-picker.js';
 

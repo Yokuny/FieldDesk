@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { FormDialog } from '@/components/form-dialog.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import { useCourtDivisionForm } from '../@hooks/use-court-division-form.js';
 import { CourtDivisionFields } from './court-division-fields.js';
 

@@ -1,8 +1,8 @@
+import { t } from '@fielddesk/i18n';
 import { Form } from '@fielddesk/ui/components/form';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
-import { t } from '@/lib/helpers/translate.helper.js';
 import type { TransactionRecord } from '@/query/transaction.js';
 import { TransactionFields } from '../../@components/transaction-fields.js';
 import { useTransactionForm } from '../../@hooks/use-transaction-form.js';
