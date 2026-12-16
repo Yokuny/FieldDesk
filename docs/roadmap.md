@@ -88,7 +88,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Perita: foto do topo e fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
 - [ ] Texto final de Termos de uso e Política de privacidade, revisado por advogado (LGPD: controlador, encarregado, compartilhamento com Asaas, e-mail e armazenamento, dados do formulário de contato) — `paginas-publicas`
 - [ ] Perita: revisar os textos da página de planos (posicionamento, perguntas frequentes) — `cadastro-checkout`
-- [ ] Você e a perita: revisar os textos da página de apresentação do site (primeira versão, em `packages/i18n/src/index.ts` entre `services_from_nomination_to_payment` e `organized_desk_alt`) e as ilustrações — `site-divulgacao`
+- [ ] Você: escolher o modelo base e os sites de referência para recriar a página de marketing (a versão de 2026-12-16 foi reprovada por ficar simples e sem inspiração); a revisão dos textos e das ilustrações fica para o site novo — `site-divulgacao`
 - [ ] Validar com dinheiro de verdade em `https://app.fielddesk.com.br` — `cadastro-checkout`
   1. Janela anônima: criar um escritório novo (e-mail e CPF/CNPJ seus).
   2. Planos > Teste > PIX: aparecendo o QR Code, pagar os R$ 6 e ver a tela confirmar e entrar sozinha. Aparecendo "PIX indisponível", anotar e pagar por Cartão de crédito ou débito (fatura do Asaas).
@@ -152,6 +152,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores do Linho, já que e-mail não lê os tokens (AD-368) — `nome-field-desk`
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
+- [ ] Site: recriar a estética da página de marketing **partindo de um modelo base e de um site de referência** escolhidos com o usuário, nunca do zero; fica para depois do que falta para o lançamento. A estrutura (Astro, páginas, planos do contrato, contato, rodapé) continua; refazer o visual, as seções e as imagens — `site-divulgacao`
 - [ ] Site: subir para o Astro 7 quando o monorepo sair do Vite 7 (o Astro 7 pede Vite 8, AD-377) — `site-divulgacao`
 - [ ] Contato pelo repasse da Vercel: conferir em produção se o limite por IP conta o visitante ou o IP da Vercel (`trust proxy` de um salto; com a Vercel na frente são dois) — `site-divulgacao`, `paginas-publicas`
 - [ ] Site: captura da Automação processual na apresentação quando o escritório de demonstração tiver consultas ao tribunal (hoje a tela sai zerada e o bloco usa Notificações) — `site-divulgacao`

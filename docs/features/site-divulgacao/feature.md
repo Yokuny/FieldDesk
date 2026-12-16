@@ -68,11 +68,12 @@ sistema.
 - [x] 2026-12-16 — Usuário aprovou o design, pedindo a troca direta, sem fases nem redirecionamentos.
 - [x] 2026-12-16 — Agente: T1 a T9 (pacotes, site, páginas, apresentação, telas, ilustrações, conferência e registro).
 - [ ] Usuário: projeto na Vercel, DNS no registro.br e endereços do Google Cloud na raiz (passos em `docs/roadmap.md`).
-- [ ] Usuário e perita: revisar os textos e as ilustrações da apresentação.
+- [ ] Recriar a estética da página de marketing a partir de um modelo base e de um site de referência escolhidos com o usuário, depois do resto do lançamento (a revisão dos textos e das ilustrações vai junto).
 - [ ] Seção de parceiros no site (`docs/partners.md`).
 
 ## Histórico
 
+- 2026-12-16 — Usuário reprovou a estética da página de marketing: ficou simples, crua e sem inspiração. Será recriada começando por um modelo base e por um site de referência, e não do zero; antes vem o resto do lançamento. A estrutura técnica do site continua.
 - 2026-12-16 — Site implementado (T1 a T9) e conferido em 360 px e no desktop, com o build de produção (prova em `validation.md`), o Contato pela API local e o rodapé do app. Divergências do design: o quarto bloco da apresentação mostra Notificações no lugar da Automação processual, porque o escritório de demonstração não tem consultas ao tribunal e a tela sai zerada; o Contato exige telefone, como já exigia no app.
 - 2026-12-16 — Usuário aprovou o design e pediu a troca direta: sem fases e sem redirecionar os endereços antigos do app (MVP sem usuário real; diverge da resposta 1 da spec). As fontes vão para o `packages/ui` com o tema, sem segunda forma de carregá-las. ADs ativas.
 - 2026-12-16 — Usuário recusou a narração (AD-382 superada): a página de apresentação usa ilustrações geradas pelo MCP da ElevenLabs no topo, no problema, nos perfis e na chamada final, e as capturas reais seguem nos blocos do sistema (D9, AD-383 proposta).
