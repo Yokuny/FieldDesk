@@ -46,8 +46,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. Cada item, ao começar, confere primeiro o que já existe.
 
-- [ ] Página de política de privacidade (a rota `/privacy` existe; falta o texto final, item em "Ir ao ar") — `paginas-publicas`
-- [ ] Página de termos e condições (a rota `/terms` existe; falta o texto final, item em "Ir ao ar") — `paginas-publicas`
 - [ ] Chaves secretas fora do front-end: conferir o bundle do `apps/web` e as variáveis `VITE_*` — `fundacao`
 - [ ] Forçar o HTTPS (redirecionamento e HSTS na hospedagem do web e da API) — `producao-api`
 - [ ] Banner de consentimento de cookies — `paginas-publicas`
@@ -77,7 +75,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Escritório ETHICA em produção com assinatura só no banco (sem Asaas): `subscriptionPlan: automation_monthly`, acesso e Automação até 31/12/2027, gravados à mão em 2026-11-22. Antes dessa data, assinar de verdade pelo app ou estender a data, senão o acesso fecha — `automacao-datajud`
 - [ ] Conferir com a perita: aviso na intenção de pagamento (12548, 12165) e sugestão de recebimento no alvará emitido e na RPV ou precatório pago (AD-274, AD-279) — `automacao-datajud`
 - [ ] Perita: decidir se o Teste só permite uma pessoa (bloquear convites até o primeiro plano pago); hoje a diferença "Só você" × "Quantas pessoas quiser" está só no texto da tela de planos (AD-247) — `cadastro-checkout`
-- [ ] Perita: endereço, telefone e e-mail do Field Desk para o topo da página Contato, como no modelo — `paginas-publicas`
 - [ ] Seção de parceiros no site com os serviços que o sistema de fato usa (`docs/partners.md`); a grade de marcas do modelo saiu com a página Sobre do app (2026-12-16). Montada a seção, apagar a linha temporária "Parceiros" do `AGENTS.md` — `site-divulgacao`
 - [ ] Perita: foto do topo e fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
 - [ ] Perita: revisar os textos da página de planos (posicionamento, perguntas frequentes) — `cadastro-checkout`
@@ -175,6 +172,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-16 — Checklist: páginas de privacidade e de termos com o texto final no site, e o endereço e o e-mail no topo do Contato (sem telefone) — `paginas-publicas`
 - [x] 2026-12-16 — Google Cloud: logo quadrada salva, marca verificada e branding publicado ("Sua marca foi verificada e está aparecendo para os usuários"); a tela de permissão mostra a logo marinho e âmbar e os links de `fielddesk.com.br`. Mudar nome, logo ou links depois pede verificar e publicar de novo — `google-agenda`, `site-divulgacao`
 - [x] 2026-12-16 — Termos de uso e Política de privacidade publicados como versão final, sem o aviso de rascunho e com o endereço do MEI, por decisão do usuário sem esperar a revisão do advogado — `paginas-publicas`
 - [x] 2026-12-16 — Termos e Privacidade com os dados da empresa: o Field Desk fica no MEI do usuário (CNPJ 52.611.729/0001-06), encarregado o titular, foro de Itapemirim/ES — `paginas-publicas`
