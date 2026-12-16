@@ -65,7 +65,7 @@ de `apps/web/src/routes/_private/agenda/google/` e `account-calendar-feed`. Evid
 - [x] 2026-12-15 — Usuário: prompt 5 (conferência).
 - [x] 2026-12-15 — Usuário: app publicado no Google (Em produção), logo enviada e página inicial em `https://app.fielddesk.com.br/about`.
 - [ ] Usuário: desvincular e vincular de novo a conta de teste (o vínculo de 15/12 é do modo de teste e vence em 7 dias).
-- [ ] Usuário: trocar a logo do Google por `brand/logo/png/field-desk-google-120.png` (AD-384) e clicar em "Verificar marca" quando privacidade e termos estiverem revisados pelo advogado.
+- [ ] Usuário: trocar a logo do Google por `brand/logo/png/field-desk-google-120.png` (AD-384) e depois clicar em "Verificar marca" (privacidade e termos já estão com o texto final).
 - [x] 2026-12-12 — Google Agenda citado na política de privacidade (`apps/web/src/routes/_public/privacy/index.tsx`).
 - [x] 2026-12-11 — `design.md` e `tasks.md`.
 - [x] 2026-12-12 — Usuário confirmou as duas divergências do design (AD-374 e AD-375).

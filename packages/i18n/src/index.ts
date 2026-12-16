@@ -187,7 +187,6 @@ const translations: Record<string, string> = {
   about_team_title: 'Equipe do escritório',
   about_team_text: 'Cadastra os processos, agenda as vistorias e lança as despesas.',
   privacy_policy: 'Política de privacidade',
-  document_draft_notice: 'Texto em elaboração: esta página ganha a versão final em breve.',
   security_description: 'Como o Field Desk protege os dados do seu escritório e das suas perícias.',
   security_access_title: 'Entrada sem senha',
   security_access_text:
@@ -230,7 +229,7 @@ const translations: Record<string, string> = {
   privacy_google_calendar_text:
     'Quem vincula o Google Agenda autoriza o Field Desk a criar na sua conta do Google um calendário próprio, "Field Desk", e a manter nele os seus compromissos e prazos: título, data, local, o serviço e as partes. O Field Desk não lê nenhum outro calendário nem evento da conta. Para desvincular, use "Desvincular Google Agenda" em Minha conta ou na agenda: o calendário é apagado do Google e a autorização dada ao Field Desk é revogada (ela continua só se outro vínculo ativo usar a mesma conta do Google).',
   privacy_controller_text:
-    'O Field Desk é operado por 52.611.729 Felipe Rangel Ribeiro, CNPJ 52.611.729/0001-06, que responde pelos dados da conta, do cadastro do escritório, da assinatura e do site. Os dados que o escritório lança no sistema (serviços, partes, vistorias, laudos e finanças) são do escritório: ele é o controlador desses dados e o Field Desk os trata como operador, só para prestar o serviço contratado. Contato: contato@fielddesk.com.br.',
+    'O Field Desk é operado por 52.611.729 Felipe Rangel Ribeiro, CNPJ 52.611.729/0001-06, com endereço na Rua Castro Alves, 25, Itaipava, Itapemirim/ES, CEP 29330-000, que responde pelos dados da conta, do cadastro do escritório, da assinatura e do site. Os dados que o escritório lança no sistema (serviços, partes, vistorias, laudos e finanças) são do escritório: ele é o controlador desses dados e o Field Desk os trata como operador, só para prestar o serviço contratado. Contato: contato@fielddesk.com.br.',
   privacy_collected_data_text:
     'Conta: nome, e-mail, CPF, registro profissional, formação, foto e preferências de quem usa o sistema. Acesso: as passkeys de cada aparelho e, em cada sessão, o navegador e o aparelho usados. Escritório: nome, CPF ou CNPJ, cidade, logo e dados da assinatura. Trabalho: o que o escritório lança nos serviços, como número do processo, partes, contratante, endereços, documentos, anexos, fotos e registros de vistoria, laudos, prazos, compromissos e lançamentos financeiros. Uso: o registro de quem criou, alterou ou apagou cada item. Relato de problema: o texto, a conta de quem relatou, o endereço da tela aberta (com filtros e busca), o aparelho e as imagens anexadas. Site: o que a pessoa escreve no formulário de Contato. A localização do aparelho só é usada quando a pessoa pede a rota a partir de onde está.',
   privacy_purposes_text:
@@ -248,9 +247,9 @@ const translations: Record<string, string> = {
   privacy_dpo_text:
     'Encarregado pelo tratamento de dados: Felipe Rangel Ribeiro, pelo e-mail contato@fielddesk.com.br.',
   privacy_changes_text:
-    'Quando esta política mudar, a nova versão é publicada nesta página com a data de atualização, e as mudanças importantes são avisadas por e-mail ou no próprio sistema antes de valer.',
+    'Quando esta política mudar, a nova versão é publicada nesta página com a data de atualização, e as mudanças importantes são avisadas por e-mail ou no próprio sistema antes de valer. Versão em vigor desde 16 de dezembro de 2026.',
   terms_acceptance_text:
-    'Estes termos valem para o site fielddesk.com.br e para o sistema em app.fielddesk.com.br. Ao criar a conta ou usar o Field Desk, você declara que leu e aceita estes termos e a Política de privacidade. Se usa em nome de um escritório, declara que pode aceitá-los por ele.',
+    'Estes termos valem para o site fielddesk.com.br e para o sistema em app.fielddesk.com.br. O Field Desk é oferecido por 52.611.729 Felipe Rangel Ribeiro, CNPJ 52.611.729/0001-06, Rua Castro Alves, 25, Itaipava, Itapemirim/ES, CEP 29330-000. Ao criar a conta ou usar o Field Desk, você declara que leu e aceita estes termos e a Política de privacidade. Se usa em nome de um escritório, declara que pode aceitá-los por ele.',
   terms_service_text:
     'O Field Desk é um sistema de gestão de serviços técnicos (perícias, assistências técnicas e serviços próprios do escritório): organiza serviços, prazos, agenda, vistorias, laudos e finanças. É uma ferramenta de apoio: não presta assessoria jurídica nem técnica, e as conclusões dos laudos são do profissional. O acompanhamento no tribunal lê fontes públicas do CNJ, que podem atrasar ou ter falhas; as sugestões só valem com a sua aprovação e não substituem a consulta aos sistemas oficiais nem a contagem dos prazos pelo profissional.',
   terms_account_text:
@@ -264,7 +263,7 @@ const translations: Record<string, string> = {
   terms_availability_text:
     'Trabalhamos para manter o Field Desk disponível, mas pode haver paradas de manutenção ou falhas de provedores. A vistoria funciona sem internet e envia o que foi registrado quando a conexão volta. O suporte é feito pela página Contato e pelo e-mail contato@fielddesk.com.br. O Field Desk não responde por perdas causadas por uso em desacordo com estes termos, por informações erradas lançadas por quem usa nem por falhas das fontes públicas consultadas.',
   terms_changes_text:
-    'Podemos atualizar estes termos. A nova versão é publicada nesta página, e mudanças importantes são avisadas por e-mail ou no sistema com antecedência; continuar usando depois da data indicada vale como aceite.',
+    'Podemos atualizar estes termos. A nova versão é publicada nesta página, e mudanças importantes são avisadas por e-mail ou no sistema com antecedência; continuar usando depois da data indicada vale como aceite. Versão em vigor desde 16 de dezembro de 2026.',
   terms_jurisdiction_text:
     'Estes termos seguem a lei brasileira. Fica eleito o foro da comarca de Itapemirim/ES, salvo quando a lei garantir ao consumidor o foro do seu domicílio.',
   support_description: 'Respostas para as dúvidas mais comuns e o caminho para falar com a gente.',

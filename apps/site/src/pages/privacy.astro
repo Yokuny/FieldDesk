@@ -1,5 +1,5 @@
 ---
-// Privacy policy in the order the LGPD asks; draft until the lawyer reviews it (roadmap).
+// Privacy policy, in the order the LGPD asks.
 import { t } from '@fielddesk/i18n';
 import DocumentSection from '../components/document-section.astro';
 import Document from '../layouts/document.astro';
@@ -20,6 +20,6 @@ const sections = [
 ];
 ---
 
-<Document title={t('privacy_policy')} description={t('privacy_description')} draft>
+<Document title={t('privacy_policy')} description={t('privacy_description')}>
   {sections.map((section) => <DocumentSection title={section.title} text={section.text} />)}
 </Document>

@@ -1,5 +1,5 @@
 ---
-// Terms of use; draft until the lawyer reviews it (roadmap).
+// Terms of use.
 import { t } from '@fielddesk/i18n';
 import DocumentSection from '../components/document-section.astro';
 import Document from '../layouts/document.astro';
@@ -17,6 +17,6 @@ const sections = [
 ];
 ---
 
-<Document title={t('terms_of_use')} description={t('terms_description')} draft>
+<Document title={t('terms_of_use')} description={t('terms_description')}>
   {sections.map((section) => <DocumentSection title={section.title} text={section.text} />)}
 </Document>
