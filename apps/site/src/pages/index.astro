@@ -1,8 +1,150 @@
 ---
-import { t } from '@fielddesk/i18n';
+// Presentation page (SIT-01): what the Field Desk solves, what it does (real screens of a demo office), who it is
+// for (illustrations, AD-383), plans from the contract (SIT-02), questions and the way to the sign-up.
+import { APP_URL } from '@fielddesk/contracts';
+import { BILLING_FAQ, t } from '@fielddesk/i18n';
+import { buttonVariants } from '@fielddesk/ui/components/button';
+import { FaqList } from '@fielddesk/ui/components/faq-list';
+import { Plans } from '../components/plans.js';
 import Page from '../layouts/page.astro';
+
+const signUp = `${APP_URL}/auth`;
+const pains = [
+  { title: t('missed_deadline'), text: t('missed_deadline_costs_reputation') },
+  { title: t('inspection_on_paper'), text: t('inspection_on_paper_text') },
+  { title: t('forgotten_fees'), text: t('forgotten_fees_text') },
+];
+const features = [
+  {
+    title: t('services_and_deadlines'),
+    text: t('services_and_deadlines_text'),
+    image: '/screens/services.webp',
+    alt: t('services_screen_alt'),
+  },
+  {
+    title: t('agenda_and_inspections'),
+    text: t('agenda_and_inspections_text'),
+    image: '/screens/agenda.webp',
+    alt: t('agenda_screen_alt'),
+  },
+  {
+    title: t('finance_and_fees'),
+    text: t('finance_and_fees_text'),
+    image: '/screens/finance.webp',
+    alt: t('finance_screen_alt'),
+  },
+  {
+    title: t('court_automation'),
+    text: t('court_automation_text'),
+    image: '/screens/automation.webp',
+    alt: t('automation_screen_alt'),
+  },
+];
+const audience = [
+  { title: t('court_expert'), text: t('about_expert_text'), image: '/images/expert.webp', alt: t('court_expert_alt') },
+  {
+    title: t('technical_assistant'),
+    text: t('about_assistant_text'),
+    image: '/images/assistant.webp',
+    alt: t('technical_assistant_alt'),
+  },
+  { title: t('about_team_title'), text: t('about_team_text'), image: '/images/team.webp', alt: t('office_team_alt') },
+];
+const faq = [
+  { question: t('support_faq_devices_q'), answer: t('support_faq_devices_a') },
+  { question: t('support_faq_offline_q'), answer: t('support_faq_offline_a') },
+  { question: t('support_faq_team_q'), answer: t('support_faq_team_a') },
+  ...BILLING_FAQ.map(({ question, answer }) => ({ question, answer })),
+];
 ---
 
-<Page title="Field Desk" description={t('product_promise')}>
-  <h1 class="py-24 text-4xl font-semibold tracking-tight">{t('product_promise')}</h1>
+<Page title={`Field Desk · ${t('services_from_nomination_to_payment')}`} description={t('services_organized_less_bureaucracy')}>
+  <section class="grid items-center gap-10 pt-12 lg:grid-cols-2 lg:pt-20">
+    <div class="flex flex-col gap-6">
+      <h1 class="text-4xl font-semibold tracking-tight text-balance md:text-5xl lg:text-6xl">
+        {t('services_from_nomination_to_payment')}
+      </h1>
+      <p class="text-lg text-muted-foreground">{t('services_organized_less_bureaucracy')}</p>
+      <div class="flex flex-wrap gap-3">
+        <a href={signUp} class={buttonVariants({ size: 'lg' })}>{t('get_started')}</a>
+        <a href="#plans" class={buttonVariants({ size: 'lg', variant: 'outline' })}>{t('plans_and_prices')}</a>
+      </div>
+    </div>
+    <img src="/images/hero.webp" alt={t('field_and_office_work_alt')} width="1536" height="1024" class="w-full rounded-xl border" />
+  </section>
+
+  <section class="grid items-center gap-10 pt-24 lg:grid-cols-2">
+    <img src="/images/problem.webp" alt={t('scattered_papers_alt')} width="1536" height="1024" loading="lazy" class="w-full rounded-xl border" />
+    <div class="flex flex-col gap-6">
+      <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">{t('technical_work_is_the_easy_part')}</h2>
+      <p class="text-lg text-muted-foreground">{t('management_is_what_weighs')}</p>
+      <ul class="flex flex-col gap-4">
+        {
+          pains.map((pain) => (
+            <li class="flex flex-col gap-1 border-l-2 border-primary pl-4">
+              <h3 class="font-semibold">{pain.title}</h3>
+              <p class="text-muted-foreground">{pain.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-16 pt-24">
+    <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">{t('what_field_desk_does_for_you')}</h2>
+    {
+      features.map((feature, index) => (
+        <div class="grid items-center gap-8 lg:grid-cols-5">
+          <div class={`flex flex-col gap-3 lg:col-span-2 ${index % 2 ? 'lg:order-last' : ''}`}>
+            <h3 class="text-2xl font-semibold">{feature.title}</h3>
+            <p class="text-lg text-muted-foreground">{feature.text}</p>
+          </div>
+          <img src={feature.image} alt={feature.alt} width="1440" height="900" loading="lazy" class="w-full rounded-xl border shadow-sm lg:col-span-3" />
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="flex flex-col gap-8 pt-24">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">{t('about_audience_title')}</h2>
+      <p class="max-w-2xl text-lg text-muted-foreground">{t('about_audience_text')}</p>
+    </div>
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        audience.map((profile) => (
+          <div class="flex flex-col gap-4">
+            <img src={profile.image} alt={profile.alt} width="1024" height="1024" loading="lazy" class="aspect-square w-full rounded-xl border object-cover" />
+            <h3 class="text-xl font-semibold">{profile.title}</h3>
+            <p class="text-muted-foreground">{profile.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="plans" class="flex scroll-mt-8 flex-col gap-8 pt-24">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">{t('plans_and_prices')}</h2>
+      <p class="text-lg text-muted-foreground">{t('same_plans_when_creating_account')}</p>
+    </div>
+    <Plans />
+  </section>
+
+  <section class="grid gap-10 pt-24 lg:grid-cols-3">
+    <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">{t('billing_faq_title')}</h2>
+    <div class="lg:col-span-2">
+      <FaqList client:visible items={faq} />
+    </div>
+  </section>
+
+  <section class="mt-24 grid items-center gap-10 overflow-hidden rounded-xl border bg-muted/40 lg:grid-cols-2">
+    <div class="flex flex-col gap-6 p-8 lg:p-12">
+      <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">{t('start_organizing_your_services_today')}</h2>
+      <p class="text-lg text-muted-foreground">{t('create_account_with_email_then_plan')}</p>
+      <a href={signUp} class={buttonVariants({ size: 'lg', className: 'w-fit' })}>{t('get_started')}</a>
+    </div>
+    <img src="/images/cta.webp" alt={t('organized_desk_alt')} width="1536" height="1024" loading="lazy" class="h-full w-full object-cover" />
+  </section>
 </Page>

@@ -122,6 +122,49 @@ const translations: Record<string, string> = {
   page_not_found: 'Página não encontrada',
   page_not_found_text: 'O endereço pode ter mudado. Volte ao início para continuar.',
   back_to_home: 'Voltar ao início',
+  // Presentation page of the site (SIT-01, SIT-02): first version for the review of the user and the expert (AD-308).
+  services_from_nomination_to_payment: 'Seus serviços técnicos, da nomeação ao recebimento, num lugar só.',
+  services_organized_less_bureaucracy:
+    'Perícias, assistências técnicas e os serviços próprios do escritório com prazos, vistorias, laudos e honorários organizados. Menos tempo com burocracia, mais tempo para o trabalho técnico.',
+  technical_work_is_the_easy_part: 'O trabalho técnico é a parte fácil.',
+  management_is_what_weighs:
+    'O que pesa é a gestão: processos, prazos, vistorias, honorários e documentos espalhados em planilhas, agendas e pastas.',
+  missed_deadline: 'Prazo que escapa',
+  missed_deadline_costs_reputation: 'Um prazo perdido custa a reputação com as varas e com os clientes.',
+  inspection_on_paper: 'Vistoria no papel',
+  inspection_on_paper_text:
+    'Fotos e anotações espalhadas na hora de escrever o laudo, e aplicativos que travam onde não há internet.',
+  forgotten_fees: 'Honorário esquecido',
+  forgotten_fees_text: 'Valores a receber passam despercebidos entre tantas movimentações.',
+  what_field_desk_does_for_you: 'O que o Field Desk faz por você',
+  services_and_deadlines: 'Serviços e prazos',
+  services_and_deadlines_text:
+    'Cada serviço com tipo, fase, partes, prazos e documentos. O próximo prazo aparece na lista e os da semana chegam por e-mail todo dia.',
+  agenda_and_inspections: 'Agenda e vistorias',
+  agenda_and_inspections_text:
+    'Vistorias, audiências e prazos num calendário só, com a rota do dia e o registro da vistoria no celular, mesmo sem internet.',
+  finance_and_fees: 'Financeiro e honorários',
+  finance_and_fees_text:
+    'Honorários propostos, fixados e recebidos, despesas e fluxo de caixa: você sabe quanto e de quem tem a receber.',
+  court_automation: 'Automação processual',
+  court_automation_text:
+    'Os processos do escritório acompanhados no tribunal uma vez por dia, com aviso de movimentação e sugestões que só valem com a sua aprovação.',
+  plans_and_prices: 'Planos e preços',
+  same_plans_when_creating_account:
+    'Os mesmos planos que você escolhe ao criar a conta. A equipe entra sem custo a mais.',
+  on_yearly_plan: 'no plano anual',
+  start_organizing_your_services_today: 'Comece hoje a organizar os seus serviços',
+  create_account_with_email_then_plan: 'Crie a conta com o seu e-mail e escolha o plano em seguida.',
+  services_screen_alt: 'Tela de serviços do Field Desk, com a fase e o próximo prazo de cada serviço',
+  agenda_screen_alt: 'Agenda do Field Desk com vistorias, audiências e prazos do mês',
+  finance_screen_alt: 'Financeiro do Field Desk com o resumo de honorários a receber e o fluxo de caixa',
+  automation_screen_alt: 'Automação processual do Field Desk com movimentações e sugestões dos processos',
+  field_and_office_work_alt: 'Profissional técnico em vistoria de campo, com prancheta e celular',
+  scattered_papers_alt: 'Mesa com pastas, papéis e agenda espalhados',
+  court_expert_alt: 'Perito judicial examinando um equipamento numa vistoria',
+  technical_assistant_alt: 'Assistente técnico revisando documentos de um processo',
+  office_team_alt: 'Equipe de escritório organizando a agenda no computador',
+  organized_desk_alt: 'Mesa de trabalho organizada com notebook e caderno',
   news: 'Novidades',
   security: 'Segurança',
   support: 'Suporte',
@@ -140,7 +183,7 @@ const translations: Record<string, string> = {
     'A vistoria funciona no celular mesmo sem internet, e a Automação processual consulta os processos no tribunal todo dia.',
   about_mission: 'Queremos que o perito faça mais perícias gastando menos tempo com burocracia.',
   about_audience_title: 'Para quem é o Field Desk',
-  about_audience_text: 'Para quem vive a perícia no dia a dia, sozinho ou com a equipe do escritório.',
+  about_audience_text: 'Para quem presta serviço técnico no dia a dia, sozinho ou com a equipe do escritório.',
   about_expert_text: 'Não perde prazo, organiza as vistorias e sabe o que tem a receber.',
   about_assistant_text: 'Acompanha as perícias em que atua para uma das partes.',
   about_team_title: 'Equipe do escritório',
