@@ -18,8 +18,8 @@ spec: [.specs/features/site-divulgacao]
 
 ## O que foi feito
 
-- `apps/site`: site estático em Astro com ilhas React (AD-377), pronto para a raiz `fielddesk.com.br`; falta só o
-  projeto na Vercel e o DNS (com o usuário).
+- `apps/site`: site estático em Astro com ilhas React (AD-377), no ar em `https://fielddesk.com.br` (projeto
+  `fielddesk-site` na Vercel, `www` redirecionando para a raiz).
 - **Página de apresentação** (`/`): topo com "Começar" (leva ao `/auth` do app), o problema da gestão, quatro blocos
   com telas reais de um escritório de demonstração (serviços, agenda, financeiro, notificações), "Para quem é" (perito,
   assistente técnico, equipe), os três planos com o preço do contrato e o anual por mês, perguntas frequentes e a
@@ -67,12 +67,14 @@ sistema.
 - [x] 2026-12-16 — Agente: `design.md` e `tasks.md` escritos (AD-377 a AD-381 propostas).
 - [x] 2026-12-16 — Usuário aprovou o design, pedindo a troca direta, sem fases nem redirecionamentos.
 - [x] 2026-12-16 — Agente: T1 a T9 (pacotes, site, páginas, apresentação, telas, ilustrações, conferência e registro).
-- [ ] Usuário: projeto na Vercel, DNS no registro.br e endereços do Google Cloud na raiz (passos em `docs/roadmap.md`).
+- [x] 2026-12-16 — Usuário: projeto `fielddesk-site` na Vercel e DNS no registro.br; site no ar.
+- [ ] Usuário: endereços do Google Cloud na raiz e o redirecionamento do `www` como 308.
 - [ ] Recriar a estética da página de marketing a partir de um modelo base e de um site de referência escolhidos com o usuário, depois do resto do lançamento (a revisão dos textos e das ilustrações vai junto).
 - [ ] Seção de parceiros no site (`docs/partners.md`).
 
 ## Histórico
 
+- 2026-12-16 — Site no ar em `https://fielddesk.com.br` (Vercel e DNS pelo usuário). Conferido por fora: páginas, 404, imagens e o repasse `/api` chegando à API de produção. O `www` redireciona com 307; fica a troca para 308.
 - 2026-12-16 — Usuário reprovou a estética da página de marketing: ficou simples, crua e sem inspiração. Será recriada começando por um modelo base e por um site de referência, e não do zero; antes vem o resto do lançamento. A estrutura técnica do site continua.
 - 2026-12-16 — Site implementado (T1 a T9) e conferido em 360 px e no desktop, com o build de produção (prova em `validation.md`), o Contato pela API local e o rodapé do app. Divergências do design: o quarto bloco da apresentação mostra Notificações no lugar da Automação processual, porque o escritório de demonstração não tem consultas ao tribunal e a tela sai zerada; o Contato exige telefone, como já exigia no app.
 - 2026-12-16 — Usuário aprovou o design e pediu a troca direta: sem fases e sem redirecionar os endereços antigos do app (MVP sem usuário real; diverge da resposta 1 da spec). As fontes vão para o `packages/ui` com o tema, sem segunda forma de carregá-las. ADs ativas.

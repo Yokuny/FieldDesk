@@ -2622,7 +2622,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 
 ## Handoff
 
-- **Feature**: `site-divulgacao` — parcial: site em `apps/site` pronto (T1 a T9, AD-377 a AD-381 e AD-383) e páginas públicas fora do app, sem redirecionamento. Com o usuário: projeto na Vercel, DNS no registro.br e endereços do Google Cloud na raiz (até lá, `app.fielddesk.com.br/about`, `/privacy` e `/terms` não abrem); revisão dos textos e das ilustrações com a perita.
+- **Feature**: `site-divulgacao` — parcial: site no ar em `https://fielddesk.com.br` (T1 a T9, AD-377 a AD-381 e AD-383), páginas públicas fora do app, sem redirecionamento. Com o usuário: endereços do Google Cloud na raiz e `www` em 308. Depois do lançamento: recriar a estética da página de marketing a partir de um modelo base e de um site de referência.
 
 - **Feature**: `google-agenda` — parcial: T1 a T7 implementadas (AD-373 a AD-376), testadas com o Google simulado. Com o usuário (T8): os prompts 1 a 5 do Google Cloud, as variáveis locais e na Railway, o Atlas em MongoDB 6 ou mais novo e a validação com a conta real.
 
