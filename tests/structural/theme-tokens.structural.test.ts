@@ -2,16 +2,16 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-// AD-358: no component knows a theme. Color comes only from the semantic tokens of `apps/web/src/theme.css`,
+// AD-358: no component knows a theme. Color comes only from the semantic tokens of `packages/ui/src/theme.css`,
 // so `apps/web/src` and `packages/ui/src` carry no Tailwind palette class, no hex color and no `dark:` variant.
 const REPO_ROOT = join(import.meta.dirname, '..', '..');
 const ROOTS = [join(REPO_ROOT, 'apps', 'web', 'src'), join(REPO_ROOT, 'packages', 'ui', 'src')];
 
 // Colors of an object of the world, not of the interface: they stay fixed in every theme.
 const FIXED = [
-  'apps/web/src/theme.css', // where the source colors of each theme are declared
+  'packages/ui/src/theme.css', // where the source colors of each theme are declared
   'apps/web/src/components/field-desk-footer.tsx', // white behind the route steps of the footer map, in every theme
-  'apps/web/src/components/field-desk-mark.tsx', // white behind the route steps of the sidebar map, in every theme
+  'packages/ui/src/components/field-desk-mark.tsx', // white behind the route steps of the sidebar map, in every theme
   'apps/web/src/lib/offline/photo.ts', // stamp burned into the photo
   'apps/web/src/routes/_private/field/@components/navigation-icons.tsx', // brand icons of the map apps
   'apps/web/src/routes/_private/field/inspections/details/@components/signature-dialog.tsx', // ink on paper
