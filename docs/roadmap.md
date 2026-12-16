@@ -65,8 +65,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
 - [ ] Google Agenda: desvincular e vincular de novo a `fielddeskbr@gmail.com` (o vínculo de 15/12 foi feito com o app em teste e vence em 7 dias) — `google-agenda`
 - [ ] Google Cloud: clicar em "Verificar marca" só depois de (1) uma marca só no app e no Google (o topo do app mostra o ícone marrom e verde; no Google está o azul e amarelo de `apps/web/public/icons/icon-512.png`), (2) a logo quadrada com o fundo até a borda (a de 120 px tem cantos brancos) e (3) privacidade e termos com o texto final. Na análise, o Branding fica travado para edição — `google-agenda`
-- [ ] Google Cloud (Branding), agora que o site está no ar: página inicial `https://fielddesk.com.br`, privacidade `https://fielddesk.com.br/privacy` e termos `https://fielddesk.com.br/terms` (hoje a página inicial ainda é `app.fielddesk.com.br/about`, que não existe mais); "Verificar marca" segue as condições do item acima — `site-divulgacao`
-- [ ] Vercel, projeto `fielddesk-site`: trocar o redirecionamento do `www.fielddesk.com.br` de 307 (temporário) para 308 (permanente) — `site-divulgacao`
 - [ ] Railway: apagar o serviço `function-bun` (exemplo criado por engano, com endereço público) — `google-agenda`
 - [ ] Railway: regularizar o pagamento vencido da assinatura (aviso de risco de interrupção) — `producao-api`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
@@ -180,6 +178,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-16 — Google Cloud (Branding): página inicial `https://fielddesk.com.br`, privacidade e termos em `fielddesk.com.br`, salvos e conferidos depois de recarregar; o painel avisa que a marca mudou e pede nova verificação ("Verificar marca" não clicado) — `site-divulgacao`, `google-agenda`
+- [x] 2026-12-16 — Vercel: `www.fielddesk.com.br` redireciona para a raiz com 308 (permanente) — `site-divulgacao`
 - [x] 2026-12-16 — Site no ar em `https://fielddesk.com.br`: projeto `fielddesk-site` na Vercel, DNS da raiz e do `www` no registro.br, HTTPS; conferido por fora (páginas 200, 404, imagens e `/api/health` chegando à API pelo repasse) — `site-divulgacao`
 - [x] 2026-12-16 — Site de divulgação em `apps/site` (Astro): apresentação, planos do contrato e as sete páginas públicas saídas do app; rodapé do app levando ao site — `site-divulgacao`
 - [x] 2026-12-16 — Checklist: título e descrição por página, texto alternativo nas imagens, imagens em WebP, site conferido em 360 px, página 404 e "Começar" como chamada clara, todos no site — `site-divulgacao`
