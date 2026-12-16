@@ -1,8 +1,7 @@
 # Site de divulgação — Design
 
 **Spec**: `.specs/features/site-divulgacao/spec.md` (respostas 1 a 8 aceitas em 2026-12-15, registro em
-`docs/features/site-divulgacao/feature.md`). Escrito em 2026-12-16. Decisões: AD-377 a AD-381 e AD-383 (propostas até o OK do
-usuário).
+`docs/features/site-divulgacao/feature.md`). Escrito em 2026-12-16. Decisões: AD-377 a AD-381 e AD-383 (aceitas em 2026-12-16).
 
 ## Overview
 
@@ -10,10 +9,10 @@ usuário).
 apps/site (Astro, HTML pronto na publicação)          apps/web (Vite, SPA)
   /  /about /news /security /support /contact            /auth /invite /billing ... (sem as 7 páginas)
   /terms /privacy                                          rodapé → https://fielddesk.com.br/<página>
-        │  imports                                         vercel.json: /about … /privacy → 308 para o site
+        │  imports
         ▼
 packages/i18n      dicionário pt-BR único + t()  ← também o apps/web
-packages/ui        componentes + theme.css + FieldDeskMark + FaqList  ← também o apps/web
+packages/ui        componentes + theme.css + fontes + FieldDeskMark + FaqList  ← também o apps/web
 packages/contracts BILLING_PLAN_CENTS (preços) + SITE_URL/APP_URL e colunas do rodapé  ← também o apps/web
 
 Contato: navegador → fielddesk.com.br/api/contact → (repasse da Vercel) → api.fielddesk.com.br/contact
@@ -65,9 +64,9 @@ próprio do site copiaria parte do do app.
 
 - `apps/web/src/theme.css` → `packages/ui/src/theme.css`, exportado como `@fielddesk/ui/theme.css`. Os dois apps
   importam do pacote. Sai a frase do `packages/ui/README.md` "o pacote não importa CSS de marca".
-- O bloco `@font-face` (Geist servida de `/fonts/` com preload no `index.html`) fica no CSS de entrada do `apps/web`,
-  igual a hoje. O site carrega a mesma fonte pelo `@fontsource-variable/geist` (mesmo arquivo, mesma versão 5.3.0 que o
-  web já tem), sem copiar binário.
+- As fontes Geist vão junto: `apps/web/public/fonts/` → `packages/ui/src/fonts/`, com o `@font-face` do `theme.css`
+  apontando para elas por caminho relativo. O Vite de cada app empacota os arquivos; sai o preload do
+  `apps/web/index.html` e o `/fonts/` da regra do service worker. Uma forma só de carregar a fonte nos dois apps.
 - `apps/web/src/components/field-desk-mark.tsx` (marca e faixa do menu) → `packages/ui/src/components/`.
 - `apps/web/src/routes/_public/@components/faq-list.tsx` → `packages/ui/src/components/faq-list.tsx` (usado pela tela
   `/billing` e pelo site).
@@ -91,7 +90,7 @@ design propõe outro caminho, mais simples:
 - O que muda no spec aceito: a frase do `apps/site/README.md` "o site não fala com a API" vira "o site só envia o
   formulário de contato, pelo repasse `/api`".
 
-### D5 — Endereços, rodapé e redirecionamentos (AD-381)
+### D5 — Endereços e rodapé (AD-381)
 
 - `packages/contracts/src/site.ts`: `SITE_URL = 'https://fielddesk.com.br'`, `APP_URL = 'https://app.fielddesk.com.br'`
   e `SITE_FOOTER`, as três colunas (Produto, Ajuda, Legal) com o caminho e a chave do rótulo de cada página. O rodapé
@@ -99,24 +98,18 @@ design propõe outro caminho, mais simples:
 - No app, o `PublicFooter` (o único rodapé com esses links; o `FieldDeskFooter` da Automação é só o desenho do mapa)
   passa a usar `SITE_FOOTER`; o botão "Fale conosco" da ajuda dos planos (`billing-faq.tsx`) leva a
   `SITE_URL/contact`. Sai `apps/web/src/routes/_public/@consts/footer.ts`.
-- **Redirecionamentos** no `vercel.json` da raiz (projeto do app): `redirects` permanentes de `/about`, `/news`,
-  `/security`, `/support`, `/contact`, `/terms` e `/privacy` para o mesmo caminho em `SITE_URL`. A Vercel aplica
-  `redirects` antes dos `rewrites`, então o "tudo para `index.html`" não os engole. O service worker do app busca a
-  navegação na rede primeiro (`apps/web/public/sw.js`), então o app instalado também recebe o redirecionamento.
+- **Sem redirecionamentos** dos endereços antigos do app: o produto ainda não foi lançado e não tem usuário real
+  (usuário, 2026-12-16). As rotas saem do app e pronto; os endereços cadastrados no Google (página inicial e
+  privacidade) passam para o site quando o site estiver no ar. Diverge da resposta 1 da spec.
 - "Começar" e cada plano levam a `APP_URL/auth`: a tela não tem modo de criar conta, o cadastro começa pelo e-mail
   (diverge do texto da resposta 6, mesma tela). "Entrar" também vai a `APP_URL/auth`.
 - `www.fielddesk.com.br` redireciona para a raiz pela configuração de domínio da Vercel (sem código).
 
-### D6 — Ordem da troca: duas fases
+### D6 — Troca direta
 
-Cada envio à `main` publica o app. Se as rotas saírem do app antes de `https://fielddesk.com.br` responder, os sete
-endereços apontam para um domínio que não abre, inclusive a página inicial (`app.fielddesk.com.br/about`) e a
-privacidade cadastradas hoje no Google.
-
-- **Fase A** (nesta sessão): pacotes, site completo, gate e configuração da Vercel. O app só muda por dentro (imports),
-  o visitante não percebe nada.
-- **Fase B** (depois de você publicar o site e o DNS valer): rodapé do app para o site, redirecionamentos, remoção das
-  rotas e componentes que só as páginas migradas usavam.
+Sem fases: as páginas saem do app no mesmo trabalho em que entram no site (pedido do usuário em 2026-12-16, MVP sem
+usuário real). Enquanto o domínio do site não aponta para a Vercel, os links do rodapé do app levam a um endereço que
+ainda não abre; aceito.
 
 ### D7 — Gate e build
 
@@ -178,7 +171,7 @@ monta cabeçalho (marca + Entrar/Começar) e rodapé.
 dados inventados. Capturas pelo navegador do app em `http://localhost:15173`, salvas em `.webp`. Nada de produção nem
 de escritório real; a Tamires fica fora.
 
-## O que sai do app (fase B)
+## O que sai do app
 
 - Rotas `apps/web/src/routes/_public/{about,news,security,support,contact,terms,privacy}/` inteiras, com
   `about/@consts/partners.ts` e `apps/web/public/partners/`.
@@ -193,4 +186,4 @@ de escritório real; a Tamires fica fora.
 
 - O diff do D2 toca ~330 arquivos do web: um commit só, gate verde, nenhuma mudança além do import.
 - O `@astrojs/react` 5 hidrata React 19: conferir o formulário de contato (Select do Base UI) no navegador.
-- Até a fase B, as páginas existem nos dois lugares (site publicado e app); a fase B é curta e depende só do DNS.
+- Até o DNS do site valer, o rodapé do app e a página inicial cadastrada no Google apontam para endereços que não abrem.

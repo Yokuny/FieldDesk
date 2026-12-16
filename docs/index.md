@@ -116,13 +116,13 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
-- **AD-383** (2026-12-16, proposed) — A página de apresentação do site usa ilustrações geradas pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) no topo, no bl
+- **AD-383** (2026-12-16, active) — A página de apresentação do site usa ilustrações geradas pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) no topo, no bl
 - **AD-382** (2026-12-16, superseded by AD-383) — A página inicial do site tem uma narração curta da apresentação ("Ouça em 1 minuto"), gerada uma vez pelo MCP da ElevenLabs (plugin no harne
-- **AD-381** (2026-12-16, proposed) — Endereços e rodapé num lugar só: `packages/contracts/src/site.ts` com `SITE_URL`, `APP_URL` e `SITE_FOOTER` (colunas e caminhos), lidos pelo
-- **AD-380** (2026-12-16, proposed) — O formulário de contato do site envia para `/api/contact` na própria origem, e o `apps/site/vercel.json` repassa `/api/*` para `https://api.
-- **AD-379** (2026-12-16, proposed) — A identidade visual passa a morar no `packages/ui`: `theme.css` (export `@fielddesk/ui/theme.css`), `FieldDeskMark`/`FieldDeskBanner` e `Faq
-- **AD-378** (2026-12-16, proposed) — O dicionário pt-BR e o `t()` saem de `apps/web/src/lib/helpers/translate.helper.ts` para o pacote `packages/i18n` (`@fielddesk/i18n`), usado
-- **AD-377** (2026-12-16, proposed) — O site de divulgação (`apps/site`) é feito em Astro 6.4.8 com `@astrojs/react` 5.0.7 e Tailwind 4, saída estática (HTML pronto na publicação
+- **AD-381** (2026-12-16, active) — Endereços e rodapé num lugar só: `packages/contracts/src/site.ts` com `SITE_URL`, `APP_URL` e `SITE_FOOTER` (colunas e caminhos), lidos pelo
+- **AD-380** (2026-12-16, active) — O formulário de contato do site envia para `/api/contact` na própria origem, e o `apps/site/vercel.json` repassa `/api/*` para `https://api.
+- **AD-379** (2026-12-16, active) — A identidade visual passa a morar no `packages/ui`: `theme.css` (export `@fielddesk/ui/theme.css`), `FieldDeskMark`/`FieldDeskBanner` e `Faq
+- **AD-378** (2026-12-16, active) — O dicionário pt-BR e o `t()` saem de `apps/web/src/lib/helpers/translate.helper.ts` para o pacote `packages/i18n` (`@fielddesk/i18n`), usado
+- **AD-377** (2026-12-16, active) — O site de divulgação (`apps/site`) é feito em Astro 6.4.8 com `@astrojs/react` 5.0.7 e Tailwind 4, saída estática (HTML pronto na publicação
 - **AD-376** (2026-12-12, active) — O vínculo com o Google Agenda segue as permissões da pessoa: o worker manda para a limpeza (apaga o calendário, revoga e some com o document
 - **AD-375** (2026-12-11, active) — Vínculo do Google desconectado (permissão tirada no Google ou calendário apagado lá) aparece como faixa de aviso em `/agenda` e na seção do
 - **AD-374** (2026-12-11, active) — O vínculo com o Google pede três escopos: `https://www.googleapis.com/auth/calendar.app.created`, `openid` e `email`. O pedido leva um `stat

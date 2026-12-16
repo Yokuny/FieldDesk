@@ -2570,7 +2570,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: o site fica numa linha anterior do Astro até o repositório inteiro passar ao Vite 8 (roadmap). O otimizador de imagem pediria o `sharp`, com script de instalação que o repositório não libera.
 - **Scope**: `apps/site`, `.github/workflows/ci.yml`. Design: `.specs/features/site-divulgacao/design.md`.
 - **Date**: 2026-12-16
-- **Status**: proposed
+- **Status**: active
 
 ### AD-378
 - **Decision**: O dicionário pt-BR e o `t()` saem de `apps/web/src/lib/helpers/translate.helper.ts` para o pacote `packages/i18n` (`@fielddesk/i18n`), usado pelo `apps/web` e pelo `apps/site`; o teste-guarda das chaves varre os dois apps. O `t()` dos seis rótulos do `packages/ui` fica como está.
@@ -2578,15 +2578,15 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: troca mecânica de ~330 imports num commit; o app carrega também as chaves das páginas do site.
 - **Scope**: `packages/i18n`, `apps/web/src`, `apps/site/src`, `apps/web/CLAUDE.md`, `AGENTS.md`, `.agents/skills/fielddesk-web-standards/references/i18n-dates.md`.
 - **Date**: 2026-12-16
-- **Status**: proposed
+- **Status**: active
 
 ### AD-379
-- **Decision**: A identidade visual passa a morar no `packages/ui`: `theme.css` (export `@fielddesk/ui/theme.css`), `FieldDeskMark`/`FieldDeskBanner` e `FaqList`. O `@font-face` da Geist fica no CSS de entrada do `apps/web` (com o preload de hoje) e o site carrega a mesma fonte pelo `@fontsource-variable/geist`. Sai o `packages/ui/src/styles.css`, cópia antiga sem uso. Supersede a regra do `packages/ui/README.md` "o pacote não importa CSS de marca".
+- **Decision**: A identidade visual passa a morar no `packages/ui`: `theme.css` (export `@fielddesk/ui/theme.css`), `FieldDeskMark`/`FieldDeskBanner` e `FaqList`. As fontes Geist vão junto (`packages/ui/src/fonts/`, `@font-face` do `theme.css` por caminho relativo, empacotadas pelo Vite de cada app); sai o preload do `apps/web/index.html`. Sai o `packages/ui/src/styles.css`, cópia antiga sem uso. Supersede a regra do `packages/ui/README.md` "o pacote não importa CSS de marca".
 - **Reason**: o site e o app mostram a mesma marca e os mesmos temas (AD-358, AD-363) sem cópia e sem um app importar arquivo do outro.
-- **Trade-off**: duas formas de servir o mesmo arquivo de fonte (pasta `public/` no app, pacote no site).
+- **Trade-off**: a fonte deixa de ter preload no app (o navegador a pede ao ler o CSS).
 - **Scope**: `packages/ui`, `apps/web/src/index.css`, `apps/web/src/components/`, `apps/site`.
 - **Date**: 2026-12-16
-- **Status**: proposed
+- **Status**: active
 
 ### AD-380
 - **Decision**: O formulário de contato do site envia para `/api/contact` na própria origem, e o `apps/site/vercel.json` repassa `/api/*` para `https://api.fielddesk.com.br`, como o app já faz (AD-153). A API não ganha CORS para `https://fielddesk.com.br`. Supersede o padrão aceito na pergunta 2 da spec do site.
@@ -2594,15 +2594,15 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: o site depende do repasse da Vercel como o app. A conferir à parte: com dois proxies (Vercel e Railway) e `trust proxy 1` (AD-249), o limite por IP pode estar contando o IP da Vercel, no app e no site.
 - **Scope**: `apps/site/vercel.json`, `apps/site/astro.config.mjs`, `apps/site/README.md`.
 - **Date**: 2026-12-16
-- **Status**: proposed
+- **Status**: active
 
 ### AD-381
-- **Decision**: Endereços e rodapé num lugar só: `packages/contracts/src/site.ts` com `SITE_URL`, `APP_URL` e `SITE_FOOTER` (colunas e caminhos), lidos pelo rodapé do site e do app. Os sete endereços antigos do app (`/about`, `/news`, `/security`, `/support`, `/contact`, `/terms`, `/privacy`) redirecionam (308) pelo `vercel.json` da raiz para o mesmo caminho no site. "Começar", os planos e "Entrar" levam a `APP_URL/auth`. O site é um projeto próprio na Vercel com raiz `apps/site`, sem região (só estático e repasse, como a web na AD-339). A troca no app (rodapé, redirecionamentos, remoção das rotas) só vai à `main` depois de `https://fielddesk.com.br` responder.
-- **Reason**: cada envio à `main` publica o app; tirar as rotas antes do site no ar quebraria a página inicial e a privacidade cadastradas no Google. Uma lista só evita que os dois rodapés divirjam.
-- **Trade-off**: até a troca, as páginas existem no app e no site.
-- **Scope**: `packages/contracts/src/site.ts`, `vercel.json`, `apps/site/vercel.json`, `apps/web/src/routes/_public/`.
+- **Decision**: Endereços e rodapé num lugar só: `packages/contracts/src/site.ts` com `SITE_URL`, `APP_URL` e `SITE_FOOTER` (colunas e caminhos), lidos pelo rodapé do site e do app. As sete páginas saem do app no mesmo trabalho em que entram no site, sem redirecionar os endereços antigos e sem fases. "Começar", os planos e "Entrar" levam a `APP_URL/auth`. O site é um projeto próprio na Vercel com raiz `apps/site`, sem região (só estático e repasse, como a web na AD-339). Diverge da resposta 1 da spec (redirecionar os endereços antigos).
+- **Reason**: o produto ainda é MVP, não foi lançado e não tem usuário real (usuário, 2026-12-16): redirecionamento e troca gradual seriam contorno sem quem proteger. Uma lista só evita que os dois rodapés divirjam.
+- **Trade-off**: até o DNS do site valer, o rodapé do app e a página inicial e a privacidade cadastradas no Google apontam para endereços que não abrem.
+- **Scope**: `packages/contracts/src/site.ts`, `apps/site/vercel.json`, `apps/web/src/routes/_public/`.
 - **Date**: 2026-12-16
-- **Status**: proposed
+- **Status**: active
 
 ### AD-382
 - **Decision**: A página inicial do site tem uma narração curta da apresentação ("Ouça em 1 minuto"), gerada uma vez pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) e versionada como mp3 em `apps/site/public/audio/`, tocada por `<audio>` nativo com a transcrição ao lado. O site não chama a ElevenLabs em tempo de execução. O agente de voz da ElevenLabs na página fica fora.
@@ -2618,7 +2618,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: cada imagem gasta créditos do plano e trocar o estilo é gerar de novo; imagens ilustrativas precisam da revisão do usuário para não parecerem banco de imagem genérico.
 - **Scope**: `apps/site/public/images/`, `apps/site/src/pages/index.astro`, `packages/i18n`, `docs/partners.md`, `.agents/skills/fielddesk-mcp/SKILL.md`.
 - **Date**: 2026-12-16
-- **Status**: proposed
+- **Status**: active
 
 ## Handoff
 

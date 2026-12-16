@@ -29,7 +29,7 @@ sistema.
 
 ## Como
 
-Sem código ainda. Design em `.specs/features/site-divulgacao/design.md` (Astro 6 estático, dicionário e tema em pacotes, contato pelo repasse `/api`, troca no app em duas fases) e tasks em `tasks.md`, aguardando o OK do usuário.
+Sem código ainda. Design em `.specs/features/site-divulgacao/design.md` (Astro 6 estático, dicionário e tema em pacotes, contato pelo repasse `/api`, troca no app em duas fases) e tasks em `tasks.md`, aprovados em 2026-12-16.
 
 ## Como testar
 
@@ -39,10 +39,11 @@ A definir no design.
 
 - [x] 2026-12-15 — Usuário aceitou os padrões das perguntas 1 a 8 da spec.
 - [x] 2026-12-16 — Agente: `design.md` e `tasks.md` escritos (AD-377 a AD-381 propostas).
-- [ ] Usuário: OK no design (inclusive o contato sem CORS e a troca no app em duas fases).
+- [x] 2026-12-16 — Usuário aprovou o design, pedindo a troca direta, sem fases nem redirecionamentos.
 
 ## Histórico
 
+- 2026-12-16 — Usuário aprovou o design e pediu a troca direta: sem fases e sem redirecionar os endereços antigos do app (MVP sem usuário real; diverge da resposta 1 da spec). As fontes vão para o `packages/ui` com o tema, sem segunda forma de carregá-las. ADs ativas.
 - 2026-12-16 — Usuário recusou a narração (AD-382 superada): a página de apresentação usa ilustrações geradas pelo MCP da ElevenLabs no topo, no problema, nos perfis e na chamada final, e as capturas reais seguem nos blocos do sistema (D9, AD-383 proposta).
 - 2026-12-16 — ElevenLabs no harness (plugin no usuário e no `.claude/settings.json`, servidor no `.vscode/mcp.json`, skill `fielddesk-mcp`) e, no design, a narração da apresentação gerada uma vez e versionada (D9, AD-382 proposta).
 - 2026-12-16 — Design e tasks. Divergências da spec: o contato vai pelo repasse `/api` da Vercel em vez de CORS na API (AD-380) e "Começar" leva ao `/auth` comum, que não tem modo de criar conta. Astro 7 recusado pelo Vite travado em 7 (AD-377).

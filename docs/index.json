@@ -3510,31 +3510,31 @@
       "id": "AD-377",
       "decisao": "O site de divulgação (`apps/site`) é feito em Astro 6.4.8 com `@astrojs/react` 5.0.7 e Tailwind 4, saída estática (HTML pronto na publicação",
       "data": "2026-12-16",
-      "status": "proposed"
+      "status": "active"
     },
     {
       "id": "AD-378",
       "decisao": "O dicionário pt-BR e o `t()` saem de `apps/web/src/lib/helpers/translate.helper.ts` para o pacote `packages/i18n` (`@fielddesk/i18n`), usado",
       "data": "2026-12-16",
-      "status": "proposed"
+      "status": "active"
     },
     {
       "id": "AD-379",
       "decisao": "A identidade visual passa a morar no `packages/ui`: `theme.css` (export `@fielddesk/ui/theme.css`), `FieldDeskMark`/`FieldDeskBanner` e `Faq",
       "data": "2026-12-16",
-      "status": "proposed"
+      "status": "active"
     },
     {
       "id": "AD-380",
       "decisao": "O formulário de contato do site envia para `/api/contact` na própria origem, e o `apps/site/vercel.json` repassa `/api/*` para `https://api.",
       "data": "2026-12-16",
-      "status": "proposed"
+      "status": "active"
     },
     {
       "id": "AD-381",
       "decisao": "Endereços e rodapé num lugar só: `packages/contracts/src/site.ts` com `SITE_URL`, `APP_URL` e `SITE_FOOTER` (colunas e caminhos), lidos pelo",
       "data": "2026-12-16",
-      "status": "proposed"
+      "status": "active"
     },
     {
       "id": "AD-382",
@@ -3546,7 +3546,7 @@
       "id": "AD-383",
       "decisao": "A página de apresentação do site usa ilustrações geradas pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) no topo, no bl",
       "data": "2026-12-16",
-      "status": "proposed"
+      "status": "active"
     }
   ]
 }
