@@ -31,18 +31,18 @@ describe('public pages', () => {
     postMock.mockReset();
   });
 
-  it('footer leads to every public page', () => {
+  it('footer leads to every page of the site', () => {
     render(<PublicFooter />);
     const links = screen.getAllByRole('link').map((link) => [link.textContent, link.getAttribute('href')]);
     expect(links).toEqual(
       expect.arrayContaining([
-        ['Sobre', '/about'],
-        ['Novidades', '/news'],
-        ['Segurança', '/security'],
-        ['Suporte', '/support'],
-        ['Contato', '/contact'],
-        ['Termos de uso', '/terms'],
-        ['Política de privacidade', '/privacy'],
+        ['Sobre', 'https://fielddesk.com.br/about'],
+        ['Novidades', 'https://fielddesk.com.br/news'],
+        ['Segurança', 'https://fielddesk.com.br/security'],
+        ['Suporte', 'https://fielddesk.com.br/support'],
+        ['Contato', 'https://fielddesk.com.br/contact'],
+        ['Termos de uso', 'https://fielddesk.com.br/terms'],
+        ['Política de privacidade', 'https://fielddesk.com.br/privacy'],
       ]),
     );
   });

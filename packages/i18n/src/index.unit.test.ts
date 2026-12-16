@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { API_MESSAGE_KEYS } from '@fielddesk/contracts';
+import { API_MESSAGE_KEYS, SITE_FOOTER } from '@fielddesk/contracts';
 import { describe, expect, it } from 'vitest';
 import { t, translationKeys, WEEKDAY_KEYS } from './index.js';
 
@@ -48,6 +48,11 @@ describe('translate.helper — regras de chave (apps/web/CLAUDE.md)', () => {
   it('toda chave que a API pode devolver em `message` (API_MESSAGE_KEYS) existe no dicionário', () => {
     const missing = API_MESSAGE_KEYS.filter((key) => !translationKeys.has(key));
     expect(missing).toEqual([]);
+  });
+
+  it('todo rótulo do rodapé do site (SITE_FOOTER) existe no dicionário', () => {
+    const keys = SITE_FOOTER.flatMap((section) => [section.titleKey, ...section.links.map((link) => link.labelKey)]);
+    expect(keys.filter((key) => !translationKeys.has(key))).toEqual([]);
   });
 
   it('nenhum arquivo monta chave dinâmica com template string (regra 8 do CLAUDE.md)', () => {

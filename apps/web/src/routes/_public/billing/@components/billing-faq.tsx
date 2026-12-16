@@ -1,7 +1,7 @@
+import { SITE_URL } from '@fielddesk/contracts';
 import { t } from '@fielddesk/i18n';
 import { FaqList } from '@fielddesk/ui/components/faq-list';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
-import { Link } from '@tanstack/react-router';
 import { BILLING_FAQ } from '../../@consts/faq.js';
 
 // "Need help?" of the shadcnblocks model: the call to the support beside the questions.
@@ -18,9 +18,9 @@ export function BillingFaq({ trialAvailable }: { trialAvailable: boolean }) {
         </ItemTitle>
         <ItemDescription className="line-clamp-none text-lg md:text-xl">
           {`${t('billing_help_text')} `}
-          <Link to="/contact" className="whitespace-nowrap text-foreground underline">
+          <a href={`${SITE_URL}/contact`} className="whitespace-nowrap text-foreground underline">
             {t('contact')}
-          </Link>
+          </a>
         </ItemDescription>
       </div>
       <FaqList items={BILLING_FAQ.filter((item) => !item.trial || trialAvailable)} />
