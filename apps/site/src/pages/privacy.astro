@@ -1,25 +1,22 @@
 ---
 // Privacy policy, in the order the LGPD asks.
 import { t } from '@fielddesk/i18n';
-import DocumentSection from '../components/document-section.astro';
-import Document from '../layouts/document.astro';
+import Legal from '../layouts/legal.astro';
 
 const sections = [
-  { title: t('privacy_controller'), text: t('privacy_controller_text') },
-  { title: t('privacy_collected_data'), text: t('privacy_collected_data_text') },
-  { title: t('privacy_purposes'), text: t('privacy_purposes_text') },
-  { title: t('privacy_sharing'), text: t('privacy_sharing_text') },
+  { id: 'controller', title: t('privacy_controller'), text: t('privacy_controller_text') },
+  { id: 'collected-data', title: t('privacy_collected_data'), text: t('privacy_collected_data_text') },
+  { id: 'purposes', title: t('privacy_purposes'), text: t('privacy_purposes_text') },
+  { id: 'sharing', title: t('privacy_sharing'), text: t('privacy_sharing_text') },
   // Required by the Google verification (GAG-01): what goes to Google, nothing read from it, how to unlink.
-  { title: t('google_calendar'), text: t('privacy_google_calendar_text') },
-  { title: t('privacy_cookies'), text: t('privacy_cookies_text') },
-  { title: t('privacy_retention'), text: t('privacy_retention_text') },
-  { title: t('privacy_rights'), text: t('privacy_rights_text') },
-  { title: t('privacy_security'), text: t('privacy_security_text') },
-  { title: t('privacy_dpo'), text: t('privacy_dpo_text') },
-  { title: t('privacy_changes'), text: t('privacy_changes_text') },
+  { id: 'google-calendar', title: t('google_calendar'), text: t('privacy_google_calendar_text') },
+  { id: 'cookies', title: t('privacy_cookies'), text: t('privacy_cookies_text') },
+  { id: 'retention', title: t('privacy_retention'), text: t('privacy_retention_text') },
+  { id: 'rights', title: t('privacy_rights'), text: t('privacy_rights_text') },
+  { id: 'security', title: t('privacy_security'), text: t('privacy_security_text') },
+  { id: 'dpo', title: t('privacy_dpo'), text: t('privacy_dpo_text') },
+  { id: 'changes', title: t('privacy_changes'), text: t('privacy_changes_text') },
 ];
 ---
 
-<Document title={t('privacy_policy')} description={t('privacy_description')}>
-  {sections.map((section) => <DocumentSection title={section.title} text={section.text} />)}
-</Document>
+<Legal title={t('privacy_policy')} description={t('privacy_description')} updated="2026-12-16" sections={sections} />

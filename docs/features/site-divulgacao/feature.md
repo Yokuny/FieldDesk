@@ -42,7 +42,7 @@ sistema.
 
 - `apps/site/src/pages/` — uma página `.astro` por endereço; `index.astro` é a apresentação.
 - `apps/site/src/layouts/` — `page.astro` (cabeçalho, rodapé, título, descrição e Open Graph por página) e
-  `document.astro` (molde das páginas de texto).
+  `document.astro` (molde das páginas de texto) e `legal.astro` (termos e privacidade, com índice das seções).
 - `apps/site/src/components/` — `plans.tsx` (planos a partir de `BILLING_PLAN_CENTS`), `contact-form.tsx` (ilha do
   Contato), cabeçalho, rodapé e marca.
 - `apps/site/public/screens/` — telas do escritório de demonstração local (`seed:demo`, dados inventados);

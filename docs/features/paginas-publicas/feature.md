@@ -74,6 +74,7 @@ páginas e elas valem para qualquer visitante, logado ou não (AD-248).
 
 ## Histórico
 
+- 2026-12-16 — Termos e Privacidade num molde próprio, `apps/site/src/layouts/legal.astro`, do modelo que o usuário escolheu: data de atualização no topo, índice das seções ao lado no desktop marcando a que está sendo lida, e um quadro de dúvidas com o e-mail no fim. Saiu a frase de vigência das seções de alterações (a data agora fica no topo), e o título "Dados das perícias" virou "Dados dos serviços" (AD-308).
 - 2026-12-16 — Termos e Privacidade publicados como versão final por decisão do usuário, sem esperar o advogado: saiu o aviso de rascunho (a prop `draft` do `document.astro` e a chave `document_draft_notice` foram apagadas), entrou o endereço do MEI no controlador e nos termos, e a data de vigência nas seções de alterações.
 - 2026-12-16 — Colchetes preenchidos pelo certificado do MEI do usuário: razão social e CNPJ, o titular como encarregado e o foro de Itapemirim/ES (sede do MEI). CPF e endereço não foram publicados.
 - 2026-12-16 — Rascunho de Termos de uso e Política de privacidade escrito para a revisão do advogado: o controlador e o papel de operador nos dados do escritório, dados coletados (inclusive o relato de problema), parceiros e a transferência internacional (Railway, Google, Vercel), retenção pelos prazos do banco, cookie único de sessão, direitos e canal; nos termos, o serviço como apoio que não substitui a consulta oficial, planos e cobrança como na tela de planos, uso permitido e os dados do escritório.

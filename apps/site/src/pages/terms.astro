@@ -1,22 +1,19 @@
 ---
 // Terms of use.
 import { t } from '@fielddesk/i18n';
-import DocumentSection from '../components/document-section.astro';
-import Document from '../layouts/document.astro';
+import Legal from '../layouts/legal.astro';
 
 const sections = [
-  { title: t('terms_acceptance'), text: t('terms_acceptance_text') },
-  { title: t('terms_service'), text: t('terms_service_text') },
-  { title: t('terms_account'), text: t('terms_account_text') },
-  { title: t('terms_plans_payment'), text: t('terms_plans_payment_text') },
-  { title: t('terms_allowed_use'), text: t('terms_allowed_use_text') },
-  { title: t('terms_case_data'), text: t('terms_case_data_text') },
-  { title: t('terms_availability'), text: t('terms_availability_text') },
-  { title: t('terms_changes'), text: t('terms_changes_text') },
-  { title: t('terms_jurisdiction'), text: t('terms_jurisdiction_text') },
+  { id: 'acceptance', title: t('terms_acceptance'), text: t('terms_acceptance_text') },
+  { id: 'service', title: t('terms_service'), text: t('terms_service_text') },
+  { id: 'account', title: t('terms_account'), text: t('terms_account_text') },
+  { id: 'plans-payment', title: t('terms_plans_payment'), text: t('terms_plans_payment_text') },
+  { id: 'allowed-use', title: t('terms_allowed_use'), text: t('terms_allowed_use_text') },
+  { id: 'case-data', title: t('terms_case_data'), text: t('terms_case_data_text') },
+  { id: 'availability', title: t('terms_availability'), text: t('terms_availability_text') },
+  { id: 'changes', title: t('terms_changes'), text: t('terms_changes_text') },
+  { id: 'jurisdiction', title: t('terms_jurisdiction'), text: t('terms_jurisdiction_text') },
 ];
 ---
 
-<Document title={t('terms_of_use')} description={t('terms_description')}>
-  {sections.map((section) => <DocumentSection title={section.title} text={section.text} />)}
-</Document>
+<Legal title={t('terms_of_use')} description={t('terms_description')} updated="2026-12-16" sections={sections} />

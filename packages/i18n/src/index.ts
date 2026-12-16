@@ -211,7 +211,7 @@ const translations: Record<string, string> = {
   terms_account: 'Cadastro, escritório e acesso',
   terms_plans_payment: 'Planos, pagamento e cancelamento',
   terms_allowed_use: 'Uso permitido',
-  terms_case_data: 'Dados das perícias e responsabilidades',
+  terms_case_data: 'Dados dos serviços e responsabilidades',
   terms_availability: 'Disponibilidade e suporte',
   terms_changes: 'Alterações dos termos',
   terms_jurisdiction: 'Lei aplicável e foro',
@@ -247,7 +247,7 @@ const translations: Record<string, string> = {
   privacy_dpo_text:
     'Encarregado pelo tratamento de dados: Felipe Rangel Ribeiro, pelo e-mail contato@fielddesk.com.br.',
   privacy_changes_text:
-    'Quando esta política mudar, a nova versão é publicada nesta página com a data de atualização, e as mudanças importantes são avisadas por e-mail ou no próprio sistema antes de valer. Versão em vigor desde 16 de dezembro de 2026.',
+    'Quando esta política mudar, a nova versão é publicada nesta página com a data de atualização, e as mudanças importantes são avisadas por e-mail ou no próprio sistema antes de valer.',
   terms_acceptance_text:
     'Estes termos valem para o site fielddesk.com.br e para o sistema em app.fielddesk.com.br. O Field Desk é oferecido por 52.611.729 Felipe Rangel Ribeiro, CNPJ 52.611.729/0001-06, Rua Castro Alves, 25, Itaipava, Itapemirim/ES, CEP 29330-000. Ao criar a conta ou usar o Field Desk, você declara que leu e aceita estes termos e a Política de privacidade. Se usa em nome de um escritório, declara que pode aceitá-los por ele.',
   terms_service_text:
@@ -263,7 +263,7 @@ const translations: Record<string, string> = {
   terms_availability_text:
     'Trabalhamos para manter o Field Desk disponível, mas pode haver paradas de manutenção ou falhas de provedores. A vistoria funciona sem internet e envia o que foi registrado quando a conexão volta. O suporte é feito pela página Contato e pelo e-mail contato@fielddesk.com.br. O Field Desk não responde por perdas causadas por uso em desacordo com estes termos, por informações erradas lançadas por quem usa nem por falhas das fontes públicas consultadas.',
   terms_changes_text:
-    'Podemos atualizar estes termos. A nova versão é publicada nesta página, e mudanças importantes são avisadas por e-mail ou no sistema com antecedência; continuar usando depois da data indicada vale como aceite. Versão em vigor desde 16 de dezembro de 2026.',
+    'Podemos atualizar estes termos. A nova versão é publicada nesta página, e mudanças importantes são avisadas por e-mail ou no sistema com antecedência; continuar usando depois da data indicada vale como aceite.',
   terms_jurisdiction_text:
     'Estes termos seguem a lei brasileira. Fica eleito o foro da comarca de Itapemirim/ES, salvo quando a lei garantir ao consumidor o foro do seu domicílio.',
   support_description: 'Respostas para as dúvidas mais comuns e o caminho para falar com a gente.',
@@ -1306,6 +1306,9 @@ const translations: Record<string, string> = {
     'Marque o que entra no laudo. Seção desmarcada sai com o texto editado; trocar o modelo recomeça todas as seções.',
   sections: 'Seções',
   updated_on: 'Atualizado em',
+  on_this_page: 'Nesta página',
+  questions_title: 'Ficou com alguma dúvida?',
+  questions_text: 'Escreva para a gente e respondemos o quanto antes:',
   expert_case_removed: 'Serviço removido',
   expert_reports: 'Laudos',
   technical_opinions: 'Pareceres técnicos',

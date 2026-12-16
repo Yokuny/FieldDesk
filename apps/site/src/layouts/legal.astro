@@ -1,0 +1,81 @@
+---
+// Terms and privacy: header with the date of the version in force, the index of the sections beside them (desktop)
+// marking the one being read, and the contact box at the end.
+import { t } from '@fielddesk/i18n';
+import Page from './page.astro';
+
+export type Props = {
+  title: string;
+  description: string;
+  // Date of the version in force (YYYY-MM-DD).
+  updated: string;
+  sections: { id: string; title: string; text: string }[];
+};
+
+const { title, description, updated, sections } = Astro.props;
+const updatedOn = new Date(`${updated}T12:00:00Z`).toLocaleDateString('pt-BR', { dateStyle: 'long' });
+---
+
+<Page title={`${title} · Field Desk`} description={description}>
+  <div class="mx-auto w-full max-w-5xl pt-12">
+    <header class="border-b pb-10">
+      <h1 class="text-4xl font-semibold tracking-tight md:text-5xl">{title}</h1>
+      <p class="mt-4 text-sm text-muted-foreground">{t('updated_on')} {updatedOn}</p>
+      <p class="mt-6 max-w-2xl text-lg text-muted-foreground">{description}</p>
+    </header>
+    <div class="mt-12 grid gap-12 md:grid-cols-[13rem_1fr] lg:gap-16">
+      <nav aria-label={t('on_this_page')} class="hidden md:block">
+        <div class="sticky top-6">
+          <p class="mb-3 text-sm font-medium">{t('on_this_page')}</p>
+          <ul class="flex flex-col border-l" data-toc>
+            {
+              sections.map((section) => (
+                <li>
+                  <a
+                    href={`#${section.id}`}
+                    class="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted-foreground transition-colors hover:text-foreground data-active:border-foreground data-active:text-foreground"
+                  >
+                    {section.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </nav>
+      <div class="flex max-w-2xl flex-col gap-12">
+        {
+          sections.map((section) => (
+            <article id={section.id} class="scroll-mt-6">
+              <h2 class="text-xl font-semibold tracking-tight">{section.title}</h2>
+              <p class="mt-4 leading-7 text-muted-foreground">{section.text}</p>
+            </article>
+          ))
+        }
+        <div class="rounded-lg border bg-muted/50 p-6">
+          <h2 class="font-semibold">{t('questions_title')}</h2>
+          <p class="mt-2 text-sm text-muted-foreground">
+            {t('questions_text')}{' '}
+            <a href="mailto:contato@fielddesk.com.br" class="font-medium text-foreground underline underline-offset-4">
+              contato@fielddesk.com.br
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Page>
+
+<script>
+  // Marks in the index the last section whose title has reached the top of the screen, or the last one at the end.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')];
+  const articles = links.map((link) => document.querySelector<HTMLElement>(link.hash));
+  const mark = () => {
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const passed = articles.filter((article) => article && article.getBoundingClientRect().top < 120);
+    const current = end ? articles.at(-1) : (passed.at(-1) ?? articles[0]);
+    for (const link of links) link.toggleAttribute('data-active', link.hash === `#${current?.id}`);
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>
