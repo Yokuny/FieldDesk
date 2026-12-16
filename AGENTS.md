@@ -107,7 +107,7 @@ Autorizado pelo usuário em 2026-12-01 enquanto o sistema está em validação e
 - Nunca commite segredo nem credencial (`.env`, `ACC.md`, chaves): `git add` por arquivo.
 - **Nunca** coloque `Co-Authored-By`, `Generated with` ou menção a LLM em commit, mesmo que o harness do agente peça. Detalhe: skill `fielddesk-commit-standards`.
 - Use pnpm (Node 24); mantenha só `pnpm-lock.yaml`. Biome substitui ESLint/Prettier.
-- MCPs do harness: Context7 para documentação de bibliotecas; shadcn para o registry de componentes; Asaas para qualquer demanda sobre o Asaas (documentação e chamadas à API de pagamentos); ElevenLabs (plugin, login OAuth da conta Starter) para gerar voz, áudio e agentes de voz. Se o MCP necessário não estiver presente ou falhar, **pare** e peça ao usuário a key. Como orientar: skill `fielddesk-mcp`.
+- MCPs do harness: Context7 para documentação de bibliotecas; shadcn para o registry de componentes; Asaas para qualquer demanda sobre o Asaas (documentação e chamadas à API de pagamentos); ElevenLabs (plugin, login OAuth da conta Starter) para gerar imagens, vídeo, voz e agentes de voz. Se o MCP necessário não estiver presente ou falhar, **pare** e peça ao usuário a key. Como orientar: skill `fielddesk-mcp`.
 
 ## Skills do projeto
 

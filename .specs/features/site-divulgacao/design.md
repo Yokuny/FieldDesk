@@ -1,7 +1,7 @@
 # Site de divulgação — Design
 
 **Spec**: `.specs/features/site-divulgacao/spec.md` (respostas 1 a 8 aceitas em 2026-12-15, registro em
-`docs/features/site-divulgacao/feature.md`). Escrito em 2026-12-16. Decisões: AD-377 a AD-381 (propostas até o OK do
+`docs/features/site-divulgacao/feature.md`). Escrito em 2026-12-16. Decisões: AD-377 a AD-381 e AD-383 (propostas até o OK do
 usuário).
 
 ## Overview
@@ -138,22 +138,27 @@ privacidade cadastradas hoje no Google.
 - Domínios: `fielddesk.com.br` (principal) e `www.fielddesk.com.br` (redireciona). DNS no registro.br pelo usuário.
 - O passo a passo vai na entrega final e no `apps/site/README.md`.
 
-### D9 — Narração da apresentação pela ElevenLabs (AD-382, acrescentado em 2026-12-16)
+### D9 — Imagens geradas pela ElevenLabs no conteúdo da página (AD-383, acrescentado em 2026-12-16)
 
-Pedido do usuário depois do design: a página nova aproveita o MCP da ElevenLabs (conta Starter, plugin no harness,
-skill `fielddesk-mcp`).
+Pedido do usuário depois do design: a página de apresentação aproveita a geração de imagens do MCP da ElevenLabs
+(conta Starter, plugin no harness, skill `fielddesk-mcp`). A narração em áudio (AD-382) foi recusada.
 
-- **Proposta**: um botão "Ouça em 1 minuto" no topo da página inicial toca uma narração curta do que o Field Desk faz,
-  com o mesmo texto da página (falando de serviço, AD-308). O áudio é gerado uma vez pelo MCP, revisado pelo usuário e
-  pela perita e versionado em `apps/site/public/audio/apresentacao.mp3` (estimativa: ~150 palavras, ~1 min, ~1 MB).
-- O site continua estático: `<audio>` nativo, sem chamar a ElevenLabs no navegador, sem chave, sem script de terceiro
-  e sem dado do visitante saindo do site. Texto da narração no dicionário, para a transcrição ficar ao lado do player
-  (acessibilidade).
-- Gerar gasta créditos do plano Starter: o agente mostra o texto e a voz escolhida antes de gerar.
-- **Alternativa não proposta**: o agente de voz da ElevenLabs (widget de conversa) na página. Seria um script de
-  terceiro rodando no navegador do visitante, com conversa gravada fora do Brasil (AD-339), consumo de minutos do plano e
-  revisão de privacidade; só entra com decisão própria.
-- A ElevenLabs entra em `docs/partners.md` quando o áudio for ao ar, sem crédito em texto de tela.
+- **Onde entram**: as ilustrações que dão clima e contexto, onde uma captura de tela não serve:
+  - topo: cena do trabalho de campo e de escritório de quem presta serviço técnico (vistoria, pasta, notebook);
+  - o problema: prazos, papéis e honorários espalhados;
+  - para quem é: uma imagem por perfil (perito judicial, assistente técnico, equipe do escritório);
+  - chamada final.
+- **Onde não entram**: os quatro blocos do que o sistema faz continuam com as **capturas reais** das telas do
+  escritório de demonstração (SIT-01 AC-02). Imagem gerada nunca finge ser tela do sistema.
+- **Regras de conteúdo das imagens**: sem texto escrito na imagem, sem logo ou marca de terceiro, sem rosto de pessoa
+  real reconhecível, sem brasão ou símbolo oficial de tribunal; estilo único entre todas (mesma paleta do tema Snow,
+  luz e enquadramento), escrito uma vez no prompt base e repetido em cada pedido.
+- **Fluxo**: o agente gera cada imagem pelo MCP (`creative_generate_image`), escolhe a variação, converte para `.webp`
+  e versiona em `apps/site/public/images/`. O usuário revê as imagens junto com os textos antes de a página ir ao ar.
+  Gerar gasta créditos do plano Starter: uma geração por imagem, sem repetir chamada para "tentar de novo".
+- O site continua estático: `<img>` com `alt` descritivo (texto no dicionário), `width`/`height` e `loading="lazy"`
+  fora do topo. Nada da ElevenLabs roda no navegador do visitante.
+- A ElevenLabs entra em `docs/partners.md` quando as imagens forem ao ar, sem crédito em texto de tela.
 
 ## Páginas
 

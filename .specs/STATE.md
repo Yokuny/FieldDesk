@@ -2610,6 +2610,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: mudar o texto da página não muda o áudio: regenerar é um passo à parte, com créditos do plano. ~1 MB a mais, baixado só quando o visitante toca.
 - **Scope**: `apps/site/public/audio/`, `apps/site/src/pages/index.astro`, `packages/i18n`, `docs/partners.md`, `.claude/settings.json`, `.vscode/mcp.json`, `.agents/skills/fielddesk-mcp/SKILL.md`.
 - **Date**: 2026-12-16
+- **Status**: superseded by AD-383
+
+### AD-383
+- **Decision**: A página de apresentação do site usa ilustrações geradas pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) no topo, no bloco do problema, nos três perfis de "para quem é" e na chamada final, versionadas como `.webp` em `apps/site/public/images/` e mostradas com `<img>`. Os blocos do que o sistema faz seguem com capturas reais das telas do escritório de demonstração; imagem gerada não imita tela. Sem texto, logo de terceiro, rosto real reconhecível ou símbolo oficial nas imagens, e um prompt base de estilo para todas. Sem narração em áudio. Supersede a AD-382.
+- **Reason**: pedido do usuário em 2026-12-16: não quer narração, quer que a página aproveite as imagens da ElevenLabs no conteúdo. Arquivo estático mantém o site sem script de terceiro e sem chave.
+- **Trade-off**: cada imagem gasta créditos do plano e trocar o estilo é gerar de novo; imagens ilustrativas precisam da revisão do usuário para não parecerem banco de imagem genérico.
+- **Scope**: `apps/site/public/images/`, `apps/site/src/pages/index.astro`, `packages/i18n`, `docs/partners.md`, `.agents/skills/fielddesk-mcp/SKILL.md`.
+- **Date**: 2026-12-16
 - **Status**: proposed
 
 ## Handoff

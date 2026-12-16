@@ -5,7 +5,7 @@ descricao: A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva 
 data: 2026-12-15
 status: planejado
 areas: [apps/site, apps/web, apps/api, packages/contracts, packages/ui]
-decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381, AD-382]
+decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381, AD-382, AD-383]
 spec: [.specs/features/site-divulgacao]
 ---
 
@@ -43,6 +43,7 @@ A definir no design.
 
 ## Histórico
 
+- 2026-12-16 — Usuário recusou a narração (AD-382 superada): a página de apresentação usa ilustrações geradas pelo MCP da ElevenLabs no topo, no problema, nos perfis e na chamada final, e as capturas reais seguem nos blocos do sistema (D9, AD-383 proposta).
 - 2026-12-16 — ElevenLabs no harness (plugin no usuário e no `.claude/settings.json`, servidor no `.vscode/mcp.json`, skill `fielddesk-mcp`) e, no design, a narração da apresentação gerada uma vez e versionada (D9, AD-382 proposta).
 - 2026-12-16 — Design e tasks. Divergências da spec: o contato vai pelo repasse `/api` da Vercel em vez de CORS na API (AD-380) e "Começar" leva ao `/auth` comum, que não tem modo de criar conta. Astro 7 recusado pelo Vite travado em 7 (AD-377).
 - 2026-12-15 — Usuário aceitou os padrões das perguntas 1 a 8 (a spec congelada segue com a coluna "Padrão proposto"; vale este registro). Design, tasks e código numa sessão nova.

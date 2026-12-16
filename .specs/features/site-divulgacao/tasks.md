@@ -46,9 +46,9 @@ site muda (a partir da T4).
 - `seed:demo` no banco local; capturas pelo navegador do app; `.webp` em `apps/site/public/screens/`.
 - Gate: build do site.
 
-### T7b — Narração da apresentação (D9)
-- Texto da narração no dicionário; o usuário aprova texto e voz; gerar pelo MCP da ElevenLabs; mp3 em
-  `apps/site/public/audio/`; botão com `<audio>` e transcrição no topo da página inicial; `docs/partners.md`.
+### T7b — Imagens geradas para a página (D9)
+- Prompt base de estilo; gerar pelo MCP da ElevenLabs as imagens do topo, do problema, dos três perfis e da chamada
+  final; escolher a variação; `.webp` em `apps/site/public/images/`; `alt` no dicionário; `docs/partners.md`.
 - Gate: build do site.
 
 ### T8 — Conferência no navegador

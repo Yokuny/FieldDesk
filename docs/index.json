@@ -23,7 +23,8 @@
         "AD-379",
         "AD-380",
         "AD-381",
-        "AD-382"
+        "AD-382",
+        "AD-383"
       ],
       "spec": [
         ".specs/features/site-divulgacao"
@@ -3538,6 +3539,12 @@
     {
       "id": "AD-382",
       "decisao": "A página inicial do site tem uma narração curta da apresentação (\"Ouça em 1 minuto\"), gerada uma vez pelo MCP da ElevenLabs (plugin no harne",
+      "data": "2026-12-16",
+      "status": "superseded by AD-383"
+    },
+    {
+      "id": "AD-383",
+      "decisao": "A página de apresentação do site usa ilustrações geradas pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) no topo, no bl",
       "data": "2026-12-16",
       "status": "proposed"
     }
