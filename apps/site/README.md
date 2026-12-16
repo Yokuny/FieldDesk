@@ -12,7 +12,8 @@ privacidade), na raiz `fielddesk.com.br` (AD-363). Feature: `docs/features/site-
 - O site não tem login. Fala com a API só para enviar o formulário de contato, por `/api/contact` na própria origem:
   a Vercel repassa `/api/*` para a API (`vercel.json`, AD-380); em desenvolvimento o `astro.config.mjs` repassa para
   a API local.
-- As páginas `.astro` ficam só com marcação; o conteúdo é componente React (`src/components/`), que o `tsc` confere.
+- As páginas `.astro` montam marcação e textos do dicionário; o que tem cálculo ou estado (planos, contato) é
+  componente React em `src/components/`, que o `tsc` e os testes conferem.
 
 ## Desenvolver
 
@@ -31,3 +32,5 @@ Projeto próprio, ligado a este repositório:
 3. Sem variáveis de ambiente.
 4. Domains: `fielddesk.com.br` (principal) e `www.fielddesk.com.br` redirecionando para a raiz. No registro.br, o
    registro A da raiz e o CNAME do `www` com os valores que a Vercel mostrar; o TXT `google-site-verification` fica.
+   Se a Vercel disser que o domínio já está em outro projeto (o do app), remova-o de lá antes; o app fica só em
+   `app.fielddesk.com.br`.
