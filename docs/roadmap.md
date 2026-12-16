@@ -72,7 +72,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
 
 
-- [ ] Política de privacidade citar os dados que vão no relato de quem está logado (conta, endereço da tela com filtros e busca, aparelho e imagens), junto com o texto final do advogado — `feedback-usuario`
 - [ ] Deploy do worker e da API juntos para o painel da Automação: a linha do dia (`CourtSyncDay`) só começa a ser gravada com o worker novo — `painel-automacao`
 - [ ] Conferir na tela, depois do deploy, o cadastro com os quatro tipos de serviço, a fase por tipo e o filtro pronto "Serviços finalizados" (AD-310) — `servico-enums`
 - [ ] Conferir a primeira rodada do worker com a `sugestoes-datajud` (05:00 de 28/11): linha de base do TRT16 com data de autuação e assuntos, sugestão de preencher se faltar vara ou autuação — `sugestoes-datajud`
@@ -82,7 +81,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Perita: endereço, telefone e e-mail do Field Desk para o topo da página Contato, como no modelo — `paginas-publicas`
 - [ ] Seção de parceiros no site com os serviços que o sistema de fato usa (`docs/partners.md`); a grade de marcas do modelo saiu com a página Sobre do app (2026-12-16). Montada a seção, apagar a linha temporária "Parceiros" do `AGENTS.md` — `site-divulgacao`
 - [ ] Perita: foto do topo e fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
-- [ ] Texto final de Termos de uso e Política de privacidade, revisado por advogado (LGPD: controlador, encarregado, compartilhamento com Asaas, e-mail e armazenamento, dados do formulário de contato) — `paginas-publicas`
+- [ ] Advogado: revisar o rascunho de Termos de uso e Política de privacidade (escrito em 2026-12-16 a partir do que o sistema faz, textos `privacy_*_text` e `terms_*_text` em `packages/i18n/src/index.ts`) e preencher razão social, CNPJ, encarregado e foro, hoje entre colchetes; aprovado, tirar o aviso "Texto em elaboração" (`draft` em `apps/site/src/pages/privacy.astro` e `terms.astro`) — `paginas-publicas`
 - [ ] Perita: revisar os textos da página de planos (posicionamento, perguntas frequentes) — `cadastro-checkout`
 - [ ] Você: escolher o modelo base e os sites de referência para recriar a página de marketing (a versão de 2026-12-16 foi reprovada por ficar simples e sem inspiração); a revisão dos textos e das ilustrações fica para o site novo — `site-divulgacao`
 - [ ] Validar com dinheiro de verdade em `https://app.fielddesk.com.br` — `cadastro-checkout`
@@ -178,6 +177,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-16 — Rascunho completo de Termos de uso e Política de privacidade publicado no site, com os dados do relato de problema citados; falta a revisão do advogado — `paginas-publicas`, `feedback-usuario`
 - [x] 2026-12-16 — Google Cloud (Branding): página inicial `https://fielddesk.com.br`, privacidade e termos em `fielddesk.com.br`, salvos e conferidos depois de recarregar; o painel avisa que a marca mudou e pede nova verificação ("Verificar marca" não clicado) — `site-divulgacao`, `google-agenda`
 - [x] 2026-12-16 — Vercel: `www.fielddesk.com.br` redireciona para a raiz com 308 (permanente) — `site-divulgacao`
 - [x] 2026-12-16 — Site no ar em `https://fielddesk.com.br`: projeto `fielddesk-site` na Vercel, DNS da raiz e do `www` no registro.br, HTTPS; conferido por fora (páginas 200, 404, imagens e `/api/health` chegando à API pelo repasse) — `site-divulgacao`

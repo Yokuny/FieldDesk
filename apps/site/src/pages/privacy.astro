@@ -1,22 +1,22 @@
 ---
-// Structure only, in the order the LGPD asks: the final text comes from the lawyer (roadmap).
+// Privacy policy in the order the LGPD asks; draft until the lawyer reviews it (roadmap).
 import { t } from '@fielddesk/i18n';
 import DocumentSection from '../components/document-section.astro';
 import Document from '../layouts/document.astro';
 
 const sections = [
-  { title: t('privacy_controller') },
-  { title: t('privacy_collected_data') },
-  { title: t('privacy_purposes') },
-  { title: t('privacy_sharing') },
+  { title: t('privacy_controller'), text: t('privacy_controller_text') },
+  { title: t('privacy_collected_data'), text: t('privacy_collected_data_text') },
+  { title: t('privacy_purposes'), text: t('privacy_purposes_text') },
+  { title: t('privacy_sharing'), text: t('privacy_sharing_text') },
   // Required by the Google verification (GAG-01): what goes to Google, nothing read from it, how to unlink.
   { title: t('google_calendar'), text: t('privacy_google_calendar_text') },
-  { title: t('privacy_cookies') },
-  { title: t('privacy_retention') },
-  { title: t('privacy_rights') },
-  { title: t('privacy_security') },
-  { title: t('privacy_dpo') },
-  { title: t('privacy_changes') },
+  { title: t('privacy_cookies'), text: t('privacy_cookies_text') },
+  { title: t('privacy_retention'), text: t('privacy_retention_text') },
+  { title: t('privacy_rights'), text: t('privacy_rights_text') },
+  { title: t('privacy_security'), text: t('privacy_security_text') },
+  { title: t('privacy_dpo'), text: t('privacy_dpo_text') },
+  { title: t('privacy_changes'), text: t('privacy_changes_text') },
 ];
 ---
 

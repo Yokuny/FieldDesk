@@ -1,22 +1,22 @@
 ---
-// Structure only: the final text comes from the lawyer (roadmap).
+// Terms of use; draft until the lawyer reviews it (roadmap).
 import { t } from '@fielddesk/i18n';
 import DocumentSection from '../components/document-section.astro';
 import Document from '../layouts/document.astro';
 
-const titles = [
-  t('terms_acceptance'),
-  t('terms_service'),
-  t('terms_account'),
-  t('terms_plans_payment'),
-  t('terms_allowed_use'),
-  t('terms_case_data'),
-  t('terms_availability'),
-  t('terms_changes'),
-  t('terms_jurisdiction'),
+const sections = [
+  { title: t('terms_acceptance'), text: t('terms_acceptance_text') },
+  { title: t('terms_service'), text: t('terms_service_text') },
+  { title: t('terms_account'), text: t('terms_account_text') },
+  { title: t('terms_plans_payment'), text: t('terms_plans_payment_text') },
+  { title: t('terms_allowed_use'), text: t('terms_allowed_use_text') },
+  { title: t('terms_case_data'), text: t('terms_case_data_text') },
+  { title: t('terms_availability'), text: t('terms_availability_text') },
+  { title: t('terms_changes'), text: t('terms_changes_text') },
+  { title: t('terms_jurisdiction'), text: t('terms_jurisdiction_text') },
 ];
 ---
 
 <Document title={t('terms_of_use')} description={t('terms_description')} draft>
-  {titles.map((title) => <DocumentSection title={title} />)}
+  {sections.map((section) => <DocumentSection title={section.title} text={section.text} />)}
 </Document>

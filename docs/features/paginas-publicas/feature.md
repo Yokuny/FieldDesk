@@ -33,7 +33,9 @@ spec: [.specs/features/paginas-publicas]
 - **Contato**: formulário (nome, e-mail, telefone, assunto e mensagem) que envia a mensagem por e-mail à caixa do
   Field Desk (`CONTACT_EMAIL`) e mostra "Mensagem enviada" (AD-249). Até 5 envios por IP a cada 15 minutos.
 - **Novidades**: o que mudou no Field Desk, do mais novo ao mais antigo.
-- **Termos de uso** e **Política de privacidade**: só as seções, com o aviso de texto em elaboração.
+- **Termos de uso** e **Política de privacidade**: rascunho completo escrito a partir do que o sistema faz (dados,
+  parceiros, retenção, cookie de sessão, direitos da LGPD), ainda com o aviso de texto em elaboração até a revisão do
+  advogado; razão social, CNPJ, encarregado e foro estão entre colchetes.
 
 ## Por que
 
@@ -69,10 +71,11 @@ páginas e elas valem para qualquer visitante, logado ou não (AD-248).
 - [ ] Endereço, telefone e e-mail do Field Desk no topo do Contato, como no modelo — perita informa.
 - [x] 2026-12-16 — Grade de parceiros com marcas de outras empresas removida na ida para o site; a seção de parceiros reais fica no `site-divulgacao`.
 - [ ] Foto do topo e fundadores (foto, nome e cargo) da página Sobre — perita envia.
-- [ ] Texto final de Termos de uso e Política de privacidade (advogado); a Privacidade cobre os dados do formulário de contato.
+- [ ] Advogado: revisar o rascunho de Termos e Privacidade e preencher os colchetes; aprovado, tirar o aviso de rascunho.
 
 ## Histórico
 
+- 2026-12-16 — Rascunho de Termos de uso e Política de privacidade escrito para a revisão do advogado: o controlador e o papel de operador nos dados do escritório, dados coletados (inclusive o relato de problema), parceiros e a transferência internacional (Railway, Google, Vercel), retenção pelos prazos do banco, cookie único de sessão, direitos e canal; nos termos, o serviço como apoio que não substitui a consulta oficial, planos e cobrança como na tela de planos, uso permitido e os dados do escritório.
 - 2026-12-16 — As sete páginas saíram do `apps/web` para o site de divulgação (`site-divulgacao`, AD-381), sem redirecionar os endereços antigos; a grade de parceiros ficou de fora e o rodapé do app passou a levar ao site.
 - 2026-12-09 — Rodapé das páginas públicas: a promessa passa de "Mais perícias" para "Mais serviços, menos tempo com burocracia." (AD-308), achado no teste da página de contato em produção.
 - 2026-11-21 — Criadas as seis páginas e o rodapé comum do `_public`; o rodapé próprio da tela de planos sai (AD-248).
