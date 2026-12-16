@@ -146,9 +146,6 @@ const translations: Record<string, string> = {
   finance_and_fees: 'Financeiro e honorários',
   finance_and_fees_text:
     'Honorários propostos, fixados e recebidos, despesas e fluxo de caixa: você sabe quanto e de quem tem a receber.',
-  court_automation: 'Automação processual',
-  court_automation_text:
-    'Os processos do escritório acompanhados no tribunal uma vez por dia, com aviso de movimentação e sugestões que só valem com a sua aprovação.',
   plans_and_prices: 'Planos e preços',
   same_plans_when_creating_account:
     'Os mesmos planos que você escolhe ao criar a conta. A equipe entra sem custo a mais.',
@@ -158,7 +155,7 @@ const translations: Record<string, string> = {
   services_screen_alt: 'Tela de serviços do Field Desk, com a fase e o próximo prazo de cada serviço',
   agenda_screen_alt: 'Agenda do Field Desk com vistorias, audiências e prazos do mês',
   finance_screen_alt: 'Financeiro do Field Desk com o resumo de honorários a receber e o fluxo de caixa',
-  automation_screen_alt: 'Automação processual do Field Desk com movimentações e sugestões dos processos',
+  notifications_screen_alt: 'Notificações do Field Desk com os prazos dos serviços e a situação de cada um',
   field_and_office_work_alt: 'Profissional técnico em vistoria de campo, com prancheta e celular',
   scattered_papers_alt: 'Mesa com pastas, papéis e agenda espalhados',
   court_expert_alt: 'Perito judicial examinando um equipamento numa vistoria',
