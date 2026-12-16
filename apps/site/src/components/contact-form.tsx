@@ -7,7 +7,7 @@ import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { Textarea } from '@fielddesk/ui/components/textarea';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CircleCheckIcon, SendIcon } from 'lucide-react';
+import { CircleCheckIcon, CornerDownRightIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
@@ -35,8 +35,10 @@ async function sendContactMessage(data: ContactMessage): Promise<{ success: bool
   }
 }
 
-// Form of the shadcnblocks model (contact.html): three fields in a row, the message across, Enviar; after the
-// send, the confirmation.
+// Form of the shadcnblocks model: fields as an underline with the name inside (the label stays for screen readers),
+// three in a row, the subject, the message across and Enviar agora; after the send, the confirmation.
+const LINE =
+  'mt-10 h-9 rounded-none border-0 border-b border-b-foreground/10 bg-transparent! p-0 uppercase shadow-none placeholder:text-foreground/30 focus-visible:border-b-foreground/40 focus-visible:ring-0 lg:text-base';
 export function ContactForm() {
   const [sent, setSent] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string>();
@@ -68,19 +70,15 @@ export function ContactForm() {
 
   return (
     <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(onSubmit)}
-        noValidate
-        className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-      >
+      <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="grid grid-cols-2 gap-5 lg:grid-cols-3">
         <FormField
           control={form.control}
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('name')}</FormLabel>
+              <FormLabel className="sr-only">{t('name')}</FormLabel>
               <FormControl>
-                <Input autoComplete="name" placeholder={t('your_name')} {...field} />
+                <Input autoComplete="name" className={LINE} placeholder={`${t('name')}*`} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -91,9 +89,9 @@ export function ContactForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('email')}</FormLabel>
+              <FormLabel className="sr-only">{t('email')}</FormLabel>
               <FormControl>
-                <Input type="email" autoComplete="email" placeholder={t('email_placeholder')} {...field} />
+                <Input type="email" autoComplete="email" className={LINE} placeholder={`${t('email')}*`} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -104,9 +102,9 @@ export function ContactForm() {
           name="phone"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('phone')}</FormLabel>
+              <FormLabel className="sr-only">{t('phone')}</FormLabel>
               <FormControl>
-                <Input type="tel" autoComplete="tel" placeholder="(11) 99999-0000" {...field} />
+                <Input type="tel" autoComplete="tel" className={LINE} placeholder={`${t('phone')}*`} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -116,11 +114,11 @@ export function ContactForm() {
           control={form.control}
           name="subject"
           render={({ field }) => (
-            <FormItem className="sm:col-span-2 lg:col-span-3">
-              <FormLabel>{t('subject')}</FormLabel>
+            <FormItem>
+              <FormLabel className="sr-only">{t('subject')}</FormLabel>
               <Select items={SUBJECT_ITEMS} value={field.value} onValueChange={(next) => next && field.onChange(next)}>
                 <FormControl>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className={`${LINE} w-full`}>
                     <SelectValue />
                   </SelectTrigger>
                 </FormControl>
@@ -140,23 +138,33 @@ export function ContactForm() {
           control={form.control}
           name="message"
           render={({ field }) => (
-            <FormItem className="sm:col-span-2 lg:col-span-3">
-              <FormLabel>{t('message')}</FormLabel>
+            <FormItem className="col-span-2 lg:col-span-3">
+              <FormLabel className="sr-only">{t('message')}</FormLabel>
               <FormControl>
-                <Textarea rows={6} placeholder={t('contact_message_placeholder')} {...field} />
+                <Textarea
+                  rows={6}
+                  className={`${LINE} h-auto min-h-42 resize-y`}
+                  placeholder={`${t('contact_message_placeholder')}*`}
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
         {errorMessage && (
-          <ItemDescription role="alert" className="line-clamp-none text-destructive sm:col-span-2 lg:col-span-3">
+          <ItemDescription role="alert" className="line-clamp-none text-destructive col-span-2 lg:col-span-3">
             {errorMessage}
           </ItemDescription>
         )}
-        <Button type="submit" className="w-fit" disabled={form.formState.isSubmitting}>
-          <SendIcon />
-          {form.formState.isSubmitting ? t('sending') : t('send_message')}
+        <Button
+          type="submit"
+          variant="ghost"
+          className="w-fit rounded-none uppercase"
+          disabled={form.formState.isSubmitting}
+        >
+          <CornerDownRightIcon className="size-5" />
+          {form.formState.isSubmitting ? t('sending') : t('send_now')}
         </Button>
       </form>
     </Form>

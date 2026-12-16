@@ -64,7 +64,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
 - [ ] Google Agenda: desvincular e vincular de novo a `fielddeskbr@gmail.com` (o vínculo de 15/12 foi feito com o app em teste e vence em 7 dias) — `google-agenda`
-- [ ] Usuário: Google Cloud (Branding), trocar a logo por `brand/logo/png/field-desk-google-120.png` (marinho e âmbar, sem cantos, AD-384) e depois clicar em "Verificar marca" (privacidade e termos já estão com o texto final). Na análise, o Branding fica travado para edição — `google-agenda`
 - [ ] Railway: apagar o serviço `function-bun` (exemplo criado por engano, com endereço público) — `google-agenda`
 - [ ] Railway: regularizar o pagamento vencido da assinatura (aviso de risco de interrupção) — `producao-api`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
@@ -176,6 +175,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-16 — Google Cloud: logo quadrada salva, marca verificada e branding publicado ("Sua marca foi verificada e está aparecendo para os usuários"); a tela de permissão mostra a logo marinho e âmbar e os links de `fielddesk.com.br`. Mudar nome, logo ou links depois pede verificar e publicar de novo — `google-agenda`, `site-divulgacao`
 - [x] 2026-12-16 — Termos de uso e Política de privacidade publicados como versão final, sem o aviso de rascunho e com o endereço do MEI, por decisão do usuário sem esperar a revisão do advogado — `paginas-publicas`
 - [x] 2026-12-16 — Termos e Privacidade com os dados da empresa: o Field Desk fica no MEI do usuário (CNPJ 52.611.729/0001-06), encarregado o titular, foro de Itapemirim/ES — `paginas-publicas`
 - [x] 2026-12-16 — Marca única marinho e âmbar: Linho como tema padrão do app e do site e logo quadrada de 120 px para o Google (AD-384) — `site-divulgacao`, `google-agenda`

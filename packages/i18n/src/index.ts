@@ -267,10 +267,8 @@ const translations: Record<string, string> = {
   terms_jurisdiction_text:
     'Estes termos seguem a lei brasileira. Fica eleito o foro da comarca de Itapemirim/ES, salvo quando a lei garantir ao consumidor o foro do seu domicílio.',
   support_description: 'Respostas para as dúvidas mais comuns e o caminho para falar com a gente.',
-  support_use_title: 'Usando o Field Desk',
   support_billing_title: 'Planos e pagamento',
   support_talk_title: 'Ainda precisa de ajuda?',
-  support_talk_text: 'Escreva para a gente pela página Contato. Respondemos no seu e-mail.',
   contact_title: 'Fale com a gente',
   contact_lead: 'Deixe sua mensagem e respondemos o quanto antes',
   contact_message_placeholder: 'Conte como podemos ajudar',

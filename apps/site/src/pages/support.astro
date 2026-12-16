@@ -1,28 +1,50 @@
 ---
-// Questions of use and of plans (the same of the plans screen of the app), then the way to the contact form.
+// Questions of use and of plans (the same of the plans screen of the app) in the shadcnblocks FAQ model: the title
+// and the way to the contact on the left, the questions on the right, the first one open.
 import { BILLING_FAQ, t } from '@fielddesk/i18n';
-import { buttonVariants } from '@fielddesk/ui/components/button';
-import { FaqList } from '@fielddesk/ui/components/faq-list';
-import DocumentSection from '../components/document-section.astro';
-import Document from '../layouts/document.astro';
+import { ArrowRightIcon, MinusIcon, PlusIcon } from 'lucide-react';
+import Page from '../layouts/page.astro';
 
-const useFaq = [
+const faq = [
   { question: t('support_faq_sign_in_q'), answer: t('support_faq_sign_in_a') },
   { question: t('support_faq_devices_q'), answer: t('support_faq_devices_a') },
   { question: t('support_faq_team_q'), answer: t('support_faq_team_a') },
   { question: t('support_faq_offline_q'), answer: t('support_faq_offline_a') },
+  ...BILLING_FAQ,
 ];
-const billingFaq = BILLING_FAQ.map(({ question, answer }) => ({ question, answer }));
 ---
 
-<Document title={t('support')} description={t('support_description')}>
-  <DocumentSection title={t('support_use_title')}>
-    <FaqList client:visible items={useFaq} />
-  </DocumentSection>
-  <DocumentSection title={t('support_billing_title')}>
-    <FaqList client:visible items={billingFaq} />
-  </DocumentSection>
-  <DocumentSection title={t('support_talk_title')} text={t('support_talk_text')}>
-    <a href="/contact" class={buttonVariants({ className: 'w-fit' })}>{t('send_message')}</a>
-  </DocumentSection>
-</Document>
+<Page title={`${t('support')} · Field Desk`} description={t('support_description')}>
+  <section class="grid w-full gap-12 py-12 md:py-20 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-6">
+        <h1 class="text-4xl font-medium tracking-[-0.035em] text-balance md:text-5xl lg:text-6xl lg:leading-[1.02]">
+          {t('billing_faq_title')}
+        </h1>
+        <p class="mt-5 max-w-sm text-base text-pretty text-muted-foreground md:text-lg">{t('support_description')}</p>
+        <a href="/contact" class="mt-6 inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline">
+          {t('support_talk_title')}
+          <ArrowRightIcon className="size-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+    <ul class="border-b lg:col-span-6 lg:col-start-7">
+      {
+        faq.map((item, index) => (
+          <li class="border-t">
+            <details class="group" open={index === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-lg font-medium tracking-[-0.02em] md:py-6 md:text-xl [&::-webkit-details-marker]:hidden">
+                <h2>{item.question}</h2>
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-full border transition-colors group-open:border-foreground group-open:bg-foreground group-open:text-background">
+                  <PlusIcon className="size-4 group-open:hidden" aria-hidden="true" />
+                  <MinusIcon className="hidden size-4 group-open:block" aria-hidden="true" />
+                </span>
+              </summary>
+              <p class="max-w-xl pr-12 pb-6 text-base text-pretty text-muted-foreground">{item.answer}</p>
+            </details>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Page>

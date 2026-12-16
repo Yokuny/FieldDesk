@@ -29,8 +29,9 @@ spec: [.specs/features/paginas-publicas]
   para o site. A foto do topo e os fundadores esperam o material da perita.
 - **Segurança**: entrada sem senha com passkey, dados separados por escritório, papéis conferidos no servidor, arquivos
   privados por escritório e pagamento na fatura do Asaas.
-- **Suporte**: perguntas de uso, as mesmas perguntas de planos da tela `/billing` do app e o botão para o Contato.
-- **Contato**: formulário (nome, e-mail, telefone, assunto e mensagem) que envia a mensagem por e-mail à caixa do
+- **Suporte**: perguntas de uso e as mesmas perguntas de planos da tela `/billing` do app numa lista só, e o link para o
+  Contato.
+- **Contato**: endereço e e-mail do Field Desk no topo e o formulário (nome, e-mail, telefone, assunto e mensagem) que envia a mensagem por e-mail à caixa do
   Field Desk (`CONTACT_EMAIL`) e mostra "Mensagem enviada" (AD-249). Até 5 envios por IP a cada 15 minutos.
 - **Novidades**: o que mudou no Field Desk, do mais novo ao mais antigo.
 - **Termos de uso** e **Política de privacidade**: versão final escrita a partir do que o sistema faz (dados, parceiros,
@@ -68,12 +69,12 @@ páginas e elas valem para qualquer visitante, logado ou não (AD-248).
 ## Pendências
 
 - [ ] `CONTACT_EMAIL` na Railway; sem ela o formulário responde indisponível.
-- [ ] Endereço, telefone e e-mail do Field Desk no topo do Contato, como no modelo — perita informa.
 - [x] 2026-12-16 — Grade de parceiros com marcas de outras empresas removida na ida para o site; a seção de parceiros reais fica no `site-divulgacao`.
 - [ ] Foto do topo e fundadores (foto, nome e cargo) da página Sobre — perita envia.
 
 ## Histórico
 
+- 2026-12-16 — Contato e Suporte nos modelos do shadcnblocks que o usuário escolheu. Contato: endereço e e-mail no topo, campos só com a linha de baixo e o nome dentro (o rótulo fica para leitor de tela), assunto ao lado do telefone e "Enviar agora". Suporte: título e o caminho para o Contato à esquerda, as perguntas de uso e de planos numa lista só à direita, a primeira aberta, com `<details>` sem script; saíram as chaves `support_use_title` e `support_talk_text`.
 - 2026-12-16 — Termos e Privacidade num molde próprio, `apps/site/src/layouts/legal.astro`, do modelo que o usuário escolheu: data de atualização no topo, índice das seções ao lado no desktop marcando a que está sendo lida, e um quadro de dúvidas com o e-mail no fim. Saiu a frase de vigência das seções de alterações (a data agora fica no topo), e o título "Dados das perícias" virou "Dados dos serviços" (AD-308).
 - 2026-12-16 — Termos e Privacidade publicados como versão final por decisão do usuário, sem esperar o advogado: saiu o aviso de rascunho (a prop `draft` do `document.astro` e a chave `document_draft_notice` foram apagadas), entrou o endereço do MEI no controlador e nos termos, e a data de vigência nas seções de alterações.
 - 2026-12-16 — Colchetes preenchidos pelo certificado do MEI do usuário: razão social e CNPJ, o titular como encarregado e o foro de Itapemirim/ES (sede do MEI). CPF e endereço não foram publicados.

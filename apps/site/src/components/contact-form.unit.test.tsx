@@ -16,7 +16,7 @@ async function fillAndSend() {
   await user.type(screen.getByLabelText('E-mail'), 'ana@perita.com');
   await user.type(screen.getByLabelText('Telefone'), '11 99999-0000');
   await user.type(screen.getByLabelText('Mensagem'), 'Quero saber do plano anual.');
-  await user.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
+  await user.click(screen.getByRole('button', { name: 'Enviar agora' }));
 }
 
 describe('contact form of the site', () => {
@@ -45,6 +45,6 @@ describe('contact form of the site', () => {
     answer({ success: false, message: 'contact_not_configured' });
     await fillAndSend();
     expect(await screen.findByRole('alert')).toHaveTextContent('indisponível');
-    expect(screen.getByRole('button', { name: 'Enviar mensagem' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Enviar agora' })).toBeInTheDocument();
   });
 });
