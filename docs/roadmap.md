@@ -29,7 +29,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 | Item | Notas |
 | --- | --- |
-| Site de divulgação e apresentação do produto em `fielddesk.com.br` | Pasta reservada em `apps/site` (AD-363). Pede spec: tecnologia, o que migra das páginas públicas do `apps/web`, projeto próprio na Vercel e a raiz deixando de redirecionar para o `app.` (`nome-field-desk`) |
 | Automação DJEN: nomeação do próprio escritório na caixa de nomeações, intimações dos serviços com texto e prazo, partes e advogados no preenchimento | Módulo próprio, depois da Prospecção pelo DJEN (AD-320); o Datajud só acompanha os processos do escritório (AD-281) |
 | IA: leitura do PDF da ata, redação do laudo e transcrição do áudio | Spec própria com provedor, limite por tenant e LGPD (AD-114, AD-124); adiado (AD-145) |
 | Cartão dentro do Field Desk em vez da fatura do Asaas | Dados do cartão passariam pela API (PCI-DSS); PIX e boleto já são no Field Desk (AD-251, `cadastro-checkout`) |
@@ -52,27 +51,24 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Chaves secretas fora do front-end: conferir o bundle do `apps/web` e as variáveis `VITE_*` — `fundacao`
 - [ ] Forçar o HTTPS (redirecionamento e HSTS na hospedagem do web e da API) — `producao-api`
 - [ ] Banner de consentimento de cookies — `paginas-publicas`
-- [ ] Meta títulos e descrições por página pública (hoje o `apps/web/index.html` tem só `<title>Field Desk</title>`) — `paginas-publicas`
 - [ ] Imagem de prévia para as redes sociais (Open Graph) — `paginas-publicas`
 - [ ] Favicon conferido em todos os tamanhos (hoje `apps/web/public/favicon.svg` e os ícones do manifest) — `paginas-publicas`
 - [ ] Sitemap e `robots.txt` — `paginas-publicas`
-- [ ] Texto alternativo nas imagens — `paginas-publicas`
-- [ ] Imagens comprimidas — `paginas-publicas`
 - [ ] Velocidade de carregamento conferida (Lighthouse nas páginas públicas e no app) — `fundacao`
-- [ ] Site bom no celular — `paginas-publicas`
-- [ ] Página 404 personalizada — `paginas-publicas`
 - [ ] Nenhum link quebrado — `paginas-publicas`
 - [ ] Validação nos formulários conferida (públicos e do app) — `fundacao`
 - [ ] Proteção contra spam nos formulários públicos (contato e cadastro) — `paginas-publicas`
 - [ ] Analytics configurado — `paginas-publicas`
-- [ ] Uma chamada para ação bem clara nas páginas públicas — `paginas-publicas`
 
 ### Ir ao ar — você
 
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
 - [ ] Google Agenda: desvincular e vincular de novo a `fielddeskbr@gmail.com` (o vínculo de 15/12 foi feito com o app em teste e vence em 7 dias) — `google-agenda`
 - [ ] Google Cloud: clicar em "Verificar marca" só depois de (1) uma marca só no app e no Google (o topo do app mostra o ícone marrom e verde; no Google está o azul e amarelo de `apps/web/public/icons/icon-512.png`), (2) a logo quadrada com o fundo até a borda (a de 120 px tem cantos brancos) e (3) privacidade e termos com o texto final. Na análise, o Branding fica travado para edição — `google-agenda`
-- [ ] Site de divulgação: design, tasks e código (perguntas da spec respondidas com os padrões em 2026-12-15); depois do site no ar, voltar a página inicial, a privacidade e os termos do Google para a raiz — `site-divulgacao`
+- [ ] Site de divulgação no ar — **primeiro da fila**: as páginas públicas saíram do app em 2026-12-16 e a página inicial do Google Cloud (`https://app.fielddesk.com.br/about`), a privacidade e os termos do app não abrem até o site responder na raiz — `site-divulgacao`
+  1. Vercel: criar o projeto do site pelo passo a passo de `apps/site/README.md` (Root Directory `apps/site`, domínios `fielddesk.com.br` e `www`).
+  2. registro.br: registro A da raiz e CNAME do `www` com os valores que a Vercel mostrar; não apagar o TXT `google-site-verification`.
+  3. Google Cloud (Branding): página inicial `https://fielddesk.com.br`, privacidade `https://fielddesk.com.br/privacy` e termos `https://fielddesk.com.br/terms`; "Verificar marca" segue as condições do item acima.
 - [ ] Railway: apagar o serviço `function-bun` (exemplo criado por engano, com endereço público) — `google-agenda`
 - [ ] Railway: regularizar o pagamento vencido da assinatura (aviso de risco de interrupção) — `producao-api`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
@@ -88,10 +84,11 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Conferir com a perita: aviso na intenção de pagamento (12548, 12165) e sugestão de recebimento no alvará emitido e na RPV ou precatório pago (AD-274, AD-279) — `automacao-datajud`
 - [ ] Perita: decidir se o Teste só permite uma pessoa (bloquear convites até o primeiro plano pago); hoje a diferença "Só você" × "Quantas pessoas quiser" está só no texto da tela de planos (AD-247) — `cadastro-checkout`
 - [ ] Perita: endereço, telefone e e-mail do Field Desk para o topo da página Contato, como no modelo — `paginas-publicas`
-- [ ] Perita: trocar os logos da grade de parceiros da página Sobre pelos parceiros reais — hoje são marcas de outras empresas (OpenAI, Claude, Okta…) que não são parceiras do Field Desk. Os serviços que o sistema de fato usa estão em `docs/partners.md`; montada a grade, apagar a linha temporária "Parceiros" do `AGENTS.md` — `paginas-publicas`
+- [ ] Seção de parceiros no site com os serviços que o sistema de fato usa (`docs/partners.md`); a grade de marcas do modelo saiu com a página Sobre do app (2026-12-16). Montada a seção, apagar a linha temporária "Parceiros" do `AGENTS.md` — `site-divulgacao`
 - [ ] Perita: foto do topo e fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
 - [ ] Texto final de Termos de uso e Política de privacidade, revisado por advogado (LGPD: controlador, encarregado, compartilhamento com Asaas, e-mail e armazenamento, dados do formulário de contato) — `paginas-publicas`
 - [ ] Perita: revisar os textos da página de planos (posicionamento, perguntas frequentes) — `cadastro-checkout`
+- [ ] Você e a perita: revisar os textos da página de apresentação do site (primeira versão, em `packages/i18n/src/index.ts` entre `services_from_nomination_to_payment` e `organized_desk_alt`) e as ilustrações — `site-divulgacao`
 - [ ] Validar com dinheiro de verdade em `https://app.fielddesk.com.br` — `cadastro-checkout`
   1. Janela anônima: criar um escritório novo (e-mail e CPF/CNPJ seus).
   2. Planos > Teste > PIX: aparecendo o QR Code, pagar os R$ 6 e ver a tela confirmar e entrar sozinha. Aparecendo "PIX indisponível", anotar e pagar por Cartão de crédito ou débito (fatura do Asaas).
@@ -155,6 +152,9 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores do Linho, já que e-mail não lê os tokens (AD-368) — `nome-field-desk`
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
+- [ ] Site: subir para o Astro 7 quando o monorepo sair do Vite 7 (o Astro 7 pede Vite 8, AD-377) — `site-divulgacao`
+- [ ] Contato pelo repasse da Vercel: conferir em produção se o limite por IP conta o visitante ou o IP da Vercel (`trust proxy` de um salto; com a Vercel na frente são dois) — `site-divulgacao`, `paginas-publicas`
+- [ ] Site: captura da Automação processual na apresentação quando o escritório de demonstração tiver consultas ao tribunal (hoje a tela sai zerada e o bloco usa Notificações) — `site-divulgacao`
 
 - [ ] Avisar o navegador das passkeys apagadas no servidor (sinal `unknownCredential`/`allAcceptedCredentials` do WebAuthn), para o gerenciador de senhas parar de sugerir as antigas; pede a API distinguir passkey inexistente de outra falha — `acesso-aparelho`
 - [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante); entra na spec das intimações (INT-04) — `movimentacoes-djen`, `intimacoes-djen`
@@ -181,6 +181,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-16 — Site de divulgação em `apps/site` (Astro): apresentação, planos do contrato e as sete páginas públicas saídas do app; rodapé do app levando ao site — `site-divulgacao`
+- [x] 2026-12-16 — Checklist: título e descrição por página, texto alternativo nas imagens, imagens em WebP, site conferido em 360 px, página 404 e "Começar" como chamada clara, todos no site — `site-divulgacao`
 - [x] 2026-12-15 — Google Cloud: app publicado (Em produção, sem verificação), logo enviada e página inicial em `https://app.fielddesk.com.br/about`; verificação de marca ainda não enviada — `google-agenda`
 - [x] 2026-12-15 — Google Cloud: prompt 5 (conferência) — tudo como configurado, exceto a logo, que não ficou salva, e a página inicial `https://fielddesk.com.br`, que não abre — `google-agenda`
 - [x] 2026-12-15 — Google Agenda validado em produção (T8): criar, editar, abrir no Google, excluir, desvincular e vincular de novo pelo menu "…"; cada envio chegou ao Google em 9 a 16 s — `google-agenda`

@@ -4,14 +4,14 @@ slug: paginas-publicas
 descricao: Rodapé comum das páginas sem login com Sobre, Novidades, Segurança, Suporte, Contato, Termos de uso e Política de privacidade
 data: 2026-11-21
 status: parcial
-areas: [apps/web, apps/api, packages/contracts]
-decisoes: [AD-248, AD-249, AD-308]
+areas: [apps/site, apps/web, apps/api, packages/contracts]
+decisoes: [AD-248, AD-249, AD-308, AD-381]
 spec: [.specs/features/paginas-publicas]
 ---
 
 # Páginas públicas do rodapé
 
-**Status**: parcial · **Atualizado**: 2026-11-21 · **Áreas**: `apps/web`, `apps/api`, `packages/contracts`
+**Status**: parcial · **Atualizado**: 2026-12-16 · **Áreas**: `apps/site`, `apps/web`, `apps/api`, `packages/contracts`
 
 > Documento vivo. Spec do formulário de contato em `.specs/features/paginas-publicas/spec.md` e plano em
 > `.specs/features/paginas-publicas/plans/` (congelados).
@@ -19,26 +19,21 @@ spec: [.specs/features/paginas-publicas]
 
 ## O que foi feito
 
-- Todas as páginas sem login (Entrar, convite, planos e as novas) fecham com o mesmo rodapé: marca, promessa do
-  produto, colunas **Produto** (Sobre, Novidades, Segurança), **Ajuda** (Suporte, Contato) e **Legal** (Termos de uso,
+- Desde 2026-12-16 as páginas vivem no site de divulgação (`apps/site`, feature `site-divulgacao`), em
+  `fielddesk.com.br/<página>`; o app mantém só o rodapé, que leva a elas (AD-381).
+- O rodapé fecha as páginas sem login do app (Entrar, convite, planos) e todas as do site: marca, promessa do produto,
+  colunas **Produto** (Sobre, Novidades, Segurança), **Ajuda** (Suporte, Contato) e **Legal** (Termos de uso,
   Política de privacidade) e o "© ano Field Desk".
-- **Sobre** (`/about`) no modelo shadcnblocks da perita: topo com o título, dois fatos do produto (perícias e
-  assistências trabalhistas, cíveis e federais; da nomeação aos honorários) ao lado da história do Field Desk, e a grade
-  "Para quem é o Field Desk" (perito judicial, assistente técnico, equipe do escritório) no lugar da grade de fundadores.
-  Abaixo, a grade de parceiros com os logos do modelo (`apps/web/public/partners/`, lista em
-  `apps/web/src/routes/_public/about/@consts/partners.ts`): são marcas reais que não são parceiras do Field Desk e ficam
-  por escolha da perita até chegarem os parceiros corretos. A foto do topo e os fundadores esperam o material dela.
-- **Segurança** (`/security`): entrada sem senha com passkey, dados separados por escritório, papéis conferidos no
-  servidor, arquivos privados por escritório e pagamento na fatura do Asaas.
-- **Suporte** (`/support`): perguntas de uso (entrada, aparelhos, equipe, vistoria sem internet), as mesmas perguntas
-  de planos da tela `/billing` e o botão para o formulário de Contato.
-- **Contato** (`/contact`) no modelo shadcnblocks da perita: título à esquerda e formulário (nome, e-mail, telefone,
-  assunto e mensagem) que envia a mensagem por e-mail à caixa do Field Desk (`CONTACT_EMAIL`) e mostra "Mensagem
-  enviada" (AD-249). Até 5 envios por IP a cada 15 minutos. O bloco de endereço, telefone e e-mail do modelo espera
-  os dados da perita.
-- **Novidades** (`/news`): o que mudou no Field Desk, do mais novo ao mais antigo.
-- **Termos de uso** (`/terms`) e **Política de privacidade** (`/privacy`): só as seções, com o aviso de texto em
-  elaboração.
+- **Sobre**: dois fatos do produto ao lado da história do Field Desk e a grade "Para quem é o Field Desk" (perito
+  judicial, assistente técnico, equipe do escritório). A grade de parceiros com logos de outras empresas saiu na ida
+  para o site. A foto do topo e os fundadores esperam o material da perita.
+- **Segurança**: entrada sem senha com passkey, dados separados por escritório, papéis conferidos no servidor, arquivos
+  privados por escritório e pagamento na fatura do Asaas.
+- **Suporte**: perguntas de uso, as mesmas perguntas de planos da tela `/billing` do app e o botão para o Contato.
+- **Contato**: formulário (nome, e-mail, telefone, assunto e mensagem) que envia a mensagem por e-mail à caixa do
+  Field Desk (`CONTACT_EMAIL`) e mostra "Mensagem enviada" (AD-249). Até 5 envios por IP a cada 15 minutos.
+- **Novidades**: o que mudou no Field Desk, do mais novo ao mais antigo.
+- **Termos de uso** e **Política de privacidade**: só as seções, com o aviso de texto em elaboração.
 
 ## Por que
 
@@ -47,35 +42,38 @@ páginas e elas valem para qualquer visitante, logado ou não (AD-248).
 
 ## Como
 
-- `apps/web/src/routes/_public/route.tsx` — layout com o `PublicFooter` depois do `Outlet`.
-- `apps/web/src/routes/_public/@components/` — `brand.tsx`, `public-nav.tsx`, `public-footer.tsx`,
-  `public-document.tsx` (molde das páginas de texto), `faq-list.tsx`.
-- `apps/web/src/routes/_public/@consts/` — `footer.ts` (colunas), `faq.ts` (perguntas).
-- `apps/web/src/routes/_public/about/index.tsx` — página Sobre, só texto (`about_*` no dicionário).
-- `apps/web/src/routes/_public/contact/` — página, `@hooks/use-contact-form.ts`, `@query/contact.ts`, assuntos em `@consts/`.
+- `packages/contracts/src/site.ts` — `SITE_FOOTER` (colunas e links) e `SITE_URL`, usados pelo rodapé do app e do site.
+- `apps/web/src/routes/_public/@components/public-footer.tsx` — rodapé do app, com links para o site.
+- `apps/site/src/pages/{about,news,security,support,contact,terms,privacy}.astro` — as páginas; as de texto usam
+  `apps/site/src/layouts/document.astro`.
+- `apps/site/src/components/contact-form.tsx` — formulário do Contato, enviado a `/api/contact` (repasse da Vercel
+  para a API, AD-380).
+- `packages/i18n/src/index.ts` — textos (`about_*`, `security_*`, `support_faq_*`) e `BILLING_FAQ`, comum ao Suporte e
+  à tela de planos do app.
 - `packages/contracts/src/schemas/contactMessage.schema.ts` — `contactMessageSchema`, `CONTACT_SUBJECTS`.
 - `apps/api/src/modules/contact/` — `POST /contact` público: limite por IP (`contactRateLimit`), e-mail à
   `CONTACT_EMAIL` com o texto escapado; a API confia no primeiro proxy (`trust proxy`) para ler o IP do visitante.
-- `apps/web/src/routes/_public/news/@consts/news.ts` — lista das novidades: entrega que o escritório percebe ganha
-  uma linha aqui.
+- `apps/site/src/pages/news.astro` — lista das novidades: entrega que o escritório percebe ganha uma linha aqui.
 
 ## Como testar
 
-- `apps/web/src/routes/_public/route.unit.test.tsx` — links do rodapé, Sobre, Segurança, aviso dos Termos e envio do Contato.
+- `apps/web/src/routes/_public/route.unit.test.tsx` — links do rodapé do app para o site.
+- `apps/site/src/components/contact-form.unit.test.tsx` — envio e erro do Contato.
 - `apps/api/src/modules/contact/contact.router.e2e.test.ts` — envio só à caixa configurada, 400, 503, 502 e 429 por IP.
-- Manual: `CONTACT_EMAIL` no `.env` (com `MAIL_PROVIDER=log` a mensagem aparece no log da API) e enviar pelo `/contact`.
-- Manual: abrir `/auth` sem sessão, descer ao rodapé e abrir cada link.
+- Manual: `CONTACT_EMAIL` no `.env` (com `MAIL_PROVIDER=log` a mensagem aparece no log da API), `pnpm --filter site run
+  dev` e enviar pelo `/contact`.
 
 ## Pendências
 
 - [ ] `CONTACT_EMAIL` na Railway; sem ela o formulário responde indisponível.
 - [ ] Endereço, telefone e e-mail do Field Desk no topo do Contato, como no modelo — perita informa.
-- [ ] Trocar os logos da grade de parceiros da página Sobre pelos parceiros reais: hoje mostram marcas de outras empresas (OpenAI, Claude, Okta…) que não são parceiras do Field Desk.
+- [x] 2026-12-16 — Grade de parceiros com marcas de outras empresas removida na ida para o site; a seção de parceiros reais fica no `site-divulgacao`.
 - [ ] Foto do topo e fundadores (foto, nome e cargo) da página Sobre — perita envia.
 - [ ] Texto final de Termos de uso e Política de privacidade (advogado); a Privacidade cobre os dados do formulário de contato.
 
 ## Histórico
 
+- 2026-12-16 — As sete páginas saíram do `apps/web` para o site de divulgação (`site-divulgacao`, AD-381), sem redirecionar os endereços antigos; a grade de parceiros ficou de fora e o rodapé do app passou a levar ao site.
 - 2026-12-09 — Rodapé das páginas públicas: a promessa passa de "Mais perícias" para "Mais serviços, menos tempo com burocracia." (AD-308), achado no teste da página de contato em produção.
 - 2026-11-21 — Criadas as seis páginas e o rodapé comum do `_public`; o rodapé próprio da tela de planos sai (AD-248).
 - 2026-11-21 — Contato no modelo `contact.html` da perita (o arquivo de referência fica fora do commit): formulário com envio por e-mail à `CONTACT_EMAIL`, módulo `contact` na API e `trust proxy` (AD-249). Saem `CONTACT_CHANNELS` e o aviso "canais em breve"; Suporte, Segurança e a ajuda dos planos levam ao formulário.
