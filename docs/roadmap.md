@@ -81,7 +81,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Perita: endereço, telefone e e-mail do Field Desk para o topo da página Contato, como no modelo — `paginas-publicas`
 - [ ] Seção de parceiros no site com os serviços que o sistema de fato usa (`docs/partners.md`); a grade de marcas do modelo saiu com a página Sobre do app (2026-12-16). Montada a seção, apagar a linha temporária "Parceiros" do `AGENTS.md` — `site-divulgacao`
 - [ ] Perita: foto do topo e fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
-- [ ] Advogado: revisar o rascunho de Termos de uso e Política de privacidade (escrito em 2026-12-16 a partir do que o sistema faz, textos `privacy_*_text` e `terms_*_text` em `packages/i18n/src/index.ts`) e preencher razão social, CNPJ, encarregado e foro, hoje entre colchetes; aprovado, tirar o aviso "Texto em elaboração" (`draft` em `apps/site/src/pages/privacy.astro` e `terms.astro`) — `paginas-publicas`
+- [ ] Advogado: revisar o rascunho de Termos de uso e Política de privacidade (escrito em 2026-12-16 a partir do que o sistema faz, textos `privacy_*_text` e `terms_*_text` em `packages/i18n/src/index.ts`) (controlador: o MEI 52.611.729/0001-06 do usuário, encarregado o próprio titular, foro de Itapemirim/ES); aprovado, tirar o aviso "Texto em elaboração" (`draft` em `apps/site/src/pages/privacy.astro` e `terms.astro`) — `paginas-publicas`
 - [ ] Perita: revisar os textos da página de planos (posicionamento, perguntas frequentes) — `cadastro-checkout`
 - [ ] Você: escolher o modelo base e os sites de referência para recriar a página de marketing (a versão de 2026-12-16 foi reprovada por ficar simples e sem inspiração); a revisão dos textos e das ilustrações fica para o site novo — `site-divulgacao`
 - [ ] Validar com dinheiro de verdade em `https://app.fielddesk.com.br` — `cadastro-checkout`
@@ -177,6 +177,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-16 — Termos e Privacidade com os dados da empresa: o Field Desk fica no MEI do usuário (CNPJ 52.611.729/0001-06), encarregado o titular, foro de Itapemirim/ES — `paginas-publicas`
 - [x] 2026-12-16 — Marca única marinho e âmbar: Linho como tema padrão do app e do site e logo quadrada de 120 px para o Google (AD-384) — `site-divulgacao`, `google-agenda`
 - [x] 2026-12-16 — Rascunho completo de Termos de uso e Política de privacidade publicado no site, com os dados do relato de problema citados; falta a revisão do advogado — `paginas-publicas`, `feedback-usuario`
 - [x] 2026-12-16 — Google Cloud (Branding): página inicial `https://fielddesk.com.br`, privacidade e termos em `fielddesk.com.br`, salvos e conferidos depois de recarregar; o painel avisa que a marca mudou e pede nova verificação ("Verificar marca" não clicado) — `site-divulgacao`, `google-agenda`

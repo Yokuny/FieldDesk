@@ -230,7 +230,7 @@ const translations: Record<string, string> = {
   privacy_google_calendar_text:
     'Quem vincula o Google Agenda autoriza o Field Desk a criar na sua conta do Google um calendário próprio, "Field Desk", e a manter nele os seus compromissos e prazos: título, data, local, o serviço e as partes. O Field Desk não lê nenhum outro calendário nem evento da conta. Para desvincular, use "Desvincular Google Agenda" em Minha conta ou na agenda: o calendário é apagado do Google e a autorização dada ao Field Desk é revogada (ela continua só se outro vínculo ativo usar a mesma conta do Google).',
   privacy_controller_text:
-    'O Field Desk é operado por [razão social], CNPJ [número], que responde pelos dados da conta, do cadastro do escritório, da assinatura e do site. Os dados que o escritório lança no sistema (serviços, partes, vistorias, laudos e finanças) são do escritório: ele é o controlador desses dados e o Field Desk os trata como operador, só para prestar o serviço contratado. Contato: contato@fielddesk.com.br.',
+    'O Field Desk é operado por 52.611.729 Felipe Rangel Ribeiro, CNPJ 52.611.729/0001-06, que responde pelos dados da conta, do cadastro do escritório, da assinatura e do site. Os dados que o escritório lança no sistema (serviços, partes, vistorias, laudos e finanças) são do escritório: ele é o controlador desses dados e o Field Desk os trata como operador, só para prestar o serviço contratado. Contato: contato@fielddesk.com.br.',
   privacy_collected_data_text:
     'Conta: nome, e-mail, CPF, registro profissional, formação, foto e preferências de quem usa o sistema. Acesso: as passkeys de cada aparelho e, em cada sessão, o navegador e o aparelho usados. Escritório: nome, CPF ou CNPJ, cidade, logo e dados da assinatura. Trabalho: o que o escritório lança nos serviços, como número do processo, partes, contratante, endereços, documentos, anexos, fotos e registros de vistoria, laudos, prazos, compromissos e lançamentos financeiros. Uso: o registro de quem criou, alterou ou apagou cada item. Relato de problema: o texto, a conta de quem relatou, o endereço da tela aberta (com filtros e busca), o aparelho e as imagens anexadas. Site: o que a pessoa escreve no formulário de Contato. A localização do aparelho só é usada quando a pessoa pede a rota a partir de onde está.',
   privacy_purposes_text:
@@ -245,7 +245,8 @@ const translations: Record<string, string> = {
     'Pela LGPD, você pode pedir a confirmação de que tratamos seus dados, o acesso a eles, a correção, a anonimização, o bloqueio ou a eliminação do que for desnecessário, a portabilidade, a informação sobre com quem compartilhamos e a revisão do consentimento, quando ele for a base. Peça pelo contato@fielddesk.com.br ou pela página Contato; respondemos em até 15 dias. Quando o pedido for sobre dados que um escritório lançou (por exemplo, como parte de um processo), encaminhamos ao escritório, que é o controlador, e o ajudamos a responder. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).',
   privacy_security_text:
     'A entrada é sem senha, com passkey do aparelho. Os dados ficam separados por escritório, cada pessoa só vê e faz o que o seu papel permite, conferido no servidor em toda ação, e os arquivos ficam em armazenamento privado por escritório. As conexões são cifradas (HTTPS) e as credenciais de terceiros, como a do Google Agenda, são guardadas cifradas. Em caso de incidente que possa trazer risco, avisamos os afetados e a ANPD. Detalhes na página Segurança.',
-  privacy_dpo_text: 'Encarregado pelo tratamento de dados: [nome], pelo e-mail contato@fielddesk.com.br.',
+  privacy_dpo_text:
+    'Encarregado pelo tratamento de dados: Felipe Rangel Ribeiro, pelo e-mail contato@fielddesk.com.br.',
   privacy_changes_text:
     'Quando esta política mudar, a nova versão é publicada nesta página com a data de atualização, e as mudanças importantes são avisadas por e-mail ou no próprio sistema antes de valer.',
   terms_acceptance_text:
@@ -265,7 +266,7 @@ const translations: Record<string, string> = {
   terms_changes_text:
     'Podemos atualizar estes termos. A nova versão é publicada nesta página, e mudanças importantes são avisadas por e-mail ou no sistema com antecedência; continuar usando depois da data indicada vale como aceite.',
   terms_jurisdiction_text:
-    'Estes termos seguem a lei brasileira. Fica eleito o foro da comarca de [cidade/UF], salvo quando a lei garantir ao consumidor o foro do seu domicílio.',
+    'Estes termos seguem a lei brasileira. Fica eleito o foro da comarca de Itapemirim/ES, salvo quando a lei garantir ao consumidor o foro do seu domicílio.',
   support_description: 'Respostas para as dúvidas mais comuns e o caminho para falar com a gente.',
   support_use_title: 'Usando o Field Desk',
   support_billing_title: 'Planos e pagamento',
