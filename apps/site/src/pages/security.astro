@@ -1,8 +1,8 @@
 ---
-// How the Field Desk protects the data, only what the system does today.
+// How the Field Desk protects the data, only what the system does today, in the shadcnblocks article model: the
+// title, the lead and who signs it centered, the illustration, then the sections.
 import { t } from '@fielddesk/i18n';
-import DocumentSection from '../components/document-section.astro';
-import Document from '../layouts/document.astro';
+import Page from '../layouts/page.astro';
 
 const sections = [
   { title: t('security_access_title'), text: t('security_access_text') },
@@ -12,8 +12,36 @@ const sections = [
   { title: t('security_payment_title'), text: t('security_payment_text') },
   { title: t('security_report_title'), text: t('security_report_text') },
 ];
+const updatedOn = new Date('2026-12-16T12:00:00Z').toLocaleDateString('pt-BR', { dateStyle: 'long' });
 ---
 
-<Document title={t('security')} description={t('security_description')}>
-  {sections.map((section) => <DocumentSection title={section.title} text={section.text} />)}
-</Document>
+<Page title={`${t('security')} · Field Desk`} description={t('security_description')}>
+  <article class="mx-auto flex w-full max-w-5xl flex-col items-center gap-4 pt-12 text-center">
+    <h1 class="max-w-3xl text-5xl font-semibold text-pretty md:text-6xl">{t('security')}</h1>
+    <p class="max-w-3xl text-lg text-muted-foreground md:text-xl">{t('security_description')}</p>
+    <div class="flex flex-col items-center gap-1 text-sm md:flex-row md:gap-2 md:text-base">
+      <div class="flex items-center gap-2">
+        <img src="/favicon.svg" alt="" class="size-8 rounded-full border" />
+        <span class="font-semibold">Field Desk</span>
+      </div>
+      <span class="text-muted-foreground">{t('updated_on')} {updatedOn}</span>
+    </div>
+    <img
+      src="/images/security.webp"
+      alt={t('security_image_alt')}
+      width="1280"
+      height="720"
+      class="mt-4 mb-8 aspect-video w-full rounded-lg border object-cover"
+    />
+    <div class="flex w-full max-w-3xl flex-col gap-10 text-left">
+      {
+        sections.map((section) => (
+          <section class="flex flex-col gap-3">
+            <h2 class="text-2xl font-semibold tracking-tight">{section.title}</h2>
+            <p class="text-lg leading-8 text-muted-foreground">{section.text}</p>
+          </section>
+        ))
+      }
+    </div>
+  </article>
+</Page>
