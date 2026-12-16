@@ -73,7 +73,7 @@ sistema.
 
 ## Histórico
 
-- 2026-12-16 — Site implementado (T1 a T9) e conferido em 360 px e no desktop, com o build de produção, o Contato pela API local e o rodapé do app. Divergências do design: o quarto bloco da apresentação mostra Notificações no lugar da Automação processual, porque o escritório de demonstração não tem consultas ao tribunal e a tela sai zerada; o Contato exige telefone, como já exigia no app.
+- 2026-12-16 — Site implementado (T1 a T9) e conferido em 360 px e no desktop, com o build de produção (prova em `validation.md`), o Contato pela API local e o rodapé do app. Divergências do design: o quarto bloco da apresentação mostra Notificações no lugar da Automação processual, porque o escritório de demonstração não tem consultas ao tribunal e a tela sai zerada; o Contato exige telefone, como já exigia no app.
 - 2026-12-16 — Usuário aprovou o design e pediu a troca direta: sem fases e sem redirecionar os endereços antigos do app (MVP sem usuário real; diverge da resposta 1 da spec). As fontes vão para o `packages/ui` com o tema, sem segunda forma de carregá-las. ADs ativas.
 - 2026-12-16 — Usuário recusou a narração (AD-382 superada): a página de apresentação usa ilustrações geradas pelo MCP da ElevenLabs no topo, no problema, nos perfis e na chamada final, e as capturas reais seguem nos blocos do sistema (D9, AD-383 proposta).
 - 2026-12-16 — ElevenLabs no harness (plugin no usuário e no `.claude/settings.json`, servidor no `.vscode/mcp.json`, skill `fielddesk-mcp`) e, no design, a narração da apresentação gerada uma vez e versionada (D9, AD-382 proposta).

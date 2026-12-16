@@ -2622,6 +2622,8 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 
 ## Handoff
 
+- **Feature**: `site-divulgacao` — parcial: site em `apps/site` pronto (T1 a T9, AD-377 a AD-381 e AD-383) e páginas públicas fora do app, sem redirecionamento. Com o usuário: projeto na Vercel, DNS no registro.br e endereços do Google Cloud na raiz (até lá, `app.fielddesk.com.br/about`, `/privacy` e `/terms` não abrem); revisão dos textos e das ilustrações com a perita.
+
 - **Feature**: `google-agenda` — parcial: T1 a T7 implementadas (AD-373 a AD-376), testadas com o Google simulado. Com o usuário (T8): os prompts 1 a 5 do Google Cloud, as variáveis locais e na Railway, o Atlas em MongoDB 6 ou mais novo e a validação com a conta real.
 
 - **Feature**: `nome-field-desk` — parcial: nome Field Desk (AD-361) trocado em tudo que o repositório nomeia sozinho (AD-362). Falta a operação nos provedores pelo usuário (`docs/features/nome-field-desk/infra.md`) e, depois dela, o segundo envio com os endereços e nomes novos de produção.
