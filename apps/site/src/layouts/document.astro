@@ -1,0 +1,27 @@
+---
+// Text page (security, support, news, terms, privacy): the title, the description and the sections in the slot.
+import { t } from '@fielddesk/i18n';
+import Page from './page.astro';
+
+export type Props = {
+  title: string;
+  description: string;
+  // Terms and privacy: sections still without the final text (written by the office lawyer).
+  draft?: boolean;
+};
+---
+
+<Page title={`${Astro.props.title} · Field Desk`} description={Astro.props.description}>
+  <div class="mx-auto flex w-full max-w-3xl flex-col gap-10 pt-12">
+    <div class="flex flex-col gap-4">
+      <h1 class="text-4xl font-semibold tracking-tight lg:text-5xl">{Astro.props.title}</h1>
+      <p class="text-lg text-muted-foreground">{Astro.props.description}</p>
+      {
+        Astro.props.draft && (
+          <p class="rounded-md border bg-muted/50 p-3 text-sm text-muted-foreground">{t('document_draft_notice')}</p>
+        )
+      }
+    </div>
+    <slot />
+  </div>
+</Page>

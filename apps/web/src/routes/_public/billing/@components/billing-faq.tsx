@@ -1,8 +1,7 @@
 import { SITE_URL } from '@fielddesk/contracts';
-import { t } from '@fielddesk/i18n';
+import { BILLING_FAQ, t } from '@fielddesk/i18n';
 import { FaqList } from '@fielddesk/ui/components/faq-list';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
-import { BILLING_FAQ } from '../../@consts/faq.js';
 
 // "Need help?" of the shadcnblocks model: the call to the support beside the questions.
 export function BillingFaq({ trialAvailable }: { trialAvailable: boolean }) {

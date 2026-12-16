@@ -1,0 +1,22 @@
+---
+// Structure only: the final text comes from the lawyer (roadmap).
+import { t } from '@fielddesk/i18n';
+import DocumentSection from '../components/document-section.astro';
+import Document from '../layouts/document.astro';
+
+const titles = [
+  t('terms_acceptance'),
+  t('terms_service'),
+  t('terms_account'),
+  t('terms_plans_payment'),
+  t('terms_allowed_use'),
+  t('terms_case_data'),
+  t('terms_availability'),
+  t('terms_changes'),
+  t('terms_jurisdiction'),
+];
+---
+
+<Document title={t('terms_of_use')} description={t('terms_description')} draft>
+  {titles.map((title) => <DocumentSection title={title} />)}
+</Document>

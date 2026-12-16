@@ -162,6 +162,9 @@ importers:
       astro:
         specifier: 6.4.8
         version: 6.4.8(@types/node@26.6.6)(idb-keyval@6.3.0)(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.66.0)(tsx@4.23.15)
+      date-fns:
+        specifier: 4.4.0
+        version: 4.4.0
       lucide-react:
         specifier: ^1.41.0
         version: 1.63.0(@types/react@19.2.18)(react@19.2.8)
@@ -9189,7 +9192,7 @@ snapshots:
       html-encoding-sniffer: 6.0.0(@noble/hashes@1.8.0)
       is-potential-custom-element-name: 1.0.1
       lru-cache: 11.5.3
-      parse5: 8.0.1
+      parse5: 8.1.1
       saxes: 6.0.0
       symbol-tree: 3.2.4
       tough-cookie: 6.0.2

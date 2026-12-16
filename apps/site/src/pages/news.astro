@@ -1,8 +1,13 @@
-import { t } from '@fielddesk/i18n';
-
+---
 // What changed in the Field Desk, newest first. A delivery the office notices gets a line here
 // (date = the day it reached the main branch).
-export const NEWS = [
+import { t } from '@fielddesk/i18n';
+import { format, parseISO } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+import DocumentSection from '../components/document-section.astro';
+import Document from '../layouts/document.astro';
+
+const news = [
   { date: '2026-11-20', title: t('news_plans_title'), text: t('news_plans_text') },
   { date: '2026-11-20', title: t('news_logistics_title'), text: t('news_logistics_text') },
   { date: '2026-11-20', title: t('news_themes_title'), text: t('news_themes_text') },
@@ -11,3 +16,17 @@ export const NEWS = [
   { date: '2026-11-09', title: t('news_templates_title'), text: t('news_templates_text') },
   { date: '2026-11-03', title: t('news_attach_report_title'), text: t('news_attach_report_text') },
 ];
+---
+
+<Document title={t('news')} description={t('news_description')}>
+  {
+    news.map((item) => (
+      <DocumentSection title={item.title}>
+        <span class="w-fit rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+          {format(parseISO(item.date), 'PP', { locale: ptBR })}
+        </span>
+        <p class="text-base text-muted-foreground">{item.text}</p>
+      </DocumentSection>
+    ))
+  }
+</Document>

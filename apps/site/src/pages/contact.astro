@@ -1,0 +1,18 @@
+---
+// Contact page in the shadcnblocks model (AD-249): the title on the left, the form on the right (island).
+import { t } from '@fielddesk/i18n';
+import { ContactForm } from '../components/contact-form.js';
+import Page from '../layouts/page.astro';
+---
+
+<Page title={`${t('contact')} · Field Desk`} description={t('contact_lead')}>
+  <div class="flex flex-col justify-between gap-12 pt-12 lg:mt-12 lg:flex-row lg:gap-10">
+    <div class="flex w-full max-w-xs flex-col gap-5 lg:gap-12">
+      <h1 class="text-5xl font-semibold tracking-tight lg:text-6xl">{t('contact_title')}</h1>
+      <p class="text-sm uppercase text-muted-foreground">{t('contact_lead')}</p>
+    </div>
+    <div class="w-full lg:pl-10">
+      <ContactForm client:load />
+    </div>
+  </div>
+</Page>

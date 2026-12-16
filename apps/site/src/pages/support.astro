@@ -1,0 +1,28 @@
+---
+// Questions of use and of plans (the same of the plans screen of the app), then the way to the contact form.
+import { BILLING_FAQ, t } from '@fielddesk/i18n';
+import { buttonVariants } from '@fielddesk/ui/components/button';
+import { FaqList } from '@fielddesk/ui/components/faq-list';
+import DocumentSection from '../components/document-section.astro';
+import Document from '../layouts/document.astro';
+
+const useFaq = [
+  { question: t('support_faq_sign_in_q'), answer: t('support_faq_sign_in_a') },
+  { question: t('support_faq_devices_q'), answer: t('support_faq_devices_a') },
+  { question: t('support_faq_team_q'), answer: t('support_faq_team_a') },
+  { question: t('support_faq_offline_q'), answer: t('support_faq_offline_a') },
+];
+const billingFaq = BILLING_FAQ.map(({ question, answer }) => ({ question, answer }));
+---
+
+<Document title={t('support')} description={t('support_description')}>
+  <DocumentSection title={t('support_use_title')}>
+    <FaqList client:visible items={useFaq} />
+  </DocumentSection>
+  <DocumentSection title={t('support_billing_title')}>
+    <FaqList client:visible items={billingFaq} />
+  </DocumentSection>
+  <DocumentSection title={t('support_talk_title')} text={t('support_talk_text')}>
+    <a href="/contact" class={buttonVariants({ className: 'w-fit' })}>{t('send_message')}</a>
+  </DocumentSection>
+</Document>

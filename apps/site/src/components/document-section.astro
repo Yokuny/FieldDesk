@@ -1,0 +1,10 @@
+---
+// One section of a text page: the title and, when there is one, the text; extra content in the slot.
+export type Props = { title: string; text?: string };
+---
+
+<section class="flex flex-col gap-3">
+  <h2 class="text-xl font-semibold">{Astro.props.title}</h2>
+  {Astro.props.text && <p class="text-base text-muted-foreground">{Astro.props.text}</p>}
+  <slot />
+</section>

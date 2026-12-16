@@ -1,0 +1,19 @@
+---
+// How the Field Desk protects the data, only what the system does today.
+import { t } from '@fielddesk/i18n';
+import DocumentSection from '../components/document-section.astro';
+import Document from '../layouts/document.astro';
+
+const sections = [
+  { title: t('security_access_title'), text: t('security_access_text') },
+  { title: t('security_office_title'), text: t('security_office_text') },
+  { title: t('security_roles_title'), text: t('security_roles_text') },
+  { title: t('security_files_title'), text: t('security_files_text') },
+  { title: t('security_payment_title'), text: t('security_payment_text') },
+  { title: t('security_report_title'), text: t('security_report_text') },
+];
+---
+
+<Document title={t('security')} description={t('security_description')}>
+  {sections.map((section) => <DocumentSection title={section.title} text={section.text} />)}
+</Document>

@@ -145,9 +145,6 @@ const translations: Record<string, string> = {
   about_assistant_text: 'Acompanha as perícias em que atua para uma das partes.',
   about_team_title: 'Equipe do escritório',
   about_team_text: 'Cadastra os processos, agenda as vistorias e lança as despesas.',
-  partners: 'Parceiros',
-  about_partners_title: 'Quem caminha com o Field Desk',
-  about_partners_text: 'Empresas e instituições parceiras do Field Desk.',
   privacy_policy: 'Política de privacidade',
   document_draft_notice: 'Texto em elaboração: esta página ganha a versão final em breve.',
   security_description: 'Como o Field Desk protege os dados do seu escritório e das suas perícias.',
@@ -1902,6 +1899,16 @@ export const WEEKDAY_KEYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursd
 export const t = (key: string): string => translations[key] ?? key;
 
 // `t()` does not tell "key exists" from "key is gone" (both fall into ??
-// key) — this helper only exists so the guard test (translate.helper.unit.test.ts)
+// key) — this helper only exists so the guard test (index.unit.test.ts)
 // can really validate that every key used in the code is here.
 export const translationKeys = new Set(Object.keys(translations));
+
+// Questions about plans and payment: the plans screen of the app and the support page of the site. `trial`: only
+// while the trial is offered.
+export const BILLING_FAQ = [
+  { question: t('billing_faq_trial_q'), answer: t('billing_faq_trial_a'), trial: true },
+  { question: t('billing_faq_access_q'), answer: t('billing_faq_access_a') },
+  { question: t('billing_faq_grace_q'), answer: t('billing_faq_grace_a') },
+  { question: t('billing_faq_methods_q'), answer: t('billing_faq_methods_a') },
+  { question: t('billing_faq_cancel_q'), answer: t('billing_faq_cancel_a') },
+];
