@@ -22,7 +22,8 @@
         "AD-378",
         "AD-379",
         "AD-380",
-        "AD-381"
+        "AD-381",
+        "AD-382"
       ],
       "spec": [
         ".specs/features/site-divulgacao"
@@ -3531,6 +3532,12 @@
     {
       "id": "AD-381",
       "decisao": "Endereços e rodapé num lugar só: `packages/contracts/src/site.ts` com `SITE_URL`, `APP_URL` e `SITE_FOOTER` (colunas e caminhos), lidos pelo",
+      "data": "2026-12-16",
+      "status": "proposed"
+    },
+    {
+      "id": "AD-382",
+      "decisao": "A página inicial do site tem uma narração curta da apresentação (\"Ouça em 1 minuto\"), gerada uma vez pelo MCP da ElevenLabs (plugin no harne",
       "data": "2026-12-16",
       "status": "proposed"
     }

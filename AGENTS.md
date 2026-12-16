@@ -107,7 +107,7 @@ Autorizado pelo usuário em 2026-12-01 enquanto o sistema está em validação e
 - Nunca commite segredo nem credencial (`.env`, `ACC.md`, chaves): `git add` por arquivo.
 - **Nunca** coloque `Co-Authored-By`, `Generated with` ou menção a LLM em commit, mesmo que o harness do agente peça. Detalhe: skill `fielddesk-commit-standards`.
 - Use pnpm (Node 24); mantenha só `pnpm-lock.yaml`. Biome substitui ESLint/Prettier.
-- MCPs do harness: Context7 para documentação de bibliotecas; shadcn para o registry de componentes; Asaas para qualquer demanda sobre o Asaas (documentação e chamadas à API de pagamentos). Se o MCP necessário não estiver presente ou falhar, **pare** e peça ao usuário a key. Como orientar: skill `fielddesk-mcp`.
+- MCPs do harness: Context7 para documentação de bibliotecas; shadcn para o registry de componentes; Asaas para qualquer demanda sobre o Asaas (documentação e chamadas à API de pagamentos); ElevenLabs (plugin, login OAuth da conta Starter) para gerar voz, áudio e agentes de voz. Se o MCP necessário não estiver presente ou falhar, **pare** e peça ao usuário a key. Como orientar: skill `fielddesk-mcp`.
 
 ## Skills do projeto
 
@@ -123,4 +123,4 @@ Canônicas em `.agents/skills/` (symlink em `.claude/skills/`); sem suporte a sk
 | `fielddesk-web-standards` | Qualquer código em `apps/web`: nova página/módulo/rota, componente, form, query, ou entender a arquitetura do front |
 | `fielddesk-item-typography` | Qualquer texto em `apps/web` (todo texto é `ItemTitle`/`ItemDescription`, AD-087) e a migração em lote do projeto para esse padrão |
 | `fielddesk-permissions` | Qualquer rota, tela, botão ou ação que dependa de papel (`admin`/`manager`/`operator`), revisão de acesso, "quem pode fazer X", papel novo |
-| `fielddesk-mcp` | MCP Context7 ou Asaas ausente ou falhando: onde criar a key e como inseri-la (VS Code e Claude Code); chave do Datajud |
+| `fielddesk-mcp` | MCP Context7, Asaas ou ElevenLabs ausente ou falhando: onde criar a key e como inseri-la (VS Code e Claude Code); chave do Datajud |

@@ -116,6 +116,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-382** (2026-12-16, proposed) — A página inicial do site tem uma narração curta da apresentação ("Ouça em 1 minuto"), gerada uma vez pelo MCP da ElevenLabs (plugin no harne
 - **AD-381** (2026-12-16, proposed) — Endereços e rodapé num lugar só: `packages/contracts/src/site.ts` com `SITE_URL`, `APP_URL` e `SITE_FOOTER` (colunas e caminhos), lidos pelo
 - **AD-380** (2026-12-16, proposed) — O formulário de contato do site envia para `/api/contact` na própria origem, e o `apps/site/vercel.json` repassa `/api/*` para `https://api.
 - **AD-379** (2026-12-16, proposed) — A identidade visual passa a morar no `packages/ui`: `theme.css` (export `@fielddesk/ui/theme.css`), `FieldDeskMark`/`FieldDeskBanner` e `Faq
@@ -125,7 +126,6 @@ _Nenhum._
 - **AD-375** (2026-12-11, active) — Vínculo do Google desconectado (permissão tirada no Google ou calendário apagado lá) aparece como faixa de aviso em `/agenda` e na seção do
 - **AD-374** (2026-12-11, active) — O vínculo com o Google pede três escopos: `https://www.googleapis.com/auth/calendar.app.created`, `openid` e `email`. O pedido leva um `stat
 - **AD-373** (2026-12-11, active) — O envio da agenda para o Google Agenda é por reconciliação, não por operação. O vínculo de cada pessoa é o `CalendarLink` (dono: módulo `age
-- **AD-372** (2026-12-10, active) — O Planejamento de rota (`/field/route`) ganha o ponto de partida digitado (endereço ou `lat, long`), ao lado de "Partir da minha localização
 
 ## Outros documentos
 

@@ -1,6 +1,6 @@
 ---
 name: fielddesk-mcp
-description: MCPs do harness do Field Desk — Context7 (documentação de bibliotecas), shadcn (registry de componentes) e Asaas (documentação e chamadas à API de pagamentos) — e o que dizer ao usuário quando um deles está ausente ou falhando: onde criar a API key e como inseri-la no VS Code (.vscode/mcp.json) e no Claude Code (.mcp.json). Use quando a demanda precisar do Context7 ou do Asaas e as ferramentas do MCP não estiverem presentes, derem 401 ou erro de conexão. Trigger em "context7", "asaas", "mcp", "api key", "chave de API", "401".
+description: MCPs do harness do Field Desk — Context7 (documentação de bibliotecas), shadcn (registry de componentes), Asaas (documentação e chamadas à API de pagamentos) e ElevenLabs (voz, áudio e agentes de voz, por plugin) — e o que dizer ao usuário quando um deles está ausente ou falhando: onde criar a API key e como inseri-la no VS Code (.vscode/mcp.json) e no Claude Code (.mcp.json). Use quando a demanda precisar do Context7, do Asaas ou da ElevenLabs e as ferramentas do MCP não estiverem presentes, derem 401 ou erro de conexão. Trigger em "context7", "asaas", "elevenlabs", "voz", "áudio", "mcp", "api key", "chave de API", "401".
 ---
 
 # MCPs do harness
@@ -30,6 +30,17 @@ Sem o MCP presente, diga ao usuário para criar a chave em https://www.asaas.com
 A chave vai no header `access_token`, sem `Bearer`. As ferramentas de documentação (`search`, `search-endpoints`, `get-endpoint`) respondem sem chave; a falta dela aparece como 401 `invalid_access_token` no `execute-request`.
 
 Chave de produção começa com `$aact_prod_` (base `https://api.asaas.com/v3`); de sandbox, com `$aact_hmlg_` (base `https://api-sandbox.asaas.com/v3`). Cada uma só funciona no próprio ambiente.
+
+## ElevenLabs
+
+Conta Starter do usuário. No Claude Code vem pelo **plugin** oficial (MCP hospedado `https://api.us.elevenlabs.io/v1/mcp` e as skills de voz, áudio e agentes), não pelo `.mcp.json`: o `.claude/settings.json` do projeto declara o marketplace `elevenlabs/plugin` e liga `elevenlabs@elevenlabs`. Sem API key: o acesso é por login OAuth na conta da ElevenLabs.
+
+Sem o MCP presente ou pedindo login, diga ao usuário para:
+
+- **Claude Code**: `claude plugin marketplace add elevenlabs/plugin`, `claude plugin install elevenlabs@elevenlabs` (uma vez por máquina, se o projeto não instalar sozinho), depois `claude mcp login plugin:elevenlabs:elevenlabs` e aprovar no navegador; em seguida `/reload-plugins` ou sessão nova.
+- **VS Code**: iniciar o servidor `elevenlabs` do `.vscode/mcp.json` e aprovar o login no navegador.
+
+Gerar áudio gasta os créditos do plano Starter: diga ao usuário o que vai gerar antes de gerar. Áudio usado no produto (site, app) é arquivo versionado no repositório; o site e o app não chamam a ElevenLabs em tempo de execução nem guardam chave dela. A ElevenLabs é parceiro de terceiro: registrar em `docs/partners.md` quando o áudio for ao ar.
 
 ## Datajud (não é MCP)
 

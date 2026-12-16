@@ -2604,6 +2604,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-16
 - **Status**: proposed
 
+### AD-382
+- **Decision**: A página inicial do site tem uma narração curta da apresentação ("Ouça em 1 minuto"), gerada uma vez pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) e versionada como mp3 em `apps/site/public/audio/`, tocada por `<audio>` nativo com a transcrição ao lado. O site não chama a ElevenLabs em tempo de execução. O agente de voz da ElevenLabs na página fica fora.
+- **Reason**: pedido do usuário em 2026-12-16 para a página aproveitar o MCP da ElevenLabs; um arquivo estático mantém o site sem script de terceiro, sem chave e sem dado do visitante saindo do Brasil (AD-339).
+- **Trade-off**: mudar o texto da página não muda o áudio: regenerar é um passo à parte, com créditos do plano. ~1 MB a mais, baixado só quando o visitante toca.
+- **Scope**: `apps/site/public/audio/`, `apps/site/src/pages/index.astro`, `packages/i18n`, `docs/partners.md`, `.claude/settings.json`, `.vscode/mcp.json`, `.agents/skills/fielddesk-mcp/SKILL.md`.
+- **Date**: 2026-12-16
+- **Status**: proposed
+
 ## Handoff
 
 - **Feature**: `google-agenda` — parcial: T1 a T7 implementadas (AD-373 a AD-376), testadas com o Google simulado. Com o usuário (T8): os prompts 1 a 5 do Google Cloud, as variáveis locais e na Railway, o Atlas em MongoDB 6 ou mais novo e a validação com a conta real.

@@ -46,6 +46,11 @@ site muda (a partir da T4).
 - `seed:demo` no banco local; capturas pelo navegador do app; `.webp` em `apps/site/public/screens/`.
 - Gate: build do site.
 
+### T7b — Narração da apresentação (D9)
+- Texto da narração no dicionário; o usuário aprova texto e voz; gerar pelo MCP da ElevenLabs; mp3 em
+  `apps/site/public/audio/`; botão com `<audio>` e transcrição no topo da página inicial; `docs/partners.md`.
+- Gate: build do site.
+
 ### T8 — Conferência no navegador
 - Site em 360 px e no computador: início e as sete páginas, envio do contato contra a API local (`MAIL_PROVIDER=log`).
 

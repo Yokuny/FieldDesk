@@ -138,6 +138,23 @@ privacidade cadastradas hoje no Google.
 - Domínios: `fielddesk.com.br` (principal) e `www.fielddesk.com.br` (redireciona). DNS no registro.br pelo usuário.
 - O passo a passo vai na entrega final e no `apps/site/README.md`.
 
+### D9 — Narração da apresentação pela ElevenLabs (AD-382, acrescentado em 2026-12-16)
+
+Pedido do usuário depois do design: a página nova aproveita o MCP da ElevenLabs (conta Starter, plugin no harness,
+skill `fielddesk-mcp`).
+
+- **Proposta**: um botão "Ouça em 1 minuto" no topo da página inicial toca uma narração curta do que o Field Desk faz,
+  com o mesmo texto da página (falando de serviço, AD-308). O áudio é gerado uma vez pelo MCP, revisado pelo usuário e
+  pela perita e versionado em `apps/site/public/audio/apresentacao.mp3` (estimativa: ~150 palavras, ~1 min, ~1 MB).
+- O site continua estático: `<audio>` nativo, sem chamar a ElevenLabs no navegador, sem chave, sem script de terceiro
+  e sem dado do visitante saindo do site. Texto da narração no dicionário, para a transcrição ficar ao lado do player
+  (acessibilidade).
+- Gerar gasta créditos do plano Starter: o agente mostra o texto e a voz escolhida antes de gerar.
+- **Alternativa não proposta**: o agente de voz da ElevenLabs (widget de conversa) na página. Seria um script de
+  terceiro rodando no navegador do visitante, com conversa gravada fora do Brasil (AD-339), consumo de minutos do plano e
+  revisão de privacidade; só entra com decisão própria.
+- A ElevenLabs entra em `docs/partners.md` quando o áudio for ao ar, sem crédito em texto de tela.
+
 ## Páginas
 
 | Caminho | Conteúdo | Origem |

@@ -13,6 +13,10 @@
       "headers": {
         "access_token": "${input:asaas-api-key}"
       }
+    },
+    "elevenlabs": {
+      "type": "http",
+      "url": "https://api.us.elevenlabs.io/v1/mcp"
     }
   },
   "inputs": [
