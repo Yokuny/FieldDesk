@@ -116,16 +116,16 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-381** (2026-12-16, proposed) — Endereços e rodapé num lugar só: `packages/contracts/src/site.ts` com `SITE_URL`, `APP_URL` e `SITE_FOOTER` (colunas e caminhos), lidos pelo
+- **AD-380** (2026-12-16, proposed) — O formulário de contato do site envia para `/api/contact` na própria origem, e o `apps/site/vercel.json` repassa `/api/*` para `https://api.
+- **AD-379** (2026-12-16, proposed) — A identidade visual passa a morar no `packages/ui`: `theme.css` (export `@fielddesk/ui/theme.css`), `FieldDeskMark`/`FieldDeskBanner` e `Faq
+- **AD-378** (2026-12-16, proposed) — O dicionário pt-BR e o `t()` saem de `apps/web/src/lib/helpers/translate.helper.ts` para o pacote `packages/i18n` (`@fielddesk/i18n`), usado
+- **AD-377** (2026-12-16, proposed) — O site de divulgação (`apps/site`) é feito em Astro 6.4.8 com `@astrojs/react` 5.0.7 e Tailwind 4, saída estática (HTML pronto na publicação
 - **AD-376** (2026-12-12, active) — O vínculo com o Google Agenda segue as permissões da pessoa: o worker manda para a limpeza (apaga o calendário, revoga e some com o document
 - **AD-375** (2026-12-11, active) — Vínculo do Google desconectado (permissão tirada no Google ou calendário apagado lá) aparece como faixa de aviso em `/agenda` e na seção do
 - **AD-374** (2026-12-11, active) — O vínculo com o Google pede três escopos: `https://www.googleapis.com/auth/calendar.app.created`, `openid` e `email`. O pedido leva um `stat
 - **AD-373** (2026-12-11, active) — O envio da agenda para o Google Agenda é por reconciliação, não por operação. O vínculo de cada pessoa é o `CalendarLink` (dono: módulo `age
 - **AD-372** (2026-12-10, active) — O Planejamento de rota (`/field/route`) ganha o ponto de partida digitado (endereço ou `lat, long`), ao lado de "Partir da minha localização
-- **AD-371** (2026-12-10, active) — As páginas ganham um rodapé com a continuação do mapa da faixa do menu (`FieldDeskFooter`, `apps/web/src/components/field-desk-footer.tsx`,
-- **AD-370** (2026-12-09, active) — A faixa do topo do menu lateral é um mapa de cidade vista de cima, gerado por script (`brand/logo/banner-map.py`), e não mais um recorte do
-- **AD-369** (2026-12-09, active) — O topo do menu lateral mostra a faixa do mapa (`brand/logo/field-desk-banner.svg`, variante `banner` de `apps/web/src/components/field-desk-
-- **AD-368** (2026-12-09, active) — São três mudanças.
-- **AD-367** (2026-12-09, active) — Dentro do app, o logo (AD-366) segue o tema escolhido (AD-358) em vez de ter cor fixa. O desenho fica num componente só, `apps/web/src/compo
 
 ## Outros documentos
 

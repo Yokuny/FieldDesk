@@ -2564,6 +2564,46 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-12
 - **Status**: active
 
+### AD-377
+- **Decision**: O site de divulgação (`apps/site`) é feito em **Astro 6.4.8** com `@astrojs/react` 5.0.7 e Tailwind 4, saída estática (HTML pronto na publicação) e ilhas React só onde há JavaScript (formulário de contato, perguntas que abrem). Imagens com `<img>` comum em `public/`, sem o otimizador do Astro.
+- **Reason**: o Astro atual (7.5.2) exige Vite 8, e o repositório trava o Vite em 7.3.6 porque o Vite 8 quebra os imports `.js` → `.tsx` do `apps/web` e do `packages/ui`; num teste em 2026-12-16 o Astro 7 não montou e o 6.4.8 montou uma página com componente do `packages/ui`, o tema e preço do contrato. Pré-renderização feita à mão com Vite e React teria mais conceitos (geração das páginas e hidratação).
+- **Trade-off**: o site fica numa linha anterior do Astro até o repositório inteiro passar ao Vite 8 (roadmap). O otimizador de imagem pediria o `sharp`, com script de instalação que o repositório não libera.
+- **Scope**: `apps/site`, `.github/workflows/ci.yml`. Design: `.specs/features/site-divulgacao/design.md`.
+- **Date**: 2026-12-16
+- **Status**: proposed
+
+### AD-378
+- **Decision**: O dicionário pt-BR e o `t()` saem de `apps/web/src/lib/helpers/translate.helper.ts` para o pacote `packages/i18n` (`@fielddesk/i18n`), usado pelo `apps/web` e pelo `apps/site`; o teste-guarda das chaves varre os dois apps. O `t()` dos seis rótulos do `packages/ui` fica como está.
+- **Reason**: as páginas que migram para o site e a página de apresentação usam chaves que o app também usa (rótulos, planos, perguntas de planos, mensagens de erro da API); um dicionário do site copiaria parte do do app.
+- **Trade-off**: troca mecânica de ~330 imports num commit; o app carrega também as chaves das páginas do site.
+- **Scope**: `packages/i18n`, `apps/web/src`, `apps/site/src`, `apps/web/CLAUDE.md`, `AGENTS.md`, `.agents/skills/fielddesk-web-standards/references/i18n-dates.md`.
+- **Date**: 2026-12-16
+- **Status**: proposed
+
+### AD-379
+- **Decision**: A identidade visual passa a morar no `packages/ui`: `theme.css` (export `@fielddesk/ui/theme.css`), `FieldDeskMark`/`FieldDeskBanner` e `FaqList`. O `@font-face` da Geist fica no CSS de entrada do `apps/web` (com o preload de hoje) e o site carrega a mesma fonte pelo `@fontsource-variable/geist`. Sai o `packages/ui/src/styles.css`, cópia antiga sem uso. Supersede a regra do `packages/ui/README.md` "o pacote não importa CSS de marca".
+- **Reason**: o site e o app mostram a mesma marca e os mesmos temas (AD-358, AD-363) sem cópia e sem um app importar arquivo do outro.
+- **Trade-off**: duas formas de servir o mesmo arquivo de fonte (pasta `public/` no app, pacote no site).
+- **Scope**: `packages/ui`, `apps/web/src/index.css`, `apps/web/src/components/`, `apps/site`.
+- **Date**: 2026-12-16
+- **Status**: proposed
+
+### AD-380
+- **Decision**: O formulário de contato do site envia para `/api/contact` na própria origem, e o `apps/site/vercel.json` repassa `/api/*` para `https://api.fielddesk.com.br`, como o app já faz (AD-153). A API não ganha CORS para `https://fielddesk.com.br`. Supersede o padrão aceito na pergunta 2 da spec do site.
+- **Reason**: mesma origem para o navegador, então não há CORS a configurar nem variável nova na Railway; o caminho e o limite por IP ficam iguais aos do contato do app.
+- **Trade-off**: o site depende do repasse da Vercel como o app. A conferir à parte: com dois proxies (Vercel e Railway) e `trust proxy 1` (AD-249), o limite por IP pode estar contando o IP da Vercel, no app e no site.
+- **Scope**: `apps/site/vercel.json`, `apps/site/astro.config.mjs`, `apps/site/README.md`.
+- **Date**: 2026-12-16
+- **Status**: proposed
+
+### AD-381
+- **Decision**: Endereços e rodapé num lugar só: `packages/contracts/src/site.ts` com `SITE_URL`, `APP_URL` e `SITE_FOOTER` (colunas e caminhos), lidos pelo rodapé do site e do app. Os sete endereços antigos do app (`/about`, `/news`, `/security`, `/support`, `/contact`, `/terms`, `/privacy`) redirecionam (308) pelo `vercel.json` da raiz para o mesmo caminho no site. "Começar", os planos e "Entrar" levam a `APP_URL/auth`. O site é um projeto próprio na Vercel com raiz `apps/site`, sem região (só estático e repasse, como a web na AD-339). A troca no app (rodapé, redirecionamentos, remoção das rotas) só vai à `main` depois de `https://fielddesk.com.br` responder.
+- **Reason**: cada envio à `main` publica o app; tirar as rotas antes do site no ar quebraria a página inicial e a privacidade cadastradas no Google. Uma lista só evita que os dois rodapés divirjam.
+- **Trade-off**: até a troca, as páginas existem no app e no site.
+- **Scope**: `packages/contracts/src/site.ts`, `vercel.json`, `apps/site/vercel.json`, `apps/web/src/routes/_public/`.
+- **Date**: 2026-12-16
+- **Status**: proposed
+
 ## Handoff
 
 - **Feature**: `google-agenda` — parcial: T1 a T7 implementadas (AD-373 a AD-376), testadas com o Google simulado. Com o usuário (T8): os prompts 1 a 5 do Google Cloud, as variáveis locais e na Railway, o Atlas em MongoDB 6 ou mais novo e a validação com a conta real.

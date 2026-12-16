@@ -5,13 +5,13 @@ descricao: A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva 
 data: 2026-12-15
 status: planejado
 areas: [apps/site, apps/web, apps/api, packages/contracts, packages/ui]
-decisoes: [AD-308, AD-339, AD-363]
+decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381]
 spec: [.specs/features/site-divulgacao]
 ---
 
 # Site de divulgação na raiz do domínio
 
-**Status**: planejado · **Atualizado**: 2026-12-15 · **Áreas**: `apps/site`, `apps/web`, `apps/api`, `packages/contracts`, `packages/ui`
+**Status**: planejado · **Atualizado**: 2026-12-16 · **Áreas**: `apps/site`, `apps/web`, `apps/api`, `packages/contracts`, `packages/ui`
 
 > Documento vivo. A intenção está em `.specs/features/site-divulgacao/spec.md`.
 > Correlação com o git: `git log --oneline -i --grep='site-divulgacao'`.
@@ -29,7 +29,7 @@ sistema.
 
 ## Como
 
-Sem código ainda. O design começa depois das respostas da tabela "Assumptions & Open Questions" da spec.
+Sem código ainda. Design em `.specs/features/site-divulgacao/design.md` (Astro 6 estático, dicionário e tema em pacotes, contato pelo repasse `/api`, troca no app em duas fases) e tasks em `tasks.md`, aguardando o OK do usuário.
 
 ## Como testar
 
@@ -38,10 +38,12 @@ A definir no design.
 ## Pendências
 
 - [x] 2026-12-15 — Usuário aceitou os padrões das perguntas 1 a 8 da spec.
-- [ ] Agente: `design.md` e `tasks.md` depois das respostas.
+- [x] 2026-12-16 — Agente: `design.md` e `tasks.md` escritos (AD-377 a AD-381 propostas).
+- [ ] Usuário: OK no design (inclusive o contato sem CORS e a troca no app em duas fases).
 
 ## Histórico
 
+- 2026-12-16 — Design e tasks. Divergências da spec: o contato vai pelo repasse `/api` da Vercel em vez de CORS na API (AD-380) e "Começar" leva ao `/auth` comum, que não tem modo de criar conta. Astro 7 recusado pelo Vite travado em 7 (AD-377).
 - 2026-12-15 — Usuário aceitou os padrões das perguntas 1 a 8 (a spec congelada segue com a coluna "Padrão proposto"; vale este registro). Design, tasks e código numa sessão nova.
 - 2026-12-15 — Spec escrita. O usuário confirmou a proposta (página única estática, planos do contrato, "Começar" para
   o cadastro, mesmo rodapé) e pediu que o rodapé do app leve às páginas do site.
