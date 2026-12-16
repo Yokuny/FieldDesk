@@ -1,7 +1,7 @@
 import { t } from '@fielddesk/i18n';
+import { FaqList } from '@fielddesk/ui/components/faq-list';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Link } from '@tanstack/react-router';
-import { FaqList } from '../../@components/faq-list.js';
 import { BILLING_FAQ } from '../../@consts/faq.js';
 
 // "Need help?" of the shadcnblocks model: the call to the support beside the questions.

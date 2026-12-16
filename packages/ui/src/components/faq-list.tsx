@@ -1,6 +1,6 @@
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@fielddesk/ui/components/collapsible';
-import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { ChevronDownIcon } from 'lucide-react';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible.js';
+import { ItemDescription, ItemTitle } from './item.js';
 
 // Questions that open one by one, as the accordion of the shadcnblocks model.
 export function FaqList({ items }: { items: { question: string; answer: string }[] }) {

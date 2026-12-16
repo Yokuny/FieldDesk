@@ -1,6 +1,6 @@
+import { FieldDeskMark } from '@fielddesk/ui/components/field-desk-mark';
 import { ItemTitle } from '@fielddesk/ui/components/item';
 import { Link } from '@tanstack/react-router';
-import { FieldDeskMark } from '@/components/field-desk-mark.js';
 
 // Field Desk brand of the public pages: the mark in the colors of the theme and the name, back to the start.
 export function Brand() {

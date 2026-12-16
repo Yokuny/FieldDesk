@@ -1,8 +1,8 @@
 import { t } from '@fielddesk/i18n';
+import { FieldDeskBanner } from '@fielddesk/ui/components/field-desk-mark';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
 import { DefaultLoading } from '@/components/default-loading.js';
-import { FieldDeskBanner } from '@/components/field-desk-mark.js';
 import { Card, CardContent } from '@/components/page-card.js';
 import { PasskeySetup } from '@/components/passkey-setup.js';
 import { AccessCodeForm } from './@components/access-code-form.js';

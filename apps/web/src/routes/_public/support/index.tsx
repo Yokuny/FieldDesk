@@ -1,7 +1,7 @@
 import { t } from '@fielddesk/i18n';
 import { Button } from '@fielddesk/ui/components/button';
+import { FaqList } from '@fielddesk/ui/components/faq-list';
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { FaqList } from '../@components/faq-list.js';
 import { PublicDocument } from '../@components/public-document.js';
 import { BILLING_FAQ, USE_FAQ } from '../@consts/faq.js';
 

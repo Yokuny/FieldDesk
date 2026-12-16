@@ -1,7 +1,8 @@
 # UI compartilhada
 
-Base shadcn/Base UI para `apps/web`. Os componentes usam tokens semânticos fornecidos pelo tema da
-aplicação; o pacote não importa CSS de marca, roteador, sessão, API ou componentes das aplicações.
+Base shadcn/Base UI e identidade visual do `apps/web` e do `apps/site` (AD-379): os componentes, o tema
+(`theme.css`, com os sete temas e as fontes Geist em `src/fonts/`), a marca (`FieldDeskMark`, `FieldDeskBanner`) e
+a lista de perguntas (`FaqList`). O pacote não importa roteador, sessão, API ou componentes das aplicações.
 
 ```tsx
 import { Card, CardContent, CardHeader, CardTitle } from '@fielddesk/ui/components/card';
@@ -9,8 +10,8 @@ import { Button } from '@fielddesk/ui/components/button';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@fielddesk/ui/components/chart';
 ```
 
-A aplicação inclui `@source "../../../packages/ui/src"` no CSS de entrada para o Tailwind gerar as
-classes do pacote. Os exports por componente evitam carregar bibliotecas não utilizadas. React e
+A aplicação importa `@fielddesk/ui/theme.css` e inclui `@source "../../../packages/ui/src"` no CSS de entrada para o
+Tailwind gerar as classes do pacote. Os exports por componente evitam carregar bibliotecas não utilizadas. React e
 React DOM são peer dependencies.
 
 `components.json` aponta o shadcn para esta base. Composições e personalizações exclusivas ficam

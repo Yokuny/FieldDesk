@@ -1,4 +1,5 @@
 import { t } from '@fielddesk/i18n';
+import { FieldDeskBanner } from '@fielddesk/ui/components/field-desk-mark';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Kbd } from '@fielddesk/ui/components/kbd';
 import {
@@ -20,7 +21,6 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation } from '@tanstack/react-router';
 import { Home, PanelLeft, Search } from 'lucide-react';
 import { useCallback, useState } from 'react';
-import { FieldDeskBanner } from '@/components/field-desk-mark.js';
 import { UserMenu } from '@/components/user-menu.js';
 import { notificationCountQuery } from '@/query/notification.js';
 import { useHomePage } from '../@hooks/use-home-page.js';

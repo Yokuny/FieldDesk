@@ -1,5 +1,5 @@
 // Field Desk service worker (AD-128): keeps the app so the field screen opens without a connection.
-// Navigation: network first, copy of index.html without network. Build-hashed files and fonts:
+// Navigation: network first, copy of index.html without network. Build-hashed files (fonts included):
 // cache first. Inspection media (immutable, new id for each file): cache first. The rest
 // (the API) passes straight through; the field offline data lives in IndexedDB, not here.
 const VERSION = 'fielddesk-v3';
@@ -51,7 +51,7 @@ self.addEventListener('fetch', (event) => {
   }
   const doApp = url.origin === self.location.origin;
   if (
-    (doApp && /^\/(assets|fonts|icons)\//.test(url.pathname)) ||
+    (doApp && /^\/(assets|icons)\//.test(url.pathname)) ||
     /\/inspections\/[0-9a-f]{24}\/media\//.test(url.pathname)
   ) {
     event.respondWith(cacheFirst(request));

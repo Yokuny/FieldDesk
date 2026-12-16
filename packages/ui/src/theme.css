@@ -1,8 +1,8 @@
 /* Geist (sans) and Geist Mono (shortcuts and tabular numbers), served
-   locally. Files and OFL licenses are in public/fonts/. */
+   locally. Files and OFL licenses are in ./fonts/; each app's Vite bundles them (AD-379). */
 @font-face {
   font-family: "Geist Variable";
-  src: url("/fonts/geist/geist-latin-wght-normal.woff2") format("woff2");
+  src: url("./fonts/geist/geist-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -10,7 +10,7 @@
 
 @font-face {
   font-family: "Geist Mono Variable";
-  src: url("/fonts/geist-mono/geist-mono-latin-wght-normal.woff2") format("woff2");
+  src: url("./fonts/geist-mono/geist-mono-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;

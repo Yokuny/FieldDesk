@@ -1,4 +1,4 @@
-import { cn } from 'cn';
+import { cn } from '../lib/utils.js';
 
 // Field Desk mark (AD-366, AD-367): a city map seen from above inside a frame, the route through the steps of the
 // service ending in the check of the delivery. Drawn from the masters in brand/logo/; the colors come from the
