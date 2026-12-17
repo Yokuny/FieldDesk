@@ -18,7 +18,7 @@ conhecimento técnico, é a gestão do caos: clientes, prazos, vistorias, honor�
 - O produto fala de **serviço** e de **contratação**. Perícia, perito e nomeação são termos do judiciário e só
   aparecem onde a regra é só do serviço judicial (esfera, fases da perícia, Prospecção, laudo pericial) — AD-385.
 - Nenhum bordão, título ou texto de divulgação nomeia um tipo de serviço ou de profissional.
-- Bordão: **Field Desk: menos burocracia, mais tempo para o trabalho técnico.**
+- Bordão (aprovado pelo usuário em 2026-12-17): **Field Desk: menos burocracia, mais tempo para o trabalho técnico.**
 
 ## Para quem
 

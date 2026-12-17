@@ -167,6 +167,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-17 — Bordão "Field Desk: menos burocracia, mais tempo para o trabalho técnico." aprovado pelo usuário (AD-385) — `nome-field-desk`
 - [x] 2026-12-17 — Produto, harness, site e docs falam de serviços técnicos em geral, "da contratação ao recebimento", sem o usuário como perito; `PRODUCT.md` alinhado à AD-308 e bordão novo (AD-385) — `nome-field-desk`
 - [x] 2026-12-16 — Google: calendário "Field Desk" do teste local apagado na conta `fielddeskbr@gmail.com`; fica um só "Field Desk" lilás, com as perícias e prazos reais, e o vínculo segue sem pendência (último envio 22:46) — `google-agenda`
 - [x] 2026-12-16 — Google Agenda vinculado de novo a `fielddeskbr@gmail.com` com o app publicado (sem aviso de app não verificado); envio de produção conferido às 21:59 e perícias reais no calendário "Field Desk" — `google-agenda`
