@@ -6,8 +6,8 @@ import { errorHandler } from '../../middlewares/error-handler.middleware.js';
 import { createContactRouter } from './contact.router.js';
 
 const MESSAGE = {
-  name: 'Ana <b>Perita</b>',
-  email: 'ana@perita.com',
+  name: 'Ana <b>Lima</b>',
+  email: 'ana@exemplo.com',
   phone: '11 99999-0000',
   subject: 'plans',
   message: 'Quero saber do plano anual.',
@@ -38,7 +38,7 @@ describe('POST /contact (AD-249)', () => {
     const [to, subject, body] = send.mock.calls[0] as [string, string, string];
     expect(to).toBe('contato@fielddesk.com.br');
     expect(subject).toBe('Contato pelo site: Planos e pagamento');
-    expect(body).toContain('Ana &lt;b&gt;Perita&lt;/b&gt;');
+    expect(body).toContain('Ana &lt;b&gt;Lima&lt;/b&gt;');
     expect(body).toContain('outro@destino.com');
   });
 

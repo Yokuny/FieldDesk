@@ -90,7 +90,7 @@ const toRecord = (doc: CaseDocument): CaseRecord => ({
 const toPartiesDocs = (parties: CasePartyWrite[]) =>
   parties.map(({ partyId, ...party }) => ({ ...party, Party: partyId }));
 
-// Still with work ahead for the expert (AD-178): not canceled nor in a closing phase.
+// Still with work ahead for the user (AD-178): not canceled nor in a closing phase.
 const OPEN = { status: { $ne: 'canceled' }, phase: { $nin: CASE_CLOSED_PHASES } };
 // Service already delivered: from "Laudo entregue" on, up to "Finalizado"; in the assistance, from
 // "Parecer técnico entregue" on (AD-186); in the other types, "Entregue" (AD-310).
@@ -222,7 +222,7 @@ export const listStalled = async (tenantId: string, limit: string): Promise<Arra
       nominationDate?: string;
       reference: string;
     }>([
-      // Suspended is not stalled: it waits for a fact outside the expert's control.
+      // Suspended is not stalled: it waits for a fact outside the user's control.
       { $match: { Tenant: toObjectId(tenantId), ...OPEN, status: 'active' } },
       { $addFields: { last: { $max: '$movements.date' } } },
       {

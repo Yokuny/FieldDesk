@@ -61,7 +61,7 @@ export const createTemplate = async (tenantId: string, data: CreateTemplate): Pr
   });
 };
 
-// BIB-04: a PDF (by its text) or a Word file becomes an office template with the expert's layout (AD-203).
+// BIB-04: a PDF (by its text) or a Word file becomes an office template with the standard layout (AD-203).
 const isPdf = (file: Buffer): boolean => file.subarray(0, 5).toString('latin1') === '%PDF-';
 export const importTemplate = async (
   tenantId: string,
@@ -81,7 +81,7 @@ export const importTemplate = async (
   });
 };
 
-// Template saved from a report (AD-170): its items and texts, already chosen by the expert.
+// Template saved from a report (AD-170): its items and texts, already chosen by the user.
 export const createFromReport = (tenantId: string, data: TemplateInput): Promise<TemplateRecord> =>
   templateRepository.create(tenantId, {
     ...data,

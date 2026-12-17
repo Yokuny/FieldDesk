@@ -27,7 +27,7 @@ branches: [main]
 
 ## Por que
 
-Pedido da perita (2026-11-03); escolhas dela em `.specs/features/esfera-servico/spec.md`. Não desfazer sem ler a AD-177: `courtType` é a esfera e não diz mais se o tipo é próprio — quem diz é `isOwnType`.
+Pedido da usuária de validação (2026-11-03); escolhas dela em `.specs/features/esfera-servico/spec.md`. Não desfazer sem ler a AD-177: `courtType` é a esfera e não diz mais se o tipo é próprio — quem diz é `isOwnType`.
 
 ## Como
 

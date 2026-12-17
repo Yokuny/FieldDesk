@@ -9,11 +9,11 @@ pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a featur
 Pedido do usuário em 2026-12-06: os mais urgentes, na frente de "Agora" e do checklist de lançamento. Os dois
 começam pela spec (`fielddesk-spec-driven`), com as perguntas respondidas antes do design. O terceiro pedido do dia, o
 Datajud nos Tribunais de Justiça, foi entregue (AD-353, e o disjuntor por tribunal na AD-355): está em "Resolvidos", e o
-que falta dele (regras do cível com a perita, primeiras rodadas nos logs) em "Validar e confirmar".
+que falta dele (regras do cível com a usuária de validação, primeiras rodadas nos logs) em "Validar e confirmar".
 
 | Item | Feature | Notas |
 | --- | --- | --- |
-| Novo processo de intimação nos serviços já cadastrados | `intimacoes-djen` | Spec escrita em 2026-12-10 (`.specs/features/intimacoes-djen/spec.md`), aguardando as respostas da perita (questões 1 a 14) e do usuário (15 e 16) antes do design. A publicação já aparece em Movimentações (`movimentacoes-djen`, AD-360); a intimação vira sugestão de prazo, só com aprovação (AD-268). É a parte de intimações da "Automação DJEN" de "Depois" (AD-320), puxada para a frente; inclui a publicação cancelada depois de guardada |
+| Novo processo de intimação nos serviços já cadastrados | `intimacoes-djen` | Spec escrita em 2026-12-10 (`.specs/features/intimacoes-djen/spec.md`), aguardando as respostas da usuária de validação (questões 1 a 14) e do usuário (15 e 16) antes do design. A publicação já aparece em Movimentações (`movimentacoes-djen`, AD-360); a intimação vira sugestão de prazo, só com aprovação (AD-268). É a parte de intimações da "Automação DJEN" de "Depois" (AD-320), puxada para a frente; inclui a publicação cancelada depois de guardada |
 
 ## Agora — spec pronta, aguardando design
 
@@ -23,7 +23,7 @@ que falta dele (regras do cível com a perita, primeiras rodadas nos logs) em "V
 | Rotas de vistoria: serviço de rota próprio (o ponto de partida digitado entrou em 2026-12-10) | `rotas-vistoria` | AD-150, AD-372 |
 | Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 5 prontas; leitura em produção pelo computador do usuário até a Hosteg (AD-328) |
 
-Em paralelo: validação do que já existe pela perita, com pequenas correções direto na `main` (AD-143).
+Em paralelo: validação do que já existe pela usuária de validação, com pequenas correções direto na `main` (AD-143).
 
 ## Depois
 
@@ -69,11 +69,11 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Conferir na tela, depois do deploy, o cadastro com os quatro tipos de serviço, a fase por tipo e o filtro pronto "Serviços finalizados" (AD-310) — `servico-enums`
 - [ ] Conferir a primeira rodada do worker com a `sugestoes-datajud` (05:00 de 28/11): linha de base do TRT16 com data de autuação e assuntos, sugestão de preencher se faltar vara ou autuação — `sugestoes-datajud`
 - [ ] Escritório ETHICA em produção com assinatura só no banco (sem Asaas): `subscriptionPlan: automation_monthly`, acesso e Automação até 31/12/2027, gravados à mão em 2026-11-22. Antes dessa data, assinar de verdade pelo app ou estender a data, senão o acesso fecha — `automacao-datajud`
-- [ ] Conferir com a perita: aviso na intenção de pagamento (12548, 12165) e sugestão de recebimento no alvará emitido e na RPV ou precatório pago (AD-274, AD-279) — `automacao-datajud`
-- [ ] Perita: decidir se o Teste só permite uma pessoa (bloquear convites até o primeiro plano pago); hoje a diferença "Só você" × "Quantas pessoas quiser" está só no texto da tela de planos (AD-247) — `cadastro-checkout`
+- [ ] Conferir com a usuária de validação: aviso na intenção de pagamento (12548, 12165) e sugestão de recebimento no alvará emitido e na RPV ou precatório pago (AD-274, AD-279) — `automacao-datajud`
+- [ ] Usuária de validação: decidir se o Teste só permite uma pessoa (bloquear convites até o primeiro plano pago); hoje a diferença "Só você" × "Quantas pessoas quiser" está só no texto da tela de planos (AD-247) — `cadastro-checkout`
 - [ ] Seção de parceiros no site com os serviços que o sistema de fato usa (`docs/partners.md`); a grade de marcas do modelo saiu com a página Sobre do app (2026-12-16). Montada a seção, apagar a linha temporária "Parceiros" do `AGENTS.md` — `site-divulgacao`
-- [ ] Perita: foto do topo e fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
-- [ ] Perita: revisar os textos da página de planos (posicionamento, perguntas frequentes) — `cadastro-checkout`
+- [ ] Usuária de validação: foto do topo e fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
+- [ ] Usuária de validação: revisar os textos da página de planos (posicionamento, perguntas frequentes) — `cadastro-checkout`
 - [ ] Você: escolher o modelo base e os sites de referência para recriar a página de marketing (a versão de 2026-12-16 foi reprovada por ficar simples e sem inspiração); a revisão dos textos e das ilustrações fica para o site novo — `site-divulgacao`
 - [ ] Validar com dinheiro de verdade em `https://app.fielddesk.com.br` — `cadastro-checkout`
   1. Janela anônima: criar um escritório novo (e-mail e CPF/CNPJ seus).
@@ -82,16 +82,17 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
   4. Asaas > Integrações > Webhooks > "Field Desk billing": conferir nos logs que as entregas saíram com sucesso e que a fila não está pausada.
   5. Trazer ao agente: QR Code ou "PIX indisponível", quanto tempo levou para entrar e se o estorno fechou o acesso. "PIX indisponível" com chave Pix cadastrada pede criar a cobrança do PIX como `PIX` (pendência do `cadastro-checkout`).
 
-### Validar e confirmar — você (e a perita)
+### Validar e confirmar — você (e a usuária de validação)
 
+- [ ] Vídeos de divulgação: refazer o que saiu com "mais perícia, menos burocracia" usando o bordão "Field Desk: menos burocracia, mais tempo para o trabalho técnico." e a linguagem de serviços do `PRODUCT.md` (AD-385) — `nome-field-desk`
 - [ ] Google Agenda: o ponto do AD-373 (regravar um evento apagado o restaura?) ficou sem teste, porque a tela não volta um compromisso cancelado para agendado — `google-agenda`
 - [ ] Google Agenda: conferir o rodapé do compromisso e do prazo em 360 px e no tema claro (o navegador do agente não abre a sessão local) — `google-agenda`
-- [ ] Perita: responder as questões 1 a 14 da spec das intimações (como reconhece que a publicação é para ela, tipos de intimação, prazo de cada um, dias úteis ou corridos, a partir de quando) — `intimacoes-djen`
+- [ ] Usuária de validação: responder as questões 1 a 14 da spec das intimações (como reconhece que a publicação é para ela, tipos de intimação, prazo de cada um, dias úteis ou corridos, a partir de quando) — `intimacoes-djen`
 - [ ] Usuário: responder as questões 15 (plano que libera as sugestões de intimação) e 16 (quantos dias a leitura volta para ver publicação cancelada) da spec — `intimacoes-djen`
 - [ ] Confirmar as escolhas do agente na troca de nome: remetente `noreply@fielddesk.com.br`, logotipo depois dos textos — `nome-field-desk`
 
 
-- [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
+- [ ] Usuária de validação: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
 - [ ] Em espera (decisão do usuário em 2026-12-03: o leitor do DJEN no notebook basta por enquanto). Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324); até lá a leitura do DJEN roda no computador do usuário (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker — `prospeccao-djen`
 - [ ] Usuário: deixar o Docker Desktop abrindo no login do Mac (Settings → General → "Start Docker Desktop when you sign in"), para o leitor do DJEN (`docker-compose.djen.yml`) voltar sozinho — `prospeccao-djen`
 - [ ] Usuário: antes de ligar a leitura do DJEN na Hosteg, confirmar o plano do Atlas e medir o tamanho das collections de `DjenPublication` e `ProspectProcess` depois de alguns dias de leitura (a base cresce até a retenção de 90 dias, AD-326) — `prospeccao-djen`
@@ -101,15 +102,15 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Decidir os pontos da skill `dashboard-design` que contrariam o Dashboard atual: barras no lugar da área empilhada da Entrada de serviços (AD-255 recusou barras), rosca só até 3 partes (hoje 4 + "Demais") e âmbar no a receber (hoje roxo "previsto") — `dashboard`
 - [ ] Rota de 16 a 22 dez: conferir se a vistoria de Viamão (-30.0700…, -51.0352…) já aparece no mapa; se ainda aparecer "Endereço não localizado", reescrever o local à mão (copiar pode trazer caractere invisível) — `logistica-paginas`
 - [ ] Desfazer o lançamento avulso de "Honorários prévios" de R$ 1.110,00 do 5019106-45.2025.8.24.0064: anular o lançamento e registrar o valor como recebimento do honorário fixado — `prazos-recebimentos`
-- [ ] Perguntar à perita se os honorários prévios devem abater sozinhos o honorário fixado (hoje são lançamento à parte; só o recebimento registrado no honorário abate o saldo) — `prazos-recebimentos`
+- [ ] Perguntar à usuária de validação se os honorários prévios devem abater sozinhos o honorário fixado (hoje são lançamento à parte; só o recebimento registrado no honorário abate o saldo) — `prazos-recebimentos`
 - [ ] Conferir na tela o diálogo "Deslocamento já lançado" ao lançar duas vezes o deslocamento dos mesmos dias (o resto do item foi conferido em 2026-12-06) — `custo-deslocamento`
 - [ ] Apagar à mão no Financeiro as despesas de deslocamento duplicadas que já existem (lançadas antes da AD-301, vencem no dia do lançamento e a tela nova não as acha) — `custo-deslocamento`
-- [ ] Perguntar à perita se o compromisso automático da data da perícia do serviço deve passar de "Vistoria" para o tipo novo "Perícia" (hoje segue Vistoria, AD-302) — `agenda-eventos`
+- [ ] Perguntar à usuária de validação se o compromisso automático da data da perícia do serviço deve passar de "Vistoria" para o tipo novo "Perícia" (hoje segue Vistoria, AD-302) — `agenda-eventos`
 - [ ] Rodar `/impeccable init` para trazer o `PRODUCT.md` ao formato atual do impeccable (faltam Positioning, Operating Context, Evidence on Hand e Product Principles; o init preserva o que já está lá e pergunta o resto) — `gestao-escritorio`
 - [ ] Entrar de novo pelo e-mail no seu navegador: a passkey de teste do Playwright (2026-11-24) substituiu a do seu computador (APA-05) — `gestao-escritorio`
 - [ ] Depois do deploy do worker, conferir nos logs que nenhum `court_refresh_batch` desiste antes das 23:00 e quantas chamadas leva um dia com o tribunal fora (AD-355) — `automacao-datajud`
-- [ ] Conferir com a perita a lista única de Notificações: Abertas/Resolvidas no lugar das cinco situações e o número do menu contando prazos vencidos, sugestões e avisos (AD-282) — `notificacoes-processo-unico`
-- [ ] Perita: conferir as regras das sugestões (suspensão, retomada, acordo, desistência, sentença → qual situação ou fase) e, nos processos cíveis (AD-353), se o alvará de levantamento (12548) deve sugerir o recebimento em vez de só avisar e se o trânsito em julgado é a hora de cobrar — `automacao-datajud`
+- [ ] Conferir com a usuária de validação a lista única de Notificações: Abertas/Resolvidas no lugar das cinco situações e o número do menu contando prazos vencidos, sugestões e avisos (AD-282) — `notificacoes-processo-unico`
+- [ ] Usuária de validação: conferir as regras das sugestões (suspensão, retomada, acordo, desistência, sentença → qual situação ou fase) e, nos processos cíveis (AD-353), se o alvará de levantamento (12548) deve sugerir o recebimento em vez de só avisar e se o trânsito em julgado é a hora de cobrar — `automacao-datajud`
 - [ ] Depois do deploy, conferir nos logs `datajud.request` as primeiras rodadas com TJ (tentativas por tribunal; o índice do CNJ estava de 4 a 7 semanas atrasado em 2026-12-06) e os movimentos de um serviço cível em Movimentações — `automacao-datajud`
 - [ ] Conferir a seção Movimentações num serviço real com o plano com Automação (publicações do DJEN com o trecho, o texto inteiro e o link; movimentos do Datajud) e o aviso de movimentação no dia seguinte — `automacao-datajud`, `movimentacoes-djen`
 - [ ] Conferir a meta do ano sem meta cadastrada e com o papel gestor (com meta e admin conferido em 2026-12-06) — `meta-receita`
@@ -136,7 +137,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Google Agenda: o envio pula o evento em qualquer erro definitivo do Google; um 401 ou 403 em todos os eventos termina como enviado sem nada no Google. Pular só no 400 e desconectar no 401/403 (o client passa a dizer o status) — `google-agenda`
 - [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores do Linho, já que e-mail não lê os tokens (AD-368) — `nome-field-desk`
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
-- [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
 - [ ] Site: recriar a estética da página de marketing **partindo de um modelo base e de um site de referência** escolhidos com o usuário, nunca do zero; fica para depois do que falta para o lançamento. A estrutura (Astro, páginas, planos do contrato, contato, rodapé) continua; refazer o visual, as seções e as imagens, tudo em marinho e âmbar (AD-384): as ilustrações e as capturas atuais têm detalhes violeta — `site-divulgacao`
 - [ ] Site: subir para o Astro 7 quando o monorepo sair do Vite 7 (o Astro 7 pede Vite 8, AD-377) — `site-divulgacao`
 - [ ] Contato pelo repasse da Vercel: conferir em produção se o limite por IP conta o visitante ou o IP da Vercel (`trust proxy` de um salto; com a Vercel na frente são dois) — `site-divulgacao`, `paginas-publicas`
@@ -167,6 +167,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-17 — Produto, harness, site e docs falam de serviços técnicos em geral, "da contratação ao recebimento", sem o usuário como perito; `PRODUCT.md` alinhado à AD-308 e bordão novo (AD-385) — `nome-field-desk`
 - [x] 2026-12-16 — Google: calendário "Field Desk" do teste local apagado na conta `fielddeskbr@gmail.com`; fica um só "Field Desk" lilás, com as perícias e prazos reais, e o vínculo segue sem pendência (último envio 22:46) — `google-agenda`
 - [x] 2026-12-16 — Google Agenda vinculado de novo a `fielddeskbr@gmail.com` com o app publicado (sem aviso de app não verificado); envio de produção conferido às 21:59 e perícias reais no calendário "Field Desk" — `google-agenda`
 - [x] 2026-12-16 — Asaas: site da conta `https://app.fielddesk.com.br` valendo (autorizado por SMS em 16/12 22:05), conta aprovada e webhook "FieldDesk billing" ativo, fila sem pausa e sem falhas; ainda sem envio nos logs, a prova fica com a validação com dinheiro de verdade — `nome-field-desk`, `cadastro-checkout`
@@ -275,7 +276,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [x] 2026-12-05 — Número do processo sem quebra nas tabelas do PDF — `documentos-pdf`
 - [x] 2026-12-04 — Conferido em produção no Chrome do usuário: 3 fotos no painel do serviço `002-2026-ETH` e na vistoria, fotos e assinatura no PDF do termo, logo do escritório — `producao-api`
 - [x] 2026-12-04 — 7 arquivos de produção movidos para as pastas por serviço e do escritório, com os registros atualizados — `producao-api`
-- [x] 2026-12-03 — Pastas por serviço no bucket (PRD-01, AD-340): perguntas respondidas pela perita, design, tasks e código, conferido no navegador local contra o RustFS — `producao-api`
+- [x] 2026-12-03 — Pastas por serviço no bucket (PRD-01, AD-340): perguntas respondidas pela usuária de validação, design, tasks e código, conferido no navegador local contra o RustFS — `producao-api`
 - [x] 2026-12-03 — `DATAJUD_API_KEY` conferida na Railway: presente na API e no worker, a mesma do `.env` local (conferência pela soma, sem expor o valor) — `sugestoes-datajud`
 - [x] 2026-12-03 — Projetos antigos da AWS fechados ("Ready Set Build", com o bucket de us-east-2 e a chave exposta, e "knk", vazio) — `arquivos-s3`, `producao-api`
 - [x] 2026-12-03 — Envio direto ao bucket conferido em produção (anexo, download, exclusão, fotos da vistoria) e sobras de teste apagadas — `arquivos-s3`
@@ -342,7 +343,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [x] 2026-11-28 — Sem "Marcar todos como lidos" nas Notificações; ações em ícones com tooltip; Serviço com tooltip das partes (AD-311) — `notificacoes-processo-unico`
 - [x] 2026-11-28 — "Visão completa" nos Filtros prontos de Serviços e nome do contratante sem passar por cima da coluna seguinte — `filtros-lista`
 - [x] 2026-11-27 — Tipo e fase do serviço só em enums; "Serviços finalizados" traz as Parcerias finalizadas e o filtro de tipo usa um parâmetro só (AD-310) — `servico-enums`
-- [x] 2026-11-27 — Perita confirmou as 14 questões da spec `sugestoes-datajud`; encerramento com honorários recebidos segue a AD-306 (perícia: "Honorários recebidos", assistência: "Finalizado") — `sugestoes-datajud`
+- [x] 2026-11-27 — Usuária de validação confirmou as 14 questões da spec `sugestoes-datajud`; encerramento com honorários recebidos segue a AD-306 (perícia: "Honorários recebidos", assistência: "Finalizado") — `sugestoes-datajud`
 - [x] 2026-11-27 — Filtro Situação (Em andamento / Finalizados) em Serviços e filtros prontos só de serviço; regra "gestor de serviços, não de perícias" no `AGENTS.md` (AD-308) — `filtros-lista`
 - [x] 2026-11-27 — "Filtros prontos" no menu "…" de Serviços (ocultar finalizados) e do Histórico de auditoria (AD-307) — `filtros-lista`
 - [x] 2026-11-27 — Filtros das listas com "Marcar todas" e o resumo "Todas, exceto …" — `filtros-lista`
@@ -354,7 +355,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [x] 2026-11-25 — Produção: o 0017068-93.2025.5.16.0008 (TRT16) do ETHICA consultado com linha de base em 24/11, pelos logs do worker (a página não foi aberta em produção) — `processos-acompanhados`
 - [x] 2026-11-25 — Worker na Railway com a versão de 2026-11-24 (deploy de 24/11 01:13; logs `datajud.request` nas rodadas de 24 e 25/11) — `processos-acompanhados`
 - [x] 2026-11-25 — TRT16 do ETHICA consultado na rodada de 24/11 (9ª tentativa, linha de base gravada); o 429 era sobrecarga do cluster do CNJ, não bloqueio do IP da Railway — `automacao-datajud`
-- [x] 2026-11-25 — Pedidos da perita: contagem nas abas de Notificações e Laudos, cartão de Serviços agendados mais baixo, rota ordenada por dia e "Editar" que abre o compromisso na Agenda, deslocamento sem lançar em dobro (AD-301), tipos Inspeção, Avaliação e Perícia (AD-302), "Serviços entregues" e mês no Mix de serviços; plano em `.specs/features/logistica-paginas/plans/2026-11-25-ajustes-perita-logistica-abas.md` — `central-notificacoes`, `laudos`, `logistica-paginas`, `custo-deslocamento`, `agenda-eventos`, `servicos`, `dashboard`
+- [x] 2026-11-25 — Pedidos da usuária de validação: contagem nas abas de Notificações e Laudos, cartão de Serviços agendados mais baixo, rota ordenada por dia e "Editar" que abre o compromisso na Agenda, deslocamento sem lançar em dobro (AD-301), tipos Inspeção, Avaliação e Perícia (AD-302), "Serviços entregues" e mês no Mix de serviços; plano em `.specs/features/logistica-paginas/plans/2026-11-25-ajustes-perita-logistica-abas.md` — `central-notificacoes`, `laudos`, `logistica-paginas`, `custo-deslocamento`, `agenda-eventos`, `servicos`, `dashboard`
 - [x] 2026-11-24 — `apps/web/DESIGN.md` atualizado com o código (YAML válido, tokens de link, gráficos e status, campo de 44px, selo em `packages/ui`, componentes padrão revertidos na AD-299, coluna `max-w-4xl` só no hub) e `.impeccable/design.json` regenerado — `gestao-escritorio`
 - [x] 2026-11-24 — Escritório, Minha conta, Relatórios e hubs de Laudos e Logística de volta à versão com `StepList`, `PageIntro`, `LinkCard` e `InfoCard` (AD-299) — `gestao-escritorio`
 - [x] 2026-11-24 — Simplificação dos componentes do `apps/web`, grupos A, B e C (AD-295 a AD-297); plano em `.specs/features/gestao-escritorio/plans/2026-11-24-simplificar-componentes.md` — `gestao-escritorio`
@@ -366,7 +367,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [x] 2026-11-24 — `LinkList` excluído; toda lista de linhas usa o `Item` com borda (`ItemGroup variant="list"`), selos à direita e na largura toda — `gestao-escritorio`
 - [x] 2026-11-24 — Conferidos no navegador local /automation (situações, textos e ordem) e a seção No tribunal de um serviço não encontrado — `processos-acompanhados`
 - [x] 2026-11-24 — Processos acompanhados: todo serviço acompanhado aparece, com a situação de cada um, também na seção No tribunal; o worker grava o não encontrado — `processos-acompanhados`
-- [x] 2026-11-24 — Perita: perguntas da spec de processos acompanhados respondidas (padrões da spec; seção No tribunal aceita) — `processos-acompanhados`
+- [x] 2026-11-24 — Usuária de validação: perguntas da spec de processos acompanhados respondidas (padrões da spec; seção No tribunal aceita) — `processos-acompanhados`
 - [x] 2026-11-23 — Lote do Datajud com 429 tenta 12 vezes no dia em vez de desistir em cerca de 20 minutos (AD-286) — `automacao-datajud`
 - [x] 2026-11-23 — API num padrão único: controller sem try/catch, 404 no service, convite numa entidade, model só no repository, kebab-case, tudo travado no teste estrutural (AD-284) — `api-padrao-unico`
 - [x] 2026-11-23 — Testes de falha em Notificações e Financeiro: lista resiste a data ilegível do tribunal, honorário do serviço não duplica em mudanças simultâneas, datas e valores impossíveis param na borda (AD-283) — `notificacoes-processo-unico`, `prazos-recebimentos`
@@ -395,10 +396,10 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [x] 2026-11-21 — PIX e boleto na tela do Field Desk, cartão na fatura do Asaas, e acesso aberto sem webhook pela conferência da tela de planos (AD-251) — `cadastro-checkout`
 - [x] 2026-11-21 — Conta de produção do Asaas aprovada (MEI) — `cadastro-checkout`
 - [x] 2026-11-21 — Página de planos no modelo da Vercel: preço por mês, avulsa dentro do Mensal e comparação em grupos (AD-250) — `cadastro-checkout`
-- [x] 2026-11-21 — Página Sobre (`/about`) no modelo da perita, com link na coluna Produto do rodapé — `paginas-publicas`
+- [x] 2026-11-21 — Página Sobre (`/about`) no modelo da usuária de validação, com link na coluna Produto do rodapé — `paginas-publicas`
 - [x] 2026-11-21 — Página Contato com formulário enviado por e-mail ao Field Desk (AD-249) — `paginas-publicas`
 - [x] 2026-11-21 — Rodapé comum das páginas sem login e páginas Novidades, Segurança, Suporte, Contato, Termos de uso e Política de privacidade (AD-248) — `paginas-publicas`
-- [x] 2026-11-21 — Página de planos no modelo shadcnblocks da perita e teste pelo primeiro mês (AD-247) — `cadastro-checkout`
+- [x] 2026-11-21 — Página de planos no modelo shadcnblocks da usuária de validação e teste pelo primeiro mês (AD-247) — `cadastro-checkout`
 - [x] 2026-11-20 — Tela de planos em `/billing` com os quatro planos em carrossel (AD-245, AD-246) — `cadastro-checkout`
 - [x] 2026-11-20 — Escritório com CPF ou CNPJ no cadastro e no Asaas, com os dígitos conferidos (AD-244) — `cadastro-checkout`
 - [x] 2026-11-20 — Seletor de intervalo no cabeçalho da Logística com mês, ano, semana e mês inteiro (AD-243) — `logistica-paginas`

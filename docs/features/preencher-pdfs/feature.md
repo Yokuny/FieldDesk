@@ -27,7 +27,7 @@ branches: [main]
 
 ## Por que
 
-Pedido da perita (2026-11-04): vários documentos do mesmo processo trazem valores diferentes para o mesmo campo, e ela quer escolher qual entra.
+Pedido da usuária de validação (2026-11-04): vários documentos do mesmo processo trazem valores diferentes para o mesmo campo, e ela quer escolher qual entra.
 
 ## Como
 

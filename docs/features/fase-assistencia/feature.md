@@ -19,7 +19,7 @@ branches: [main]
 
 ## O que foi feito
 
-- Com o tipo **Assistência técnica**, "Fase do serviço" mostra uma lista própria, sem grupos: as 12 fases da perita mais Proposta de honorários enviada, Honorários recebidos e Acordo / desistência. A perícia segue com a lista em grupos (`fase-servico`) e o tipo do escritório com as fases digitadas.
+- Com o tipo **Assistência técnica**, "Fase do serviço" mostra uma lista própria, sem grupos: as 12 fases da usuária de validação mais Proposta de honorários enviada, Honorários recebidos e Acordo / desistência. A perícia segue com a lista em grupos (`fase-servico`) e o tipo do escritório com as fases digitadas.
 - A API recusa fase de uma lista no serviço do outro tipo; assistência nova começa em "Contratado"; trocar o tipo no formulário troca a fase quando a atual não serve.
 - Encerram a assistência só Acordo / desistência e Finalizado (e o status Cancelado, AD-306). "Assistência finalizada" e "Honorários recebidos" continuam em aberto.
 - "Laudos entregues" conta a assistência de "Parecer técnico entregue" em diante; concluir o parecer com a entrega leva a essa fase.
@@ -29,7 +29,7 @@ branches: [main]
 
 ## Por que
 
-Pedido da perita (2026-11-04); escolhas dela em `.specs/features/fase-assistencia/spec.md`. Não desfazer sem ler a AD-186.
+Pedido da usuária de validação (2026-11-04); escolhas dela em `.specs/features/fase-assistencia/spec.md`. Não desfazer sem ler a AD-186.
 
 ## Como
 
@@ -54,5 +54,5 @@ pnpm vitest run apps/api/src/modules/case apps/api/src/modules/documents/report.
 
 - 2026-11-27 — "Finalizado" passa a ser a fase `finished`, comum a todos os tipos, e "Contratado" a `hired` (AD-310, `servico-enums`).
 - 2026-11-27 — Só "Acordo / desistência" e "Finalizado" encerram a assistência; "Honorários recebidos" passa a deixá-la em aberto (AD-306).
-- 2026-11-27 — Pedido da perita: fase "Finalizado" (`assistance_closed`) no fim da lista, que encerra a assistência mesmo sem os honorários recebidos; "Assistência finalizada" segue em aberto (AD-305). Rótulo na tela e no PDF; e2e em `apps/api/src/modules/case/service.router.e2e.test.ts`.
-- 2026-11-04 — Feature entregue a pedido da perita (AD-186).
+- 2026-11-27 — Pedido da usuária de validação: fase "Finalizado" (`assistance_closed`) no fim da lista, que encerra a assistência mesmo sem os honorários recebidos; "Assistência finalizada" segue em aberto (AD-305). Rótulo na tela e no PDF; e2e em `apps/api/src/modules/case/service.router.e2e.test.ts`.
+- 2026-11-04 — Feature entregue a pedido da usuária de validação (AD-186).

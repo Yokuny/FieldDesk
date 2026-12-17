@@ -19,7 +19,7 @@ export type RouteCase = { id: string; label: string };
 // First and last day of the route (`YYYY-MM-DD`).
 export type RouteDays = { from: string; to: string };
 
-// CDE-01 to CDE-03: the route km fill the form until the expert types their own; the expense goes to one service
+// CDE-01 to CDE-03: the route km fill the form until the user types their own; the expense goes to one service
 // order or is split in equal parts, one "Deslocamento" entry per service order, due on the first day of the route.
 // AD-301: an expected travel expense of the same service orders within the route days is replaced, never doubled.
 export function useTravelCost({ routeKm, cases, days }: { routeKm?: number; cases: RouteCase[]; days: RouteDays }) {

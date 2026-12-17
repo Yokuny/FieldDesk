@@ -20,14 +20,14 @@ describe('createNodemailerMailProvider', () => {
     const provider = createNodemailerMailProvider(transport, 'noreply@crm.com');
     const attachments = [{ filename: 'tela.png', content: Buffer.from('png') }];
 
-    await provider.send('a@b.com', 'Relato', 'body', { replyTo: 'ana@perita.com', attachments });
+    await provider.send('a@b.com', 'Relato', 'body', { replyTo: 'ana@exemplo.com', attachments });
 
     expect(transport.sendMail).toHaveBeenCalledWith({
       to: 'a@b.com',
       subject: 'Relato',
       html: 'body',
       from: 'noreply@crm.com',
-      replyTo: 'ana@perita.com',
+      replyTo: 'ana@exemplo.com',
       attachments,
     });
   });

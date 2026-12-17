@@ -97,7 +97,7 @@ describe('Google Agenda pelo worker (GAG-02 a GAG-04, AD-373)', () => {
       Tenant: tenant._id,
       User: user._id,
       googleSub: 'sub-1',
-      googleEmail: 'perita@gmail.com',
+      googleEmail: 'usuaria@gmail.com',
       refreshToken: encrypt('refresh-token', secretKey),
       pendingSince: now,
       ...extra,
@@ -136,8 +136,8 @@ describe('Google Agenda pelo worker (GAG-02 a GAG-04, AD-373)', () => {
     google = fakeGoogle();
     tenant = await Tenant.create({ name: 'Escritório', document: '11222333000181', status: 'active' });
     user = await User.create({
-      name: 'Perita',
-      email: 'perita@fielddesk.test',
+      name: 'Usuária',
+      email: 'usuaria@fielddesk.test',
       Tenant: tenant._id,
       role: ['admin'],
       practice: 'court_expert',

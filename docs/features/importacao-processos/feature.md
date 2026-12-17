@@ -19,7 +19,7 @@ branches: [feat/importacao-processos]
 
 ## O que foi feito
 
-- **Preencher com PDF** no cadastro de perícia: o perito envia a ata ou o despacho e recebe o formulário preenchido (número, tribunal, vara, comarca, objeto, partes, advogados, nomeação e prazo do laudo), com a lista do que não foi achado e avisos (prazo calculado, vários números, número inválido, perícia já cadastrada). Nada é gravado até o perito salvar.
+- **Preencher com PDF** no cadastro de perícia: o usuário envia a ata ou o despacho e recebe o formulário preenchido (número, tribunal, vara, comarca, objeto, partes, advogados, nomeação e prazo do laudo), com a lista do que não foi achado e avisos (prazo calculado, vários números, número inválido, perícia já cadastrada). Nada é gravado até o usuário salvar.
 - **Importar planilha** (`/expert-cases/import`): modelo CSV para baixar, envio do arquivo e relatório com criadas, ignoradas (já cadastradas) e recusadas, com o motivo por linha.
 - **Partes** (`/parties`): cadastro reutilizável de partes (CPF/CNPJ) e advogados (OAB), com busca, abas por tipo, edição e as perícias de cada um. No formulário da perícia, cada polo tem quantas partes e advogados forem precisos, com sugestão dos cadastros existentes.
 - **Dados do laudo trabalhista** na perícia trabalhista: autuação, admissão, demissão, período imprescrito (sugerido pelas datas), função do reclamante e endereço do local periciado.
@@ -87,7 +87,7 @@ pnpm vitest run apps/api/src/modules/pericia packages/contracts packages/db/src/
 
 - 2026-11-03 — Planilha de qualquer modelo com conferência das colunas (AD-167); PDF com partes do último despacho, última nomeação e sem prazo do laudo (AD-168) (`rotina-servico`).
 - 2026-11-03 — Partes sem repetição pelo nome normalizado, "Juntar repetidos", CREA e contatos lidos do PDF; o bloco "Dados do laudo trabalhista" saiu do formulário (`partes-servico`, AD-164, AD-165).
-- 2026-11-01 — Ajustes da perita: o PDF aceita o processo completo (até 50 MB, `PDF_IMPORT_MAX_BYTES`) e a tela mostra o limite; o cabeçalho do PJe repetido em cada página não repete mais as partes (antes, 20 páginas viravam 80 partes, passavam do máximo de 30 e o Salvar falhava sem mensagem; o erro da lista de partes agora aparece na tela); polos aparecem como Reclamante/Reclamada na perícia trabalhista e Autor/Réu na cível e federal (`sideLabel` em `apps/web/src/components/party-labels.ts`).
+- 2026-11-01 — Ajustes da usuária de validação: o PDF aceita o processo completo (até 50 MB, `PDF_IMPORT_MAX_BYTES`) e a tela mostra o limite; o cabeçalho do PJe repetido em cada página não repete mais as partes (antes, 20 páginas viravam 80 partes, passavam do máximo de 30 e o Salvar falhava sem mensagem; o erro da lista de partes agora aparece na tela); polos aparecem como Reclamante/Reclamada na perícia trabalhista e Autor/Réu na cível e federal (`sideLabel` em `apps/web/src/components/party-labels.ts`).
 - 2026-11-01 — Caminhos e nomes de código citados aqui passam ao inglês (feature `english-naming`, AD-139/AD-140).
 - 2026-10-31 — Implementado IMP-01 a IMP-04 (AD-114 a AD-118); validação em `.specs/features/importacao-processos/validation.md`. Divergências do design: a chave da data de autuação no web é `lawsuit_filing_date` (`filing_date` já era "Data do protocolo"), e a linha de parte no formulário ficou em duas colunas depois da UAT.
 - 2026-10-31 — Spec criada (`.specs/features/importacao-processos/spec.md`).

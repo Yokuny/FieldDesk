@@ -13,8 +13,8 @@ vi.mock('../identity/auth.service.js', () => ({ getSessionView: vi.fn() }));
 const PEOPLE: Record<string, { tenantUser: TenantUser; name: string; email: string; office: string }> = {
   ana: {
     tenantUser: { user: 'u-ana', tenant: 't-1', role: ['admin'] } as TenantUser,
-    name: 'Ana <b>Perita</b>',
-    email: 'ana@perita.com',
+    name: 'Ana <b>Lima</b>',
+    email: 'ana@exemplo.com',
     office: 'Perícias & Cia',
   },
   bia: {
@@ -95,15 +95,15 @@ describe('POST /feedback (AD-354)', () => {
     const [to, subject, body, options] = send.mock.calls[0];
     expect(to).toBe('admin@fielddesk.com.br');
     expect(subject).toBe('Relato de problema: Perícias & Cia');
-    expect(body).toContain('Ana &lt;b&gt;Perita&lt;/b&gt;');
-    expect(body).toContain('ana@perita.com');
+    expect(body).toContain('Ana &lt;b&gt;Lima&lt;/b&gt;');
+    expect(body).toContain('ana@exemplo.com');
     expect(body).toContain('Admin');
     expect(body).toContain('Perícias &amp; Cia');
     expect(body).toContain('O filtro &lt;i&gt;some&lt;/i&gt; ao voltar.');
     expect(body).toContain('https://app.fielddesk.com.br/parties?q=&lt;João&gt;');
     for (const value of ['Mozilla/5.0 (Macintosh)', '1440x900', 'dark', 'abc1234', 'Data e hora'])
       expect(body).toContain(value);
-    expect(options).toEqual({ replyTo: 'ana@perita.com', attachments: [] });
+    expect(options).toEqual({ replyTo: 'ana@exemplo.com', attachments: [] });
     // Nothing of the feedback is stored: not even the activity log of the office gets it.
     expect(record).not.toHaveBeenCalled();
   });
@@ -117,7 +117,7 @@ describe('POST /feedback (AD-354)', () => {
     expect(subject).toBe('Sugestão de melhoria: Outro Escritório');
     expect(body).toContain('bia@outro.com');
     expect(body).toContain('Operador');
-    expect(body).not.toContain('ana@perita.com');
+    expect(body).not.toContain('ana@exemplo.com');
     expect(options.replyTo).toBe('bia@outro.com');
   });
 

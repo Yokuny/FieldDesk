@@ -12,8 +12,8 @@ const answer = (body: unknown) => fetchMock.mockResolvedValue({ json: async () =
 async function fillAndSend() {
   const user = userEvent.setup();
   render(<ContactForm />);
-  await user.type(screen.getByLabelText('Nome'), 'Ana Perita');
-  await user.type(screen.getByLabelText('E-mail'), 'ana@perita.com');
+  await user.type(screen.getByLabelText('Nome'), 'Ana Lima');
+  await user.type(screen.getByLabelText('E-mail'), 'ana@exemplo.com');
   await user.type(screen.getByLabelText('Telefone'), '11 99999-0000');
   await user.type(screen.getByLabelText('Mensagem'), 'Quero saber do plano anual.');
   await user.click(screen.getByRole('button', { name: 'Enviar agora' }));
@@ -32,8 +32,8 @@ describe('contact form of the site', () => {
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe('/api/contact');
     expect(JSON.parse(String(init.body))).toEqual({
-      name: 'Ana Perita',
-      email: 'ana@perita.com',
+      name: 'Ana Lima',
+      email: 'ana@exemplo.com',
       phone: '11 99999-0000',
       subject: 'support',
       message: 'Quero saber do plano anual.',

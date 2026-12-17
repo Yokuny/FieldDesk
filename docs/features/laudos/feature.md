@@ -28,7 +28,7 @@ branches: [feat/laudos]
 
 ## Por que
 
-O laudo era escrito fora do Field Desk, redigitando número, partes e datas e repetindo a fundamentação da NR-15/NR-16 (`.specs/features/laudos/spec.md`). O texto é HTML de um editor Tiptap saneado na API por uma allowlist única, a mesma que o PDF (Chromium, AD-119) e o Word sabem desenhar (AD-123, AD-125). As variáveis são resolvidas ao criar, de novo a cada abertura do rascunho (sem gravar), na exportação e na conclusão, para a tela mostrar as mesmas pendências que bloqueiam (AD-126). O número da seção é calculado pela posição e pelo nível, nunca gravado, o que torna a renumeração automática. Os modelos padrão vivem no código e o texto-base é para revisão do perito (AD-127). A IA de redação ficou fora por custo e LGPD (AD-124).
+O laudo era escrito fora do Field Desk, redigitando número, partes e datas e repetindo a fundamentação da NR-15/NR-16 (`.specs/features/laudos/spec.md`). O texto é HTML de um editor Tiptap saneado na API por uma allowlist única, a mesma que o PDF (Chromium, AD-119) e o Word sabem desenhar (AD-123, AD-125). As variáveis são resolvidas ao criar, de novo a cada abertura do rascunho (sem gravar), na exportação e na conclusão, para a tela mostrar as mesmas pendências que bloqueiam (AD-126). O número da seção é calculado pela posição e pelo nível, nunca gravado, o que torna a renumeração automática. Os modelos padrão vivem no código e o texto-base é para revisão do profissional (AD-127). A IA de redação ficou fora por custo e LGPD (AD-124).
 
 ## Como
 
@@ -82,14 +82,14 @@ pnpm run check && (cd apps/web && pnpm run build)
 - 2026-11-25 — Abas com a contagem ao lado (Todos e cada situação): `GET /expert-reports` devolve `counts` por situação no mesmo `aggregate` da lista. O número é um `Badge` no tamanho padrão, com a cor da situação (`REPORT_STATUS_VARIANT`; Todos em `info`).
 - 2026-11-22 — Caminhos de prazo atualizados para `Notification` (`central-notificacoes`, AD-263).
 - 2026-11-09 — O modelo padrão de impugnação sai da biblioteca (AD-207, `biblioteca-modelos`).
-- 2026-11-09 — Modelos em Biblioteca padrão e Biblioteca do escritório por área, importar PDF/Word e layout da perita como padrão em `biblioteca-modelos` (AD-203 a AD-205); o modelo de impugnação passa a se chamar "Impugnação de laudo pericial trabalhista".
-- 2026-11-09 — Modelos de parecer técnico completados com os modelos da perita: o "Parecer técnico" ganha dados preliminares, documentos dos autos considerados, funções exercidas, dispositivos de proteção, parecer técnico e conclusão e considerações finais; novo modelo padrão "Parecer técnico de impugnação" (`standard-technical-objection`, texto-base de periculosidade por eletricidade, NR-16 Anexo 4 e NR-10). Dados do caso de origem viraram variáveis ou campos entre parênteses.
+- 2026-11-09 — Modelos em Biblioteca padrão e Biblioteca do escritório por área, importar PDF/Word e layout da usuária de validação como padrão em `biblioteca-modelos` (AD-203 a AD-205); o modelo de impugnação passa a se chamar "Impugnação de laudo pericial trabalhista".
+- 2026-11-09 — Modelos de parecer técnico completados com os modelos da usuária de validação: o "Parecer técnico" ganha dados preliminares, documentos dos autos considerados, funções exercidas, dispositivos de proteção, parecer técnico e conclusão e considerações finais; novo modelo padrão "Parecer técnico de impugnação" (`standard-technical-objection`, texto-base de periculosidade por eletricidade, NR-16 Anexo 4 e NR-10). Dados do caso de origem viraram variáveis ou campos entre parênteses.
 - 2026-11-05 — A situação volta às abas acima da lista (AD-193).
 - 2026-11-05 — Lista ordena pelo clique nas colunas Modelo, Situação e Atualizado em; a situação sai das abas e vai para "Filtros"; a tabela passa ao molde de colunas (`@utils/report-columns.tsx`) (AD-192).
 - 2026-11-04 — **Detalhes do modelo** (ex.: "limpeza de banheiros") ao salvar o laudo como modelo, ao criar e em "Editar nome e detalhes" no "…" do modelo; aparecem na lista de modelos e na escolha do modelo do laudo (AD-181). `Template.details`; `PATCH /expert-reports/templates/:id` passa a gravar nome e detalhes.
 - 2026-11-03 — Laudo feito fora do Field Desk anexado em PDF, concluído com a entrega e salvável como modelo, em `anexar-laudo` (AD-179).
 - 2026-11-03 — Iniciar laudo aceita qualquer modelo; o tipo do documento vem do modelo (`partes-servico`, AD-165).
-- 2026-11-03 — Novo laudo com OS, responsável técnico, modelo trabalhista da perita, editor em rolagem, item novo, "Faz parte do laudo" e layout em `novo-laudo` (AD-161 a AD-163); modelos padrão viram lista.
+- 2026-11-03 — Novo laudo com OS, responsável técnico, modelo trabalhista da usuária de validação, editor em rolagem, item novo, "Faz parte do laudo" e layout em `novo-laudo` (AD-161 a AD-163); modelos padrão viram lista.
 - 2026-11-01 — Seções e modelo editáveis no rascunho e marcar subseção marca a seção-mãe (resolve a pendência da numeração) em `laudo-montagem` (LMO-01).
 - 2026-11-01 — Reabrir e excluir laudo concluído e fotos/anotações da vistoria no laudo especificados em `laudo-vistoria` (AD-149).
 - 2026-11-01 — Caminhos e nomes de código citados aqui passam ao inglês (feature `english-naming`, AD-139/AD-140).

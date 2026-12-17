@@ -26,7 +26,7 @@ branches: [main]
 
 ## Por que
 
-Pedido da perita (2026-11-03). Ela escolheu: "importar laudo" é o mesmo que anexar o PDF, com a pergunta de salvar como modelo; o anexado fica concluído e com a entrega registrada; botões lado a lado. Decisões técnicas em AD-179.
+Pedido da usuária de validação (2026-11-03). Ela escolheu: "importar laudo" é o mesmo que anexar o PDF, com a pergunta de salvar como modelo; o anexado fica concluído e com a entrega registrada; botões lado a lado. Decisões técnicas em AD-179.
 
 ## Como
 

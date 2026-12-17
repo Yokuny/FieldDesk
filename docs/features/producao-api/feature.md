@@ -13,7 +13,7 @@ spec: [.specs/features/producao-api]
 
 **Status**: parcial · **Atualizado**: 2026-12-16 · **Áreas**: `apps/api`, `apps/web`, `infra`
 
-> Documento vivo. Hospedagem feita (PRD-02, AD-153); pastas por serviço (PRD-01) feitas com as respostas da perita
+> Documento vivo. Hospedagem feita (PRD-02, AD-153); pastas por serviço (PRD-01) feitas com as respostas da usuária de validação
 > (AD-340, `.specs/features/producao-api/design.md`).
 > Correlação com o git: `git log --oneline -i --grep='producao-api'`.
 
@@ -45,7 +45,7 @@ Só existe a imagem de desenvolvimento, e as pastas do storage são por tipo de 
 
 ## Pendências
 
-- [x] Perguntas confirmadas com a perita (2026-12-03), `design.md`, `tasks.md` e implementação (AD-340).
+- [x] Perguntas confirmadas com a usuária de validação (2026-12-03), `design.md`, `tasks.md` e implementação (AD-340).
 - [x] 7 arquivos de produção movidos para as chaves novas (2026-12-04, T7, com OK do usuário).
 - [x] Conferido no navegador local contra o RustFS (`.specs/features/producao-api/validation.md`).
 - [x] Railway, Vercel e Atlas no ar; o repasse `/api` do `vercel.json` chega à API da Railway (conferido em 2026-12-03).
@@ -58,7 +58,7 @@ Só existe a imagem de desenvolvimento, e as pastas do storage são por tipo de 
 - 2026-12-04 — Conferido em produção no Chrome do usuário (Claude in Chrome): fotos do `002-2026-ETH` no painel do serviço e no registro da vistoria, fotos e assinatura dentro do PDF do termo e logo na tela do Escritório, todos lidos das chaves novas.
 - 2026-12-04 — Conferência em produção pelo painel de navegador do app não deu: os dados do serviço `002-2026-ETH` carregaram, mas cada `<img>` das fotos respondeu `invalid_session` e as sessões do usuário sumiram do banco (o painel manda as imagens com outro aparelho, e o `device_mismatch` revoga todas). As fotos e o logo ficam para conferir no navegador do usuário.
 - 2026-12-04 — Com OK do usuário, os 7 arquivos de produção do escritório ETHICA (6 fotos da vistoria do `002-2026-ETH` e o logo) foram copiados para as pastas novas pela chave da API sob o papel do escritório, conferidos (tamanho, tipo e ETag), atualizados no banco e apagados da chave antiga. Antes, cópia, listagem e exclusão em lote conferidas sob o papel num escritório fictício (`tenants/check340/`, apagado; as versões somem em 14 dias).
-- 2026-12-03 — Pastas por serviço (PRD-01, AD-340), com as respostas da perita às cinco perguntas: chaves novas, exclusão da pasta inteira com a vistoria, diálogo com o que sai e "estou ciente", vistoria só com serviço, mídias acompanham a troca de serviço, link do laudo anexado com o serviço. Divergências da spec: as subpastas ganham `attachments/` e os logos vão para `office/`; os arquivos já gravados em produção são movidos à mão (a spec deixava migração fora de escopo). O `storage` saiu do payload do `case:deleted` (parte da AD-332).
+- 2026-12-03 — Pastas por serviço (PRD-01, AD-340), com as respostas da usuária de validação às cinco perguntas: chaves novas, exclusão da pasta inteira com a vistoria, diálogo com o que sai e "estou ciente", vistoria só com serviço, mídias acompanham a troca de serviço, link do laudo anexado com o serviço. Divergências da spec: as subpastas ganham `attachments/` e os logos vão para `office/`; os arquivos já gravados em produção são movidos à mão (a spec deixava migração fora de escopo). O `storage` saiu do payload do `case:deleted` (parte da AD-332).
 - 2026-12-03 — Bucket migrado para sa-east-1 na conta pessoal do usuário (AD-339): o projeto da AWS de us-east-2 só oferece três regiões fora do Brasil. Stack `ethica-files` nova, 7 arquivos copiados com o tipo original e conferidos byte a byte, variáveis `S3_*` trocadas na Railway. O isolamento conferido em 2026-11-09 vale para o mesmo modelo.
 - 2026-12-02 — Bucket: versões apagadas em 14 dias e parâmetro `AppOrigins` (CORS) no `infra/aws/file-storage.yml`, a aplicar na AWS; arquivos direto no bucket por link assinado planejados em `arquivos-s3` (AD-334, AD-335).
 - 2026-11-22 — A configuração da Railway (Dockerfile, healthcheck `/health`, reinício em falha, 1 réplica) passou do `railway.json` para Settings do serviço, porque o config-as-code deixa de valer em 01/12/2026; o arquivo saiu do repositório.

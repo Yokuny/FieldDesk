@@ -68,7 +68,7 @@ const withPhotos = (html: string, photos: ReportExportData['photos']): string =>
 
 const cm = (value: number): string => `${value * 10}mm`;
 
-// Report header and footer in the expert's layout (AD-206), with the data of whoever signs and the office logo:
+// Report header and footer in the standard layout (AD-206), with the data of whoever signs and the office logo:
 // only where the office (or the technical responsible) did not write its own text in Escritório.
 const reportHeaderFooter = ({
   report,
@@ -136,7 +136,7 @@ export const reportHtml = (data: ReportExportData): PdfDocument => {
     coverRow(values['[DENOMINACAO_REU]'], values['[NOME_REU]']),
     coverRow(ROLE[report.type], expert.name),
   ].join('')}</tbody></table><div class="rodape-capa">${date}${signature}</div></section>`;
-  // Page to the judge (NLA-04), in the words of the expert's model.
+  // Page to the judge (NLA-04), in the words of the validation user's model.
   const credentials = [
     expert.education,
     expert.professionalRegistration && `inscrito(a) no ${expert.professionalRegistration}`,

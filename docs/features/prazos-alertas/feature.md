@@ -30,7 +30,7 @@ branches: [main]
 
 ## Por que
 
-Pedido da perita (2026-11-04); escolhas dela em `.specs/features/prazos-alertas/spec.md`. Não desfazer sem ler a AD-189.
+Pedido da usuária de validação (2026-11-04); escolhas dela em `.specs/features/prazos-alertas/spec.md`. Não desfazer sem ler a AD-189.
 
 ## Como
 

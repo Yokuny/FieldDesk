@@ -25,7 +25,7 @@ branches: [main]
 
 ## Por que
 
-Pedido da perita (2026-11-05); ela escolheu vários arquivos por serviço e deixou o lugar do link à escolha mais coerente. Decisões técnicas em AD-197.
+Pedido da usuária de validação (2026-11-05); ela escolheu vários arquivos por serviço e deixou o lugar do link à escolha mais coerente. Decisões técnicas em AD-197.
 
 ## Como
 

@@ -1,7 +1,7 @@
 import { type ApiMessageKey, type CreateCase, CSV_IMPORT_FIELDS, type CsvImportField } from '@fielddesk/contracts';
 import { z } from 'zod';
 
-// Field of each spreadsheet column, in order, as checked by the expert (RSV-04): `?fields=a,b,c`.
+// Field of each spreadsheet column, in order, as checked by the user (RSV-04): `?fields=a,b,c`.
 export const csvImportQuerySchema = z
   .object({
     fields: z
@@ -23,7 +23,7 @@ export type PdfDraft = Partial<CreateCase>;
 
 export type PdfExtraction = {
   draft: PdfDraft;
-  // Fields the expert has to fill in (not found in the text).
+  // Fields the user has to fill in (not found in the text).
   missing: (keyof CreateCase)[];
   warnings: ApiMessageKey[];
   // Case already registered with the same number in the tenant.

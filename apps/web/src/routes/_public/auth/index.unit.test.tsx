@@ -58,9 +58,9 @@ describe('AuthPage', () => {
     expect(screen.queryByRole('button', { name: 'Entrar com este aparelho' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Já tenho conta' })).toBeInTheDocument();
 
-    await user.type(screen.getByRole('textbox', { name: 'E-mail' }), 'nova@perita.com');
+    await user.type(screen.getByRole('textbox', { name: 'E-mail' }), 'nova@exemplo.com');
     await user.click(screen.getByRole('button', { name: 'Enviar chave de acesso' }));
-    await waitFor(() => expect(postMock).toHaveBeenCalledWith('/auth/access-key', { email: 'nova@perita.com' }));
+    await waitFor(() => expect(postMock).toHaveBeenCalledWith('/auth/access-key', { email: 'nova@exemplo.com' }));
   });
 
   // APA-03: the confirmed key leads to the passkey of this device, which opens the session.
@@ -125,12 +125,12 @@ describe('AuthPage', () => {
     const user = userEvent.setup();
     render(<AuthPage />);
 
-    await user.type(screen.getByLabelText('E-mail'), 'nova@perita.com');
+    await user.type(screen.getByLabelText('E-mail'), 'nova@exemplo.com');
     await user.click(screen.getByRole('button', { name: 'Enviar chave de acesso' }));
     await user.type(await screen.findByLabelText('Código de acesso'), '654321');
     await user.click(screen.getByRole('button', { name: 'Entrar' }));
 
-    await user.type(await screen.findByLabelText('Seu nome'), 'Nova Perita');
+    await user.type(await screen.findByLabelText('Seu nome'), 'Nova Usuária');
     await user.type(screen.getByLabelText('Nome do escritório'), 'Perícias Nova');
     await user.type(screen.getByLabelText('CPF/CNPJ'), '11.222.333/0001-81');
     await user.click(screen.getByRole('button', { name: 'Criar escritório' }));
@@ -145,7 +145,7 @@ describe('AuthPage', () => {
     await waitFor(() =>
       expect(postMock).toHaveBeenCalledWith('/auth/signup', {
         signupToken: 'ticket',
-        name: 'Nova Perita',
+        name: 'Nova Usuária',
         officeName: 'Perícias Nova',
         document: '11222333000181',
         practice: 'court_expert',

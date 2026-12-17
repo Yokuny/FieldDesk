@@ -48,7 +48,7 @@ pnpm vitest run apps/api/src/modules/notifications apps/web/src/routes/_private/
 
 ## Pendências
 
-- [ ] Perita: confirmar a tabela "Assumptions" da spec (contador do menu, Abertas/Resolvidas no lugar das cinco situações).
+- [ ] Usuária de validação: confirmar a tabela "Assumptions" da spec (contador do menu, Abertas/Resolvidas no lugar das cinco situações).
 
 ## Histórico
 
@@ -56,7 +56,7 @@ pnpm vitest run apps/api/src/modules/notifications apps/web/src/routes/_private/
 - 2026-11-28 — Sai o "Marcar todos como lidos" (botão, `POST /notifications/read-all`, `markAllRead`; `markRead` exige o `id`) (AD-311). Coluna de ação em ícones com tooltip (`SuggestionActions` com `icons` em `apps/web/src/components/suggestions-list.tsx`) e coluna Serviço com o contratante em uma linha e os nomes no tooltip (`CaseCell` em `apps/web/src/routes/_private/notifications/@components/notifications-table.tsx`). Sem conferência na tela: o login local pede passkey.
 - 2026-11-23 — Testes de falha: data ilegível do tribunal derrubava a lista inteira (500 para todos) e agora entra pelo dia em que a notificação nasceu (`$convert` com `onError` na agregação e a mesma regra no `dayOf`); duas aprovações ao mesmo tempo aplicam uma vez só; banco fora devolve `internal_error` sem detalhe; entrada inválida para na borda (400); quem não vê nenhum módulo recebe lista vazia; aviso de serviço excluído aparece sem os dados do serviço; texto de aviso ou sugestão incompleto diz o tipo em vez de "Aviso". Volume medido à parte (20 mil notificações num escritório): lista em ~90 ms, contador em ~25 ms, sem índice novo.
 
-- 2026-11-23 — Filtros Tipo e Período na lista (pedido do usuário), conferidos no navegador; a coluna Tipo de serviço volta (pedido da perita de 2026-11-05); Notificações no menu também para quem só vê o Financeiro; o detalhe do serviço pede só prazos e alertas (`kind` repetível), para nenhum ficar fora do limite de 100; sugestões do mesmo dia na ordem do movimento.
+- 2026-11-23 — Filtros Tipo e Período na lista (pedido do usuário), conferidos no navegador; a coluna Tipo de serviço volta (pedido da usuária de validação de 2026-11-05); Notificações no menu também para quem só vê o Financeiro; o detalhe do serviço pede só prazos e alertas (`kind` repetível), para nenhum ficar fora do limite de 100; sugestões do mesmo dia na ordem do movimento.
 
 - 2026-11-23 — Conferido no navegador local: lista aberta com prazos e avisos, aviso marcado como lido (menu de 50 para 49) e Resolvidas com Cancelado, Lido, Aprovada e Protocolado.
 - 2026-11-23 — Entrega: página, API, contrato e consumidores num commit só (AD-282).

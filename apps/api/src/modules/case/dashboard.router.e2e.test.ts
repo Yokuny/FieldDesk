@@ -31,7 +31,7 @@ const seedSession = async (role: Role[] = ['admin']) => {
   });
   const user = await User.create({
     practice: 'court_expert',
-    name: 'Perito',
+    name: 'Usuário',
     email: `dash-${counter}@x.com`,
     Tenant: tenant._id,
     role,

@@ -5,13 +5,13 @@ descricao: Troca o nome provisório Ethica por Field Desk em telas, e-mails, dom
 data: 2026-12-09
 status: concluido
 areas: [apps/web, apps/api, apps/worker, packages/contracts, packages/db, packages/ui, packages/mail, infra, harness, docs]
-decisoes: [AD-361, AD-362, AD-363, AD-364, AD-365, AD-366, AD-367, AD-368, AD-369, AD-370, AD-371, AD-308]
+decisoes: [AD-361, AD-362, AD-363, AD-364, AD-365, AD-366, AD-367, AD-368, AD-369, AD-370, AD-371, AD-308, AD-385]
 spec: [.specs/features/nome-field-desk]
 ---
 
 # Troca do nome do produto para Field Desk
 
-**Status**: concluido · **Atualizado**: 2026-12-16 · **Áreas**: `apps/web`, `apps/api`, `apps/worker`, `packages/*`, `infra`, `harness`, `docs`
+**Status**: concluido · **Atualizado**: 2026-12-17 · **Áreas**: `apps/web`, `apps/api`, `apps/worker`, `packages/*`, `infra`, `harness`, `docs`
 
 > Documento vivo. Onde divergir de `spec.md` e do plano (congelados), o código é a fonte da verdade.
 > Correlação com o git: `git log --oneline -i --grep='nome-field-desk'`.
@@ -102,6 +102,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-17 — Linguagem de serviços em todo o projeto (AD-385, plano `.specs/features/nome-field-desk/plans/2026-12-17-linguagem-de-servicos.md`): `PRODUCT.md` reescrito (produto, público e bordão "Field Desk: menos burocracia, mais tempo para o trabalho técnico."), `AGENTS.md` com "da contratação ao recebimento", glossário, skills, `CLAUDE.md` dos apps, `DESIGN.md` e brief da logo sem o usuário como perito; "a perita" dos docs vivos virou "a usuária de validação"; comentários de código e nomes de teste sem o usuário como perito. Ficaram os termos do serviço judicial (tipo Perícia, esfera, fases, nomeação na perícia, Prospecção, laudo pericial) e os marcadores `[NOME_PERITO]`/`[PERITO_*]`, gravados nos modelos dos escritórios.
 - 2026-12-16 — Asaas conferido pelo agente do navegador (só leitura): site da conta `https://app.fielddesk.com.br`, autorizado por token SMS em 16/12 22:05 (não em 08/12; houve tentativas em 21/11 e 07/12), conta aprovada e webhook "FieldDesk billing" ativo, sem falhas nem fila pausada. Os logs do webhook estavam vazios nos últimos 14 dias.
 - 2026-12-11 — Pedido do usuário: a tela de acesso (`apps/web/src/routes/_public/auth/index.tsx`) troca o símbolo `full` pela faixa grande do mapa (`FieldDeskBanner`, a mesma do topo do menu), até `max-w-md`. Conferida na tela local.
 - 2026-12-10 — Nome, logo e descrição aplicados nas plataformas pelo agente do navegador e pelo usuário: GitHub (descrição, site `https://app.fielddesk.com.br` no lugar do endereço antigo da Vercel, tópicos), Railway (workspace, descrição do projeto e ícone do serviço da API), Resend e Zoho Mail (nome e logo), Asaas e Atlas (logo, pelo usuário). A Vercel não tem time a renomear. O avatar da Railway é um link para `brand/logo/png/field-desk-tab-1024.png` no repositório público.

@@ -3,7 +3,7 @@ import { t } from '@fielddesk/i18n';
 import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 
-// A case in court as the perita reads it (PAC-02); the API says the situation, `stale` included (PAT-03).
+// A case in court as the user reads it (PAC-02); the API says the situation, `stale` included (PAT-03).
 export const TRACKED_CASE_VARIANT = {
   not_found: 'warning',
   stale: 'error',
@@ -20,7 +20,7 @@ const LABEL_KEY = {
 
 export const trackedCaseLabel = (status: TrackedCaseStatus): string => t(LABEL_KEY[status]);
 
-// What the perita can do in each situation: wait, check the number, or nothing.
+// What the user can do in each situation: wait, check the number, or nothing.
 export const trackedCaseDescription = (item: Pick<TrackedCase, 'syncedAt' | 'status'>): string => {
   const date = item.syncedAt ? formatDate(new Date(item.syncedAt)) : '';
   if (item.status === 'waiting') return t('court_process_waiting');

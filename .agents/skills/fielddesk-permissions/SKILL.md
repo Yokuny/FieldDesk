@@ -94,8 +94,8 @@ O detalhe por rota sai do script; os presets ficam em `PROFILE_PERMISSIONS` (`pa
 | --- | --- | --- |
 | `isPlatformAdmin` | — | `/platform/*` |
 | `admin` | tudo, sempre | usuários, convites, permissões, escritório, diário de bordo, exportação |
-| `manager` (Gestor) | preset: tudo, menos excluir perícia | — |
-| `operator` (Operador) | preset: sem financeiro, sem excluir perícia ou parte, só ver modelos e relatórios | — |
+| `manager` (Gestor) | preset: tudo, menos excluir serviço | — |
+| `operator` (Operador) | preset: sem financeiro, sem excluir serviço ou parte, só ver modelos e relatórios | — |
 | sem papel (`role: []`) | nada | só `/auth/session`, sair e rotas públicas |
 
 O admin ajusta a matriz de cada membro; o preset só preenche o convite e vale para quem não tem matriz gravada.

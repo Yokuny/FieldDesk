@@ -1,7 +1,7 @@
 import { type CasePartyInput, type CreateCase, partyNameKey } from '@fielddesk/contracts';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 
-// AD-183: each PDF is read alone; where the files bring different values, the expert picks one per field.
+// AD-183: each PDF is read alone; where the files bring different values, the user picks one per field.
 export type ReadPdf = { name: string; draft: Partial<CreateCase> };
 
 export const CHOICE_FIELDS = ['processNumber', 'court', 'division', 'district', 'subject', 'nominationDate'] as const;

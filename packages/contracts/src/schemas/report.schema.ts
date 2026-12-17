@@ -206,7 +206,7 @@ export const reportLayoutSchema = z
   .strict();
 export type ReportLayout = z.infer<typeof reportLayoutSchema>;
 
-// The expert's layout (AD-203): every default template and every new office template start with it.
+// The standard layout (AD-203): every default template and every new office template start with it.
 export const REPORT_LAYOUT_DEFAULT: ReportLayout = {
   font: 'source_sans',
   fontSize: 12,

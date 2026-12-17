@@ -138,7 +138,7 @@ export function ReportDetailsPage() {
   const openDraft = report?.status === 'draft';
   const target =
     dialog && 'sectionId' in dialog ? report?.sections.find((item) => item.id === dialog.sectionId) : undefined;
-  // Secondary actions in the "…" (the expert asked for a cleaner header): only preview and complete stay outside.
+  // Secondary actions in the "…" (the validation user asked for a cleaner header): only preview and complete stay outside.
   const menu = report && (
     <>
       {openDraft && (

@@ -28,7 +28,7 @@ spec: [.specs/features/rotas-vistoria]
 
 ## Por que
 
-A perita planeja o dia na véspera, de casa ou do escritório. Partir só da localização do aparelho não dava a
+A usuária de validação planeja o dia na véspera, de casa ou do escritório. Partir só da localização do aparelho não dava a
 ordem certa.
 
 ## Como

@@ -24,7 +24,8 @@
         "AD-380",
         "AD-381",
         "AD-382",
-        "AD-383"
+        "AD-383",
+        "AD-385"
       ],
       "spec": [
         ".specs/features/site-divulgacao"
@@ -229,14 +230,16 @@
         "AD-369",
         "AD-370",
         "AD-371",
-        "AD-308"
+        "AD-308",
+        "AD-385"
       ],
       "spec": [
         ".specs/features/nome-field-desk"
       ],
       "planos": [
         ".specs/features/nome-field-desk/plans/2026-12-07-troca-nome-field-desk.md",
-        ".specs/features/nome-field-desk/plans/2026-12-09-logo-no-app.md"
+        ".specs/features/nome-field-desk/plans/2026-12-09-logo-no-app.md",
+        ".specs/features/nome-field-desk/plans/2026-12-17-linguagem-de-servicos.md"
       ],
       "doc": "features/nome-field-desk/feature.md"
     },
@@ -288,7 +291,7 @@
     {
       "slug": "biblioteca-modelos",
       "feature": "Biblioteca de modelos",
-      "descricao": "Modelos de laudo em Biblioteca padrão e Biblioteca do escritório por área de atuação, importar PDF ou Word e layout da perita como padrão",
+      "descricao": "Modelos de laudo em Biblioteca padrão e Biblioteca do escritório por área de atuação, importar PDF ou Word e layout padrão como padrão",
       "data": "2026-12-06",
       "status": "concluido",
       "areas": [
@@ -605,7 +608,7 @@
     {
       "slug": "novo-laudo",
       "feature": "Novo laudo",
-      "descricao": "OS por serviço, responsável técnico do laudo, modelo trabalhista da perita, editor em rolagem com itens novos e layout do laudo",
+      "descricao": "OS por serviço, responsável técnico do laudo, modelo trabalhista padrão, editor em rolagem com itens novos e layout do laudo",
       "data": "2026-12-05",
       "status": "concluido",
       "areas": [
@@ -3555,6 +3558,12 @@
       "id": "AD-384",
       "decisao": "As cores da marca são sempre marinho e âmbar (as do tema Linho, AD-368), e o Linho passa a ser o tema padrão do app e do site: é o tema de `",
       "data": "2026-12-16",
+      "status": "active"
+    },
+    {
+      "id": "AD-385",
+      "decisao": "Reforça a AD-308 em todo lugar, e não só na tela: o Field Desk é gestor de serviços técnicos em geral, e o usuário é profissional técnico ou",
+      "data": "2026-12-17",
       "status": "active"
     }
   ]

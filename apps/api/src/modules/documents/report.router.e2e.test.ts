@@ -87,7 +87,7 @@ const seedSession = async (tenantId: TenantDocument['_id'], role: Role[]) => {
   counter += 1;
   const user = await User.create({
     practice: 'court_expert',
-    name: `Perito ${counter}`,
+    name: `Usuário ${counter}`,
     email: `report-${counter}@x.com`,
     Tenant: tenantId,
     role,
@@ -290,7 +290,7 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     for (const section of report.sections.slice(0, 2)) {
       const editada = await operator
         .as(request(app).patch(`/expert-reports/${report.id}/sections/${section.id}`))
-        .send({ html: '<p>Texto revisado pelo perito.</p>' });
+        .send({ html: '<p>Texto revisado.</p>' });
       expect(editada.status).toBe(200);
     }
     const removida = await operator.as(
@@ -354,7 +354,7 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     expect(report.templateId).toBe('standard-report');
     await admin
       .as(request(app).patch(`/expert-reports/${report.id}/sections/${report.sections[0].id}`))
-      .send({ html: '<p>Texto do perito.</p>' })
+      .send({ html: '<p>Texto do escritório.</p>' })
       .expect(200);
 
     const chosen = await admin.as(request(app).put(`/expert-reports/${report.id}/sections`)).send({
@@ -369,7 +369,10 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
       'Identificação do processo',
       'Objetivo',
     ]);
-    expect(chosen.body.data.sections[0]).toMatchObject({ id: report.sections[0].id, html: '<p>Texto do perito.</p>' });
+    expect(chosen.body.data.sections[0]).toMatchObject({
+      id: report.sections[0].id,
+      html: '<p>Texto do escritório.</p>',
+    });
 
     const clone = await admin
       .as(request(app).post('/expert-reports/templates'))
@@ -381,7 +384,7 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     });
     expect(switched.body.data).toMatchObject({ templateId: clone.body.data.id, templateName: 'Meu modelo' });
     expect(switched.body.data.sections).toHaveLength(1);
-    expect(switched.body.data.sections[0].html).not.toContain('Texto do perito');
+    expect(switched.body.data.sections[0].html).not.toContain('Texto do escritório');
 
     const wrongType = await admin.as(request(app).put(`/expert-reports/${report.id}/sections`)).send({
       templateId: 'standard-technical_opinion',
@@ -696,13 +699,13 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
 
     const added = await admin
       .as(request(app).post(`/expert-reports/${id}/sections`))
-      .send({ title: 'Item da perita', level: 1, afterId: report.body.data.sections[0].id });
+      .send({ title: 'Item do escritório', level: 1, afterId: report.body.data.sections[0].id });
     expect(added.status).toBe(201);
     // A new item goes after the subitems of the one chosen, never taking them as its own.
     expect(added.body.data.sections.map((section: Section) => section.title)).toEqual([
       'Objeto da perícia',
       'Função',
-      'Item da perita',
+      'Item do escritório',
     ]);
     // Choosing the template sections again keeps the added item, after the template item above that stayed.
     const chosen = await admin
@@ -710,7 +713,7 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
       .send({ templateId: 'standard-labor-report', sections: [{ id: object.id, variant: 'yes' }] });
     expect(chosen.body.data.sections.map((section: Section) => section.title)).toEqual([
       'Objeto da perícia',
-      'Item da perita',
+      'Item do escritório',
     ]);
 
     // Out of the report: no longer blocks nor leaves in the PDF.
@@ -725,7 +728,7 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     expect(withLayout.body.data.issues).toEqual([]);
     const pdf = await admin.as(request(app).get(`/expert-reports/${id}/pdf`));
     expect(pdf.status).toBe(200);
-    expect(rendered?.html).not.toContain('Item da perita');
+    expect(rendered?.html).not.toContain('Item do escritório');
     expect(rendered?.html).toContain('ENG. CARLA SOUZA');
     expect(rendered?.html).toContain('É o laudo.');
     expect(rendered?.html).not.toContain('class="capa"');
@@ -782,14 +785,14 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     const up = await admin
       .as(request(app).post(`/expert-reports/${id}/sections/${lastId}/move`))
       .send({ direction: 'up' });
-    expect(titles(up.body)).toEqual(['Item da perita', 'Objeto da perícia', 'Subitem']);
+    expect(titles(up.body)).toEqual(['Item do escritório', 'Objeto da perícia', 'Subitem']);
     const stuck = await admin
       .as(request(app).post(`/expert-reports/${id}/sections/${subId}/move`))
       .send({ direction: 'up' });
-    expect(titles(stuck.body)).toEqual(['Item da perita', 'Objeto da perícia', 'Subitem']);
+    expect(titles(stuck.body)).toEqual(['Item do escritório', 'Objeto da perícia', 'Subitem']);
     const after = await admin
       .as(request(app).post(`/expert-reports/${id}/sections`))
       .send({ title: 'Novo', level: 1, afterId: topic.id });
-    expect(titles(after.body)).toEqual(['Item da perita', 'Objeto da perícia', 'Subitem', 'Novo']);
+    expect(titles(after.body)).toEqual(['Item do escritório', 'Objeto da perícia', 'Subitem', 'Novo']);
   });
 });

@@ -14,7 +14,7 @@ spec: [.specs/features/laudo-vistoria]
 **Status**: planejado · **Atualizado**: 2026-11-01 · **Áreas**: `apps/api`,`` `apps/web`,`` `packages/contracts`
 
 > Documento vivo. Ainda não implementado: a intenção e os requisitos estão em
-> `.specs/features/laudo-vistoria/spec.md` (perguntas em aberto a confirmar com a perita antes do design).
+> `.specs/features/laudo-vistoria/spec.md` (perguntas em aberto a confirmar com a usuária de validação antes do design).
 > Correlação com o git: `git log --oneline -i --grep='laudo-vistoria'`.
 
 ## O que foi feito
@@ -23,7 +23,7 @@ spec: [.specs/features/laudo-vistoria]
 
 ## Por que
 
-O que a perita colhe em campo ainda é redigitado no laudo (relatório fotográfico e anotações), e um laudo concluído por engano só sai excluindo a perícia. A AD-149 libera reabrir e excluir o laudo concluído, com a exclusão protegida por confirmação digitada.
+O que a usuária de validação colhe em campo ainda é redigitado no laudo (relatório fotográfico e anotações), e um laudo concluído por engano só sai excluindo a perícia. A AD-149 libera reabrir e excluir o laudo concluído, com a exclusão protegida por confirmação digitada.
 
 ## Como
 
@@ -35,7 +35,7 @@ A definir no `tasks.md`.
 
 ## Pendências
 
-- [ ] Confirmar com a perita a tabela "Assumptions & Open Questions" da spec.
+- [ ] Confirmar com a usuária de validação a tabela "Assumptions & Open Questions" da spec.
 - [ ] `design.md` e `tasks.md` (skill `fielddesk-spec-driven`).
 - [ ] Implementação, validação e UAT.
 

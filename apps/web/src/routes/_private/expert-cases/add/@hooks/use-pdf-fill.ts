@@ -24,7 +24,7 @@ export type PdfFile = {
   error?: string;
 };
 
-// AD-183: several PDFs fill the form in three steps (files → choose values → fill); the expert
+// AD-183: several PDFs fill the form in three steps (files → choose values → fill); the user
 // checks and saves (AD-115). The files are read one at a time, so the server is not flooded.
 export function usePdfFill(form: UseFormReturn<CaseFormValues>) {
   const mutation = useMutation(importPdfMutation());
@@ -87,7 +87,7 @@ export function usePdfFill(form: UseFormReturn<CaseFormValues>) {
     });
   }
 
-  // The other fields keep what the expert already typed.
+  // The other fields keep what the user already typed.
   function fill() {
     form.reset({ ...form.getValues(), ...chosenDraft(pdfs, choices, partyKeys) });
     setFilled(true);

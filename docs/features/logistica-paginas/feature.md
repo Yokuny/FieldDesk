@@ -58,7 +58,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 ## Pendências
 
 - [ ] Conferência visual no navegador (não feita nesta entrega).
-- [ ] Confirmar com a perita as escolhas da spec: intervalo com todos os compromissos (na AD-208 ela escolheu só vistorias fora do dia; voltar é o filtro `type` em `field/@hooks/use-field-range.ts`) e observações internas fora do PDF.
+- [ ] Confirmar com a usuária de validação as escolhas da spec: intervalo com todos os compromissos (na AD-208 ela escolheu só vistorias fora do dia; voltar é o filtro `type` em `field/@hooks/use-field-range.ts`) e observações internas fora do PDF.
 
 ## Histórico
 

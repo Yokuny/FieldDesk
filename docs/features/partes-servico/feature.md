@@ -29,7 +29,7 @@ branches: [main]
 
 ## Por que
 
-Pedido da perita (2026-11-03). Escolhas dela: advogados dentro da parte que representam, juntar os nomes repetidos num cadastro só, CREA no cadastro e leitura dos contatos pelo PDF. A base de varas dos TRTs ela cadastra depois, pelos sites dos tribunais (AD-151 segue).
+Pedido da usuária de validação (2026-11-03). Escolhas dela: advogados dentro da parte que representam, juntar os nomes repetidos num cadastro só, CREA no cadastro e leitura dos contatos pelo PDF. A base de varas dos TRTs ela cadastra depois, pelos sites dos tribunais (AD-151 segue).
 
 Não desfazer sem ler: quem o advogado representa é dado pela **ordem** das partes no serviço (advogado logo depois da parte do mesmo polo), sem campo novo (AD-164); homônimos com documentos diferentes nunca são juntados (AD-164); o tipo do laudo vem do modelo, não mais da atuação (AD-165).
 
@@ -67,7 +67,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 - [ ] Conferência visual das telas no navegador (não feita nesta entrega).
 - [ ] A leitura de contatos no PDF só olha a mesma linha do nome; contato em linha separada não é lido.
-- [ ] Base de varas dos 24 TRTs: a perita cadastra depois (AD-151).
+- [ ] Base de varas dos 24 TRTs: a usuária de validação cadastra depois (AD-151).
 
 ## Histórico
 

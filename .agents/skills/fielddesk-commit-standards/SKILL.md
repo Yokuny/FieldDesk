@@ -22,7 +22,7 @@ Commit **nunca** levam `Co-Authored-By`, `Generated with` ou qualquer menção a
 
 ```
 feat(automacao-datajud): lista os processos acompanhados no tribunal
-fix(web): corrige filtro de etapa vazio na listagem de perícias
+fix(web): corrige filtro de etapa vazio na listagem de serviços
 refactor(api): move honorários para o módulo financeiro
 docs(automacao-datajud): registra implementação
 ```

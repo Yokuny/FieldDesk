@@ -446,7 +446,7 @@ export const setLayout = async (ctx: DocumentContext, id: string, layout: Report
 };
 
 // LMO-03 (AD-152): reads the full process PDF and fills the draft with the questions and the claims; the
-// labor data found go back for the expert to confirm on the case. Nothing already written is deleted.
+// labor data found go back for the user to confirm on the case. Nothing already written is deleted.
 export const fillFromProcess = async (ctx: DocumentContext, id: string, file: Buffer): Promise<ProcessFill> => {
   const report = await editable(ctx.tenantId, id);
   const extraction = extractProcess(await extractPdfText(file));
@@ -697,7 +697,7 @@ export const deleteByCase = async (tenantId: string, caseId: string) => {
 };
 
 // Export (LAU-03.2): same variables resolved again, without saving; pending → 422, except in the
-// preview (LMO-04), where the marker stays in the text for the expert to see.
+// preview (LMO-04), where the marker stays in the text for the user to see.
 const toExport = async (providers: Providers, ctx: DocumentContext, id: string, preview = false) => {
   const report = await getReport(ctx.tenantId, id);
   const legalCase = await caseService.getCase(ctx.tenantId, report.caseId);

@@ -20,7 +20,7 @@ import { SaveTemplateDialog } from '../../../expert-reports/@components/save-tem
 import { AttachReportDialog } from './attach-report-dialog.js';
 
 // Reports (or opinions, LAU-06) of the case: attach a PDF made outside the Field Desk (ANL-02) or create one from
-// a template; right after attaching, the expert may save it as a template (ANL-04).
+// a template; right after attaching, the user may save it as a template (ANL-04).
 export function CaseReports({ legalCase }: { legalCase: CaseRecord }) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();

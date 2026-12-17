@@ -16,7 +16,7 @@ export const INSPECTION_AGENTS = [
 ] as const;
 export type InspectionAgent = (typeof INSPECTION_AGENTS)[number];
 
-// Documents requested from the parties; besides these, the expert writes whatever is needed.
+// Documents requested from the parties; besides these, the user writes whatever is needed.
 export const INSPECTION_DOCUMENTS = [
   'risk_program',
   'ltcat',

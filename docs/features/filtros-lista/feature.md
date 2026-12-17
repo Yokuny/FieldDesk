@@ -32,7 +32,7 @@ branches: [main]
 
 ## Por que
 
-A coluna de seletores empilhados ficava longa e feia; a perita enviou o desenho de lista com busca e marcação e
+A coluna de seletores empilhados ficava longa e feia; a usuária de validação enviou o desenho de lista com busca e marcação e
 escolheu poder marcar várias opções por filtro (AD-218). A exportação leva a lista filtrada para planilha ou papel;
 o arquivo é gerado no navegador, sem endpoint novo por lista (AD-223).
 
@@ -77,7 +77,7 @@ pnpm vitest run packages/contracts/src/schemas/query-list.schema.unit.test.ts ap
 - 2026-11-27 — Filtros prontos de Serviços falam só de serviço (AD-308): "Serviços em andamento" e "Serviços finalizados" no lugar de "Ocultar finalizados", "Perícias em andamento" e "Assistências técnicas em andamento". Ambos usam o filtro novo **Situação** (Em andamento / Finalizados) do "Filtros", com `situation` na API (`apps/api/src/modules/case/case.repository.ts`).
 - 2026-11-27 — "Filtros prontos" no menu "…" de Serviços ("Ocultar finalizados", "Perícias em andamento", "Assistências técnicas em andamento") e do Histórico de auditoria (Hoje, Últimos 7 dias, Exclusões, Entradas no sistema, Financeiro), em vez de filtro salvo (AD-307). O pronto escreve só as suas chaves no endereço da tela, somando aos filtros já aplicados; "Filtros" mostra e "Limpar" remove. Listas em `@consts/*-presets.ts` de cada tela; `toCalendarDate` passa a ser exportado de `apps/web/src/components/date-picker.tsx` (o `range-picker` da Logística usa o mesmo). Sem conferência na tela: o login local pede passkey.
 - 2026-11-27 — "Marcar todas" e "Limpar" sobem para logo abaixo da busca do filtro, antes das opções (antes ficavam no fim do quadro).
-- 2026-11-27 — Pedido da perita: filtrar "todas as opções, exceto". Cada filtro de opções ganha "Marcar todas" ao lado de "Limpar" (`TableFilterChecklist` em `apps/web/src/components/data-table.tsx`): marca todas e a pessoa desmarca as exceções; com todas menos algumas marcadas, o resumo do filtro mostra "Todas, exceto <opção>" (ou quantas ficaram de fora). Sem mudança na API: a lista segue filtrando pelas opções marcadas. Vale para todas as listas com "Filtros".
+- 2026-11-27 — Pedido da usuária de validação: filtrar "todas as opções, exceto". Cada filtro de opções ganha "Marcar todas" ao lado de "Limpar" (`TableFilterChecklist` em `apps/web/src/components/data-table.tsx`): marca todas e a pessoa desmarca as exceções; com todas menos algumas marcadas, o resumo do filtro mostra "Todas, exceto <opção>" (ou quantas ficaram de fora). Sem mudança na API: a lista segue filtrando pelas opções marcadas. Vale para todas as listas com "Filtros".
 - 2026-11-20 — Todas as listas com a mesma regra de largura de coluna (`TableStack width`: `fit` em uma linha, `text` na faixa de texto longo) e selo de status em uma linha (AD-241). Sem conferência na tela: o login local pede passkey.
 - 2026-11-19 — `ToggleGroup` sem divisores entre os itens: uma borda só na barra e a caixa tingida só no marcado (AD-235).
 - 2026-11-14 — Exportar lista em CSV, Excel ou PDF, em tela ou todos os filtrados (AD-223).

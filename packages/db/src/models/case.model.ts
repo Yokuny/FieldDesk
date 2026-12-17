@@ -169,7 +169,7 @@ const caseSchema = new Schema<CaseDocument>(
   { timestamps: true },
 );
 
-// A process shows up once per tenant: the expert cannot register the same
+// A process shows up once per tenant: the user cannot register the same
 // nomination twice (the index guarantees it, not the code). Services without a number are not counted (AD-158).
 caseSchema.index(
   { Tenant: 1, processNumber: 1 },

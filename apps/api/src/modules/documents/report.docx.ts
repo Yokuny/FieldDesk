@@ -240,7 +240,7 @@ export const reportDocx = async ({
   const numbers = numberSections(report.sections);
   const numbered = (i: number, section: { title: string; level: number }) =>
     `${numbers[i] ? `${numbers[i]}. ` : ''}${sectionTitle(section.title, section.level)}`;
-  // The expert's layout (AD-203): date and signature on the right, name in the title color.
+  // The standard layout (AD-203): date and signature on the right, name in the title color.
   const right = (text: string, run: { bold?: boolean; color?: string } = {}, before = 0) =>
     new Paragraph({
       alignment: AlignmentType.RIGHT,
@@ -383,7 +383,7 @@ export const reportDocx = async ({
     ...signature,
   ];
   const rule = { bottom: { style: BorderStyle.SINGLE, size: 8, color, space: 4 } };
-  // Header and footer in the expert's layout (AD-206), where the office did not write its own text: who signs
+  // Header and footer in the standard layout (AD-206), where the office did not write its own text: who signs
   // on the left, the office logo or the page number on the right, as a table without lines but the rule.
   const none = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
   const small = (text: string, run: { bold?: boolean; color?: string; allCaps?: boolean } = {}, size = 16) =>

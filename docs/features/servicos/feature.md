@@ -28,7 +28,7 @@ branches: [main]
 
 ## Por que
 
-A perita trabalha com serviços que nem sempre são nomeação judicial e quer ver, por serviço, se foi pago e quanto sobra depois das despesas. As escolhas foram dela (2026-11-02): status novo ao lado das etapas, pagamento automático pelos recebimentos, líquido sobre o honorário fixado/contratado (ou o proposto) e número de processo opcional só no tipo novo.
+A usuária de validação trabalha com serviços que nem sempre são nomeação judicial e quer ver, por serviço, se foi pago e quanto sobra depois das despesas. As escolhas foram dela (2026-11-02): status novo ao lado das etapas, pagamento automático pelos recebimentos, líquido sobre o honorário fixado/contratado (ou o proposto) e número de processo opcional só no tipo novo.
 
 Não desfazer sem ler: tipo novo é `courtType: 'other'` + `serviceType` (nome), sem coleção própria (AD-158); categoria nova de despesa é `other_expenses` + `categoryName` (AD-159); a data da perícia chega à agenda pelo evento `case:inspection_scheduled` porque `case` não depende de `agenda` (AD-160).
 
@@ -106,7 +106,7 @@ pnpm vitest run apps/api/src/modules/case/service.router.e2e.test.ts apps/web/sr
 - 2026-11-03 — Data da perícia também na edição, movendo o compromisso; vencimentos do financeiro na agenda (`agenda-eventos`, AD-169).
 - 2026-11-03 — Status do serviço passa a lista única no lugar de etapa, fase e status (`rotina-servico`, AD-166).
 - 2026-11-03 — Partes com os advogados dentro, data e hora da perícia opcionais e OS no cadastro (`partes-servico`, `novo-laudo`, AD-161, AD-164, AD-165).
-- 2026-11-02 — Feature entregue a pedido da perita (AD-158 a AD-160).
+- 2026-11-02 — Feature entregue a pedido da usuária de validação (AD-158 a AD-160).
 
 ## Referências
 

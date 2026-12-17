@@ -497,7 +497,7 @@ const readCsv = (text: unknown): { header: string[]; rows: { fields: string[]; l
   return { header: header.map((name) => name.trim()), rows };
 };
 
-// Columns of the spreadsheet with the suggested field and a sample value, for the expert to check (RSV-04).
+// Columns of the spreadsheet with the suggested field and a sample value, for the user to check (RSV-04).
 export const csvColumns = (text: unknown): CsvColumn[] => {
   const { header, rows } = readCsv(text);
   return header.map((name, i) => ({
@@ -508,7 +508,7 @@ export const csvColumns = (text: unknown): CsvColumn[] => {
 };
 
 // Imports the valid rows one by one through the same path as the form and returns the report per row
-// (row 1 is the header). `fields` is the field of each column, as checked by the expert; without it, the
+// (row 1 is the header). `fields` is the field of each column, as checked by the user; without it, the
 // suggestion. A number already registered is skipped without stopping the batch.
 export const importCsv = async (
   tenantId: string,

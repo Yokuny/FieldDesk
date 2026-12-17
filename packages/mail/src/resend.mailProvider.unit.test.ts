@@ -24,12 +24,12 @@ describe('createResendMailProvider', () => {
     const provider = createResendMailProvider('re_key', 'noreply@fielddesk.com.br', fetchFn);
 
     await provider.send('a@b.com', 'Relato', 'body', {
-      replyTo: 'ana@perita.com',
+      replyTo: 'ana@exemplo.com',
       attachments: [{ filename: 'tela.png', content: Buffer.from('png') }],
     });
 
     expect(JSON.parse(fetchFn.mock.calls[0][1].body as string)).toMatchObject({
-      reply_to: 'ana@perita.com',
+      reply_to: 'ana@exemplo.com',
       attachments: [{ filename: 'tela.png', content: Buffer.from('png').toString('base64') }],
     });
   });

@@ -22,7 +22,7 @@ const renderScreen = (
   const queryClient = new QueryClient();
   if (session)
     queryClient.setQueryData(sessionQuery.queryKey, {
-      user: { id: 'u1', name: 'Ana', email: 'ana@perita.com' },
+      user: { id: 'u1', name: 'Ana', email: 'ana@exemplo.com' },
       role: ['operator'],
     });
   render(

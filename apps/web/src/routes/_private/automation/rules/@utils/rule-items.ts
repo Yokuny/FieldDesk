@@ -25,7 +25,7 @@ const proposalText = (proposal: CaseProposal): string => {
   return t('automation_rule_payment_available_description');
 };
 
-// What each court movement brings (AD-268, AD-274), in the words of the expert: the notices only inform,
+// What each court movement brings (AD-268, AD-274), in the words of the validation user: the notices only inform,
 // the suggestions wait for someone to approve. The proposal shown is the one of a perícia.
 export const RULE_ITEMS: RuleItem[] = [
   {

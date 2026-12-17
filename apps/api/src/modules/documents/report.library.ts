@@ -2,7 +2,7 @@ import { REPORT_LAYOUT_DEFAULT } from '@fielddesk/contracts';
 import type { TemplateRecord, TemplateSectionRecord } from './report.schema.js';
 
 // Default library (LAU-05, LAU-06, AD-127): short base text citing the standard, in the variants
-// "yes" and "no", for the expert to review and complete. Text in parentheses is what they
+// "yes" and "no", for the user to review and complete. Text in parentheses is what they
 // fill in. Applies to every tenant, read-only; the office clones it to adapt (AD-126).
 
 const p = (...paragraphs: string[]): string => paragraphs.map((text) => `<p>${text}</p>`).join('');
@@ -478,7 +478,7 @@ const TECHNICAL_OPINION: Section[] = [
   ENCERRAMENTO,
 ];
 
-// Labor report of the expert (NLA-04): the items and sub-items of the model she uses, in her order. Items
+// Labor report model of the validation user (NLA-04): the items and sub-items of the model she uses, in her order. Items
 // the case already fills come with text; the others start empty for her to write.
 const item = (title: string, level: number, text = '', extra: Partial<Section> = {}): Section => ({
   title,

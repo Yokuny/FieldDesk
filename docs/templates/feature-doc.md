@@ -22,7 +22,7 @@ branches: [<branch>]
 
 ## O que foi feito
 
-Três a seis bullets do resultado **observável** — o que um usuário (perito, gestor, equipe do
+Três a seis bullets do resultado **observável** — o que um usuário (profissional, gestor, equipe do
 escritório) ou outro serviço consegue fazer hoje que não conseguia antes.
 
 - ...

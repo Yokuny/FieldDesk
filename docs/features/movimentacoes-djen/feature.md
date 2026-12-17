@@ -65,7 +65,7 @@ dele ficam na mesma lista; vale para quem tem a Automação; a publicação **n�
   leitura de produção (TRT16, TJRS, TJSC). Outros tribunais podem pedir outras marcas.
 - [ ] Intimação de processo sigiloso vem do DJEN só com "Processo sigiloso. Para visualização do documento, consulte os
   autos digitais" e aparece assim na lista (11 das 67 primeiras, todas do TJRS): mostra a data, não o conteúdo.
-- [ ] Prazo, aviso no sino e sugestão a partir da intimação: spec em `intimacoes-djen`, aguardando as respostas da perita.
+- [ ] Prazo, aviso no sino e sugestão a partir da intimação: spec em `intimacoes-djen`, aguardando as respostas da usuária de validação.
 
 ## Histórico
 

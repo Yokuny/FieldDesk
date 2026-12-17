@@ -78,7 +78,7 @@ const seedSession = async (tenantId: TenantDocument['_id'], role: Role[]) => {
   counter += 1;
   const user = await User.create({
     practice: 'court_expert',
-    name: `Perito ${counter}`,
+    name: `Usuário ${counter}`,
     email: `field-${counter}@x.com`,
     Tenant: tenantId,
     role,
@@ -403,7 +403,7 @@ describe('campo e vistorias (CAM-01..09)', () => {
     await operator.as(request(app).post(`/agenda/${id}/notice`)).expect(200);
     expect(sent[0]).toMatchObject({
       subject: `Vistoria ${CASE.processNumber}`,
-      body: expect.stringMatching(/^Dia 10\/11\/2026 às 09:30 em Av\. Industrial, 1500, São Paulo\. Perito \d+$/),
+      body: expect.stringMatching(/^Dia 10\/11\/2026 às 09:30 em Av\. Industrial, 1500, São Paulo\. Usuário \d+$/),
     });
   });
 

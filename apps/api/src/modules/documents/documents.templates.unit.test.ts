@@ -7,7 +7,7 @@ const STYLES = { headerStyle: DOCUMENT_TEXT_STYLE_DEFAULT, footerStyle: DOCUMENT
 
 const base = {
   identity: { ...STYLES, name: 'Escritório Ribeiro' },
-  expert: { name: 'Ana Perita', professionalRegistration: 'CREA-SP 123', education: 'Engenharia de Segurança' },
+  expert: { name: 'Ana Lima', professionalRegistration: 'CREA-SP 123', education: 'Engenharia de Segurança' },
   generatedAt: new Date('2026-10-31T15:00:00Z'),
 };
 
@@ -42,7 +42,7 @@ describe('documentos (DOC-02, DOC-03)', () => {
       appointments: [],
     });
     expect(doc.headerTemplate).not.toContain('<img');
-    expect(doc.headerTemplate).toContain('Perito &lt;b&gt;Ana Perita&lt;/b&gt;');
+    expect(doc.headerTemplate).toContain('Perito &lt;b&gt;Ana Lima&lt;/b&gt;');
     expect(doc.headerTemplate.match(/<div>/g)).toHaveLength(1);
     expect(doc.footerTemplate).toContain(
       'OS: 024-2026-ETH · Pág. <span class="pageNumber"></span>/<span class="totalPages"></span>',

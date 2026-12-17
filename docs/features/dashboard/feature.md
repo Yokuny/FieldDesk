@@ -31,7 +31,7 @@ branches: [main]
 
 ## Por que
 
-Pedido da perita (2026-11-05); escolhas dela em `.specs/features/dashboard/spec.md`.
+Pedido da usuária de validação (2026-11-05); escolhas dela em `.specs/features/dashboard/spec.md`.
 
 ## Como
 

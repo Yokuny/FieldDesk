@@ -18,12 +18,12 @@ spec: [.specs/features/intimacoes-djen]
 
 ## O que foi feito
 
-- Spec escrita, sem código: problema, histórias e as perguntas para a perita e para o usuário.
+- Spec escrita, sem código: problema, histórias e as perguntas para a usuária de validação e para o usuário.
 
 ## Por que
 
-A publicação do DJEN já aparece em Movimentações do serviço (`movimentacoes-djen`, AD-360), mas fica parada ali: a
-perita precisa ler cada uma, decidir se é para ela e lançar o prazo à mão. É a parte de intimações da Automação DJEN
+A publicação do DJEN já aparece em Movimentações do serviço (`movimentacoes-djen`, AD-360), mas fica parada ali: o
+usuário precisa ler cada uma, decidir se é para ele e lançar o prazo à mão. É a parte de intimações da Automação DJEN
 (AD-320), puxada para a frente a pedido do usuário (2026-12-06). Toda mudança nasce como sugestão (AD-268).
 
 ## Como
@@ -36,7 +36,7 @@ A definir no design.
 
 ## Pendências
 
-- [ ] Perita: responder as questões 1 a 14 da spec (como reconhece a intimação dela, tipos, prazo de cada um, contagem).
+- [ ] Usuária de validação: responder as questões 1 a 14 da spec (como reconhece a intimação dela, tipos, prazo de cada um, contagem).
 - [ ] Usuário: responder as questões 15 (plano que libera) e 16 (quantos dias a leitura volta para ver cancelamentos).
 - [ ] `design.md` e `tasks.md` depois das respostas.
 
@@ -44,7 +44,7 @@ A definir no design.
 
 - 2026-12-10 — Spec escrita a partir das 69 publicações de produção (só padrões, sem textos reais no repositório): o
   tipo da comunicação não separa nada (66 são "Intimação"), a maioria é das partes, o mesmo processo cita outros
-  peritos e o prazo da perita costuma vir escrito no despacho. Inclui a publicação cancelada depois de guardada
+  peritos e o prazo do perito nomeado costuma vir escrito no despacho. Inclui a publicação cancelada depois de guardada
   (pendência de `movimentacoes-djen`).
 
 ## Referências

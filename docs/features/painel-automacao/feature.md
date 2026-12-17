@@ -28,7 +28,7 @@ branches: [main]
 
 ## Por que
 
-A automação trabalha sozinha e a perita não via quanto ela fez nem se a consulta diária estava acontecendo. Decisões do usuário em 2026-11-28 (AD-314): o painel fica no módulo `automation` da API, como cada área tem o próprio `/dashboard`; os avisos continuam expirando em 180 dias (um aviso não lido ficaria aberto no sino por dois anos com 25 meses), e o painel conta pelo registro diário; os dias com consulta ficam numa fileira sob o gráfico, não no mesmo eixo. Movimentações, avisos e consultas contam desde a entrega (a página escreve "contados desde"); sugestões contam desde sempre.
+A automação trabalha sozinha e a usuária de validação não via quanto ela fez nem se a consulta diária estava acontecendo. Decisões do usuário em 2026-11-28 (AD-314): o painel fica no módulo `automation` da API, como cada área tem o próprio `/dashboard`; os avisos continuam expirando em 180 dias (um aviso não lido ficaria aberto no sino por dois anos com 25 meses), e o painel conta pelo registro diário; os dias com consulta ficam numa fileira sob o gráfico, não no mesmo eixo. Movimentações, avisos e consultas contam desde a entrega (a página escreve "contados desde"); sugestões contam desde sempre.
 
 ## Como
 

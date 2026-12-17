@@ -14,7 +14,7 @@ spec: [.specs/features/avisos-notificacoes]
 **Status**: planejado · **Atualizado**: 2026-11-01 · **Áreas**: `apps/api`,`` `apps/web`,`` `packages/contracts`,`` `packages/db`
 
 > Documento vivo. Ainda não implementado: a intenção e os requisitos estão em
-> `.specs/features/avisos-notificacoes/spec.md` (perguntas em aberto a confirmar com a perita antes do design).
+> `.specs/features/avisos-notificacoes/spec.md` (perguntas em aberto a confirmar com a usuária de validação antes do design).
 > Correlação com o git: `git log --oneline -i --grep='avisos-notificacoes'`.
 
 ## O que foi feito
@@ -35,7 +35,7 @@ A definir no `tasks.md`.
 
 ## Pendências
 
-- [ ] Confirmar com a perita a tabela "Assumptions & Open Questions" da spec.
+- [ ] Confirmar com a usuária de validação a tabela "Assumptions & Open Questions" da spec.
 - [ ] `design.md` e `tasks.md` (skill `fielddesk-spec-driven`).
 - [ ] Implementação, validação e UAT.
 

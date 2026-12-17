@@ -1,7 +1,7 @@
 ---
 feature: Novo laudo
 slug: novo-laudo
-descricao: OS por serviço, responsável técnico do laudo, modelo trabalhista da perita, editor em rolagem com itens novos e layout do laudo
+descricao: OS por serviço, responsável técnico do laudo, modelo trabalhista padrão, editor em rolagem com itens novos e layout do laudo
 data: 2026-12-05
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
@@ -23,7 +23,7 @@ branches: [main]
 - **Controle de OS** no Escritório, depois de logo, cabeçalho e rodapé: "O escritório já tem número de controle de OS?" (sigla, ano e último número) ou "Criar sequência de OS". "Personalizar padrão da OS" troca o formato (marcadores `[SIGLA]`, `[ANO]`, `[NUMERO]` e dígitos do número; "Usar o padrão sugerido" volta ao ETH-2026-001). Cada serviço novo recebe o próximo número (ETH-2026-009), que volta a 001 em janeiro quando o padrão tem o ano; a OS aparece e se edita no serviço e sai na capa do laudo (`[NUMERO_OS]`).
 - **Responsável técnico**: cadastro de quem assina laudos além da dona da conta (nome, CPF, registro, formação, telefone, logo, cabeçalho e rodapé), sem acesso ao Field Desk, no Escritório e no "Novo laudo". O laudo dele sai com os dados e a identidade dele (vazio cai no do escritório).
 - **Novo laudo** (botão no hub e na lista de Laudos): serviço (por número ou nome), OS vinculada (digitável se o serviço não tiver), responsável técnico com os dados pessoais e modelo com os itens. Sair para outra tela com o serviço escolhido pergunta "Salvar como rascunho?" (salvar e seguir, descartar e sair ou ficar).
-- **Modelo "Laudo pericial trabalhista"** com os 21 itens e subitens do laudo da perita (objeto e considerações preliminares sem número, abertura ao juiz e "É o laudo." com assinatura); o modelo anterior segue como "Laudo pericial (NR-15 e NR-16)".
+- **Modelo "Laudo pericial trabalhista"** com os 21 itens e subitens do laudo da usuária de validação (objeto e considerações preliminares sem número, abertura ao juiz e "É o laudo." com assinatura); o modelo anterior segue como "Laudo pericial (NR-15 e NR-16)".
 - **Editor em rolagem**: todos os itens numa lista numerada e compacta, tudo recolhido ao abrir, clique em qualquer ponto da linha abre o item, expandir/recolher tudo e um a um, "Faz parte do laudo" escrito uma vez acima da lista, "Faz parte do laudo" (fora do laudo não sai no PDF/Word nem bloqueia), selo "pendente" (e "pendente · vistoria" quando falta dado da vistoria), "Adicionar item abaixo" (item ou subitem) e remover item.
 - **Layout** no laudo e no modelo do escritório: fonte (Times New Roman, Arial), tamanho, entrelinha, espaço entre parágrafos, margens, cor dos títulos, capa, sumário e abertura/assinatura final, no PDF e no Word.
 - **Salvar como modelo** no "…" do laudo: os itens que fazem parte do laudo, com o texto escrito, viram um modelo do escritório; os dados do serviço voltam a ser marcadores (AD-170). Desmarcar um tópico desmarca os subitens (no laudo e na escolha de itens do modelo).
@@ -33,7 +33,7 @@ branches: [main]
 
 ## Por que
 
-Pedido da perita (2026-11-03), com o laudo `ETH-2026-008` dela como modelo e o protótipo `index_tabela.html`. As escolhas foram dela: OS sigla + ano + sequência só para serviços novos; responsável técnico só como cadastro, sem acesso; layout com fonte, margens/espaçamento, páginas e cor.
+Pedido da usuária de validação (2026-11-03), com o laudo `ETH-2026-008` dela como modelo e o protótipo `index_tabela.html`. As escolhas foram dela: OS sigla + ano + sequência só para serviços novos; responsável técnico só como cadastro, sem acesso; layout com fonte, margens/espaçamento, páginas e cor.
 
 Não desfazer sem ler: a sequência de OS é do módulo `case` (`ServiceOrderSequence`), porque `case` não depende de ninguém e é ele quem numera no cadastro (AD-161); o responsável técnico é `Signatory`, coleção do `documents`, com logo pela cota do escritório (AD-162); o item "fora do laudo" fica no rascunho com o texto (`included`), e o layout é copiado do modelo para o laudo (AD-163).
 
@@ -74,7 +74,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 ## Pendências
 
 - [ ] Conferência visual das telas novas no navegador (não feita nesta entrega).
-- [ ] Textos-base dos itens novos do modelo trabalhista ficam vazios para a perita escrever (só os que o processo/vistoria preenchem vêm com texto).
+- [ ] Textos-base dos itens novos do modelo trabalhista ficam vazios para a usuária de validação escrever (só os que o processo/vistoria preenchem vêm com texto).
 - [ ] Responsável técnico excluído: o laudo dele volta a sair com quem gera o arquivo.
 
 ## Histórico
@@ -90,7 +90,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 - 2026-11-03 — Lista do laudo como sumário: subitens só aparecem com o item de cima aberto (`NumberedList`); no Escritório, fonte, tamanho e alinhamento do cabeçalho e do rodapé viram três ícones ao lado do nome (AD-172).
 
-- 2026-11-03 — "Faz parte do laudo" passa para o começo da linha de cada item e subitem, antes do número (pedido da perita com foto do protótipo); setas e "…" seguem no fim da linha.
+- 2026-11-03 — "Faz parte do laudo" passa para o começo da linha de cada item e subitem, antes do número (pedido da usuária de validação com foto do protótipo); setas e "…" seguem no fim da linha.
 
 - 2026-11-03 — Padrão de OS personalizável, saída do "Novo laudo" pergunta pelo rascunho, lista do laudo compacta com a linha inteira clicável e tudo recolhido (`ProductSpecs` também), formatação do cabeçalho/rodapé do escritório (AD-172). Plano: `.specs/features/novo-laudo/plans/2026-11-03-ajustes-escritorio-e-laudo.md`.
 

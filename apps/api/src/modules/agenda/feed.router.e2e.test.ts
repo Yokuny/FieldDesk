@@ -36,7 +36,7 @@ const seed = async (
   });
   const user = await User.create({
     practice: 'court_expert',
-    name: `Perito ${counter}`,
+    name: `Usuário ${counter}`,
     email: `feed-${counter}@x.com`,
     Tenant: tenant._id,
     role,

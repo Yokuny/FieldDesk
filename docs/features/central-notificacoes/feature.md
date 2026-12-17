@@ -66,7 +66,7 @@ pnpm vitest run apps/api/src/modules/notifications apps/worker apps/web/src/comp
 ## Pendências
 
 - [ ] Conferir o push num celular com o app instalado e num computador (build de produção).
-- [ ] Perita: confirmar a tabela "Assumptions" da spec.
+- [ ] Usuária de validação: confirmar a tabela "Assumptions" da spec.
 
 ## Histórico
 

@@ -20,14 +20,14 @@ branches: [main]
 ## O que foi feito
 
 - **Status único do serviço**, na ordem da rotina (nomeado – aguardando aceite até concluído, mais suspenso e recusado/cancelado), no cadastro, na edição, no detalhe, na listagem, no filtro, no gráfico do início e nos PDFs. Saem a etapa, a fase detalhada e o status antigo; os serviços existentes são convertidos ao status equivalente.
-- **PDF do processo**: partes do último despacho (ou da petição inicial), data da última nomeação de perito e prazo do laudo em branco para a perita digitar.
+- **PDF do processo**: partes do último despacho (ou da petição inicial), data da última nomeação de perito e prazo do laudo em branco para a usuária de validação digitar.
 - **Detalhe do serviço** sem o bloco "Dados do laudo trabalhista" e sem partes repetidas.
-- **Importar planilha de qualquer modelo**: o Field Desk mostra cada coluna com o campo sugerido (com ! no que não reconheceu), a perita confere e importa; o que não tem campo ou não dá para ler vai para Observações.
+- **Importar planilha de qualquer modelo**: o Field Desk mostra cada coluna com o campo sugerido (com ! no que não reconheceu), a usuária de validação confere e importa; o que não tem campo ou não dá para ler vai para Observações.
 - Nomes: "Histórico de auditoria" (antes "Diário de bordo") e "Varas e comarcas" (antes "Varas").
 
 ## Por que
 
-Pedido da perita (2026-11-03) olhando um serviço cadastrado pelo PDF do processo inteiro. Ela aprovou a lista de status sugerida, escolheu conferir só as colunas da planilha e pediu a base de varas dos TRTs pronta para todo escritório.
+Pedido da usuária de validação (2026-11-03) olhando um serviço cadastrado pelo PDF do processo inteiro. Ela aprovou a lista de status sugerida, escolheu conferir só as colunas da planilha e pediu a base de varas dos TRTs pronta para todo escritório.
 
 Não desfazer sem ler: o status único substitui três classificações (AD-166) e a conversão roda em toda subida da API, sem efeito depois da primeira; o rótulo do status na tela não é o valor (`CASE_STATUS_KEY`). A planilha não tem modelo fixo: o nome da coluna decide o campo (AD-167). O PDF ignora partes que só aparecem em cabeçalhos antigos (AD-168).
 
@@ -69,6 +69,6 @@ pnpm run check && (cd apps/web && pnpm run build)
 ## Histórico
 
 - 2026-11-30 — RSV-05 sai do escopo: a base de varas é compartilhada (AD-321) e a carga inicial dos órgãos vem do DJEN (`prospeccao-djen`, etapa 3).
-- 2026-11-03 — Revisto pela `fase-servico` (AD-178): o status único foi dividido em fase (lista da perita) e status (Ativo, Suspenso, Cancelado).
+- 2026-11-03 — Revisto pela `fase-servico` (AD-178): o status único foi dividido em fase (lista da usuária de validação) e status (Ativo, Suspenso, Cancelado).
 - 2026-11-03 — Implementado RSV-01 a RSV-04 e RSV-06 (AD-166 a AD-168). RSV-05 pendente. Divergência da spec: a importação recebe os campos por `?fields=` com o próprio arquivo no corpo, sem JSON; sem objeto, o tipo de serviço vira o objeto.
 - 2026-11-03 — Spec criada (`.specs/features/rotina-servico/spec.md`).

@@ -10,7 +10,7 @@ import { updateCaseMutation } from '@/query/case.js';
 import type { ProcessFill } from '@/query/report.js';
 
 // LMO-03: what the full process filled in the report, and the contract data found, which only go to
-// the case if the expert saves them (AD-152).
+// the case if the user saves them (AD-152).
 export function ProcessFillDialog({
   caseId,
   result,

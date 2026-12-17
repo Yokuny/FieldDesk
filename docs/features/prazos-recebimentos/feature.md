@@ -20,7 +20,7 @@ branches: [feat/prazos-recebimentos]
 ## O que foi feito
 
 - O honorário fixado ou contratado não fica abaixo do que já foi recebido: ao editar o serviço, a API confere o recebido antes de gravar e devolve `amount_below_received` (422) sem mudar nada (AD-345, leitura `receivedOnCaseFee` em `packages/db/src/financeReads.ts`).
-- Cada perícia tem vários prazos (título, vencimento, observações) que o perito protocola com a data de entrega, marca como perdidos ou reabre; o prazo do laudo do cadastro vira o prazo "Entrega do laudo".
+- Cada perícia tem vários prazos (título, vencimento, observações) que o usuário protocola com a data de entrega, marca como perdidos ou reabre; o prazo do laudo do cadastro vira o prazo "Entrega do laudo".
 - A listagem de perícias mostra o próximo prazo pendente com os selos "Vencido" e "Vence em breve" (até 15 dias); a faixa de indicadores e o início contam prazos vencidos e que vencem em até 15 dias.
 - A agenda mostra os prazos pendentes no calendário (dia inteiro) e abre o prazo para protocolar.
 - Honorários recebem parcelas (valor, data, conta) com saldo, status parcial e estorno; honorário não é excluído nem cancelado, e o fluxo de caixa conta o recebido pela data de cada parcela.
@@ -29,7 +29,7 @@ branches: [feat/prazos-recebimentos]
 
 ## Por que
 
-Prazo perdido e honorário esquecido são as duas maiores dores do perito (`PRODUCT.md`). O prazo é entidade própria no módulo `case` porque tem semântica de protocolo e é um dia, não um instante (AD-109, supersede a parte de agenda da AD-106). O honorário guarda as parcelas e deriva o status delas; por decisão do usuário ele nunca é excluído nem cancelado, e o juízo alterar o valor atualiza o lançamento existente (AD-111). O aviso por e-mail é escolha de cada pessoa, sem chave no tenant (AD-110). Não houve migração: só o seed foi atualizado (AD-112).
+Prazo perdido e honorário esquecido são as duas maiores dores do usuário (`PRODUCT.md`). O prazo é entidade própria no módulo `case` porque tem semântica de protocolo e é um dia, não um instante (AD-109, supersede a parte de agenda da AD-106). O honorário guarda as parcelas e deriva o status delas; por decisão do usuário ele nunca é excluído nem cancelado, e o juízo alterar o valor atualiza o lançamento existente (AD-111). O aviso por e-mail é escolha de cada pessoa, sem chave no tenant (AD-110). Não houve migração: só o seed foi atualizado (AD-112).
 
 ## Como
 
@@ -86,7 +86,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 - 2026-12-12 — Prazos e alertas pendentes vão também para o Google Agenda de quem vinculou a conta (`google-agenda`); toda troca de prazo pede o envio pelo `agenda.subscriber.ts`. Em `/account` o Google vem primeiro e o link iCal fica como o caminho para Outlook e Apple; o diálogo do prazo e do alerta ganha "Abrir no Google Agenda".
 - 2026-12-05 — Zerar o honorário fixado com valor já recebido também é recusado (o `0` pulava a checagem da AD-345). Achado na validação `.specs/features/gestao-escritorio/plans/2026-12-05-validacao-entregas.md`.
 - 2026-12-05 — Honorário abaixo do recebido recusado na edição do serviço, antes de gravar e de emitir `case:fixed_fees`; antes o serviço gravava e a recusa do Financeiro ficava só no log, com os valores diferentes (AD-345).
-- 2026-11-26 — Pedido da perita: o recebimento lançado como receita nova somava ao honorário em vez de abater. "Registrar recebimento" passa a aparecer no Financeiro do serviço, ao lado de "Lançar despesa" (honorário fixado ou contratado em aberto, quem tem `finance` update), e no diálogo do lançamento, na seção Recebimentos (troca o diálogo pelo do recebimento); antes só existia no menu da linha da tabela. O formulário sai de `finance/@components/` para `apps/web/src/components/receipt-form.tsx` (hook junto, sai `use-receipt-form.ts`). Honorários prévios seguem lançamento à parte (pergunta à perita no roadmap).
+- 2026-11-26 — Pedido da usuária de validação: o recebimento lançado como receita nova somava ao honorário em vez de abater. "Registrar recebimento" passa a aparecer no Financeiro do serviço, ao lado de "Lançar despesa" (honorário fixado ou contratado em aberto, quem tem `finance` update), e no diálogo do lançamento, na seção Recebimentos (troca o diálogo pelo do recebimento); antes só existia no menu da linha da tabela. O formulário sai de `finance/@components/` para `apps/web/src/components/receipt-form.tsx` (hook junto, sai `use-receipt-form.ts`). Honorários prévios seguem lançamento à parte (pergunta à usuária de validação no roadmap).
 - 2026-11-24 — Recebimentos do serviço na agenda (`apps/web/src/components/case-receipts.tsx`): valor em destaque com a descrição abaixo, Recebido e Saldo a receber como rótulo sobre valor, e cada parcela com o valor em destaque e data e conta em tom fraco.
 - 2026-11-23 — Testes de falha do Financeiro (AD-283): três mudanças simultâneas do honorário fixado criavam três receitas e agora criam uma (`dedupeKey` `case_fee:<caseId>` com índice único); data impossível (`2026-02-30`) e valor acima de R$ 1 bilhão param na borda com 400. Também cobertos: parcelas simultâneas nunca passam do valor, outro escritório é 404 em toda operação, honorário anulado não recebe parcela, banco fora devolve `internal_error` sem detalhe. Volume medido à parte (20 mil lançamentos): lista, resumo, fluxo, painel e categorias abaixo de 70 ms.
 
@@ -98,7 +98,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 - 2026-11-06 — Tela Relatórios ganha "Visualizar PDF" em cada relatório, com o download dentro da visualização; a janela é a mesma do laudo (`apps/web/src/components/pdf-preview-dialog.tsx`).
 - 2026-11-06 — Relatório financeiro usa Receita, Despesa e Saldo líquido; tabelas só com linhas horizontais, texto à esquerda e datas e valores centralizados.
 - 2026-11-06 — Campo "Data do pagamento" em despesas e receitas; quitar e receber pedem a data em vez de assumir hoje (AD-201). A lista de recebimentos volta a mostrar a data de cada um.
-- 2026-11-06 — Relatório financeiro na ordem pedida pela perita: Data, OS, Descrição, Contratante, Honorário fixado e Valor recebido (em A receber, Valor a receber). Pago e A pagar ficam sem o honorário; saem as colunas Serviço e Categoria.
+- 2026-11-06 — Relatório financeiro na ordem pedida pela usuária de validação: Data, OS, Descrição, Contratante, Honorário fixado e Valor recebido (em A receber, Valor a receber). Pago e A pagar ficam sem o honorário; saem as colunas Serviço e Categoria.
 - 2026-11-06 — Receita e despesa podem ser anuladas e reativadas: ficam na lista com R$ 0,00 e não contam em nenhum total. O relatório financeiro passa a trazer contratante, serviço e OS (AD-200).
 - 2026-11-05 — Lançamentos: ordenar pelo clique nas colunas Lançamento, Valor e Vencimento; filtros de natureza e situação em botões colados com a cor do selo (AD-192).
 - 2026-11-04 — Prazo ganha o tipo Alerta (lembrete concluível) e a seção Prazos e Alertas: feature `prazos-alertas` (AD-189).

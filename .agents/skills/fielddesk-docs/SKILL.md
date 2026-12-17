@@ -72,7 +72,7 @@ Decisão não-óbvia → `AD-NNN` no `.specs/STATE.md` (próximo número, format
 
 - **Ficou algo para trás?** Toda ação que não foi feita entra em "A fazer" como `- [ ] <ação> — <slug>`, uma linha, na seção do dono:
   - **Ir ao ar — você**: configuração externa que só o usuário faz (variáveis da Railway, painéis de terceiros, contas, domínios, chaves);
-  - **Validar e confirmar — você (e a perita)**: conferir no navegador ou no aparelho, testar com dados reais, responder perguntas das specs;
+  - **Validar e confirmar — você (e a usuária de validação)**: conferir no navegador ou no aparelho, testar com dados reais, responder perguntas das specs;
   - **Código que ficou para trás — agente**: correção ou complemento que o agente pode fazer depois.
 - **Resolveu algo da lista?** Marque `- [x] <data> — <ação> — <slug>` e mova para "Resolvidos". No `feature.md` dono, marque a pendência e registre no "Histórico".
 - O detalhe continua na seção "Pendências" do `feature.md`; o roadmap só tem a ação, o dono e a feature. Limitação conhecida que não pede ação (comportamento aceito) fica só no `feature.md`.

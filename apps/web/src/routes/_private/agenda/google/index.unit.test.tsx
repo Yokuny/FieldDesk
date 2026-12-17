@@ -56,13 +56,13 @@ describe('AgendaGooglePage (GAG-01 AC-03)', () => {
     searchMock.mockReturnValue({ code: 'google-code', state: 'signed-state' });
     postMock.mockResolvedValue({
       success: true,
-      data: { available: true, link: { googleEmail: 'perita@gmail.com', status: 'active', pending: true } },
+      data: { available: true, link: { googleEmail: 'usuaria@gmail.com', status: 'active', pending: true } },
     });
 
     renderPage();
 
     expect(await screen.findByText(/Google Agenda vinculado/)).toBeInTheDocument();
-    expect(screen.getByText('perita@gmail.com')).toBeInTheDocument();
+    expect(screen.getByText('usuaria@gmail.com')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Abrir agenda' })).toHaveAttribute('href', '/agenda');
     expect(postMock).toHaveBeenCalledTimes(1);
     expect(postMock).toHaveBeenCalledWith('/agenda/calendar-link', { code: 'google-code', state: 'signed-state' });
@@ -110,7 +110,7 @@ describe('AgendaGooglePage (GAG-01 AC-03)', () => {
     searchMock.mockReturnValue({});
     getMock.mockResolvedValue({
       success: true,
-      data: { available: true, link: { googleEmail: 'perita@gmail.com', status: 'active', pending: false } },
+      data: { available: true, link: { googleEmail: 'usuaria@gmail.com', status: 'active', pending: false } },
     });
 
     renderPage();

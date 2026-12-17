@@ -62,9 +62,9 @@ describe('AccountCalendarFeed com o Google Agenda (GAG-06)', () => {
   it('vinculado: mostra a conta e o envio pendente; desvincular pede confirmação', async () => {
     renderFeed(false, {
       available: true,
-      link: { googleEmail: 'perita@gmail.com', status: 'active', pending: true },
+      link: { googleEmail: 'usuaria@gmail.com', status: 'active', pending: true },
     });
-    expect(screen.getByText('perita@gmail.com')).toBeInTheDocument();
+    expect(screen.getByText('usuaria@gmail.com')).toBeInTheDocument();
     expect(screen.getByText('Envio pendente')).toBeInTheDocument();
     await userEvent.setup().click(screen.getByRole('button', { name: 'Desvincular Google Agenda' }));
     expect(await screen.findByText(/O calendário "Field Desk" some do seu Google Agenda/)).toBeInTheDocument();
@@ -73,7 +73,7 @@ describe('AccountCalendarFeed com o Google Agenda (GAG-06)', () => {
   it('desconectado: faixa de aviso com vincular de novo', () => {
     renderFeed(false, {
       available: true,
-      link: { googleEmail: 'perita@gmail.com', status: 'disconnected', pending: false },
+      link: { googleEmail: 'usuaria@gmail.com', status: 'disconnected', pending: false },
     });
     expect(screen.getByRole('alert')).toHaveTextContent('O Google Agenda parou de receber a agenda');
     expect(screen.getByRole('button', { name: 'Vincular de novo' })).toBeInTheDocument();

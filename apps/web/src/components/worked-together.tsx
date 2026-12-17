@@ -3,7 +3,7 @@ import { BadgeIndicator } from '@fielddesk/ui/components/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
 
 // The office already has `count` services with this party or lawyer, on any side (AD-343): a dot next to the name,
-// the details in the tooltip, for the expert to weigh the impartiality. Nothing when they never worked together.
+// the details in the tooltip, for the user to weigh the impartiality. Nothing when they never worked together.
 export function WorkedTogether({ count }: { count: number }) {
   if (!count) return null;
   const details = `${t('worked_together_before')} (${count})`;

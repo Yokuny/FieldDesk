@@ -1,7 +1,7 @@
 ---
 feature: Biblioteca de modelos
 slug: biblioteca-modelos
-descricao: Modelos de laudo em Biblioteca padrão e Biblioteca do escritório por área de atuação, importar PDF ou Word e layout da perita como padrão
+descricao: Modelos de laudo em Biblioteca padrão e Biblioteca do escritório por área de atuação, importar PDF ou Word e layout padrão como padrão
 data: 2026-12-06
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
@@ -25,12 +25,12 @@ branches: [main]
 - **Visualizar PDF** no modelo aberto (padrão ou do escritório): o PDF no layout do modelo, com os dados do escritório e de quem está logado; os dados do serviço aparecem como marcadores (AD-207).
 - **Usar no escritório** (detalhe do modelo padrão): copia o modelo para a Biblioteca do escritório, com o mesmo nome e a área dele.
 - **Importar modelo** (PDF ou Word): títulos numerados ou de estilo Título viram itens e subitens; o sumário é ignorado; no Word ficam negrito, itálico, sublinhado, listas e tabelas. Abre o modelo para editar e reorganizar.
-- **Cabeçalho e rodapé** do laudo vêm de quem assina e da logo do escritório no desenho da perita, quando o escritório não escreveu os seus em Escritório; o anexo é só o desenho, nenhum dado dele fica no sistema (AD-206).
-- **Layout da perita** como padrão (PDF e Word): capa com logo, título grande, data da vistoria e local, quadro do processo, data e assinatura à direita; sumário; abertura ao juiz; títulos em azul-marinho com traço; "É o laudo." no fim. Personalizável no "Layout".
+- **Cabeçalho e rodapé** do laudo vêm de quem assina e da logo do escritório no desenho da usuária de validação, quando o escritório não escreveu os seus em Escritório; o anexo é só o desenho, nenhum dado dele fica no sistema (AD-206).
+- **Layout da usuária de validação** como padrão (PDF e Word): capa com logo, título grande, data da vistoria e local, quadro do processo, data e assinatura à direita; sumário; abertura ao juiz; títulos em azul-marinho com traço; "É o laudo." no fim. Personalizável no "Layout".
 
 ## Por que
 
-Pedido da perita (2026-11-09), com o laudo `ETH-2026-001` como layout. As escolhas foram dela: área pelos tipos de serviço, importar PDF e Word, manter o modelo NR-15/NR-16, layout do anexo também nos importados (`spec.md`, "Assumptions").
+Pedido da usuária de validação (2026-11-09), com o laudo `ETH-2026-001` como layout. As escolhas foram dela: área pelos tipos de serviço, importar PDF e Word, manter o modelo NR-15/NR-16, layout do anexo também nos importados (`spec.md`, "Assumptions").
 
 Não desfazer sem ler: a área guarda a chave ou o nome do tipo próprio (AD-204); o layout padrão mudou para todos os modelos e laudos sem layout gravado (AD-203); o leitor de Word usa só `fflate` e `htmlparser2` (AD-205).
 
@@ -42,7 +42,7 @@ Não desfazer sem ler: a área guarda a chave ou o nome do tipo próprio (AD-204
 - `apps/api/src/modules/documents/template.service.ts` — `importTemplate`; área no criar, editar e salvar como modelo (`report.service.saveAsTemplate`).
 - `apps/api/src/modules/documents/report.router.ts` — `POST /expert-reports/templates/file` (`importTemplateQuerySchema`).
 - `apps/api/src/modules/documents/report.library.ts` — áreas, nomes e ordem dos modelos padrão.
-- `apps/api/src/modules/documents/report.templates.ts` e `report.docx.ts` — capa, abertura, fecho, sumário e títulos no layout da perita.
+- `apps/api/src/modules/documents/report.templates.ts` e `report.docx.ts` — capa, abertura, fecho, sumário e títulos no layout da usuária de validação.
 
 ### `apps/web`
 
@@ -80,6 +80,6 @@ pnpm run check && (cd apps/web && pnpm run build)
 - 2026-11-21 — Modelo aberto no mesmo padrão do laudo aberto: seções na lista numerada com expandir/recolher (os textos "sim" e "não" aparecem ao abrir a seção, no lugar do diálogo de leitura), setas e "…" (Editar seção, Remover seção) em cada linha; Layout e Remover foram para o "…" do topo. Sai `template-section-view.tsx`; o texto sem tags (`plainText`) passou para `apps/web/src/components/report-labels.ts`, usado pelas duas listas.
 - 2026-11-15 — Importar modelo: o seletor de arquivo ocupa a largura toda e mostra o nome cortado com "…"; o `FormDialog` fixa uma coluna `grid-cols-1`, então texto longo não alarga mais o diálogo para os lados.
 - 2026-11-09 — Sai da Biblioteca padrão o modelo de impugnação de laudo pericial trabalhista; "Visualizar PDF" no modelo aberto (AD-207, `GET /expert-reports/templates/:id/pdf`, `report.service.templatePdf`).
-- 2026-11-09 — Cabeçalho e rodapé do laudo no desenho da perita com os dados de quem assina e a logo do escritório, quando não personalizados em Escritório (AD-206).
+- 2026-11-09 — Cabeçalho e rodapé do laudo no desenho da usuária de validação com os dados de quem assina e a logo do escritório, quando não personalizados em Escritório (AD-206).
 - 2026-11-09 — Implementado BIB-01 a BIB-06 (AD-203 a AD-205); conferido na tela local (abas, importar Word com sumário, PDF do laudo padrão).
 - 2026-12-01 — Biblioteca do escritório: modelo com área fora da lista (texto livre gravado antes da AD-204, como "Consultoria" ou "Parceria") abria uma tabela própria sem título no topo; agora entra na tabela "Sem área" (`apps/web/src/routes/_private/expert-reports/templates/index.tsx`).

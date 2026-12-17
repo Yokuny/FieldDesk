@@ -15,7 +15,7 @@ import {
 } from './store.js';
 
 // Sending what stayed on the device (AD-128): status, then forms, then media. A form
-// with 409 keeps the server version in the draft and waits for the expert to choose; media that failed
+// with 409 keeps the server version in the draft and waits for the user to choose; media that failed
 // stays for the next attempt, never disappears.
 export type StateSync = {
   online: boolean;

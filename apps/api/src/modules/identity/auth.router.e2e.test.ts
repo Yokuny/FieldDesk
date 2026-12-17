@@ -330,16 +330,16 @@ describe('auth routes', () => {
     it('a new e-mail creates its own office as admin, closed until the first payment, then the passkey (ACE-04, APA-04, CHK-03)', async () => {
       const app = buildTestApp();
 
-      await request(app).post('/auth/access-key').send({ email: 'nova@perita.com' });
+      await request(app).post('/auth/access-key').send({ email: 'nova@exemplo.com' });
       const verified = await request(app)
         .post('/auth/access-key/verify')
-        .send({ email: 'nova@perita.com', code: lastKey().code });
+        .send({ email: 'nova@exemplo.com', code: lastKey().code });
       expect(verified.status).toBe(200);
       const { signupToken } = verified.body.data as { signupToken: string };
 
       const res = await request(app).post('/auth/signup').send({
         signupToken,
-        name: 'Nova Perita',
+        name: 'Nova Usuária',
         officeName: 'Perícias Nova',
         document: '11.222.333/0001-81',
         practice: 'both',
@@ -362,12 +362,16 @@ describe('auth routes', () => {
         .set('Cookie', cookieOf(registered))
         .set('User-Agent', DEVICE);
       expect(session.body.data.tenant).toMatchObject({ name: 'Perícias Nova', status: 'active' });
-      expect(session.body.data.user).toMatchObject({ name: 'Nova Perita', email: 'nova@perita.com', practice: 'both' });
+      expect(session.body.data.user).toMatchObject({
+        name: 'Nova Usuária',
+        email: 'nova@exemplo.com',
+        practice: 'both',
+      });
       expect(session.body.data.role).toEqual(['admin']);
 
       const twice = await request(app)
         .post('/auth/signup')
-        .send({ signupToken, name: 'Nova Perita', officeName: 'Outro', document: '44555666000181', practice: 'both' });
+        .send({ signupToken, name: 'Nova Usuária', officeName: 'Outro', document: '44555666000181', practice: 'both' });
       expect(twice.status).toBe(409);
       expect(twice.body.message).toBe('email_already_registered');
     });

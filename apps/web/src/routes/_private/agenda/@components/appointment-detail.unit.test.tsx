@@ -58,7 +58,7 @@ describe('AppointmentDetail — rodapé', () => {
 
   it('vinculado e com o evento enviado: abre o evento do Google em aba nova', () => {
     renderDetail(
-      { available: true, link: { googleEmail: 'perita@gmail.com', status: 'active', pending: false } },
+      { available: true, link: { googleEmail: 'usuaria@gmail.com', status: 'active', pending: false } },
       'https://calendar.example/event?eid=abc',
     );
     const open = within(screen.getByRole('group')).getByRole('button', { name: 'Abrir no Google Agenda' });
@@ -68,7 +68,7 @@ describe('AppointmentDetail — rodapé', () => {
 
   it('vínculo desconectado: o botão não aparece', () => {
     renderDetail(
-      { available: true, link: { googleEmail: 'perita@gmail.com', status: 'disconnected', pending: false } },
+      { available: true, link: { googleEmail: 'usuaria@gmail.com', status: 'disconnected', pending: false } },
       'https://calendar.example/event?eid=abc',
     );
     expect(screen.queryByText('Abrir no Google Agenda')).not.toBeInTheDocument();

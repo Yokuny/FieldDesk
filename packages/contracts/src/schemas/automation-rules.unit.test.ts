@@ -9,7 +9,7 @@ import {
 } from './automation-rules.js';
 
 const movement = (code: number) => ({ key: 'k', code, name: 'x', at: '2026-11-20T10:00:00Z', complements: [] });
-const perito = {
+const courtExpertCase = {
   serviceType: 'expert_examination' as const,
   status: 'active' as const,
   phase: 'drafting_report' as const,
@@ -46,26 +46,29 @@ describe('regras da Automação Datajud (AD-268)', () => {
   });
 
   it('a sugestão só cabe se avança a fase, não está no estado proposto e o serviço não está encerrado', () => {
-    expect(proposalFits(perito, { target: 'case_phase', value: 'evidence_closed' })).toBe('apply');
+    expect(proposalFits(courtExpertCase, { target: 'case_phase', value: 'evidence_closed' })).toBe('apply');
     expect(
-      proposalFits({ ...perito, phase: 'evidence_closed' }, { target: 'case_phase', value: 'evidence_closed' }),
+      proposalFits(
+        { ...courtExpertCase, phase: 'evidence_closed' },
+        { target: 'case_phase', value: 'evidence_closed' },
+      ),
     ).toBe('already');
     expect(
-      proposalFits({ ...perito, phase: 'fees_received' }, { target: 'case_phase', value: 'evidence_closed' }),
+      proposalFits({ ...courtExpertCase, phase: 'fees_received' }, { target: 'case_phase', value: 'evidence_closed' }),
     ).toBe('impossible');
     // Back to an earlier phase: never.
     expect(
-      proposalFits({ ...perito, phase: 'awaiting_judge' }, { target: 'case_phase', value: 'drafting_report' }),
+      proposalFits({ ...courtExpertCase, phase: 'awaiting_judge' }, { target: 'case_phase', value: 'drafting_report' }),
     ).toBe('impossible');
     // A loss phase closes the case from any open phase.
-    expect(proposalFits({ ...perito, phase: 'awaiting_judge' }, { target: 'case_phase', value: 'settlement' })).toBe(
-      'apply',
-    );
-    expect(proposalFits(perito, { target: 'case_phase', value: 'assistance_settlement' })).toBe('impossible');
-    expect(proposalFits(perito, { target: 'case_status', value: 'suspended' })).toBe('apply');
-    expect(proposalFits({ ...perito, status: 'suspended' }, { target: 'case_status', value: 'suspended' })).toBe(
-      'already',
-    );
+    expect(
+      proposalFits({ ...courtExpertCase, phase: 'awaiting_judge' }, { target: 'case_phase', value: 'settlement' }),
+    ).toBe('apply');
+    expect(proposalFits(courtExpertCase, { target: 'case_phase', value: 'assistance_settlement' })).toBe('impossible');
+    expect(proposalFits(courtExpertCase, { target: 'case_status', value: 'suspended' })).toBe('apply');
+    expect(
+      proposalFits({ ...courtExpertCase, status: 'suspended' }, { target: 'case_status', value: 'suspended' }),
+    ).toBe('already');
   });
 });
 
@@ -115,8 +118,8 @@ describe('preencher com os dados do tribunal (SGD-07)', () => {
       docketingDate: '2025-11-06',
     };
     expect(caseFillOf({ division: 'Já digitada' }, proposal)).toEqual({ docketingDate: '2025-11-06' });
-    expect(proposalFits({ ...perito, phase: 'finished' }, proposal)).toBe('apply');
-    expect(proposalFits({ ...perito, division: 'x', docketingDate: '2025-01-01' }, proposal)).toBe('already');
+    expect(proposalFits({ ...courtExpertCase, phase: 'finished' }, proposal)).toBe('apply');
+    expect(proposalFits({ ...courtExpertCase, division: 'x', docketingDate: '2025-01-01' }, proposal)).toBe('already');
   });
 
   it('nome da vara todo em maiúsculas fica só com a inicial maiúscula', () => {

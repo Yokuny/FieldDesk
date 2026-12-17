@@ -39,7 +39,7 @@ const stateOf = (sessionToken = SESSION_TOKEN): string =>
 const LIVE = {
   id: 'link-old',
   googleSub: 'sub-1',
-  googleEmail: 'perita@gmail.com',
+  googleEmail: 'usuaria@gmail.com',
   status: 'disconnected' as const,
 };
 
@@ -48,7 +48,7 @@ describe('calendar-link.service', () => {
     vi.mocked(client.exchangeCode).mockResolvedValue({
       refreshToken: 'refresh-1',
       sub: 'sub-1',
-      email: 'perita@gmail.com',
+      email: 'usuaria@gmail.com',
     });
     vi.mocked(calendarLinkRepository.createLink).mockResolvedValue('link-new');
   });

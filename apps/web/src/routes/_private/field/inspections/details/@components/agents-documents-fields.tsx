@@ -78,7 +78,7 @@ export function AgentsFields({ form }: Props) {
   );
 }
 
-// Documents requested from the parties (CAM-02): the checklist defaults and whatever the expert writes.
+// Documents requested from the parties (CAM-02): the checklist defaults and whatever the user writes.
 export function DocumentsFields({ form }: Props) {
   const documents = form.watch('documents');
   const set = (list: InspectionData['documents']) => form.setValue('documents', list, { shouldDirty: true });

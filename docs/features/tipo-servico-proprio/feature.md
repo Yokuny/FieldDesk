@@ -30,7 +30,7 @@ branches: [main]
 
 ## Por que
 
-Pedido da perita (2026-11-03): serviços contratados direto por um cliente não têm processo, nomeação nem os status da rotina judicial. As escolhas foram dela (ver `spec.md`, "Assumptions").
+Pedido da usuária de validação (2026-11-03): serviços contratados direto por um cliente não têm processo, nomeação nem os status da rotina judicial. As escolhas foram dela (ver `spec.md`, "Assumptions").
 
 Não desfazer sem ler: atuação e status digitados são `role: 'other'` + `roleName` e `status: 'custom'` + `statusName`, só no `courtType: 'other'`; o contratante é campo do serviço, fora do cadastro de partes; a API aceita o tipo próprio sem contratante porque PDF e planilha o criam assim (AD-176).
 
@@ -66,7 +66,7 @@ Não desfazer sem ler: atuação e status digitados são `role: 'other'` + `role
 
 ## Pendências
 
-- Conferência visual no navegador pela perita.
+- Conferência visual no navegador pela usuária de validação.
 - Pagamento só no cadastro; depois, recebimento pelo painel Financeiro do serviço.
 
 ## Histórico

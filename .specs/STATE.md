@@ -2661,3 +2661,12 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Scope**: `packages/ui/src/theme.css`, `apps/web/index.html`, `apps/web/public/manifest.webmanifest`, `brand/logo/png/`.
 - **Date**: 2026-12-16
 - **Status**: active
+
+### AD-385
+- **Decision**: Reforça a AD-308 em todo lugar, e não só na tela: o Field Desk é gestor de **serviços técnicos em geral**, e o usuário é profissional técnico ou escritório, nunca "o perito". Site, vídeo, bordão, e-mail, harness (`AGENTS.md`, `CLAUDE.md` dos apps, skills), `PRODUCT.md`, glossário e docs vivos falam de **serviço** e de **contratação** ("da contratação ao recebimento"). Perícia, perito e nomeação são termos do judiciário e só aparecem onde a regra é só do serviço judicial: tipo Perícia, esfera, fases da perícia ("Nomeado", "Nomeação aceita"), data da nomeação na perícia, atuação perito/assistente técnico, Prospecção pelo DJEN e laudo pericial. Nenhum bordão nomeia um tipo de serviço; o do produto é "Field Desk: menos burocracia, mais tempo para o trabalho técnico." A pessoa que valida o sistema é **a usuária de validação** nos docs vivos.
+- **Reason**: pedido do usuário em 2026-12-17, depois de a usuária de validação apontar "da nomeação ao recebimento" no `AGENTS.md` (nomeação é o que o perito recebe do juiz; serviço comum é contratado) e de um vídeo sair com o bordão "mais perícia, menos burocracia", que vinha da promessa antiga do `PRODUCT.md`.
+- **Trade-off**: os marcadores `[NOME_PERITO]` e `[PERITO_*]` continuam: estão gravados nos modelos dos escritórios em produção e trocá-los pede migração de dados. Specs, planos e ADs anteriores seguem como foram escritos (registros congelados). As imagens do público no site trocaram de papel (profissional técnico e trabalho em campo) sem trocar de foto.
+- **Supersedes**: nenhuma; amplia a AD-308.
+- **Scope**: `AGENTS.md`, `PRODUCT.md`, `docs/glossary.md`, `docs/roadmap.md`, `docs/features/*/feature.md`, `apps/*/CLAUDE.md`, `apps/web/DESIGN.md`, `.agents/skills/`, `packages/i18n/src/index.ts`, `apps/site/src/pages/`.
+- **Date**: 2026-12-17
+- **Status**: active

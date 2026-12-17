@@ -25,7 +25,7 @@ spec: [.specs/features/contatos-varas]
 
 ## Por que
 
-A agenda nasceu por escritório, a pedido da perita (2026-11-01, AD-151). A AD-321 a substituiu: a Prospecção precisa localizar órgãos por raio e essa base vale para todos, então a vara é uma só, sem exclusão, e a observação ficou como nota do escritório. A busca pelo nome é feita na tela sobre a lista já filtrada por UF e cidade, sem índice de busca novo (AD-054).
+A agenda nasceu por escritório, a pedido da usuária de validação (2026-11-01, AD-151). A AD-321 a substituiu: a Prospecção precisa localizar órgãos por raio e essa base vale para todos, então a vara é uma só, sem exclusão, e a observação ficou como nota do escritório. A busca pelo nome é feita na tela sobre a lista já filtrada por UF e cidade, sem índice de busca novo (AD-054).
 
 ## Como
 
@@ -73,7 +73,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 - 2026-11-30 — AD-321 (supera a AD-151): a vara é uma só para todos os escritórios (sem `Tenant`), com município e coordenadas do IBGE (`ibgeCode`, `location`) e `djenOrgIds`; a observação vira nota própria de cada escritório (`CourtDivisionNote`, `PUT /court-divisions/:id/note`, lida só por quem a gravou; a coluna `observacoes` do CSV é a nota de quem importou, também na vara já cadastrada quando o escritório ainda não tem nota nela, sem trocar a que ele tem). Exclusão de vara removida. O `PATCH` segue como edição direta até virar sugestão. Migração dos dados em produção fica para o script da etapa 1 do plano `prospeccao-djen`.
 - 2026-11-22 — A lista de varas vira tabela no padrão das outras listagens (vara, local e contato, menu ⋮ com editar e excluir, linha abre a edição); sai o cartão `court-division-card.tsx`. Sem paginação: a API devolve a lista filtrada inteira.
 - 2026-11-05 — Varas no padrão de lista: busca pelo nome e "Filtros" (UF, cidade, esfera) na barra do `DataTable` (AD-193).
-- 2026-11-03 — A seção passa a "Varas e comarcas"; base pronta dos 24 TRTs pedida pela perita e pendente em `rotina-servico` (RSV-05).
+- 2026-11-03 — A seção passa a "Varas e comarcas"; base pronta dos 24 TRTs pedida pela usuária de validação e pendente em `rotina-servico` (RSV-05).
 - 2026-11-01 — Implementado VAR-01 a VAR-03; validação em `.specs/features/contatos-varas/validation.md`. A justiça reaproveita a da perícia (trabalho, cível e federal) em vez de um tipo novo.
 - 2026-11-01 — Spec criada (`.specs/features/contatos-varas/spec.md`).
 

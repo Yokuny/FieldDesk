@@ -27,7 +27,7 @@ branches: [feat/documentos-pdf]
 
 ## Por que
 
-O perito precisava de papel para a vistoria, relatórios para o escritório e o contador e da identidade do escritório nos documentos técnicos; é também a base do laudo (`laudos`). O PDF é HTML → Chromium headless (AD-119) para que o HTML do editor do laudo vire PDF sem conversão. Arquivos do tenant ficam num storage S3 com cota de 1 GB (AD-120), decidido já para as fotos da onda 5. Cabeçalho/rodapé são texto simples com marcadores e as movimentações são lançadas à mão (AD-121); escopo e formato da exportação na AD-122. Operador não vê valores em nenhum PDF (AD-107).
+O usuário precisava de papel para a vistoria, relatórios para o escritório e o contador e da identidade do escritório nos documentos técnicos; é também a base do laudo (`laudos`). O PDF é HTML → Chromium headless (AD-119) para que o HTML do editor do laudo vire PDF sem conversão. Arquivos do tenant ficam num storage S3 com cota de 1 GB (AD-120), decidido já para as fotos da onda 5. Cabeçalho/rodapé são texto simples com marcadores e as movimentações são lançadas à mão (AD-121); escopo e formato da exportação na AD-122. Operador não vê valores em nenhum PDF (AD-107).
 
 ## Como
 
@@ -81,7 +81,7 @@ pnpm vitest run apps/api/src/modules/documentos apps/api/src/modules/identity pa
 - 2026-11-14 — Escritório volta a ser uma página só, um formulário em etapas numeradas (logo, cabeçalho e rodapé, OS, responsáveis técnicos, aviso de agendamento, armazenamento, exportação), cada uma com o próprio salvar; as páginas por assunto saem (AD-224, supersede AD-217).
 - 2026-11-11 — Escritório vira página de entrada com cartões (como Prospecção) e cada assunto ganha página própria: identidade dos documentos, controle de OS, responsáveis técnicos, aviso de agendamento e dados do escritório (AD-217).
 - 2026-11-11 — Relatórios vira página de entrada com cartões (como Laudos) e cada relatório ganha página própria, melhor no celular; o atalho de serviços parados do Início abre direto o relatório deles (AD-216, supersede AD-211).
-- 2026-11-09 — Tela Relatórios em linhas (ícone e nome, conteúdo do PDF e botões), no desenho enviado pela perita (AD-211).
+- 2026-11-09 — Tela Relatórios em linhas (ícone e nome, conteúdo do PDF e botões), no desenho enviado pela usuária de validação (AD-211).
 - 2026-11-03 — Calibri, Cambria e Source Sans Pro no cabeçalho e no rodapé (e no layout do laudo). No PDF saem com Carlito, Caladea e Source Sans 3, instaladas no `Dockerfile`, quando a fonte original não existe no servidor.
 
 - 2026-11-03 — Fonte, tamanho e alinhamento do cabeçalho e do rodapé passam a três ícones ao lado do nome do campo, no Escritório.

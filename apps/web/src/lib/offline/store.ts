@@ -12,7 +12,7 @@ export type Draft = {
   version: number;
   data: InspectionData;
   changedAt: string;
-  // Server version when sending got a 409: the expert picks which one stays.
+  // Server version when sending got a 409: the user picks which one stays.
   conflict?: InspectionRecord;
 };
 export type PendingMedia = {

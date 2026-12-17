@@ -1,5 +1,5 @@
 ---
-// About page in the shadcnblocks model of the expert: hero, two facts beside the story and who the Field Desk
+// About page in the shadcnblocks model chosen by the validation user: hero, two facts beside the story and who the Field Desk
 // serves. No partner grid until there are real partners (spec, question 3).
 import { t } from '@fielddesk/i18n';
 import Page from '../layouts/page.astro';
@@ -10,8 +10,8 @@ const facts = [
 ];
 const story = [t('about_story_problem'), t('about_story_solution'), t('about_story_field'), t('about_mission')];
 const audience = [
-  { title: t('court_expert'), text: t('about_expert_text') },
-  { title: t('technical_assistant'), text: t('about_assistant_text') },
+  { title: t('technical_professional'), text: t('about_professional_text') },
+  { title: t('field_work'), text: t('about_field_text') },
   { title: t('about_team_title'), text: t('about_team_text') },
 ];
 ---

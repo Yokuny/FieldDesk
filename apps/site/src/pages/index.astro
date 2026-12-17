@@ -41,13 +41,13 @@ const features = [
   },
 ];
 const audience = [
-  { title: t('court_expert'), text: t('about_expert_text'), image: '/images/expert.webp', alt: t('court_expert_alt') },
   {
-    title: t('technical_assistant'),
-    text: t('about_assistant_text'),
-    image: '/images/assistant.webp',
-    alt: t('technical_assistant_alt'),
+    title: t('technical_professional'),
+    text: t('about_professional_text'),
+    image: '/images/professional.webp',
+    alt: t('professional_measuring_alt'),
   },
+  { title: t('field_work'), text: t('about_field_text'), image: '/images/field.webp', alt: t('field_photo_alt') },
   { title: t('about_team_title'), text: t('about_team_text'), image: '/images/team.webp', alt: t('office_team_alt') },
 ];
 const faq = [
@@ -58,11 +58,11 @@ const faq = [
 ];
 ---
 
-<Page title={`Field Desk · ${t('services_from_nomination_to_payment')}`} description={t('services_organized_less_bureaucracy')}>
+<Page title={`Field Desk · ${t('services_from_hiring_to_payment')}`} description={t('services_organized_less_bureaucracy')}>
   <section class="grid items-center gap-10 pt-12 lg:grid-cols-2 lg:pt-20">
     <div class="flex flex-col gap-6">
       <h1 class="text-4xl font-semibold tracking-tight text-balance md:text-5xl lg:text-6xl">
-        {t('services_from_nomination_to_payment')}
+        {t('services_from_hiring_to_payment')}
       </h1>
       <p class="text-lg text-muted-foreground">{t('services_organized_less_bureaucracy')}</p>
       <div class="flex flex-wrap gap-3">

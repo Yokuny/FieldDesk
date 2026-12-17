@@ -5,13 +5,13 @@ descricao: A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva 
 data: 2026-12-15
 status: parcial
 areas: [apps/site, apps/web, apps/api, packages/contracts, packages/ui]
-decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381, AD-382, AD-383]
+decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381, AD-382, AD-383, AD-385]
 spec: [.specs/features/site-divulgacao]
 ---
 
 # Site de divulgação na raiz do domínio
 
-**Status**: parcial · **Atualizado**: 2026-12-16 · **Áreas**: `apps/site`, `apps/web`, `apps/api`, `packages/contracts`, `packages/ui`
+**Status**: parcial · **Atualizado**: 2026-12-17 · **Áreas**: `apps/site`, `apps/web`, `apps/api`, `packages/contracts`, `packages/ui`
 
 > Documento vivo. A intenção está em `.specs/features/site-divulgacao/spec.md`.
 > Correlação com o git: `git log --oneline -i --grep='site-divulgacao'`.
@@ -23,7 +23,7 @@ spec: [.specs/features/site-divulgacao]
 - **Página de apresentação** (`/`): topo com "Começar" (leva ao `/auth` do app), o problema da gestão, quatro blocos
   com telas reais de um escritório de demonstração (serviços, agenda, financeiro, notificações), "Para quem é" (perito,
   assistente técnico, equipe), os três planos com o preço do contrato e o anual por mês, perguntas frequentes e a
-  chamada final. Textos falando de serviço (AD-308), primeira versão para revisão do usuário e da perita.
+  chamada final. Textos falando de serviço (AD-308), primeira versão para revisão do usuário e da usuária de validação.
 - Ilustrações do topo, do problema, dos perfis e da chamada final geradas uma vez na ElevenLabs com o mesmo estilo
   base e guardadas no repositório (AD-383).
 - **Páginas públicas** que saíram do app para o site, com o mesmo texto: Sobre (sem a grade de parceiros), Novidades,
@@ -74,6 +74,7 @@ sistema.
 
 ## Histórico
 
+- 2026-12-17 — Textos de serviço em geral (AD-385): título "Seus serviços técnicos, da contratação ao recebimento, num lugar só."; público como Profissional técnico, Trabalho em campo e Equipe do escritório (fotos renomeadas para `professional.webp` e `field.webp`); Sobre com "Para todo serviço técnico" e "Da contratação ao recebimento", sem "perito" na história nem na missão.
 - 2026-12-16 — Marca sempre marinho e âmbar (AD-384): o Linho virou o tema padrão do app e do site, e a logo quadrada de 120 px para o Google foi gerada do ícone da aba. As ilustrações e as capturas ainda têm violeta, para o refazer do site.
 - 2026-12-16 — `www` passou a redirecionar com 308 e o Branding do Google Cloud aponta para a raiz (inicial, privacidade e termos). O Google pede nova verificação da marca, que espera o texto final da privacidade e dos termos.
 - 2026-12-16 — Site no ar em `https://fielddesk.com.br` (Vercel e DNS pelo usuário). Conferido por fora: páginas, 404, imagens e o repasse `/api` chegando à API de produção. O `www` redireciona com 307; fica a troca para 308.

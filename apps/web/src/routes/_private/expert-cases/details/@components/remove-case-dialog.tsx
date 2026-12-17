@@ -17,7 +17,7 @@ type RemoveCaseDialogProps = {
   onClose: () => void;
 };
 
-// AD-340: the whole service folder leaves with it. Before confirming, the expert sees what goes too (attachments,
+// AD-340: the whole service folder leaves with it. Before confirming, the user sees what goes too (attachments,
 // reports, inspections with their photos) and says she is aware.
 export function RemoveCaseDialog({ legalCase, pending, onConfirm, onClose }: RemoveCaseDialogProps) {
   const [aware, setAware] = useState(false);

@@ -34,7 +34,7 @@ export const updateParty = async (tenantId: string, id: string, data: UpdatePart
 };
 
 // Each record with how many services of the office it appears in, on any side (AD-343): the office
-// already worked with that party or lawyer, which the expert weighs before taking a case (impartiality).
+// already worked with that party or lawyer, which the user weighs before taking a case (impartiality).
 export const listParties = async (tenantId: string, query: ListPartiesQuery) => {
   try {
     const { items, total } = await partyRepository.listParties(tenantId, query);

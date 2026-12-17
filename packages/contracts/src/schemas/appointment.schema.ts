@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { calendarDateSchema, wallTimeSchema } from './date.schema.js';
 import { idSchema } from './id.schema.js';
 
-// Vistoria, Inspeção, Avaliação and Perícia are distinct concepts the expert classifies apart (AD-302); `other` last.
+// Vistoria, Inspeção, Avaliação and Perícia are distinct concepts the user classifies apart (AD-302); `other` last.
 export const APPOINTMENT_TYPES = [
   'inspection',
   'technical_inspection',

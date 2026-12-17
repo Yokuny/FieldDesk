@@ -26,7 +26,7 @@ spec: [.specs/features/paginas-publicas]
   Política de privacidade) e o "© ano Field Desk".
 - **Sobre**: dois fatos do produto ao lado da história do Field Desk e a grade "Para quem é o Field Desk" (perito
   judicial, assistente técnico, equipe do escritório). A grade de parceiros com logos de outras empresas saiu na ida
-  para o site. A foto do topo e os fundadores esperam o material da perita.
+  para o site. A foto do topo e os fundadores esperam o material da usuária de validação.
 - **Segurança**: entrada sem senha com passkey, dados separados por escritório, papéis conferidos no servidor, arquivos
   privados por escritório e pagamento na fatura do Asaas.
 - **Suporte**: perguntas de uso e as mesmas perguntas de planos da tela `/billing` do app numa lista só, e o link para o
@@ -70,7 +70,7 @@ páginas e elas valem para qualquer visitante, logado ou não (AD-248).
 
 - [ ] `CONTACT_EMAIL` na Railway; sem ela o formulário responde indisponível.
 - [x] 2026-12-16 — Grade de parceiros com marcas de outras empresas removida na ida para o site; a seção de parceiros reais fica no `site-divulgacao`.
-- [ ] Foto do topo e fundadores (foto, nome e cargo) da página Sobre — perita envia.
+- [ ] Foto do topo e fundadores (foto, nome e cargo) da página Sobre — a usuária de validação envia.
 
 ## Histórico
 
@@ -83,6 +83,6 @@ páginas e elas valem para qualquer visitante, logado ou não (AD-248).
 - 2026-12-16 — As sete páginas saíram do `apps/web` para o site de divulgação (`site-divulgacao`, AD-381), sem redirecionar os endereços antigos; a grade de parceiros ficou de fora e o rodapé do app passou a levar ao site.
 - 2026-12-09 — Rodapé das páginas públicas: a promessa passa de "Mais perícias" para "Mais serviços, menos tempo com burocracia." (AD-308), achado no teste da página de contato em produção.
 - 2026-11-21 — Criadas as seis páginas e o rodapé comum do `_public`; o rodapé próprio da tela de planos sai (AD-248).
-- 2026-11-21 — Contato no modelo `contact.html` da perita (o arquivo de referência fica fora do commit): formulário com envio por e-mail à `CONTACT_EMAIL`, módulo `contact` na API e `trust proxy` (AD-249). Saem `CONTACT_CHANNELS` e o aviso "canais em breve"; Suporte, Segurança e a ajuda dos planos levam ao formulário.
-- 2026-11-21 — Página Sobre (`/about`) no modelo `design.html` da perita (o arquivo de referência fica fora do commit), com link na coluna Produto do rodapé. Sem foto, fundadores e parceiros reais, o topo usa o gradiente do tema e a grade de fundadores vira "Para quem é o Field Desk"; a grade de logos fica de fora até a perita enviar o material.
-- 2026-11-21 — Grade de parceiros na página Sobre com os logos do modelo, a pedido da perita, que vai trocá-los pelos parceiros corretos. Os SVGs do modelo são marcas reais, não fictícias; a perita foi avisada e preferiu mantê-los. Cada SVG ganhou `<title>` com o nome da marca (regra de acessibilidade do Biome).
+- 2026-11-21 — Contato no modelo `contact.html` da usuária de validação (o arquivo de referência fica fora do commit): formulário com envio por e-mail à `CONTACT_EMAIL`, módulo `contact` na API e `trust proxy` (AD-249). Saem `CONTACT_CHANNELS` e o aviso "canais em breve"; Suporte, Segurança e a ajuda dos planos levam ao formulário.
+- 2026-11-21 — Página Sobre (`/about`) no modelo `design.html` da usuária de validação (o arquivo de referência fica fora do commit), com link na coluna Produto do rodapé. Sem foto, fundadores e parceiros reais, o topo usa o gradiente do tema e a grade de fundadores vira "Para quem é o Field Desk"; a grade de logos fica de fora até a usuária de validação enviar o material.
+- 2026-11-21 — Grade de parceiros na página Sobre com os logos do modelo, a pedido da usuária de validação, que vai trocá-los pelos parceiros corretos. Os SVGs do modelo são marcas reais, não fictícias; a usuária de validação foi avisada e preferiu mantê-los. Cada SVG ganhou `<title>` com o nome da marca (regra de acessibilidade do Biome).

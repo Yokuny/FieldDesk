@@ -3,7 +3,7 @@ import { esc } from './document.layout.js';
 import type { ProcessExtraction, ProcessQuestionSide } from './report.schema.js';
 
 // Reading of the full process (LMO-03, AD-152): rules over the PDF text, like the minutes (AD-114).
-// Nothing here is certain: what is not found is listed and the expert checks everything.
+// Nothing here is certain: what is not found is listed and the user checks everything.
 
 const MAX_QUESTIONS = 60;
 const MAX_QUESTION_LENGTH = 1000;

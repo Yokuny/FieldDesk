@@ -22,7 +22,7 @@ branches: [main]
 - **Tipo de serviço**: Perícia, Assistência técnica, Parceria e Serviço particular (enum `serviceType`, AD-310). O "Cadastrar novo" saiu.
 - **Esfera** (Trabalhista, Cível, Federal) só aparece, e é obrigatória, na perícia. Saiu a esfera Extrajudicial.
 - **Assistência técnica**, Parceria e Serviço particular usam o formulário de dados do contratante.
-- **Fase do serviço** (antes "Status do serviço"): a lista da perita em grupos (inicial, intermediária, de perdas, final, de recebimento, auxiliares) na perícia; a assistência tem a sua (`fase-assistencia`) e Parceria e Serviço particular a lista fixa da `servico-enums`. "Finalizado" (`finished`) é a última de todos e encerra.
+- **Fase do serviço** (antes "Status do serviço"): a lista da usuária de validação em grupos (inicial, intermediária, de perdas, final, de recebimento, auxiliares) na perícia; a assistência tem a sua (`fase-assistencia`) e Parceria e Serviço particular a lista fixa da `servico-enums`. "Finalizado" (`finished`) é a última de todos e encerra.
 - **Status**: Ativo, Suspenso, Cancelado. Cancelado, as fases de perdas (na assistência, "Acordo / desistência") e "Finalizado" encerram o serviço; "Honorários recebidos" não encerra (AD-306); Suspenso não conta como parado.
 - Obrigatórios com asterisco: tipo, esfera (perícia), fase, status, objeto, número do processo, tribunal e data da nomeação (perícia).
 - Lista com a coluna Fase (no tom do status), filtros por Fase e Status, detalhe com a fase e o status, ficha em PDF com Fase e Status, gráfico do início por grupo de fase.
@@ -30,7 +30,7 @@ branches: [main]
 
 ## Por que
 
-Pedido da perita (2026-11-03), com fotos da lista de fases do sistema que ela usava; escolhas dela em `.specs/features/fase-servico/spec.md`.
+Pedido da usuária de validação (2026-11-03), com fotos da lista de fases do sistema que ela usava; escolhas dela em `.specs/features/fase-servico/spec.md`.
 
 Não desfazer sem ler a AD-178 e a AD-310: fase e status são campos diferentes; "encerrado" depende dos dois (`isCaseClosed`); a esfera só existe na perícia, e o formulário de contratante vale para todo tipo menos a perícia (`usesContractor`).
 
@@ -64,13 +64,13 @@ pnpm vitest run apps/api/src/modules/case packages/db/src/models/case.model.int.
 
 ## Pendências
 
-- [ ] A perita conferir os textos das fases (copiados da foto; "agendam" virou "agendamento").
+- [ ] A usuária de validação conferir os textos das fases (copiados da foto; "agendam" virou "agendamento").
 
 ## Histórico
 
 - 2026-11-27 — Tipo e fase só em enums (AD-310, `servico-enums`): sai o "Cadastrar novo", a fase digitada e o `role`; "Finalizado" (`finished`) entra no fim da lista da perícia e encerra o serviço.
-- 2026-11-27 — "Honorários recebidos" deixa de encerrar o serviço, na perícia, na assistência e nos tipos do escritório (AD-306, pedido da perita); encerram o status Cancelado e as fases de `CASE_CLOSED_PHASES` (`packages/contracts/src/schemas/case.schema.ts`).
-- 2026-11-27 — Pedido da perita: fase inicial "Nomeado" (`nominated`, `packages/contracts/src/schemas/case.schema.ts`) antes de "Nomeação aceita", para o processo em análise antes do aceite ou da escusa. Rótulos na tela e no PDF; na importação de planilha, o texto "Nomeado" passa a cair nessa fase (antes ia para "Aguardando agendamento"). O padrão do cadastro segue "Aguardando agendamento"; os serviços já gravados não mudam.
+- 2026-11-27 — "Honorários recebidos" deixa de encerrar o serviço, na perícia, na assistência e nos tipos do escritório (AD-306, pedido da usuária de validação); encerram o status Cancelado e as fases de `CASE_CLOSED_PHASES` (`packages/contracts/src/schemas/case.schema.ts`).
+- 2026-11-27 — Pedido da usuária de validação: fase inicial "Nomeado" (`nominated`, `packages/contracts/src/schemas/case.schema.ts`) antes de "Nomeação aceita", para o processo em análise antes do aceite ou da escusa. Rótulos na tela e no PDF; na importação de planilha, o texto "Nomeado" passa a cair nessa fase (antes ia para "Aguardando agendamento"). O padrão do cadastro segue "Aguardando agendamento"; os serviços já gravados não mudam.
 - 2026-11-05 — Fases da perícia passam de 34 para 20, com nomes curtos: as redundantes se juntam e os serviços salvos vão para a fase equivalente ao subir o sistema (AD-196). As impugnações deixam de ter o número da rodada.
 - 2026-11-04 — `apps/api/scripts/seed-demo.ts` passa a gravar a fase (e status ativo) nos serviços de demonstração; o script ainda usava as etapas antigas e falhava ao rodar.
 - 2026-11-04 — Assistência técnica deixa a lista em grupos e ganha lista própria de fases: feature `fase-assistencia` (AD-186).

@@ -1,7 +1,7 @@
 {
   "brand": "Field Desk",
   "tagline": "Gestão de serviços técnicos, do campo à mesa",
-  "brief": "Plataforma de gestão de serviços técnicos — perícias, assistências técnicas e serviços próprios do escritório — da nomeação ou contratação até o laudo entregue e os honorários recebidos. O nome junta as duas metades do trabalho: o campo (vistoria) e a mesa (escritório).",
+  "brief": "Plataforma de gestão de serviços técnicos, da contratação ao recebimento. O nome junta as duas metades do trabalho: o campo (vistoria) e a mesa (escritório).",
   "adjectives": ["preciso", "técnico", "organizado", "confiável"],
   "criteria": "Sucesso: lê como mapa de campo e não como ícone genérico de app de mapas; reconhecível a 16 px; funciona em uma cor e em negativo; nas cores do tema Linho fora do app e nas do tema escolhido dentro dele.",
   "industry": "saas",

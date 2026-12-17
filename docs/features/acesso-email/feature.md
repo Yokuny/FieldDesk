@@ -25,7 +25,7 @@ spec: [.specs/features/acesso-email]
 
 ## Por que
 
-A perita pediu que a segurança do login ficasse com o provedor de e-mail de cada pessoa (AD-155): sem senha para esquecer, vazar ou trocar.
+A usuária de validação pediu que a segurança do login ficasse com o provedor de e-mail de cada pessoa (AD-155): sem senha para esquecer, vazar ou trocar.
 
 ## Como
 

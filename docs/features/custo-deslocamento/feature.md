@@ -26,7 +26,7 @@ branches: [main]
 
 ## Por que
 
-Pedido da perita (2026-11-09). Ela escolheu os km da rota editáveis, a despesa numa OS ou dividida entre OS da mesma rota e os lugares no próprio mapa. Sem rota nova na API: a despesa usa o lançamento do Financeiro (AD-212); os lugares vêm do OpenStreetMap, sem custo nem chave (AD-213).
+Pedido da usuária de validação (2026-11-09). Ela escolheu os km da rota editáveis, a despesa numa OS ou dividida entre OS da mesma rota e os lugares no próprio mapa. Sem rota nova na API: a despesa usa o lançamento do Financeiro (AD-212); os lugares vêm do OpenStreetMap, sem custo nem chave (AD-213).
 
 ## Como
 
@@ -47,7 +47,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 ## Pendências
 
 - [ ] Confirmar a busca ao vivo do formato novo quando o servidor público do OpenStreetMap voltar a aceitar (AD-214).
-- [ ] Guardar os dados do veículo no aparelho, se a perita pedir.
+- [ ] Guardar os dados do veículo no aparelho, se a usuária de validação pedir.
 
 ## Histórico
 

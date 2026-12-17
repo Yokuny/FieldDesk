@@ -21,7 +21,7 @@ branches: [feat/campo-vistorias]
 
 - **Rota do dia** (`/field`, também na barra inferior do celular): compromissos do dia com processo, partes, local, atalhos para Google Maps e Waze e o resultado com um toque (feita, adiada, ausente).
 - **Registro da vistoria** (`/field/inspections/details`, AD-239): presentes com qualidade e e-mail; assinatura na tela na aba Observações, com o termo em PDF; paradigmas por parte; funções com a versão do reclamante e a da reclamada; agentes Sim/Não com EPI; documentos solicitados; observações internas; fotos com legenda (reduzidas e carimbadas com endereço, data e hora) e áudio.
-- **Sem conexão**: o app abre e recarrega sem rede (PWA instalável), o que é feito fica no aparelho e sobe sozinho quando a conexão volta; se alguém salvou antes, o perito escolhe qual versão fica.
+- **Sem conexão**: o app abre e recarrega sem rede (PWA instalável), o que é feito fica no aparelho e sobe sozinho quando a conexão volta; se alguém salvou antes, o usuário escolhe qual versão fica.
 - **Período** (Dia, Semana, Mês, Ano): no dia, todos os compromissos; na semana, mês e ano, só as vistorias, com a data junto da hora (AD-208).
 - **Mapa do dia** (`/field`, visualização padrão; a Lista é a outra): paradas no mapa do OpenStreetMap, ordem pela proximidade a partir da localização do aparelho, reordenação, conflito de horário, rota pelas ruas e aviso às partes.
 - **Aviso de agendamento** por e-mail às partes e advogados da perícia, pelo modelo do escritório (`/office`), registrado no compromisso; também no detalhe do compromisso da agenda.

@@ -1,6 +1,6 @@
 # Field Desk
 
-Plataforma multi-tenant de **gestão de serviços técnicos** — perícias judiciais (trabalhistas, cíveis e federais), assistências técnicas e serviços próprios do escritório — da nomeação ou contratação até a entrega do laudo e o recebimento dos honorários. Produto e público: `PRODUCT.md`.
+Plataforma multi-tenant de **gestão de serviços técnicos**, da contratação ao recebimento: serviços, prazos, agenda, vistorias, laudos e financeiro de qualquer serviço técnico (a perícia judicial é só um dos tipos). Produto, público e linguagem: `PRODUCT.md`.
 
 `CLAUDE.md` e `GEMINI.md` apontam para este arquivo: edite **só aqui**. Você é um desenvolvedor sênior Full Stack (TypeScript, React, Node/Express), rigoroso com o padrão arquitetural do projeto.
 
@@ -65,7 +65,7 @@ O repositório é a memória do projeto. Toda alteração, decisão e ajuste fic
 Todo trabalho é feito **direto na `main`**, sem branch nem Pull Request (AD-143). Antes de mexer, atualize: `git checkout main && git pull --ff-only`.
 
 - **Ajuste pequeno** (correção, texto, campo, regra de uma tela; ≤3 passos óbvios, uma área): siga direto e registre no fim (seção 3).
-- **Feature média/grande** (mais de 3 passos, várias áreas, decisão não-óbvia): `spec.md` → `design.md` → `tasks.md` em `.specs/features/<slug>/` **antes** do código (formato: skill `fielddesk-spec-driven`). Se a feature já tem `spec.md`, confirme com a perita a tabela "Assumptions & Open Questions" antes do design (em linguagem de rotina, não de código).
+- **Feature média/grande** (mais de 3 passos, várias áreas, decisão não-óbvia): `spec.md` → `design.md` → `tasks.md` em `.specs/features/<slug>/` **antes** do código (formato: skill `fielddesk-spec-driven`). Se a feature já tem `spec.md`, confirme com o usuário a tabela "Assumptions & Open Questions" antes do design (em linguagem de rotina, não de código).
 - Todo plano produzido (plan mode do Claude, plano do Codex/Gemini, plano pedido) é salvo em arquivo no repo: caixa de entrada `.specs/plans/` durante o trabalho, arquivado em `.specs/features/<slug>/plans/` ao concluir. Plano que só existe no chat não existe.
 - Decisão não-óbvia tomada durante o trabalho → nova entrada `AD-NNN` em `.specs/STATE.md` (próximo número livre), no formato das existentes.
 - Mudou de ideia em relação ao plano/design? Anote a divergência no "Histórico" do `feature.md`; não reescreva o plano/spec congelado.
@@ -84,7 +84,7 @@ Com tudo abaixo verde, commite e envie **sem pedir autorização**.
 Código em inglês, texto do usuário em pt-BR. Vale para back-end, front-end, contrato e banco.
 
 - **Todo nome definido no código é inglês** (AD-139): campo, model, collection, pasta, arquivo, rota, parâmetro de URL, evento, schema, tipo, função, variável, chave de query e comentário. Valor de domínio gravado e devolvido pela API também (AD-113).
-- **Um termo por conceito**, igual em todas as camadas, pelo glossário de `docs/glossary.md` (AD-140): perícia `Case`, notificação `Notification` (prazo, alerta, sugestão, aviso), parte `Party`, compromisso `Appointment`, vistoria `Inspection`, lançamento `Transaction`, laudo `Report`… Termo novo entra no glossário antes de ir para o código.
+- **Um termo por conceito**, igual em todas as camadas, pelo glossário de `docs/glossary.md` (AD-140): serviço `Case`, notificação `Notification` (prazo, alerta, sugestão, aviso), parte `Party`, compromisso `Appointment`, vistoria `Inspection`, lançamento `Transaction`, laudo `Report`… Termo novo entra no glossário antes de ir para o código.
 - **Fica em pt-BR só o que o usuário lê**: texto de tela (sempre por `t()`), e-mail, iCal, PDF e Word montados no servidor, marcadores do laudo (`[NOME_PERITO]`) e colunas dos CSVs. Dado de API externa (Datajud) é lido como vem e traduzido no client do provedor.
 - **Chave de tradução: consulte antes de criar.** Busque no dicionário (`packages/i18n/src/index.ts`) pelo texto e pelo conceito e reaproveite. Chave nova é **genérica e ampla**, nomeia o texto e não a tela (`create_error`, `details`, `not_found`), para servir a vários lugares; evite chave que só serve a um contexto. Regras completas: `.agents/skills/fielddesk-web-standards/references/i18n-dates.md`.
 - **Erro da API é chave de tradução**: `message` de toda resposta é uma chave de `API_MESSAGE_KEYS` (`packages/contracts/src/response/messages.ts`), nunca texto pronto; o detalhe técnico vai só no log. O front traduz uma vez, no `apps/web/src/lib/api/client.api.ts`, e a tela mostra `error.message` já em pt-BR. Chave nova de erro = entrada em `API_MESSAGE_KEYS` + no dicionário (o teste `packages/i18n/src/index.unit.test.ts` trava a falta).
@@ -99,7 +99,7 @@ Autorizado pelo usuário em 2026-12-01 enquanto o sistema está em validação e
 
 ## Regras gerais
 
-- **O Field Desk é gestor de serviços, não de perícias** (AD-308). Texto de tela, filtro, atalho, filtro pronto, e-mail e documentação falam de **serviço**, termo que inclui perícia, assistência técnica e os tipos próprios do escritório. Nada de recurso ou rótulo que só sirva a um tipo de serviço ou de usuário (ex.: "Perícias em andamento") quando a mesma ideia vale para todos ("Serviços em andamento"); o tipo específico só aparece onde a regra é de fato só dele (esfera só na perícia, fases de cada tipo).
+- **O Field Desk é gestor de serviços, não de perícias** (AD-308, AD-385). Texto de tela, site, vídeo, bordão, e-mail e documentação falam de **serviço** e de **contratação**; o usuário é profissional técnico ou escritório, nunca "o perito". Perícia, perito e nomeação são termos do judiciário e só aparecem onde a regra é de fato só do serviço judicial (esfera, fases da perícia, Prospecção, laudo pericial). Nada de recurso ou rótulo que só sirva a um tipo de serviço (ex.: "Perícias em andamento") quando a mesma ideia vale para todos ("Serviços em andamento").
 - **Tudo em São Paulo** (AD-339): todo recurso de nuvem (bucket, banco, servidor, fila) nasce em `sa-east-1` na AWS ou na região de São Paulo do provedor; o modelo da AWS recusa outra região. Exceção só onde o provedor não tem Brasil, registrada numa AD (hoje a Railway, até a Hosteg, AD-324).
 - **Parceiros (temporário, até existir a seção de parceiros no marketing):** serviço ou dado de terceiro (mapa, rota, tribunal, e-mail, pagamento) não ganha crédito em texto de tela; ao adicionar ou encontrar um no código, registre em `docs/partners.md` (lá está o comando de extração).
 - Caminhos em docs sempre a partir da raiz do repo (`apps/web/src/...`), nunca relativos ao arquivo.
