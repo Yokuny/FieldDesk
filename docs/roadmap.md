@@ -85,7 +85,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 ### Validar e confirmar — você (e a perita)
 
 - [ ] Google Agenda: o ponto do AD-373 (regravar um evento apagado o restaura?) ficou sem teste, porque a tela não volta um compromisso cancelado para agendado — `google-agenda`
-- [ ] Google: apagar à mão, na conta `fielddeskbr@gmail.com`, o calendário "Field Desk" do teste local (lilás, itens de demonstração). Há dois lilás com o mesmo nome: fica o que tem as perícias reais (ex.: VILSON x PRUDENTIAL, 17/12 9h30); o azul é a agenda principal da conta — `google-agenda`
 - [ ] Google Agenda: conferir o rodapé do compromisso e do prazo em 360 px e no tema claro (o navegador do agente não abre a sessão local) — `google-agenda`
 - [ ] Perita: responder as questões 1 a 14 da spec das intimações (como reconhece que a publicação é para ela, tipos de intimação, prazo de cada um, dias úteis ou corridos, a partir de quando) — `intimacoes-djen`
 - [ ] Usuário: responder as questões 15 (plano que libera as sugestões de intimação) e 16 (quantos dias a leitura volta para ver publicação cancelada) da spec — `intimacoes-djen`
@@ -168,6 +167,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-16 — Google: calendário "Field Desk" do teste local apagado na conta `fielddeskbr@gmail.com`; fica um só "Field Desk" lilás, com as perícias e prazos reais, e o vínculo segue sem pendência (último envio 22:46) — `google-agenda`
 - [x] 2026-12-16 — Google Agenda vinculado de novo a `fielddeskbr@gmail.com` com o app publicado (sem aviso de app não verificado); envio de produção conferido às 21:59 e perícias reais no calendário "Field Desk" — `google-agenda`
 - [x] 2026-12-16 — Asaas: site da conta `https://app.fielddesk.com.br` valendo (autorizado por SMS em 16/12 22:05), conta aprovada e webhook "FieldDesk billing" ativo, fila sem pausa e sem falhas; ainda sem envio nos logs, a prova fica com a validação com dinheiro de verdade — `nome-field-desk`, `cadastro-checkout`
 - [x] 2026-12-16 — Railway: serviço `function-bun` apagado (domínio responde Not Found); API e worker online e `/health` com sucesso — `google-agenda`
