@@ -29,14 +29,14 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Planos não arquivados (`.specs/plans/`)
 
-- [Prompts para o agente do navegador — pendências de lançamento (2026-12-16)](../.specs/plans/2026-12-16-prompts-plataformas.md)
+_Nenhum._
 
 ## Features (59)
 
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Site de divulgação na raiz do domínio](features/site-divulgacao/feature.md) | A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva ao cadastro; as páginas públicas saem do app para o site | parcial | 2026-12-15 | `apps/site` `apps/web` `apps/api` `packages/contracts` `packages/ui` | [spec](../.specs/features/site-divulgacao) | — |
-| [Google Agenda na agenda](features/google-agenda/feature.md) | A pessoa vincula a conta do Google e os compromissos e prazos do escritório chegam ao Google Agenda dela na hora | parcial | 2026-12-12 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` `packages/google-calendar` | [spec](../.specs/features/google-agenda) | 1 |
+| [Google Agenda na agenda](features/google-agenda/feature.md) | A pessoa vincula a conta do Google e os compromissos e prazos do escritório chegam ao Google Agenda dela na hora | parcial | 2026-12-12 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` `packages/google-calendar` | [spec](../.specs/features/google-agenda) | 2 |
 | [Agenda por eventos](features/agenda-eventos/feature.md) | Perícia, prazos, vencimentos e recebimentos do financeiro chegam à agenda por evento, com tipo, estado e filtro | concluido | 2026-12-11 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/agenda-eventos) | 1 |
 | [Intimações do DJEN nos serviços cadastrados](features/intimacoes-djen/feature.md) | A intimação do DJEN que pede algo do escritório vira sugestão de prazo no serviço, com a aprovação da pessoa | planejado | 2026-12-10 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` `packages/djen` | [spec](../.specs/features/intimacoes-djen) | — |
 | [Movimentações com as publicações do DJEN](features/movimentacoes-djen/feature.md) | A seção Movimentações do serviço junta o lançado à mão, as publicações do DJEN com o texto e os movimentos do Datajud | parcial | 2026-12-10 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` `packages/djen` | [spec](../.specs/features/movimentacoes-djen) | — |

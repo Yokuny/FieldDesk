@@ -11,7 +11,7 @@ spec: [.specs/features/nome-field-desk]
 
 # Troca do nome do produto para Field Desk
 
-**Status**: concluido · **Atualizado**: 2026-12-09 · **Áreas**: `apps/web`, `apps/api`, `apps/worker`, `packages/*`, `infra`, `harness`, `docs`
+**Status**: concluido · **Atualizado**: 2026-12-16 · **Áreas**: `apps/web`, `apps/api`, `apps/worker`, `packages/*`, `infra`, `harness`, `docs`
 
 > Documento vivo. Onde divergir de `spec.md` e do plano (congelados), o código é a fonte da verdade.
 > Correlação com o git: `git log --oneline -i --grep='nome-field-desk'`.
@@ -102,6 +102,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-16 — Asaas conferido pelo agente do navegador (só leitura): site da conta `https://app.fielddesk.com.br`, autorizado por token SMS em 16/12 22:05 (não em 08/12; houve tentativas em 21/11 e 07/12), conta aprovada e webhook "FieldDesk billing" ativo, sem falhas nem fila pausada. Os logs do webhook estavam vazios nos últimos 14 dias.
 - 2026-12-11 — Pedido do usuário: a tela de acesso (`apps/web/src/routes/_public/auth/index.tsx`) troca o símbolo `full` pela faixa grande do mapa (`FieldDeskBanner`, a mesma do topo do menu), até `max-w-md`. Conferida na tela local.
 - 2026-12-10 — Nome, logo e descrição aplicados nas plataformas pelo agente do navegador e pelo usuário: GitHub (descrição, site `https://app.fielddesk.com.br` no lugar do endereço antigo da Vercel, tópicos), Railway (workspace, descrição do projeto e ícone do serviço da API), Resend e Zoho Mail (nome e logo), Asaas e Atlas (logo, pelo usuário). A Vercel não tem time a renomear. O avatar da Railway é um link para `brand/logo/png/field-desk-tab-1024.png` no repositório público.
 - 2026-12-10 — Rodapé com a continuação do mapa (AD-371), por enquanto só na página de Automação. A primeira versão repetia a malha simples da faixa do menu e ficou pobre no tamanho do rodapé. O usuário mandou dois mapas reais de referência, e o mapa foi refeito com ruas geradas por crescimento, quatro espessuras de via, rio, lagos, parques e trem. O anel de estádio foi removido a pedido do usuário. A prévia foi conferida em fundo claro e escuro e em tamanho real; o usuário aprovou na tela local.

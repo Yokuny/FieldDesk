@@ -61,10 +61,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 ### Ir ao ar — você
 
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
-- [ ] Google Agenda: desvincular e vincular de novo a `fielddeskbr@gmail.com` (o vínculo de 15/12 foi feito com o app em teste e vence em 7 dias) — `google-agenda`
-- [ ] Railway: apagar o serviço `function-bun` (exemplo criado por engano, com endereço público) — `google-agenda`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
-- [ ] Asaas: confirmar que a troca do site da conta para `https://app.fielddesk.com.br` está valendo (enviada em 2026-12-08, dependia de código por SMS). `ASAAS_RETURN_URL` já existe na Railway com `https://app.fielddesk.com.br/billing`: enquanto o site novo não valer, o Asaas recusa as cobranças; testar uma cobrança pelo sistema — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
 
 
@@ -88,7 +85,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 ### Validar e confirmar — você (e a perita)
 
 - [ ] Google Agenda: o ponto do AD-373 (regravar um evento apagado o restaura?) ficou sem teste, porque a tela não volta um compromisso cancelado para agendado — `google-agenda`
-- [ ] Google: apagar à mão, na conta `fielddeskbr@gmail.com`, o calendário "Field Desk" do teste local (lilás, itens de demonstração); o de produção tem a mesma cor — `google-agenda`
+- [ ] Google: apagar à mão, na conta `fielddeskbr@gmail.com`, o calendário "Field Desk" do teste local (lilás, itens de demonstração). Há dois lilás com o mesmo nome: fica o que tem as perícias reais (ex.: VILSON x PRUDENTIAL, 17/12 9h30); o azul é a agenda principal da conta — `google-agenda`
 - [ ] Google Agenda: conferir o rodapé do compromisso e do prazo em 360 px e no tema claro (o navegador do agente não abre a sessão local) — `google-agenda`
 - [ ] Perita: responder as questões 1 a 14 da spec das intimações (como reconhece que a publicação é para ela, tipos de intimação, prazo de cada um, dias úteis ou corridos, a partir de quando) — `intimacoes-djen`
 - [ ] Usuário: responder as questões 15 (plano que libera as sugestões de intimação) e 16 (quantos dias a leitura volta para ver publicação cancelada) da spec — `intimacoes-djen`
@@ -171,6 +168,9 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-16 — Google Agenda vinculado de novo a `fielddeskbr@gmail.com` com o app publicado (sem aviso de app não verificado); envio de produção conferido às 21:59 e perícias reais no calendário "Field Desk" — `google-agenda`
+- [x] 2026-12-16 — Asaas: site da conta `https://app.fielddesk.com.br` valendo (autorizado por SMS em 16/12 22:05), conta aprovada e webhook "FieldDesk billing" ativo, fila sem pausa e sem falhas; ainda sem envio nos logs, a prova fica com a validação com dinheiro de verdade — `nome-field-desk`, `cadastro-checkout`
+- [x] 2026-12-16 — Railway: serviço `function-bun` apagado (domínio responde Not Found); API e worker online e `/health` com sucesso — `google-agenda`
 - [x] 2026-12-16 — Checklist: páginas de privacidade e de termos com o texto final no site, e o endereço e o e-mail no topo do Contato (sem telefone) — `paginas-publicas`
 - [x] 2026-12-16 — Google Cloud: logo quadrada salva, marca verificada e branding publicado ("Sua marca foi verificada e está aparecendo para os usuários"); a tela de permissão mostra a logo marinho e âmbar e os links de `fielddesk.com.br`. Mudar nome, logo ou links depois pede verificar e publicar de novo — `google-agenda`, `site-divulgacao`
 - [x] 2026-12-16 — Termos de uso e Política de privacidade publicados como versão final, sem o aviso de rascunho e com o endereço do MEI, por decisão do usuário sem esperar a revisão do advogado — `paginas-publicas`

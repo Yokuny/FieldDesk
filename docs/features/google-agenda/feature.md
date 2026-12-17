@@ -11,7 +11,7 @@ spec: [.specs/features/google-agenda]
 
 # Google Agenda na agenda
 
-**Status**: parcial · **Atualizado**: 2026-12-12 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`, `packages/google-calendar`
+**Status**: parcial · **Atualizado**: 2026-12-16 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`, `packages/google-calendar`
 
 > Documento vivo. A intenção está em `.specs/features/google-agenda/spec.md`.
 > Correlação com o git: `git log --oneline -i --grep='google-agenda'`.
@@ -64,7 +64,7 @@ de `apps/web/src/routes/_private/agenda/google/` e `account-calendar-feed`. Evid
 - [x] 2026-12-15 — Usuário: domínio `fielddesk.com.br` verificado no Search Console (registro TXT `google-site-verification` na raiz, no DNS do registro.br; não remover).
 - [x] 2026-12-15 — Usuário: prompt 5 (conferência).
 - [x] 2026-12-15 — Usuário: app publicado no Google (Em produção), logo enviada e página inicial em `https://app.fielddesk.com.br/about`.
-- [ ] Usuário: desvincular e vincular de novo a conta de teste (o vínculo de 15/12 é do modo de teste e vence em 7 dias).
+- [x] 2026-12-16 — Usuário: vínculo refeito com `fielddeskbr@gmail.com` com o app publicado (não vence mais).
 - [x] 2026-12-16 — Usuário: logo quadrada (`brand/logo/png/field-desk-google-120.png`) salva, marca verificada e branding publicado no Google.
 - [x] 2026-12-12 — Google Agenda citado na política de privacidade (`apps/web/src/routes/_public/privacy/index.tsx`).
 - [x] 2026-12-11 — `design.md` e `tasks.md`.
@@ -81,6 +81,7 @@ de `apps/web/src/routes/_private/agenda/google/` e `account-calendar-feed`. Evid
 
 ## Histórico
 
+- 2026-12-16 — Agente do navegador (prompts em `.specs/features/google-agenda/plans/2026-12-16-prompts-plataformas.md`): desvinculou e vinculou de novo pela Minha conta; a tela do Google pediu só a permissão do calendário, sem o aviso de app não verificado, e o "Envio pendente" sumiu em 1 minuto. A conta tem três calendários "Field Desk": o azul é a agenda principal (nome do perfil) e há dois lilás iguais, o novo e o do teste local, que só se distinguem pelos itens. O serviço `function-bun` da Railway foi apagado.
 - 2026-12-16 — Branding do Google pelo agente no Chrome: logo quadrada marinho e âmbar salva, "Verificar marca" aprovado em segundos sem pedir vídeo nem escopo, e branding publicado. A tela de permissão passou a mostrar a logo nova, a página inicial `https://fielddesk.com.br` e privacidade e termos do site. Avisos do projeto seguem para o contato de desenvolvedor (`fielddeskbr@gmail.com`). Trocar nome, logo ou links no Branding pede verificar e publicar de novo.
 - 2026-12-15 — App publicado no Google (Em produção) sem verificação; depois, logo (do `icon-512.png`) e página inicial `https://app.fielddesk.com.br/about` salvas no Branding. O Google mostra o nome e a logo só depois de "Verificar marca", que ficou para depois: a logo do Google difere do ícone do topo do app, tem cantos brancos e a privacidade ainda está em elaboração.
 - 2026-12-15 — Prompt 5 (conferência): projeto, escopos (os três não sensíveis), público em teste e cliente como configurados. A logo não ficou salva na tela de consentimento, e `https://fielddesk.com.br` não abre (sem registro A). Pela documentação do Google, app externo só com escopos não sensíveis não precisa de verificação para ir a produção; a verificação de marca só serve para mostrar nome e logo e pede página inicial pública no domínio (não só login) e política de privacidade final. Decisão do plano: publicar sem logo agora e deixar a verificação de marca para depois.
