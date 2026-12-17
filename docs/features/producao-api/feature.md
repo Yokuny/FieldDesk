@@ -11,7 +11,7 @@ spec: [.specs/features/producao-api]
 
 # Imagem de produção da API e arquivos por perícia
 
-**Status**: parcial · **Atualizado**: 2026-12-03 · **Áreas**: `apps/api`, `apps/web`, `infra`
+**Status**: parcial · **Atualizado**: 2026-12-16 · **Áreas**: `apps/api`, `apps/web`, `infra`
 
 > Documento vivo. Hospedagem feita (PRD-02, AD-153); pastas por serviço (PRD-01) feitas com as respostas da perita
 > (AD-340, `.specs/features/producao-api/design.md`).
@@ -53,6 +53,7 @@ Só existe a imagem de desenvolvimento, e as pastas do storage são por tipo de 
 
 ## Histórico
 
+- 2026-12-16 — Pagamento vencido da Railway tirado do roadmap por decisão do usuário: a API e o worker vão sair da Railway para a Hosteg (São Paulo). Até a mudança, a suspensão da Railway derruba o app.
 - 2026-12-08 — A API ganhou usuário de banco próprio, `fielddesk-api`, com `readWrite` só no banco `fielddesk` (conferido: cria collection, índice e índice de busca), no lugar do administrador do cluster. O deploy de 2026-12-07 tinha falhado porque a `MONGODB_URI` da API ficou com um usuário sem permissão de criar collections; o de 2026-12-08 12:48 UTC subiu. Qual usuário a API usa não tem conferência por fora (o cluster gratuito não lista as conexões por usuário). Cadeia no `.env.prod.local` como `PROD_API_MONGODB_URI`.
 - 2026-12-04 — Conferido em produção no Chrome do usuário (Claude in Chrome): fotos do `002-2026-ETH` no painel do serviço e no registro da vistoria, fotos e assinatura dentro do PDF do termo e logo na tela do Escritório, todos lidos das chaves novas.
 - 2026-12-04 — Conferência em produção pelo painel de navegador do app não deu: os dados do serviço `002-2026-ETH` carregaram, mas cada `<img>` das fotos respondeu `invalid_session` e as sessões do usuário sumiram do banco (o painel manda as imagens com outro aparelho, e o `device_mismatch` revoga todas). As fotos e o logo ficam para conferir no navegador do usuário.

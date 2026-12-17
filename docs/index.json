@@ -1621,7 +1621,12 @@
       "doc": "features/laudo-vistoria/feature.md"
     }
   ],
-  "planos_nao_arquivados": [],
+  "planos_nao_arquivados": [
+    {
+      "arquivo": ".specs/plans/2026-12-16-prompts-plataformas.md",
+      "titulo": "Prompts para o agente do navegador — pendências de lançamento (2026-12-16)"
+    }
+  ],
   "specs_sem_registro": [],
   "decisoes": [
     {

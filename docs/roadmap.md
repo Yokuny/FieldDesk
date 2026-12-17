@@ -63,7 +63,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
 - [ ] Google Agenda: desvincular e vincular de novo a `fielddeskbr@gmail.com` (o vínculo de 15/12 foi feito com o app em teste e vence em 7 dias) — `google-agenda`
 - [ ] Railway: apagar o serviço `function-bun` (exemplo criado por engano, com endereço público) — `google-agenda`
-- [ ] Railway: regularizar o pagamento vencido da assinatura (aviso de risco de interrupção) — `producao-api`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
 - [ ] Asaas: confirmar que a troca do site da conta para `https://app.fielddesk.com.br` está valendo (enviada em 2026-12-08, dependia de código por SMS). `ASAAS_RETURN_URL` já existe na Railway com `https://app.fielddesk.com.br/billing`: enquanto o site novo não valer, o Asaas recusa as cobranças; testar uma cobrança pelo sistema — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`

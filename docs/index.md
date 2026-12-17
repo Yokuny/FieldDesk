@@ -29,7 +29,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Planos não arquivados (`.specs/plans/`)
 
-_Nenhum._
+- [Prompts para o agente do navegador — pendências de lançamento (2026-12-16)](../.specs/plans/2026-12-16-prompts-plataformas.md)
 
 ## Features (59)
 
