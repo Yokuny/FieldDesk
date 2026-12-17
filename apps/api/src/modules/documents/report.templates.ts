@@ -1,4 +1,4 @@
-import { numberSections, type ReportLayout, sectionTitle } from '@fielddesk/contracts';
+import { numberSections, type ReportLayout, type ServiceType, sectionTitle } from '@fielddesk/contracts';
 import type { PdfDocument } from '../../providers/pdf-renderer.js';
 import { esc, headerFooter, PDF_FONTS } from './document.layout.js';
 import type { ReportExportData } from './report.schema.js';
@@ -52,9 +52,20 @@ td img { max-height: 60mm; margin: 1mm auto; }
 td:has(img) p { text-align: center; }
 `;
 
-const TYPE = { report: 'LAUDO PERICIAL', technical_opinion: 'PARECER TÉCNICO' } as const;
-const OPENING_TYPE = { report: 'LAUDO TÉCNICO PERICIAL', technical_opinion: 'PARECER TÉCNICO' } as const;
-const ROLE = { report: 'Perito(a) do Juízo', technical_opinion: 'Assistente Técnico(a)' } as const;
+// By the type of the service: only the judicial ones speak of the court (AD-385).
+const TYPE: Record<ServiceType, string> = {
+  expert_examination: 'LAUDO PERICIAL',
+  technical_assistance: 'PARECER TÉCNICO',
+  partnership: 'LAUDO TÉCNICO',
+  private_service: 'LAUDO TÉCNICO',
+};
+const OPENING_TYPE: Record<ServiceType, string> = { ...TYPE, expert_examination: 'LAUDO TÉCNICO PERICIAL' };
+const ROLE: Record<ServiceType, string> = {
+  expert_examination: 'Perito(a) do Juízo',
+  technical_assistance: 'Assistente Técnico(a)',
+  partnership: 'Responsável técnico',
+  private_service: 'Responsável técnico',
+};
 
 const coverRow = (label: string | undefined, amount: string | undefined): string =>
   label && amount ? `<tr><th>${esc(label)}</th><td>${esc(amount)}</td></tr>` : '';
@@ -85,7 +96,7 @@ const reportHeaderFooter = ({
     .filter(Boolean)
     .join(' ');
   const header = frame(
-    `<div><div style="font-weight:700;text-transform:uppercase;color:${layout.titleColor};">${esc(expert.name)}</div><div>${ROLE[report.type]}</div>${credentials ? `<div>${esc(credentials)}</div>` : ''}</div>${
+    `<div><div style="font-weight:700;text-transform:uppercase;color:${layout.titleColor};">${esc(expert.name)}</div><div>${ROLE[legalCase.serviceType]}</div>${credentials ? `<div>${esc(credentials)}</div>` : ''}</div>${
       identity.logoDataUrl ? `<img src="${identity.logoDataUrl}" style="max-height:14mm;max-width:40mm;">` : ''
     }`,
     `align-items:flex-end;font-size:8pt;padding-bottom:2mm;border-bottom:0.4mm solid ${layout.titleColor};`,
@@ -111,7 +122,7 @@ export const reportHtml = (data: ReportExportData): PdfDocument => {
   const numbers = numberSections(report.sections);
   const numbered = (i: number, section: { title: string; level: number }) =>
     `${numbers[i] ? `${numbers[i]}. ` : ''}${esc(sectionTitle(section.title, section.level))}`;
-  const signature = `<div class="assinatura"><p class="nome"><strong>${esc(expert.name)}</strong></p><p>${ROLE[report.type]}</p>${[
+  const signature = `<div class="assinatura"><p class="nome"><strong>${esc(expert.name)}</strong></p><p>${ROLE[legalCase.serviceType]}</p>${[
     expert.education,
     expert.professionalRegistration,
   ]
@@ -121,12 +132,13 @@ export const reportHtml = (data: ReportExportData): PdfDocument => {
   const date = `<p class="data">${esc(values['[DATA_EXTENSO]'])}</p>`;
   // Expert's cover (AD-203): logo, title, inspection and place, the case table, date and signature.
   const subtitle = [
-    values['[DATA_VISTORIA]'] && `Diligência pericial de ${values['[DATA_VISTORIA]']}`,
+    values['[DATA_VISTORIA]'] &&
+      `${['partnership', 'private_service'].includes(legalCase.serviceType) ? 'Vistoria' : 'Diligência pericial'} de ${values['[DATA_VISTORIA]']}`,
     legalCase.location,
   ].filter(Boolean);
   const cover = `<section class="capa">${
     identity.logoDataUrl ? `<img class="logo" src="${identity.logoDataUrl}" alt="">` : ''
-  }<p class="tipo">${OPENING_TYPE[report.type]}</p>${subtitle
+  }<p class="tipo">${OPENING_TYPE[legalCase.serviceType]}</p>${subtitle
     .map((row) => `<p class="subtitulo">${esc(row)}</p>`)
     .join('')}<table><tbody>${[
     coverRow('Processo', legalCase.processNumber),
@@ -134,7 +146,7 @@ export const reportHtml = (data: ReportExportData): PdfDocument => {
     coverRow('Juízo', [legalCase.division, legalCase.district].filter(Boolean).join(' — ') || undefined),
     coverRow(values['[DENOMINACAO_AUTOR]'], values['[NOME_AUTOR]']),
     coverRow(values['[DENOMINACAO_REU]'], values['[NOME_REU]']),
-    coverRow(ROLE[report.type], expert.name),
+    coverRow(ROLE[legalCase.serviceType], expert.name),
   ].join('')}</tbody></table><div class="rodape-capa">${date}${signature}</div></section>`;
   // Page to the judge (NLA-04), in the words of the validation user's model.
   const credentials = [
@@ -148,12 +160,12 @@ export const reportHtml = (data: ReportExportData): PdfDocument => {
     (legalCase.division ?? 'VARA').toUpperCase(),
   )}</p>${
     legalCase.processNumber ? `<p><strong>Processo:</strong> ${esc(legalCase.processNumber)}</p>` : ''
-  }<p class="tipo-abertura">${OPENING_TYPE[report.type]}</p><p class="texto"><strong>${esc(
+  }<p class="tipo-abertura">${OPENING_TYPE[legalCase.serviceType]}</p><p class="texto"><strong>${esc(
     expert.name.toUpperCase(),
   )}</strong>${credentials}, ${
-    ROLE[report.type]
+    ROLE[legalCase.serviceType]
   } nos autos do processo em epígrafe, vem, respeitosamente, à presença de Vossa Excelência, apresentar o ${
-    OPENING_TYPE[report.type]
+    OPENING_TYPE[legalCase.serviceType]
   }${values['[DATA_VISTORIA]'] ? ` referente à diligência realizada em ${esc(values['[DATA_VISTORIA]'])}` : ''}${
     legalCase.location ? `, ${esc(legalCase.location)}` : ''
   }, nos termos dos arts. 473 e 477 do CPC, pelas razões técnicas a seguir expostas.</p>${date}${signature}</section>`;
@@ -178,7 +190,7 @@ export const reportHtml = (data: ReportExportData): PdfDocument => {
     layout.opening ? closing : '',
   ].join('');
   return {
-    html: `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(TYPE[report.type])} ${esc(legalCase.processNumber)}</title><style>${css(layout)}</style></head><body>${body}</body></html>`,
+    html: `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(TYPE[legalCase.serviceType])} ${esc(legalCase.processNumber)}</title><style>${css(layout)}</style></head><body>${body}</body></html>`,
     ...reportHeaderFooter(data),
     margin: {
       top: cm(layout.marginTop),

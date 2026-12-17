@@ -30,7 +30,7 @@ spec: [.specs/features/automacao-datajud, .specs/features/disjuntor-datajud]
 
 ## Por que
 
-A usuária de validação descobre tarde que o processo foi suspenso, acabou em acordo ou teve alvará. O Datajud só **sugere**: nada muda sem a aprovação da pessoa (AD-268), e pagamento só pelo alvará, com valor, data e conta confirmados (AD-269).
+O usuário descobre tarde que o processo foi suspenso, acabou em acordo ou teve alvará. O Datajud só **sugere**: nada muda sem a aprovação da pessoa (AD-268), e pagamento só pelo alvará, com valor, data e conta confirmados (AD-269).
 
 ## Como
 

@@ -20,9 +20,9 @@ branches: [main]
 ## O que foi feito
 
 - **Status único do serviço**, na ordem da rotina (nomeado – aguardando aceite até concluído, mais suspenso e recusado/cancelado), no cadastro, na edição, no detalhe, na listagem, no filtro, no gráfico do início e nos PDFs. Saem a etapa, a fase detalhada e o status antigo; os serviços existentes são convertidos ao status equivalente.
-- **PDF do processo**: partes do último despacho (ou da petição inicial), data da última nomeação de perito e prazo do laudo em branco para a usuária de validação digitar.
+- **PDF do processo**: partes do último despacho (ou da petição inicial), data da última nomeação de perito e prazo do laudo em branco para o usuário digitar.
 - **Detalhe do serviço** sem o bloco "Dados do laudo trabalhista" e sem partes repetidas.
-- **Importar planilha de qualquer modelo**: o Field Desk mostra cada coluna com o campo sugerido (com ! no que não reconheceu), a usuária de validação confere e importa; o que não tem campo ou não dá para ler vai para Observações.
+- **Importar planilha de qualquer modelo**: o Field Desk mostra cada coluna com o campo sugerido (com ! no que não reconheceu), o usuário confere e importa; o que não tem campo ou não dá para ler vai para Observações.
 - Nomes: "Histórico de auditoria" (antes "Diário de bordo") e "Varas e comarcas" (antes "Varas").
 
 ## Por que

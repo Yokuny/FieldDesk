@@ -67,7 +67,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 - [ ] Conferência visual das telas no navegador (não feita nesta entrega).
 - [ ] A leitura de contatos no PDF só olha a mesma linha do nome; contato em linha separada não é lido.
-- [ ] Base de varas dos 24 TRTs: a usuária de validação cadastra depois (AD-151).
+- [ ] Base de varas dos 24 TRTs: o usuário cadastra depois (AD-151).
 
 ## Histórico
 

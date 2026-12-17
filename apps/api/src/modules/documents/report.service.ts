@@ -80,7 +80,12 @@ const DELIVERED_PHASE: Record<ServiceType, CasePhase> = {
   private_service: 'delivered',
 };
 
-const titleOf = (type: string): string => (type === 'technical_opinion' ? 'Parecer técnico' : 'Laudo pericial');
+const TITLE: Record<ServiceType, string> = {
+  expert_examination: 'Laudo pericial',
+  technical_assistance: 'Parecer técnico',
+  partnership: 'Laudo técnico',
+  private_service: 'Laudo técnico',
+};
 
 const withNumber = async <T extends { caseId: string }>(tenantId: string, items: T[]): Promise<T[]> => {
   const summaries = await caseService.findSummariesByIds(tenantId, [...new Set(items.map((item) => item.caseId))]);
@@ -232,7 +237,7 @@ export const createReport = async (
     signatoryId: data.signatoryId,
     layout: template.layout,
     type,
-    title: titleOf(type),
+    title: TITLE[legalCase.serviceType],
     templateId: template.id,
     templateName: template.name,
     sections: chosen.map(([section, variant]) => fromTemplate(section, variant, values)),
@@ -545,7 +550,7 @@ export const attachReport = async (
       caseId: legalCase.id,
       userId: ctx.userId,
       type,
-      title: titleOf(type),
+      title: TITLE[legalCase.serviceType],
       templateName: name.replace(/\.pdf$/i, ''),
       sections: [],
       layout: REPORT_LAYOUT_DEFAULT,

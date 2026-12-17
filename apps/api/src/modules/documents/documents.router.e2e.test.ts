@@ -250,13 +250,13 @@ describe('documentos e movimentações (DOC-02..04)', () => {
       'historico-auditoria.csv',
       'lancamentos.csv',
       'partes.csv',
-      'pericias.csv',
       'prazos.csv',
+      'servicos.csv',
       'usuarios.csv',
     ]);
     // UTF-8 with BOM (strFromU8's TextDecoder already strips the BOM from the text).
-    expect([...(files['pericias.csv'] as Uint8Array).subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
-    const cases = strFromU8(files['pericias.csv'] as Uint8Array);
+    expect([...(files['servicos.csv'] as Uint8Array).subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
+    const cases = strFromU8(files['servicos.csv'] as Uint8Array);
     expect(cases.startsWith('id;numeroProcesso;')).toBe(true);
     expect(cases).toContain('"Ruído; calor ""extremo"""');
     const users = strFromU8(files['usuarios.csv'] as Uint8Array);

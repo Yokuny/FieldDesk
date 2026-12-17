@@ -1,4 +1,10 @@
-import { type DocumentTextStyle, numberSections, type ReportFont, sectionTitle } from '@fielddesk/contracts';
+import {
+  type DocumentTextStyle,
+  numberSections,
+  type ReportFont,
+  type ServiceType,
+  sectionTitle,
+} from '@fielddesk/contracts';
 import {
   AlignmentType,
   BorderStyle,
@@ -222,8 +228,19 @@ const templateRows = (
     );
 };
 
-const OPENING_TYPE = { report: 'LAUDO TÉCNICO PERICIAL', technical_opinion: 'PARECER TÉCNICO' } as const;
-const ROLE = { report: 'Perito(a) do Juízo', technical_opinion: 'Assistente Técnico(a)' } as const;
+// By the type of the service: only the judicial ones speak of the court (AD-385).
+const OPENING_TYPE: Record<ServiceType, string> = {
+  expert_examination: 'LAUDO TÉCNICO PERICIAL',
+  technical_assistance: 'PARECER TÉCNICO',
+  partnership: 'LAUDO TÉCNICO',
+  private_service: 'LAUDO TÉCNICO',
+};
+const ROLE: Record<ServiceType, string> = {
+  expert_examination: 'Perito(a) do Juízo',
+  technical_assistance: 'Assistente Técnico(a)',
+  partnership: 'Responsável técnico',
+  private_service: 'Responsável técnico',
+};
 // 1 cm = 567 twips.
 const twips = (cm: number): number => Math.round(cm * 567);
 
@@ -250,7 +267,7 @@ export const reportDocx = async ({
   const date = right(values['[DATA_EXTENSO]'] ?? '', {}, 600);
   const signature = [
     right(expert.name, { bold: true, color }, 720),
-    right(ROLE[report.type]),
+    right(ROLE[legalCase.serviceType]),
     ...[expert.education, expert.professionalRegistration].flatMap((row) => (row ? [right(row)] : [])),
   ];
   const pageBreak = () => new Paragraph({ children: [new PageBreak()] });
@@ -264,10 +281,11 @@ export const reportDocx = async ({
     ['Juízo', [legalCase.division, legalCase.district].filter(Boolean).join(' — ') || undefined],
     [values['[DENOMINACAO_AUTOR]'], values['[NOME_AUTOR]']],
     [values['[DENOMINACAO_REU]'], values['[NOME_REU]']],
-    [ROLE[report.type], expert.name],
+    [ROLE[legalCase.serviceType], expert.name],
   ].filter((row): row is [string, string] => Boolean(row[0] && row[1]));
   const subtitle = [
-    values['[DATA_VISTORIA]'] && `Diligência pericial de ${values['[DATA_VISTORIA]']}`,
+    values['[DATA_VISTORIA]'] &&
+      `${['partnership', 'private_service'].includes(legalCase.serviceType) ? 'Vistoria' : 'Diligência pericial'} de ${values['[DATA_VISTORIA]']}`,
     legalCase.location,
   ].filter((row): row is string => Boolean(row));
   const logoSize = logo ? (imageDimensions(logo) ?? { width: 1, height: 1 }) : undefined;
@@ -293,7 +311,7 @@ export const reportDocx = async ({
     new Paragraph({
       alignment: AlignmentType.CENTER,
       spacing: { before: 1200, after: 240 },
-      children: [new TextRun({ text: OPENING_TYPE[report.type], bold: true, size: 52, color })],
+      children: [new TextRun({ text: OPENING_TYPE[legalCase.serviceType], bold: true, size: 52, color })],
     }),
     ...subtitle.map(
       (row) =>
@@ -358,7 +376,9 @@ export const reportDocx = async ({
     new Paragraph({
       alignment: AlignmentType.CENTER,
       spacing: { before: 480, after: 120 },
-      children: [new TextRun({ text: OPENING_TYPE[report.type], bold: true, size: layout.fontSize * 2 + 4, color })],
+      children: [
+        new TextRun({ text: OPENING_TYPE[legalCase.serviceType], bold: true, size: layout.fontSize * 2 + 4, color }),
+      ],
     }),
     new Paragraph({
       alignment: AlignmentType.JUSTIFIED,
@@ -366,7 +386,7 @@ export const reportDocx = async ({
       children: [
         new TextRun({ text: expert.name.toUpperCase(), bold: true }),
         new TextRun(
-          `${credentials}, ${ROLE[report.type]} nos autos do processo em epígrafe, vem, respeitosamente, à presença de Vossa Excelência, apresentar o ${OPENING_TYPE[report.type]}${inspection}, nos termos dos arts. 473 e 477 do CPC, pelas razões técnicas a seguir expostas.`,
+          `${credentials}, ${ROLE[legalCase.serviceType]} nos autos do processo em epígrafe, vem, respeitosamente, à presença de Vossa Excelência, apresentar o ${OPENING_TYPE[legalCase.serviceType]}${inspection}, nos termos dos arts. 473 e 477 do CPC, pelas razões técnicas a seguir expostas.`,
         ),
       ],
     }),
@@ -420,7 +440,7 @@ export const reportDocx = async ({
   const expertHeader = band(
     [
       small(expert.name, { bold: true, color, allCaps: true }),
-      small(ROLE[report.type]),
+      small(ROLE[legalCase.serviceType]),
       ...(headerCredentials ? [small(headerCredentials)] : []),
     ],
     new Paragraph({

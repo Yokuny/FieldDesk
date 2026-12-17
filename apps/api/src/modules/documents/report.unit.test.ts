@@ -316,6 +316,18 @@ describe('exportação (LAU-03.2)', () => {
     expect(office.footerTemplate).toContain('CREA 1 · Tel. (47) 9999-0000');
   });
 
+  it('PDF: serviço do escritório sai como laudo técnico do responsável técnico, sem o juízo (AD-385)', () => {
+    const base = data();
+    const { html, headerTemplate } = reportHtml({
+      ...base,
+      legalCase: { ...base.legalCase, serviceType: 'private_service' },
+    });
+    expect(html).toContain('LAUDO TÉCNICO');
+    expect(html).not.toContain('LAUDO PERICIAL');
+    expect(headerTemplate).toContain('Responsável técnico');
+    expect(headerTemplate).not.toContain('Perito(a) do Juízo');
+  });
+
   it('PDF: capa, sumário numerado, seções e quebra de página', () => {
     const { html, footerTemplate } = reportHtml(data());
     expect(html).toContain('LAUDO PERICIAL');

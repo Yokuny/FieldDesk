@@ -85,7 +85,7 @@ const LABELS: Record<string, string> = {
   fees_and_taxes: 'Taxas e impostos',
   other_expenses: 'Outras despesas',
   movement: 'última movimentação',
-  appointment: 'nomeação, sem movimentação',
+  appointment: 'início do serviço, sem movimentação',
   created: 'cadastro, sem movimentação',
   // Field (AD-130): agents, documents and attendee capacity.
   noise: 'Ruído',

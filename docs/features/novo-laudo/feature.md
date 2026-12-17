@@ -74,7 +74,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 ## Pendências
 
 - [ ] Conferência visual das telas novas no navegador (não feita nesta entrega).
-- [ ] Textos-base dos itens novos do modelo trabalhista ficam vazios para a usuária de validação escrever (só os que o processo/vistoria preenchem vêm com texto).
+- [ ] Textos-base dos itens novos do modelo trabalhista ficam vazios para o usuário escrever (só os que o processo/vistoria preenchem vêm com texto).
 - [ ] Responsável técnico excluído: o laudo dele volta a sair com quem gera o arquivo.
 
 ## Histórico

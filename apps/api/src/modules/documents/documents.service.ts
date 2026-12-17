@@ -146,7 +146,7 @@ export const exportData = async (ctx: DocumentContext): Promise<GeneratedFile> =
     activityLogService.listForExport(tenantId),
   ]);
   const files = {
-    'pericias.csv': toCsv(
+    'servicos.csv': toCsv(
       [
         ['id', (p) => p.id],
         ['numeroProcesso', (p) => p.processNumber],
@@ -190,7 +190,7 @@ export const exportData = async (ctx: DocumentContext): Promise<GeneratedFile> =
     'prazos.csv': toCsv(
       [
         ['id', (p) => p.id],
-        ['periciaId', (p) => p.caseId],
+        ['servicoId', (p) => p.caseId],
         ['title', (p) => p.title],
         ['vencimento', (p) => p.dueDate],
         ['status', (p) => p.status],
@@ -202,7 +202,7 @@ export const exportData = async (ctx: DocumentContext): Promise<GeneratedFile> =
     'compromissos.csv': toCsv(
       [
         ['id', (c) => c.id],
-        ['periciaId', (c) => c.caseId],
+        ['servicoId', (c) => c.caseId],
         ['type', (c) => c.type],
         ['title', (c) => c.title],
         ['start', (c) => c.start],
@@ -217,7 +217,7 @@ export const exportData = async (ctx: DocumentContext): Promise<GeneratedFile> =
     'lancamentos.csv': toCsv(
       [
         ['id', (l) => l.id],
-        ['periciaId', (l) => l.caseId],
+        ['servicoId', (l) => l.caseId],
         ['natureza', (l) => l.kind],
         ['categoria', (l) => l.category],
         ['description', (l) => l.description],

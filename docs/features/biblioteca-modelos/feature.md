@@ -26,7 +26,7 @@ branches: [main]
 - **Usar no escritório** (detalhe do modelo padrão): copia o modelo para a Biblioteca do escritório, com o mesmo nome e a área dele.
 - **Importar modelo** (PDF ou Word): títulos numerados ou de estilo Título viram itens e subitens; o sumário é ignorado; no Word ficam negrito, itálico, sublinhado, listas e tabelas. Abre o modelo para editar e reorganizar.
 - **Cabeçalho e rodapé** do laudo vêm de quem assina e da logo do escritório no desenho da usuária de validação, quando o escritório não escreveu os seus em Escritório; o anexo é só o desenho, nenhum dado dele fica no sistema (AD-206).
-- **Layout da usuária de validação** como padrão (PDF e Word): capa com logo, título grande, data da vistoria e local, quadro do processo, data e assinatura à direita; sumário; abertura ao juiz; títulos em azul-marinho com traço; "É o laudo." no fim. Personalizável no "Layout".
+- **Layout padrão** (o desenho da usuária de validação) (PDF e Word): capa com logo, título grande, data da vistoria e local, quadro do processo, data e assinatura à direita; sumário; abertura ao juiz; títulos em azul-marinho com traço; "É o laudo." no fim. Personalizável no "Layout".
 
 ## Por que
 

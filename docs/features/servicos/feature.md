@@ -28,7 +28,7 @@ branches: [main]
 
 ## Por que
 
-A usuária de validação trabalha com serviços que nem sempre são nomeação judicial e quer ver, por serviço, se foi pago e quanto sobra depois das despesas. As escolhas foram dela (2026-11-02): status novo ao lado das etapas, pagamento automático pelos recebimentos, líquido sobre o honorário fixado/contratado (ou o proposto) e número de processo opcional só no tipo novo.
+O usuário trabalha com serviços que nem sempre são nomeação judicial e quer ver, por serviço, se foi pago e quanto sobra depois das despesas. As escolhas foram dela (2026-11-02): status novo ao lado das etapas, pagamento automático pelos recebimentos, líquido sobre o honorário fixado/contratado (ou o proposto) e número de processo opcional só no tipo novo.
 
 Não desfazer sem ler: tipo novo é `courtType: 'other'` + `serviceType` (nome), sem coleção própria (AD-158); categoria nova de despesa é `other_expenses` + `categoryName` (AD-159); a data da perícia chega à agenda pelo evento `case:inspection_scheduled` porque `case` não depende de `agenda` (AD-160).
 

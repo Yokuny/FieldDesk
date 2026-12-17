@@ -23,7 +23,7 @@ spec: [.specs/features/laudo-vistoria]
 
 ## Por que
 
-O que a usuária de validação colhe em campo ainda é redigitado no laudo (relatório fotográfico e anotações), e um laudo concluído por engano só sai excluindo a perícia. A AD-149 libera reabrir e excluir o laudo concluído, com a exclusão protegida por confirmação digitada.
+O que o usuário colhe em campo ainda é redigitado no laudo (relatório fotográfico e anotações), e um laudo concluído por engano só sai excluindo a perícia. A AD-149 libera reabrir e excluir o laudo concluído, com a exclusão protegida por confirmação digitada.
 
 ## Como
 

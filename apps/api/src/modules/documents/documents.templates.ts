@@ -88,7 +88,7 @@ const laborData = (legalCase: Case) =>
         : undefined,
     ],
     ['Função do reclamante', legalCase.claimantJob],
-    ['Local da perícia', legalCase.location],
+    ['Local da vistoria', legalCase.location],
   ]);
 
 const hasLaborData = (legalCase: Case) =>
@@ -173,7 +173,7 @@ export const sheetHtml = (data: SheetData): PdfDocument => {
       section('Movimentações', movements),
       financeSummary,
       section(
-        'Perito responsável',
+        'Responsável técnico',
         fields([
           ['Nome', expert.name],
           ['Registro profissional', expert.professionalRegistration],
@@ -202,7 +202,7 @@ export const checklistHtml = (data: ChecklistData): PdfDocument => {
       esc(party.type === 'lawyer' ? `Advogado (${sides[party.side].toLowerCase()})` : sides[party.side]),
       '',
     ]),
-    [esc(expert.name), 'Perito', ''],
+    [esc(expert.name), 'Responsável técnico', ''],
     ...rowsBlank(4, 3),
   ];
 
@@ -220,7 +220,7 @@ export const checklistHtml = (data: ChecklistData): PdfDocument => {
           [sides.defendant, sideNames(legalCase, 'defendant') || '—'],
           ['Objeto', legalCase.subject],
           ['Função do reclamante', legalCase.claimantJob],
-          ['Local da perícia', legalCase.location],
+          ['Local da vistoria', legalCase.location],
           ['Data e hora da vistoria', '____/____/________   ____:____'],
         ]),
       ),
@@ -494,7 +494,7 @@ export const inspectionHtml = (data: InspectionTermData): PdfDocument => {
           ...record.attendees.map((attendee) =>
             signatureBox(attendee.name, ATTENDEE_CAPACITY[attendee.capacity] ?? '', signatures.get(attendee.id)),
           ),
-          signatureBox(expert.name, 'Perito'),
+          signatureBox(expert.name, 'Responsável técnico'),
         ].join('')}</div>`,
       ),
     ].join(''),

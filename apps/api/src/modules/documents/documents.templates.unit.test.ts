@@ -188,7 +188,7 @@ describe('documentos (DOC-02, DOC-03)', () => {
         },
       ],
     });
-    expect(html).toContain('01/08/2026 (nomeação, sem movimentação)');
+    expect(html).toContain('01/08/2026 (início do serviço, sem movimentação)');
     expect(html).toContain('>91<');
   });
 });

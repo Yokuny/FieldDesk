@@ -590,7 +590,8 @@ const translations: Record<string, string> = {
   received_by_category: 'Recebido no período por categoria; o percentual compara com o período anterior',
   expenses_by_category: 'Despesas do período por categoria; o percentual compara com o período anterior',
   services_intake: 'Entrada de serviços',
-  services_intake_scope: 'Novos serviços por mês e tipo, pela data de início ou pelo cadastro, sem os cancelados',
+  services_intake_scope:
+    'Novos serviços por mês e tipo, pela data da contratação (na perícia, a da nomeação) ou do cadastro, sem os cancelados',
   services_mix: 'Mix de serviços',
   services_mix_scope: 'Todos os serviços desde o início, por tipo',
   services_mix_month_scope: 'Serviços novos do mês escolhido, por tipo',
