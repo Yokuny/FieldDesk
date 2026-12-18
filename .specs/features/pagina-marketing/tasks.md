@@ -7,10 +7,11 @@ Em toda task com cena: quadro final no HTML (D2), textos por `t()` depois de con
 navegador em 390 e 1440 px, com e sem "reduzir movimento".
 
 ### T1 — Base (D1, D3, D4, D7, D9)
-- `gsap` 3.15.1 no `apps/site`; `page.astro` com largura total e `noindex` opcionais; fundo `bg-surface-raised`.
-- `site.css`: `.night`, grão, tempos e curvas. `split-title.astro` e o observador de `data-visible`.
+- `gsap` 3.15.1 no `apps/site`; `page.astro` com largura total, `noindex` e fundo `bg-surface-raised` opcionais, ligados
+  só em `/preview`.
+- `site.css`: `.night` com todas as cores derivadas que os componentes usam (D3), grão, tempos e curvas. `split-title.astro` e o observador de `data-visible`.
 - `/preview` com o título do topo, o apoio, os botões e a linha da Prospecção.
-- Conferir as outras oito páginas com o fundo novo.
+- Conferir que as páginas no ar saem iguais e que `/preview` aparece inteira com o JavaScript desligado.
 
 ### T2 — Telas do produto (D2)
 - `components/screens/`: janela, celular, cursor com nome, lista de serviços, Prazos, Agenda, Financeiro, laudo, ficha.
@@ -41,7 +42,8 @@ navegador em 390 e 1440 px, com e sem "reduzir movimento".
 - Duas faixas em sentidos opostos, matriz de 100 pontos e as quatro colunas de segurança.
 
 ### T10 — Planos, dúvidas e chamada final (MKT-04)
-- Chave mensal/anual e plano recomendado em `.night`, preços do contrato; a rota chega reta ao botão "Começar".
+- `components/home/plans.tsx` com a chave mensal/anual e o plano recomendado em `.night`, preços do contrato e teste
+  próprio (o preço muda com a chave, então não ficam todos na tela ao mesmo tempo); a rota chega reta ao botão "Começar".
 
 ### T11 — Cabeçalho e rodapé (MKT-06)
 - Menu fixo com o painel de Recursos; tela cheia no celular.
@@ -51,8 +53,9 @@ navegador em 390 e 1440 px, com e sem "reduzir movimento".
 - **O usuário aprova `/preview`**, no computador e no celular.
 
 ### T13 — Troca (D9)
-- `/preview` vira `/`; o cabeçalho novo passa a ser o do site todo.
-- Apagar o `index.astro` antigo, `public/screens/`, as ilustrações da página inicial e as chaves de texto que sobrarem.
+- `/preview` vira `/`; o cabeçalho novo e o fundo claro passam a ser os do site todo, sem opção. Conferir as outras oito
+  páginas.
+- Apagar o `index.astro` antigo, `components/plans.tsx` e o teste dele, `public/screens/`, as ilustrações da página inicial e as chaves de texto que sobrarem.
 - `docs/partners.md` (a linha das ilustrações passa a citar só `security.webp`), `apps/site/README.md`, skill
   `fielddesk-mcp` (trecho da ElevenLabs) e `feature.md`.
 

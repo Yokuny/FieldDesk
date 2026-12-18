@@ -80,7 +80,7 @@ Toda tela do produto é escrita no estado **final** da cena. O JavaScript volta 
 
 Testado numa página descartável em 2026-12-18: trocar `--theme-main` numa seção **não** funciona, porque as cores
 derivadas são calculadas uma vez em `:root`; e a classe `.navy` do app não muda nada dentro de uma seção e ainda traz o
-ciano, que a AD-384 proíbe na marca. O que funciona é redeclarar as cores já derivadas:
+ciano, que a AD-384 proíbe na marca. O que funciona é redeclarar as cores já derivadas. Bloco testado:
 
 ```css
 .night {
@@ -93,6 +93,11 @@ ciano, que a AD-384 proíbe na marca. O que funciona é redeclarar as cores já 
   --ring: #ffb020;
 }
 ```
+
+Este é o mínimo testado (fundo, texto, apoio, borda e âmbar). Pela mesma razão, **toda** cor derivada que um componente
+leia ali dentro precisa estar no bloco, senão aparece a versão clara. A T1 completa a lista com o que `button`, `item`,
+`tabs`, `carousel` e `badge` usam (entre elas `--impact`, `--card`, `--muted`, `--accent`, `--secondary`,
+`--primary-foreground` e `--primary-hover`) e confere cada um deles dentro de `.night`.
 
 Contraste calculado: texto 13,6; texto de apoio 8,5; âmbar sobre marinho 8,7. **Âmbar sobre linho dá 1,7 e nunca vira
 texto**: no claro, âmbar só preenche e traça; palavra em destaque usa `--highlight`.
@@ -111,7 +116,8 @@ usuário caber em duas linhas no computador.
 | Apoio | 20 / 30 | 17 / 26 | 400 | 0 |
 | Rótulo | 12 / 16, maiúsculas, Geist Mono | igual | 500 | 0,06em |
 
-Medido com a fonte real: em 56 px o título quebra em "Prospecção, contratação, planejamento / e execução em um lugar
+O topo é centralizado, com a janela embaixo e não ao lado: o título precisa dos 1.080 px de largura para caber em duas
+linhas (em 944 px já são três). Medido com a fonte real: em 56 px o título quebra em "Prospecção, contratação, planejamento / e execução em um lugar
 só"; em 36 px, num celular de 360 a 390, ocupa cinco linhas e nenhuma palavra é cortada.
 
 **Título em duas metades**: uma chave só no dicionário, com quebra de linha no texto; o componente `split-title.astro`
@@ -160,6 +166,8 @@ traço âmbar; o que a pessoa faz tem cursor com nome.
 
 - Um `IntersectionObserver` para a página toda marca `data-visible` nas seções e cenas. O CSS parte disso: entrada da
   seção uma vez, e laço parado enquanto a cena está fora da tela.
+- A seção só começa escondida depois que o próprio script marca o documento (`data-motion` no `<html>`). Sem JavaScript a
+  marca não existe e tudo aparece, como pede a D2.
 - Todo laço e toda entrada ficam dentro de `@media (prefers-reduced-motion: no-preference)`. Quem pede menos movimento
   recebe o quadro final porque a regra nunca se aplica, e não porque outra a desfaz.
 - Tempos e curvas da spec viram variáveis no `site.css`.
@@ -184,7 +192,12 @@ Cada envio para a `main` publica o site. A página nova cresce em `/preview`, co
 A página atual fica no ar até o usuário aprovar; a T13 troca tudo de uma vez e apaga `/preview`, o `index.astro` antigo,
 as capturas de `public/screens/` e as ilustrações da página inicial. Fica só `public/images/security.webp`.
 
-O cabeçalho novo também nasce em `/preview`, porque os links dele apontam para seções que a página atual não tem.
+Três peças são divididas com as páginas no ar e por isso só mudam nelas na T13. Até lá:
+
+- **cabeçalho**: o novo nasce em `/preview`, porque os links dele apontam para seções que a página atual não tem;
+- **fundo**: `page.astro` recebe o fundo novo por opção, ligada só em `/preview`;
+- **planos**: a página nova usa um componente próprio (`components/home/plans.tsx`); o `components/plans.tsx` de hoje não é
+  tocado e sai na T13, junto com o teste dele.
 
 ### D10 — Ilhas React
 
@@ -193,7 +206,7 @@ O cabeçalho novo também nasce em `/preview`, porque os links dele apontam para
 | Carrossel de recursos | `@fielddesk/ui` `carousel` | ao aparecer |
 | Jeitos de trabalhar | `@fielddesk/ui` `tabs` | ao aparecer |
 | Dúvidas | `@fielddesk/ui` `faq-list` | ao aparecer |
-| Planos | `plans.tsx`, que ganha a chave mensal/anual | ao aparecer |
+| Planos, com a chave mensal/anual | `components/home/plans.tsx`, novo (D9) | ao aparecer |
 | Menu com painel e menu do celular | componente novo do site | com a página parada |
 
 O HTML das ilhas sai pronto na publicação: texto, cartões e preços existem sem JavaScript. O plano recomendado é o mesmo

@@ -14,7 +14,7 @@ Os servidores estão em `.vscode/mcp.json` (VS Code) e `.mcp.json` (Claude Code)
 Sem conexão, diga ao usuário para criar a API key em https://context7.com/dashboard?tab=overview&apiKeyAction=create e inseri-la para poder continuar:
 
 - **VS Code**: iniciar o servidor `context7` e colar a key no prompt `context7-api-key`.
-- **Claude Code**: `"env": { "CONTEXT7_API_KEY": "<key>" }` no `~/.claude/settings.json` do usuário e reabrir o app. Vale para o terminal e para o app de desktop, que não lê o `~/.zshrc`.
+- **Claude Code**: `"env": { "CONTEXT7_API_KEY": "<key>" }` no `~/.claude/settings.json` do usuário e reabrir o app. O app de desktop não lê o `~/.zshrc`. Conferido pelo terminal em 2026-12-18; no app de desktop, a confirmar depois de reabrir.
 
 "Invalid API key" também aparece quando a variável não chega ao processo. Antes de pedir outra key, confira se ela está no `env` acima.
 
