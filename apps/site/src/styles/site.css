@@ -4,3 +4,141 @@
 @import "shadcn/tailwind.css";
 @import "@fielddesk/ui/theme.css";
 @source "../../../../packages/ui/src";
+
+/* Curves of the home page: a piece comes in, travels, or settles in its place. */
+@theme {
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-travel: cubic-bezier(0.5, 0, 0.5, 1);
+  --ease-settle: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* The white of the product screens and cards, over the light linen of the page. */
+  --color-sheet: white;
+}
+
+/* Type of the home page: tight titles and mono labels. */
+@utility title-hero {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  @variant lg {
+    font-size: 3.5rem;
+    line-height: 3.875rem;
+  }
+}
+
+@utility title-section {
+  font-size: 2rem;
+  line-height: 2.25rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  @variant lg {
+    font-size: 3rem;
+    line-height: 3.3125rem;
+  }
+}
+
+@utility title-night {
+  font-size: 2.75rem;
+  line-height: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  @variant lg {
+    font-size: 5rem;
+    line-height: 5.5rem;
+  }
+}
+
+@utility title-row {
+  font-size: 1.75rem;
+  line-height: 2rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  @variant lg {
+    font-size: 2.5rem;
+    line-height: 2.875rem;
+  }
+}
+
+@utility lead {
+  font-size: 1.0625rem;
+  line-height: 1.625rem;
+  color: var(--muted-foreground);
+  @variant lg {
+    font-size: 1.25rem;
+    line-height: 1.875rem;
+  }
+}
+
+@utility label-mono {
+  font-family: var(--font-fallback-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Grain over a gradient: a few bytes of SVG noise. */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+/* Ring of light around the main button of the top, under the mouse or the focus. Once in the page. */
+@property --ring-turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes ring-turn {
+  to {
+    --ring-turn: 360deg;
+  }
+}
+
+@utility spin-ring {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    padding: 2px;
+    border-radius: 17px;
+    background: conic-gradient(from var(--ring-turn), transparent 20%, var(--primary), var(--impact), transparent 80%);
+    mask:
+      linear-gradient(black 0 0) content-box exclude,
+      linear-gradient(black 0 0);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  &:is(:hover, :focus-visible)::after {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:is(:hover, :focus-visible)::after {
+      animation: ring-turn 1.5s linear infinite;
+    }
+  }
+}
+
+/* Motion (AD-386): the HTML is the final frame. Everything here needs the mark of the script of motion.astro and a
+   person who did not ask for less motion; without either, the page is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion] [data-reveal] {
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity 0.6s var(--ease-enter),
+      translate 0.6s var(--ease-enter);
+  }
+
+  [data-motion] [data-reveal][data-visible] {
+    opacity: 1;
+    translate: none;
+  }
+
+  [data-motion] [data-scene]:not([data-visible]) * {
+    animation-play-state: paused !important;
+  }
+}

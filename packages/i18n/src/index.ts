@@ -163,6 +163,12 @@ const translations: Record<string, string> = {
   field_photo_alt: 'Profissional fotografando trincas na fachada de um prédio',
   office_team_alt: 'Equipe do escritório dividindo o trabalho em volta da mesa',
   organized_desk_alt: 'Mesa de trabalho arrumada no fim do dia, com o notebook fechado e uma pasta só',
+  // Home page of the site (MKT, AD-386): `\n` marks where the second, lighter half of a title begins.
+  technical_services_management: 'gestão de serviços técnicos',
+  prospecting_hiring_planning_execution: 'Prospecção, contratação, planejamento e\u00a0execução em um lugar só',
+  everything_linked_register_once:
+    'Serviços, prazos, vistorias, laudos e honorários ligados entre si. Você cadastra uma vez e o resto acompanha.',
+  prospecting_only_court_complete_plan: 'Prospecção para serviços na Justiça, no plano Completo.',
   news: 'Novidades',
   security: 'Segurança',
   support: 'Suporte',

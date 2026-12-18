@@ -2622,7 +2622,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 
 ## Handoff
 
-- **Feature**: `pagina-marketing` — planejada: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18, respostas do usuário recebidas, design e tasks prontos (AD-386, AD-387). Sem código: começa pela T1 quando o usuário liberar o design e responder sobre a Prospecção no título (D8).
+- **Feature**: `pagina-marketing` — em andamento: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18, respostas do usuário recebidas, design e tasks prontos e liberados (AD-386, AD-387, AD-388). Em construção em `/preview`, uma task por commit (`tasks.md`); a página no ar só troca na T13, depois de o usuário aprovar.
 - **Feature**: `editor-laudos` — planejada: spec inicial de 2026-12-18 (editor de laudos e resumo do processo, AD-389). Espera as respostas 1 a 8 da usuária de validação e 9 a 12 do usuário; sem código até decidir fornecedor, limite e LGPD.
 
 - **Feature**: `site-divulgacao` — parcial: site no ar em `https://fielddesk.com.br` (T1 a T9, AD-377 a AD-381 e AD-383), páginas públicas fora do app, sem redirecionamento. Vercel, DNS, `www` em 308 e Google Cloud na raiz feitos pelo usuário. Falta o texto final da privacidade e dos termos (pede a nova verificação da marca no Google). A página de marketing nova é a feature `pagina-marketing`.

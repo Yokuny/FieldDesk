@@ -1,0 +1,13 @@
+---
+// Title in two halves from one text of the dictionary: the line break marks where the second, lighter half begins.
+export type Props = { text: string; size: 'section' | 'night' | 'row'; class?: string };
+
+const SIZES = { section: 'title-section', night: 'title-night', row: 'title-row' };
+const { text, size, class: className } = Astro.props;
+const [first, second] = text.split('\n');
+---
+
+<h2 class:list={[SIZES[size], className]}>
+  {first}
+  <span class="block text-subtle-foreground">{second}</span>
+</h2>

@@ -1,0 +1,33 @@
+---
+// One observer for the whole page: `data-reveal` comes in once, `data-scene` only plays while it is on the screen and
+// plays again from the start under the mouse. What is already on the screen is marked before the page is hidden, so
+// nothing blinks.
+---
+
+<script>
+  const targets = [...document.querySelectorAll<HTMLElement>('[data-reveal], [data-scene]')];
+  for (const target of targets) {
+    const { top, bottom } = target.getBoundingClientRect();
+    target.toggleAttribute('data-visible', top < innerHeight && bottom > 0);
+  }
+  document.documentElement.setAttribute('data-motion', '');
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting || target.hasAttribute('data-scene')) target.toggleAttribute('data-visible', isIntersecting);
+      }
+    },
+    { threshold: 0.15 },
+  );
+  for (const target of targets) observer.observe(target);
+
+  for (const scene of document.querySelectorAll('[data-scene="replay"]')) {
+    scene.addEventListener('pointerenter', () => {
+      for (const animation of scene.getAnimations({ subtree: true })) {
+        animation.currentTime = 0;
+        animation.play();
+      }
+    });
+  }
+</script>

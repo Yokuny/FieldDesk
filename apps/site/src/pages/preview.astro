@@ -1,0 +1,13 @@
+---
+// The new home page while it is built (AD-386): out of the search engines, with no link to it. It becomes index.astro
+// when the user approves it.
+import { t } from '@fielddesk/i18n';
+import Hero from '../components/home/hero.astro';
+import Motion from '../components/home/motion.astro';
+import Page from '../layouts/page.astro';
+---
+
+<Page title={`Field Desk: ${t('technical_services_management')}`} description={t('everything_linked_register_once')} wide preview>
+  <Hero />
+  <Motion />
+</Page>

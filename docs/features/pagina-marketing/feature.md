@@ -3,15 +3,15 @@ feature: Página de marketing a partir do clickup.com
 slug: pagina-marketing
 descricao: A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base
 data: 2026-12-18
-status: planejado
-areas: [apps/site, packages/i18n]
+status: em-andamento
+areas: [apps/site, packages/i18n, packages/ui]
 decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388]
 spec: [.specs/features/pagina-marketing]
 ---
 
 # Página de marketing a partir do clickup.com
 
-**Status**: planejado · **Atualizado**: 2026-12-18 · **Áreas**: `apps/site`, `packages/i18n`
+**Status**: em andamento · **Atualizado**: 2026-12-18 · **Áreas**: `apps/site`, `packages/i18n`, `packages/ui`
 
 > Documento vivo. A intenção está em `.specs/features/pagina-marketing/spec.md`.
 > Correlação com o git: `git log --oneline -i --grep='pagina-marketing'`.
@@ -24,7 +24,9 @@ spec: [.specs/features/pagina-marketing]
 - Spec da página nova (`.specs/features/pagina-marketing/spec.md`): o que cada seção da base vira no Field Desk,
   textos, roteiro das cenas, regras de movimento, celular e a proposta de tecnologia.
 - Design e tasks (`design.md`, `tasks.md`): respostas do usuário, telas em HTML escritas no quadro final (AD-386), GSAP em
-  duas cenas (AD-387), cores do bloco escuro testadas e construção em `/preview` até a aprovação. Sem código.
+  duas cenas (AD-387), cores do bloco escuro testadas e construção em `/preview` até a aprovação.
+- Página nova em construção em `/preview` (`apps/site/src/pages/preview.astro`), uma seção por arquivo em
+  `apps/site/src/components/home/`.
 
 ## Por que
 
@@ -35,7 +37,7 @@ entra, porque o Field Desk não tem; essas seções viram outra coisa verdadeira
 
 ## Como
 
-Sem código ainda. A página nova cresce em `/preview`, fora dos buscadores, e troca a atual de uma vez depois de o usuário
+A página nova cresce em `/preview`, fora dos buscadores, e troca a atual de uma vez depois de o usuário
 aprovar (`design.md`, D9), porque cada envio para a `main` publica o site.
 
 As imagens do estudo ficam só no computador do usuário, em `.specs/features/pagina-marketing/clickup-prints.local/`
@@ -48,12 +50,17 @@ Lighthouse no celular.
 
 ## Pendências
 
-- [ ] Usuário: liberar o design e dizer se a Prospecção fica no título com o aviso do plano (`design.md`, D8).
 - [ ] Quando o editor de laudos ou o resumo do processo for ao ar, mover o cartão de "Em breve" para o carrossel.
-- [ ] Código, T1 a T14 do `tasks.md`.
+- [ ] Código, T2 a T14 do `tasks.md`.
 
 ## Histórico
 
+- 2026-12-18 — Design liberado pelo usuário, com o aviso da Prospecção no topo. T1: GSAP no `apps/site`, opções `wide` e
+  `preview` em `page.astro`, cores do bloco escuro, tipografia, observador de movimento e o topo sem a janela. As nove
+  páginas no ar foram comparadas com as de antes e saem iguais.
+  Mudou em relação ao design (D3): as cores do bloco marinho não são uma lista no `site.css`. A regra da AD-358 só aceita cor
+  no tema, então `.night` virou um bloco de `packages/ui/src/theme.css` com as três cores de origem, e a derivação do tema
+  roda de novo dentro dele. Uma tela clara ali dentro usa a classe `linen`.
 - 2026-12-18 — Pedido do usuário: a página já apresenta o editor de laudos e o resumo do processo (`editor-laudos`). Entram
   numa seção própria com o selo "Em breve" (`design.md`, D11; AD-388), o que muda a regra de mostrar só o que existe.
 - 2026-12-18 — Respostas do usuário: cena presa com fotos, PDFs e áudios que viram a ficha de um serviço; fundo linho quase

@@ -9,7 +9,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 ## Em andamento
 
 - [`editor-laudos`](features/editor-laudos/feature.md) — **planejado** — A tela Laudos vira um editor com áudios, documentos, fotos e assinaturas do serviço, e o PDF do processo vira resumo em texto e áudio
-- [`pagina-marketing`](features/pagina-marketing/feature.md) — **planejado** — A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base
+- [`pagina-marketing`](features/pagina-marketing/feature.md) — **em-andamento** — A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base
 - [`site-divulgacao`](features/site-divulgacao/feature.md) — **parcial** — A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva ao cadastro; as páginas públicas saem do app para o site
 - [`google-agenda`](features/google-agenda/feature.md) — **parcial** — A pessoa vincula a conta do Google e os compromissos e prazos do escritório chegam ao Google Agenda dela na hora
 - [`intimacoes-djen`](features/intimacoes-djen/feature.md) — **planejado** — A intimação do DJEN que pede algo do escritório vira sugestão de prazo no serviço, com a aprovação da pessoa
@@ -38,7 +38,7 @@ _Nenhum._
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Editor de laudos e resumo do processo](features/editor-laudos/feature.md) | A tela Laudos vira um editor com áudios, documentos, fotos e assinaturas do serviço, e o PDF do processo vira resumo em texto e áudio | planejado | 2026-12-18 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/editor-laudos) | — |
-| [Página de marketing a partir do clickup.com](features/pagina-marketing/feature.md) | A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base | planejado | 2026-12-18 | `apps/site` `packages/i18n` | [spec](../.specs/features/pagina-marketing) | — |
+| [Página de marketing a partir do clickup.com](features/pagina-marketing/feature.md) | A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base | em-andamento | 2026-12-18 | `apps/site` `packages/i18n` `packages/ui` | [spec](../.specs/features/pagina-marketing) | — |
 | [Site de divulgação na raiz do domínio](features/site-divulgacao/feature.md) | A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva ao cadastro; as páginas públicas saem do app para o site | parcial | 2026-12-18 | `apps/site` `apps/web` `apps/api` `packages/contracts` `packages/ui` | [spec](../.specs/features/site-divulgacao) | — |
 | [Google Agenda na agenda](features/google-agenda/feature.md) | A pessoa vincula a conta do Google e os compromissos e prazos do escritório chegam ao Google Agenda dela na hora | parcial | 2026-12-12 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` `packages/google-calendar` | [spec](../.specs/features/google-agenda) | 2 |
 | [Agenda por eventos](features/agenda-eventos/feature.md) | Perícia, prazos, vencimentos e recebimentos do financeiro chegam à agenda por evento, com tipo, estado e filtro | concluido | 2026-12-11 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/agenda-eventos) | 1 |
@@ -114,7 +114,7 @@ _Nenhum._
 - **`packages/google-calendar`** — [google-agenda](features/google-agenda/feature.md)
 - **`packages/i18n`** — [pagina-marketing](features/pagina-marketing/feature.md)
 - **`packages/mail`** — [nome-field-desk](features/nome-field-desk/feature.md), [feedback-usuario](features/feedback-usuario/feature.md), [central-notificacoes](features/central-notificacoes/feature.md)
-- **`packages/ui`** — [site-divulgacao](features/site-divulgacao/feature.md), [nome-field-desk](features/nome-field-desk/feature.md), [temas](features/temas/feature.md), [tour-guiado](features/tour-guiado/feature.md), [fundacao](features/fundacao/feature.md), [custo-deslocamento](features/custo-deslocamento/feature.md)
+- **`packages/ui`** — [pagina-marketing](features/pagina-marketing/feature.md), [site-divulgacao](features/site-divulgacao/feature.md), [nome-field-desk](features/nome-field-desk/feature.md), [temas](features/temas/feature.md), [tour-guiado](features/tour-guiado/feature.md), [fundacao](features/fundacao/feature.md), [custo-deslocamento](features/custo-deslocamento/feature.md)
 - **`tests`** — [temas](features/temas/feature.md), [api-padrao-unico](features/api-padrao-unico/feature.md), [fundacao](features/fundacao/feature.md), [english-naming](features/english-naming/feature.md)
 
 ## Decisões recentes

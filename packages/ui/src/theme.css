@@ -97,9 +97,24 @@
   --link: var(--theme-accent);
 }
 
-/* Derivation: written once, recomputed from the source colors of the theme on html. Where the
-   light and dark formulas differ, light-dark() follows the color-scheme the theme declares. */
-:root {
+/* Night: linen turned around, the navy block with amber of the brand (AD-384) inside a light page of the site. Not a
+   theme of the app. A light screen inside it takes the `linen` class. */
+.night {
+  color-scheme: dark;
+  --theme-main: #14213d;
+  --theme-support: #f1ece3;
+  --theme-accent: #ffb020;
+  --primary-foreground: #0a111f;
+  --highlight: var(--theme-accent);
+  --link: var(--theme-accent);
+}
+
+/* Derivation: written once, recomputed from the source colors of the theme on html, and again in a block of the site
+   that changes them (`night`, and `linen` inside it). Where the light and dark formulas differ, light-dark() follows
+   the color-scheme the theme declares. */
+:root,
+.night,
+.linen {
   --radius: 0.625rem;
 
   /* 60%: the canvas and the surfaces around it, the main color tinted with the support. */

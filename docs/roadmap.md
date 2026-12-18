@@ -19,7 +19,7 @@ que falta dele (regras do cível com a usuária de validação, primeiras rodada
 
 | Item | Feature | Notas |
 | --- | --- | --- |
-| Página de marketing nova, a partir do clickup.com: produto em movimento, em componentes HTML | `pagina-marketing` | Spec, design e tasks de 2026-12-18 (AD-386, AD-387); espera o usuário liberar o design |
+| Página de marketing nova, a partir do clickup.com: produto em movimento, em componentes HTML | `pagina-marketing` | Em construção em `/preview`, fora dos buscadores, desde 2026-12-18 (AD-386, AD-387); a página no ar só troca depois de o usuário aprovar |
 | Editor de laudos (áudios transcritos, documentos, fotos, assinaturas e resumo na mesma tela) e resumo do processo em texto e áudio | `editor-laudos` | Pedido do usuário em 2026-12-18; spec inicial escrita, AD-389. Antes do design: respostas, fornecedor, custo e LGPD. Já aparece no design do site como "Em breve" (AD-388) |
 | Fotos e anotações da vistoria no laudo; editar e excluir laudo | `laudo-vistoria` | AD-149 |
 | Rotas de vistoria: serviço de rota próprio (o ponto de partida digitado entrou em 2026-12-10) | `rotas-vistoria` | AD-150, AD-372 |
@@ -85,7 +85,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a usuária de validação)
 
-- [ ] Você: liberar o design da página de marketing (`.specs/features/pagina-marketing/design.md`) e decidir se a Prospecção fica no título com o aviso do plano (D8) — `pagina-marketing`
 - [ ] Usuária de validação: responder as perguntas 1 a 8 da spec do editor de laudos (`.specs/features/editor-laudos/spec.md`), a começar por como os autos chegam até ela — `editor-laudos`
 - [ ] Você: responder as perguntas 9 a 12 da mesma spec (nome da tela, plano e limite, alcance do resumo, ordem com `laudo-vistoria`) — `editor-laudos`
 - [ ] Você: opinião jurídica sobre segredo de justiça e envio dos autos a um serviço de inteligência artificial, antes do design — `editor-laudos`
@@ -173,6 +172,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-18 — Design da página de marketing liberado pelo usuário, com a Prospecção no título e o aviso do plano embaixo dos botões — `pagina-marketing`
 - [x] 2026-12-18 — Respostas do usuário sobre a página de marketing, design e tasks escritos — `pagina-marketing`
 - [x] 2026-12-18 — Context7: chave nova no `~/.zshrc` e nas configurações do Claude Code. A chave antiga ainda valia; a recusa vinha de o app de desktop não ler o `~/.zshrc` e mandar o cabeçalho vazio — `harness`
 - [x] 2026-12-18 — Base da página de marketing escolhida pelo usuário: clickup.com. Estudo completo e spec da página nova escritos — `pagina-marketing`, `site-divulgacao`

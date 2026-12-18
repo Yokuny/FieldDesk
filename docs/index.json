@@ -35,10 +35,11 @@
       "feature": "Página de marketing a partir do clickup.com",
       "descricao": "A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base",
       "data": "2026-12-18",
-      "status": "planejado",
+      "status": "em-andamento",
       "areas": [
         "apps/site",
-        "packages/i18n"
+        "packages/i18n",
+        "packages/ui"
       ],
       "decisoes": [
         "AD-308",
