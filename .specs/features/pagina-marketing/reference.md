@@ -14,7 +14,7 @@ do bloco de recursos), então duas pessoas podem ver páginas diferentes.
 
 Cada dado traz a origem: **M** medido na página, **V** visto nos prints ou na gravação, **I** inferido.
 
-**Prints**: 124 imagens em `.specs/features/pagina-marketing/clickup-prints.local/`, só neste computador (a pasta
+**Prints**: 124 imagens e os dados brutos em `.specs/features/pagina-marketing/clickup-prints.local/`, só neste computador (a pasta
 `*.local` fica fora do git, porque o repositório é público e as imagens são deles).
 
 | Pasta | O que tem |
@@ -27,6 +27,7 @@ Cada dado traz a origem: **M** medido na página, **V** visto nos prints ou na g
 | `6-paginas-internas` | planos, página de um recurso, página de um setor, índice de recursos |
 | `7-carrossel` | a outra versão do bloco de recursos: cartões, busca, celular |
 | `8-movimento-reduzido` | a página com "reduzir movimento" ligado no aparelho |
+| `9-dados-brutos` | medidas (estilos, animações e mapa da página em JSON), mais 34 quadros soltos das três animações e os scripts da coleta |
 
 ## 1. As ideias que fazem a página funcionar
 
@@ -79,10 +80,13 @@ com canto redondo, e **cresce até a borda da tela enquanto se rola**.
 | --- | --- | --- | --- | --- |
 | Título do topo | Plus Jakarta Sans | 60 / 66 | 700 | −2,1 px |
 | Título da cena presa | Plus Jakarta Sans | 76 / 79,8 | 700 | −3,04 px |
-| Título do bloco escuro | Plus Jakarta Sans | 80 / 96 | — | −3,2 px |
+| Título do bloco escuro | Plus Jakarta Sans | 80 / 96 | 700 | −3,2 px |
+| Título interno do bloco escuro | Plus Jakarta Sans | 44 / 48,4 | 650 | −1,76 px |
 | Título de seção | Plus Jakarta Sans | 48 / 60 | 650 | −1,68 px |
-| Título da chamada escura | Plus Jakarta Sans | 56 / 64,4 | — | — |
-| Título de linha dividida | Plus Jakarta Sans | 40 / 48 | — | — |
+| Título da chamada escura | Plus Jakarta Sans | 56 / 64,4 | 700 | −2,24 px |
+| Título da chamada final | Plus Jakarta Sans | 60 / 66 | 700 | −2,1 px |
+| Título de aba e de linha dividida | Plus Jakarta Sans | 40 / 47 a 48 | 650 | −1,6 px |
+| Título de segurança | Plus Jakarta Sans | 34 / 40,8 | 650 | −1,36 px |
 | Título de cartão | Plus Jakarta Sans | 22 a 26 / 32,5 | 650 | −0,91 px |
 | Apoio do topo | Inter | 22 / 28, #646464 | 400 | −0,5 px |
 | Apoio de seção | Inter | 18 / 24, #838383 | 500 | — |
@@ -106,6 +110,7 @@ com canto redondo, e **cresce até a borda da tela enquanto se rola**.
 | Margem lateral | 40 px no computador, 20 px no celular |
 | Cantos | 8, 12, 14, 15, 18, 20, 24, 35 px, crescendo com o tamanho da peça |
 | Sombra de cartão | `0 0 1px` a 27% + `0 1px 2px` a 5% |
+| Sombra de painel solto | `0 8px 30px` a 8% |
 | Sombra da janela do topo | `0 24px 60px -12px` a 28% |
 | Sombra da janelinha no cartão | anel de 1 px a 6% + `0 2px 4px` a 4% + `0 16px 40px -16px` a 18% |
 | Quebras de tela | 900 e 600 px principalmente; 1100 e 1200 para ajustes |
@@ -184,7 +189,7 @@ passando, a faixa de logos continua trocando e a cena presa continua existindo. 
 ### 5.1 Topo com a janela viva
 
 - **O que é**: tudo alinhado **à esquerda**, não centralizado: selo, título de uma linha, apoio de duas linhas, dois
-  botões, frase de apoio e, logo abaixo, a janela do produto que passa da dobra (começa em 503 px, 758 px de altura).
+  botões, frase de apoio, estrelas com a contagem de avaliações e, logo abaixo, a janela do produto que passa da dobra (começa em 503 px, 758 px de altura).
   O corte da janela na dobra é de propósito: convida a rolar.
 - **Outra versão** (V): a janela aparece inclinada em perspectiva, com botão de tocar vídeo.
 - **Janela** (V): barra superior com nome da empresa e busca, barra lateral preta com ícones, lista de tarefas à
@@ -342,8 +347,8 @@ acabou de ser feito.
 | Página | O que vale guardar |
 | --- | --- |
 | **Planos** | título com degradê, selo de garantia, chave mensal/anual com a economia escrita, quatro cartões (o recomendado é **preto**), "tudo do anterior, mais", comparação completa recolhida, calculadora de economia com controle deslizante, perguntas, chamada final |
-| **Página de um recurso** | topo dividido com a tela saindo pela direita; tabela **sem × com** (vermelho e verde); linhas alternadas em que a tela é recortada: o elemento de que se fala está nítido e o resto, desfocado; grade de ícones; perguntas |
-| **Página de um setor** | os mesmos módulos com textos e dados do setor; modelos prontos; artigos |
+| **Página de um recurso** | topo dividido com a tela saindo pela direita; tabela **sem × com** (vermelho e verde); linhas alternadas em que a tela é recortada: o elemento de que se fala está nítido e o resto, desfocado; faixa preta com chamada no meio da página; grades de ícones 3×3 (recursos) e 4×4 (aparelhos e plataformas); perguntas |
+| **Página de um setor** | os mesmos módulos com textos e dados do setor; duas faixas de integrações correndo em volta do logo; modelos prontos; depoimentos; artigos |
 
 O site deles é um **jogo de módulos**: as páginas internas repetem os blocos da inicial com outro texto.
 

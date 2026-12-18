@@ -19,7 +19,7 @@ que falta dele (regras do cível com a usuária de validação, primeiras rodada
 
 | Item | Feature | Notas |
 | --- | --- | --- |
-| Página de marketing nova, a partir do clickup.com: produto em movimento, em componentes HTML | `pagina-marketing` | Estudo e spec de 2026-12-18; espera as 6 respostas do usuário |
+| Página de marketing nova, a partir do clickup.com: produto em movimento, em componentes HTML | `pagina-marketing` | Estudo e spec de 2026-12-18; espera as 7 respostas do usuário |
 | Fotos e anotações da vistoria no laudo; editar e excluir laudo | `laudo-vistoria` | AD-149 |
 | Rotas de vistoria: serviço de rota próprio (o ponto de partida digitado entrou em 2026-12-10) | `rotas-vistoria` | AD-150, AD-372 |
 | Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 5 prontas; leitura em produção pelo computador do usuário até a Hosteg (AD-328) |
@@ -76,7 +76,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Seção de parceiros no site com os serviços que o sistema de fato usa (`docs/partners.md`); a grade de marcas do modelo saiu com a página Sobre do app (2026-12-16). Montada a seção, apagar a linha temporária "Parceiros" do `AGENTS.md` — `site-divulgacao`
 - [ ] Usuária de validação: foto do topo e fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
 - [ ] Usuária de validação: revisar os textos da página de planos (posicionamento, perguntas frequentes) — `cadastro-checkout`
-- [ ] Você: responder as 6 perguntas da spec da página de marketing (`.specs/features/pagina-marketing/spec.md`, tabela "Para o usuário"); o design começa depois — `pagina-marketing`
 - [ ] Validar com dinheiro de verdade em `https://app.fielddesk.com.br` — `cadastro-checkout`
   1. Janela anônima: criar um escritório novo (e-mail e CPF/CNPJ seus).
   2. Planos > Teste > PIX: aparecendo o QR Code, pagar os R$ 6 e ver a tela confirmar e entrar sozinha. Aparecendo "PIX indisponível", anotar e pagar por Cartão de crédito ou débito (fatura do Asaas).
@@ -86,6 +85,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a usuária de validação)
 
+- [ ] Você: responder as 7 perguntas da spec da página de marketing (`.specs/features/pagina-marketing/spec.md`, tabela "Para o usuário"); o design começa depois — `pagina-marketing`
+- [ ] Você: decidir se o serviço particular, a parceria e o tipo próprio ganham o que o judicial já faz sozinho: data da vistoria no cadastro virando compromisso, e o prazo "Entrega do serviço" baixado ao concluir o laudo (hoje `fileReportDelivery`, em `apps/api/src/modules/notifications/notification.service.ts`, procura só "Entrega do laudo"; visto no código, não testado na tela) — `tipo-servico-proprio`, `laudos`
 - [ ] Vídeos de divulgação: refazer o que saiu com "mais perícia, menos burocracia" usando o bordão "Field Desk: menos burocracia, mais tempo para o trabalho técnico." e a linguagem de serviços do `PRODUCT.md` (AD-385) — `nome-field-desk`
 - [ ] Google Agenda: o ponto do AD-373 (regravar um evento apagado o restaura?) ficou sem teste, porque a tela não volta um compromisso cancelado para agendado — `google-agenda`
 - [ ] Google Agenda: conferir o rodapé do compromisso e do prazo em 360 px e no tema claro (o navegador do agente não abre a sessão local) — `google-agenda`
@@ -136,7 +137,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Código que ficou para trás — agente
 
-- [ ] Concluir o laudo com "Registrar a entrega" não baixa o prazo "Entrega do serviço" (serviço particular, parceria e tipo próprio): `fileReportDelivery` procura só o título "Entrega do laudo" (`apps/api/src/modules/notifications/notification.service.ts`). Vale também para o PDF anexado — `laudos`, `tipo-servico-proprio`
 - [ ] Google Agenda: o envio pula o evento em qualquer erro definitivo do Google; um 401 ou 403 em todos os eventos termina como enviado sem nada no Google. Pular só no 400 e desconectar no 401/403 (o client passa a dizer o status) — `google-agenda`
 - [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores do Linho, já que e-mail não lê os tokens (AD-368) — `nome-field-desk`
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`

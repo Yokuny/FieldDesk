@@ -17,7 +17,8 @@ contando uma história curta; cada seção tem uma ideia só; e o ritmo muda ao 
 
 ## Goals
 
-- [ ] Em até 10 segundos, sem rolar, o visitante vê um serviço nascer e gerar prazo, agenda e honorário sozinho.
+- [ ] Em até 10 segundos, sem rolar, o visitante vê um serviço nascer, gerar prazo e honorário sozinho e
+      chegar ao recebimento.
 - [ ] Todas as telas do produto na página são componentes HTML animados, com dados inventados e tipos de serviço
       variados. Nenhuma captura parada e nenhuma ilustração gerada.
 - [ ] A página tem pelo menos cinco climas diferentes ao rolar e uma única cena presa na rolagem.
@@ -53,6 +54,7 @@ contando uma história curta; cada seção tem uma ideia só; e o ritmo muda ao 
 | 4 | **Segundo botão do topo**: eles oferecem uma demonstração com vendedor. E nós? | "Ver planos", que desce até os preços. |
 | 5 | **Depoimentos**: não temos nenhum. A usuária de validação autorizaria uma frase com nome e foto? | Sem depoimento, a seção não entra. Autorizado, entra uma frase só, grande, no lugar dos três retratos. |
 | 6 | **Busca no carrossel de recursos**: eles têm 900 recursos; nós, umas dezenas. Fica? | Sim, mas como último item: é o detalhe que mais impressiona no carrossel e o que menos falta faz se atrasar. |
+| 7 | **O sistema faz menos sozinho no serviço que não é judicial.** No cadastro de tipo próprio não há data da vistoria (o compromisso se marca na agenda), e concluir o laudo não baixa o prazo "Entrega do serviço". Deve passar a fazer? | Sim, as duas coisas, num trabalho à parte. A página não espera: o roteiro abaixo só mostra o que já acontece hoje. |
 
 ### Assumidas pelo agente (mudam se o usuário discordar)
 
@@ -70,7 +72,7 @@ contando uma história curta; cada seção tem uma ideia só; e o ritmo muda ao 
 | --- | --- | --- |
 | Faixa de aviso | só quando houver novidade real; leva a `/news` | fica para depois |
 | Menu com painéis | Recursos (painel), Para quem é, Planos, Dúvidas, Entrar, Começar | adapta |
-| Topo com janela viva | um serviço nasce e gera tudo sozinho | adapta |
+| Topo com janela viva | um serviço, do cadastro ao recebimento | adapta |
 | Faixa de logos | tipos de serviço que se trocam no lugar | substitui |
 | O problema (corda com nós) | a **rota da marca embolada** em três nós, sem número inventado | adapta |
 | Mosaico / carrossel | carrossel dos recursos | adapta |
@@ -108,16 +110,14 @@ Prazos, Agenda, Financeiro. Só mostra o que o sistema faz hoje.
 | --- | --- | --- |
 | 0–2 s | lista com quatro serviços; cursor "Você" vai até Adicionar | `servicos` |
 | 2–4 s | entra a linha "Vistoria cautelar · Edifício Aurora", status Contratado | `tipo-servico-proprio` |
-| 4–7 s | da linha saem três traços âmbar: nasce o prazo da entrega, o compromisso na agenda e o honorário previsto | `central-notificacoes`, `agenda-eventos`, `tipo-servico-proprio` |
+| 4–7 s | da linha saem dois traços âmbar: nascem o prazo da entrega, que já aparece na agenda, e o honorário previsto; em seguida o cursor marca a vistoria num dia do calendário | `central-notificacoes`, `agenda-eventos`, `tipo-servico-proprio` |
 | 7–11 s | um celular sobe pela direita: "Sem conexão", foto tirada, assinatura se desenha, conexão volta, "Enviado" | `campo-vistorias` |
 | 11–14 s | o laudo se monta: seções entram, a foto encaixa; cursor "Marina" clica em Concluir | `laudos` |
-| 14–17 s | prazo riscado como entregue, status muda; o cursor lança o recebimento e o honorário passa de previsto a recebido, com o valor contando | `laudos`*, `prazos-recebimentos` |
+| 14–17 s | o cursor marca a entrega e o prazo é riscado; depois lança o recebimento, e o honorário passa de previsto a recebido, com o valor contando | `prazos-recebimentos` |
 | 17–18 s | desfoque leve e volta ao começo | — |
 
-\* Hoje o prazo só é baixado sozinho no serviço judicial: no tipo próprio o prazo se chama "Entrega do serviço" e a
-conclusão do laudo procura só "Entrega do laudo" (`fileReportDelivery`, em
-`apps/api/src/modules/notifications/notification.service.ts`). A correção está no `docs/roadmap.md` e vem antes desta
-cena ir ao ar.
+O que nasce sozinho ganha traço âmbar; o que a pessoa faz tem o cursor com o nome. A diferença fica visível e a cena não
+promete automação que não existe. Com um "sim" na pergunta 7, a vistoria e a entrega também passam a sair do traço âmbar.
 
 ### 2. Tipos de serviço
 
@@ -213,9 +213,9 @@ cena ir ao ar.
 ### 9. Uma coisa puxa a outra
 
 - Linha de cima, texto à esquerda e duas faixas correndo em sentidos opostos à direita.
-  **Título**: Concluiu o laudo. / O resto anda sozinho.
-  Faixas: Entrega registrada · Prazo protocolado · Fase atualizada · Honorário previsto · Compromisso na agenda ·
-  Despesa do deslocamento · Aviso no celular.
+  **Título**: Uma coisa / puxa a outra.
+  Faixas, só com o que o sistema faz sozinho: Prazo criado com o serviço · Prazo na agenda · Honorário previsto no
+  financeiro · Vencimento no calendário · Entrega registrada com o laudo · Custo da rota como despesa · Aviso no celular.
 - Linha de baixo, matriz de 100 pontos à esquerda e texto à direita.
   **Título**: Saiba o que entrou / e o que falta.
   Os pontos se enchem de âmbar até o valor recebido do exemplo; dois números (recebido, a receber), marcados como

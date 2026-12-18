@@ -46,15 +46,16 @@ Lighthouse no celular.
 
 ## Pendências
 
-- [ ] Usuário: responder as 6 perguntas da spec (cena presa, fundo, título, segundo botão, depoimento, busca).
+- [ ] Usuário: responder as 7 perguntas da spec (cena presa, fundo, título, segundo botão, depoimento, busca, automação
+      do serviço que não é judicial).
 - [ ] `design.md` e `tasks.md` depois das respostas, e então o código.
-- [ ] Antes de a janela do topo ir ao ar: concluir o laudo precisa baixar o prazo também nos tipos que não são
-      judiciais (`docs/roadmap.md`, `laudos`).
 
 ## Histórico
 
-- 2026-12-18 — Estudo da base e spec escritos. Achado no ClickUp: com "reduzir movimento" ligado, a janela do topo, os
-  logos e a cena presa continuam se movendo; aqui isso é requisito (MKT-05).
+- 2026-12-18 — Estudo da base e spec escritos. Achado no ClickUp: com "reduzir movimento" ligado, a janela do topo e
+  os logos continuam passando sozinhos e a cena presa continua prendendo a rolagem; aqui isso é requisito (MKT-05).
+  Conferindo as cenas no código: no tipo próprio o cadastro não marca a vistoria e concluir o laudo não baixa o prazo
+  da entrega, então o roteiro do topo mostra essas duas ações feitas pela pessoa (pergunta 7).
 
 ## Referências
 
