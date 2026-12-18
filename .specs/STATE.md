@@ -2622,7 +2622,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 
 ## Handoff
 
-- **Feature**: `pagina-marketing` — em andamento: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18, respostas do usuário recebidas, design e tasks prontos e liberados (AD-386, AD-387, AD-388). T1 a T12 prontas em `/preview` (`validation.md`), no visual técnico da AD-390; a página no ar só troca na T13, depois de o usuário aprovar, e a busca nos recursos (T14) vem por último.
+- **Feature**: `pagina-marketing` — em andamento: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18, respostas do usuário recebidas, design e tasks prontos e liberados (AD-386, AD-387, AD-388). T1 a T12 prontas em `/preview` (`validation.md`), no visual técnico da AD-390, com os ajustes pedidos pelo usuário (logo oficial, parceiros da AD-391, recursos que andam com a rolagem da AD-392); a página no ar só troca na T13, depois de o usuário aprovar, e a busca nos recursos (T14) vem por último.
 - **Feature**: `editor-laudos` — planejada: spec inicial de 2026-12-18 (editor de laudos e resumo do processo, AD-389). Espera as respostas 1 a 8 da usuária de validação e 9 a 12 do usuário; sem código até decidir fornecedor, limite e LGPD.
 
 - **Feature**: `site-divulgacao` — parcial: site no ar em `https://fielddesk.com.br` (T1 a T9, AD-377 a AD-381 e AD-383), páginas públicas fora do app, sem redirecionamento. Vercel, DNS, `www` em 308 e Google Cloud na raiz feitos pelo usuário. Falta o texto final da privacidade e dos termos (pede a nova verificação da marca no Google). A página de marketing nova é a feature `pagina-marketing`.
@@ -2714,5 +2714,22 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Reason**: pedido do usuário em 2026-12-18, ao ver a primeira versão do topo: "tema meio bobo", "cartunesco"; pediu algo mais técnico, limpo, simples e profissional. A página anterior foi reprovada por ser crua, então a mudança é na forma, sem tirar a janela, a história nem a densidade.
 - **Trade-off**: saem do design da página as peças inclinadas, a rota embolada, os rótulos que se decifram, o cursor com nome, o grão e o anel que gira no botão; a página perde parte da brincadeira da base.
 - **Scope**: `apps/site/src/components/home/`, `apps/site/src/components/screens/`, `apps/site/src/styles/site.css`, `apps/site/public/images/`.
+- **Date**: 2026-12-18
+- **Status**: active
+
+### AD-391
+- **Decision**: A página inicial do site ganha a seção "Parceiros": os serviços e as bases públicas que o sistema usa, cada um com o que faz aqui. É o único lugar da página que cita nome de terceiro. A lista parte de `docs/partners.md` e não contradiz a política de privacidade. Entram só os nomes, em texto; o título e o apoio dizem "usa", sem afirmar parceria comercial, e uma linha diz de quem são os nomes.
+- **Reason**: pedido do usuário em 2026-12-18 ("os diversos dos serviços que usamos no sistema"). Sem logo porque cada marca tem regra própria de uso, e nem todas liberam.
+- **Trade-off**: menos impacto do que uma parede de logos. Ficam de fora o que a pessoa não usa pelo sistema (imagens geradas, caixas de e-mail internas, atalhos de busca, biblioteca do mapa) e a hospedagem da API, que vai mudar (AD-324).
+- **Supersedes**: na spec da `pagina-marketing`, "nenhum nome ou logo na página", só nessa seção.
+- **Scope**: `apps/site/src/components/home/partners.astro`, `packages/i18n`, `docs/partners.md`.
+- **Date**: 2026-12-18
+- **Status**: active
+
+### AD-392
+- **Decision**: Os cartões de recursos da página inicial andam de lado com a rolagem da página: a seção fica parada e cada pixel para baixo leva os cartões um pixel para o lado. Vale em tela de 768 px ou mais com mouse ou trackpad. No celular, no tablet de toque, com "reduzir movimento" e sem JavaScript é uma fileira comum, de arrastar. A posição da página manda: setas, teclado, gesto de lado, endereço do cartão e foco levam a página junto.
+- **Reason**: pedido do usuário em 2026-12-18. No celular o gesto natural é arrastar de lado, e prender a tela pediria uns cinco ou seis gestos para passar por doze cartões, logo antes de outra cena presa.
+- **Trade-off**: a página fica uns 3.200 px mais comprida no computador, e arrastar com o botão do mouse deixa de andar. A fileira é a rolagem do próprio navegador, sem React nem a biblioteca do carrossel, que continua no `apps/web`.
+- **Scope**: `apps/site/src/components/home/features.astro`, `feature-cards.tsx`, `features.ts`.
 - **Date**: 2026-12-18
 - **Status**: active

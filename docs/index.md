@@ -121,6 +121,8 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-392** (2026-12-18, active) — Os cartões de recursos da página inicial andam de lado com a rolagem da página: a seção fica parada e cada pixel para baixo leva os cartões
+- **AD-391** (2026-12-18, active) — A página inicial do site ganha a seção "Parceiros": os serviços e as bases públicas que o sistema usa, cada um com o que faz aqui. É o único
 - **AD-390** (2026-12-18, active) — O visual da página inicial do site é técnico e sóbrio, com a skill `apple-design` como guia. A tela do produto se parece com o app: linha fi
 - **AD-389** (2026-12-18, active) — Transcrição de áudio e resumo dos documentos do serviço com inteligência artificial deixam de estar adiados e viram a feature `editor-laudos
 - **AD-388** (2026-12-18, active) — A página inicial do site pode apresentar função que ainda não existe, só numa seção própria "Em breve", com o selo em cada cartão e sem data
@@ -129,8 +131,6 @@ _Nenhum._
 - **AD-385** (2026-12-17, active) — Reforça a AD-308 em todo lugar, e não só na tela: o Field Desk é gestor de serviços técnicos em geral, e o usuário é profissional técnico ou
 - **AD-384** (2026-12-16, active) — As cores da marca são sempre marinho e âmbar (as do tema Linho, AD-368), e o Linho passa a ser o tema padrão do app e do site: é o tema de `
 - **AD-383** (2026-12-16, active) — A página de apresentação do site usa ilustrações geradas pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) no topo, no bl
-- **AD-382** (2026-12-16, superseded by AD-383) — A página inicial do site tem uma narração curta da apresentação ("Ouça em 1 minuto"), gerada uma vez pelo MCP da ElevenLabs (plugin no harne
-- **AD-381** (2026-12-16, active) — Endereços e rodapé num lugar só: `packages/contracts/src/site.ts` com `SITE_URL`, `APP_URL` e `SITE_FOOTER` (colunas e caminhos), lidos pelo
 
 ## Outros documentos
 

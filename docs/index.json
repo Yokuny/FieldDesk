@@ -51,7 +51,9 @@
         "AD-386",
         "AD-387",
         "AD-388",
-        "AD-390"
+        "AD-390",
+        "AD-391",
+        "AD-392"
       ],
       "spec": [
         ".specs/features/pagina-marketing"
@@ -3652,6 +3654,18 @@
     {
       "id": "AD-390",
       "decisao": "O visual da página inicial do site é técnico e sóbrio, com a skill `apple-design` como guia. A tela do produto se parece com o app: linha fi",
+      "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-391",
+      "decisao": "A página inicial do site ganha a seção \"Parceiros\": os serviços e as bases públicas que o sistema usa, cada um com o que faz aqui. É o único",
+      "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-392",
+      "decisao": "Os cartões de recursos da página inicial andam de lado com a rolagem da página: a seção fica parada e cada pixel para baixo leva os cartões",
       "data": "2026-12-18",
       "status": "active"
     }

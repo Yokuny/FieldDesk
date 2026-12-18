@@ -16,10 +16,10 @@ Cada envio passou por tipos, Biome, testes unitários e estruturais, integraçã
 | Requisito | Evidência |
 | --- | --- |
 | MKT-01 | Janela do topo em HTML (`hero.astro`, `office-window.tsx`), com descrição única para leitor de tela e botão de pausar; título, apoio e botões no HTML, vistos com o JavaScript desligado |
-| MKT-02 AC-01 e AC-03 | Tipos de serviço, problema e carrossel; setas, teclado, arraste e barra de progresso testados em 1440 e 390 px |
+| MKT-02 AC-01 e AC-03 | Tipos de serviço, problema e cartões de recursos. Com mouse, a rolagem leva os cartões (AD-392): 1048x780, 1280x720, 1366x650, 1440x900, 1920x1080 e 820x1100, com ida e volta iguais, cartões inteiros abaixo do cabeçalho, setas, teclado, gesto de lado, endereço do cartão e foco no último botão. No celular, no tablet de toque e com "reduzir movimento", fileira de arrastar; em janela estreita com mouse, as setas |
 | MKT-02 AC-02 | Cena presa, já com o cabeçalho fixo, em 360x640, 390x664, 390x740, 390x844, 768x1024, 1024x768, 1280x720 e 1440x900: mesmas posições na ida e na volta, título abaixo do cabeçalho, ficha e botão inteiros na tela; nenhum arquivo solto passa por cima do título |
 | MKT-03 AC-01 | `field.astro`, `ways.tsx` e `before-after.astro` com cenas próprias |
-| MKT-03 AC-02 | `features.unit.test.tsx`: só Prospecção e Automação processual dizem o plano, e as duas dizem; a aba "Na Justiça" e o painel do menu também dizem |
+| MKT-03 AC-02 | `feature-cards.unit.test.tsx`: só Prospecção e Automação processual dizem o plano, e as duas dizem; a aba "Na Justiça" e o painel do menu também dizem |
 | MKT-03 AC-03 | Busca no texto da página: nenhum "perito"; "perícia" só em "Perícia judicial" e na frase da Prospecção |
 | MKT-04 AC-01 | `plans.unit.test.tsx`: preços mensais e anuais e o Teste lidos de `BILLING_PLAN_CENTS` |
 | MKT-04 AC-02 | "Começar" no menu fixo e em seis seções |
@@ -27,8 +27,8 @@ Cada envio passou por tipos, Biome, testes unitários e estruturais, integraçã
 | MKT-05 AC-02 | Com "reduzir movimento": nenhuma animação rodando, cena presa vira a ficha montada, nada apagado, em 1440 e 390 px |
 | MKT-05 AC-03 | Lighthouse no perfil de celular: desempenho entre 95 e 97, acessibilidade 100, boas práticas 100, sem troca de posição ao carregar |
 | MKT-05 AC-04 | 43 paradas de Tab, todas visíveis e com anel de foco; painel e menu abrem, fecham com Esc e devolvem o foco |
-| JavaScript desligado (design) | Títulos, preços, cartões do carrossel e as quatro abas aparecem. Ficam de fora as respostas das dúvidas, o painel de recursos e o menu do celular, que dependem de abrir |
-| MKT-06 AC-01 | Painel com os onze recursos; cada link desce ao carrossel e leva ao cartão, também pelo endereço direto (`#agenda`) |
+| JavaScript desligado (design) | Títulos, preços, cartões de recursos (numa fileira com barra de rolagem) e as quatro abas aparecem. Ficam de fora as respostas das dúvidas, o painel de recursos e o menu do celular, que dependem de abrir |
+| MKT-06 AC-01 | Painel com os onze recursos; cada link desce aos recursos e leva ao cartão, também pelo endereço aberto direto (`#finance`, `#team`) |
 | MKT-07 | Não feito: T14 |
 | AD-388 | `coming-soon.unit.test.tsx`: todo cartão tem o selo "Em breve" e nenhum está entre os recursos; inteligência artificial só é citada ali |
 
@@ -46,10 +46,11 @@ o custo, e lançar a despesa é um clique da pessoa: por isso a faixa diz "Custo
   dele. A cena ganhou o espaço do cabeçalho, no celular o título fica parado no alto e os arquivos saem de baixo dele.
 - Cena presa pelo teclado: o botão "Começar" recebia o foco ainda invisível; agora aparece na hora, na frente dos arquivos.
 - As quatro abas de "Do seu jeito" estão no HTML; antes só a primeira.
+- Depois do retorno do usuário: logo oficial, cartões de recursos levados pela rolagem e seção de parceiros (AD-391, AD-392).
 - No tablet, os pontos do financeiro ficavam grandes demais.
 - Cabeçalho menos transparente, que ficava acinzentado sobre os blocos azul-marinho.
 
 ## Motores de navegador
 
 Chromium em todos os testes acima e WebKit do macOS (o motor do Safari) em 1440 e 390 px: sem erro, sem rolagem lateral,
-cenas e cena presa andando. **Não conferido**: iPhone e Android de verdade, que ficam com o usuário na aprovação.
+cenas, cena presa e cartões levados pela rolagem andando. **Não conferido**: iPhone e Android de verdade, que ficam com o usuário na aprovação.

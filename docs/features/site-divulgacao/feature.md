@@ -70,7 +70,7 @@ sistema.
 - [x] 2026-12-16 — Usuário: projeto `fielddesk-site` na Vercel e DNS no registro.br; site no ar.
 - [x] 2026-12-16 — Usuário: endereços do Google Cloud na raiz e o `www` com 308.
 - [ ] Recriar a página de apresentação a partir do clickup.com: feature própria, `pagina-marketing`.
-- [ ] Seção de parceiros no site (`docs/partners.md`).
+- [ ] Seção de parceiros no site: pronta em `/preview` pela `pagina-marketing` (AD-391), vai ao ar com a página nova.
 
 ## Histórico
 

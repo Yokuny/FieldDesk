@@ -1,0 +1,37 @@
+---
+// Section 11: the services and the public data the system runs on (AD-391, docs/partners.md). Names only, with what each
+// one does here: the logos have rules of their own.
+import { t } from '@fielddesk/i18n';
+import Section from './section.astro';
+
+const PARTNERS = [
+  { name: 'DJEN (CNJ)', text: t('partner_court_notices') },
+  { name: 'Datajud (CNJ)', text: t('partner_court_movements') },
+  { name: 'IBGE', text: t('partner_municipalities') },
+  { name: 'Google Agenda', text: t('partner_calendar') },
+  { name: 'OpenStreetMap', text: t('partner_map') },
+  { name: 'OSRM', text: t('partner_route') },
+  { name: 'Google Maps, Waze', text: t('partner_navigation') },
+  { name: 'Asaas', text: t('partner_payment') },
+  { name: 'Resend', text: t('partner_email') },
+  { name: 'Amazon Web Services', text: t('partner_files') },
+  { name: 'MongoDB Atlas', text: t('partner_database') },
+  { name: 'Vercel', text: t('partner_hosting') },
+];
+---
+
+<Section label={t('partners')} title={t('field_desk_does_not_work_alone')} lead={t('services_and_public_data_in_use')}>
+  <div class="flex flex-col gap-5" data-reveal>
+    <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-3 lg:grid-cols-4">
+      {
+        PARTNERS.map(({ name, text }) => (
+          <li class="flex min-h-36 flex-col justify-between gap-5 bg-sheet p-4 md:p-5 lg:min-h-40">
+            <h3 class="text-[17px] leading-snug font-semibold tracking-tight text-impact lg:text-lg">{name}</h3>
+            <p class="text-[13px] leading-snug text-muted-foreground lg:text-[14px]">{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="text-[13px] text-muted-foreground">{t('names_belong_to_their_owners')}</p>
+  </div>
+</Section>

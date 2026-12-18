@@ -1,0 +1,128 @@
+---
+// Section 4: the features in cards that go sideways (MKT-02). On a wide screen the page carries them: the section stays
+// in place while the scroll passes the cards, one pixel sideways for each pixel down. On the phone, with reduced motion
+// or without JavaScript it is a plain row to swipe.
+import { t } from '@fielddesk/i18n';
+import { Button } from '@fielddesk/ui/components/button';
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
+import { FeatureCards } from './feature-cards.js';
+import SplitTitle from './split-title.astro';
+
+const arrow = 'size-10 rounded-full bg-sheet aria-disabled:opacity-40';
+---
+
+<section id="features" class="pt-24 lg:pt-36" data-features>
+  <div class="sticky flex flex-col gap-8" data-stage>
+    <div class="mx-auto flex w-full max-w-[1160px] items-end justify-between gap-6 px-5">
+      <div class="flex flex-col gap-4" data-reveal>
+        <SplitTitle text={t('everything_already_linked')} size="section" />
+        <p class="lead max-w-2xl">{t('each_part_knows_the_other')}</p>
+      </div>
+      <div class="flex shrink-0 gap-2 pointer-coarse:hidden noscript:hidden">
+        <Button variant="outline" size="icon" className={arrow} aria-label={t('previous')} data-step="-1"><ChevronLeftIcon /></Button>
+        <Button variant="outline" size="icon" className={arrow} aria-label={t('next')} data-step="1"><ChevronRightIcon /></Button>
+      </div>
+    </div>
+    <ul
+      class="flex gap-4 overflow-x-auto overscroll-x-contain px-[max(1.25rem,calc(50%-35rem))] not-noscript:no-scrollbar lg:gap-5"
+      aria-label={t('features')}
+      data-track
+    >
+      <FeatureCards />
+    </ul>
+    <div class="mx-auto w-full max-w-[1160px] px-5 noscript:hidden" aria-hidden="true">
+      <div class="h-0.5 overflow-hidden rounded-full bg-border"><div data-bar class="h-full w-1/5 rounded-full bg-impact"></div></div>
+    </div>
+  </div>
+  {/* The scroll the cards need to go past, while the section above stays in place. */}
+  <div data-run></div>
+</section>
+
+<script>
+  const HEADER = 64;
+  const MARGIN = 24;
+
+  const section = document.querySelector('[data-features]') as HTMLElement;
+  const find = (name: string) => section.querySelector(`[data-${name}]`) as HTMLElement;
+  const [stage, track, bar, run] = [find('stage'), find('track'), find('bar'), find('run')] as const;
+  const arrows = [...section.querySelectorAll<HTMLElement>('[data-step]')];
+  const cards = [...track.children] as HTMLElement[];
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const wide = matchMedia('(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+  // While the page carries the cards: where in the page the first one is, and where the page left them.
+  let carried = false;
+  let start = 0;
+  let placed = 0;
+  let end = 0;
+
+  function follow() {
+    if (carried) {
+      const passed = scrollY - start;
+      const left = Math.min(end, Math.max(0, passed));
+      if (Math.abs(track.scrollLeft - left) >= 1) track.scrollLeft = left;
+      placed = track.scrollLeft;
+      // Before and after its turn the row does not take a sideways swipe, which would make the page jump to it.
+      track.classList.toggle('overflow-x-hidden', passed < 0 || passed > end);
+    }
+    const progress = end ? Math.min(1, track.scrollLeft / end) : 0;
+    bar.style.transform = `translateX(${progress * 400}%)`;
+    for (const arrow of arrows) arrow.ariaDisabled = String(arrow.dataset.step === '1' ? progress > 0.999 : progress <= 0);
+  }
+
+  function go(left: number, behavior: ScrollBehavior = 'instant') {
+    if (carried) scrollTo({ top: start + Math.min(end, Math.max(0, left)), behavior });
+    else track.scrollTo({ left, behavior });
+    follow();
+  }
+
+  function measure() {
+    const room = innerHeight - HEADER;
+    const whole = stage.offsetHeight <= room;
+    end = track.scrollWidth - track.clientWidth;
+    carried = wide.matches && stage.offsetHeight - track.offsetTop + 2 * MARGIN <= room;
+    // A screen too short for the title too keeps the cards, with the title already gone behind the header.
+    const top = whole ? HEADER + (room - stage.offsetHeight) / 2 : HEADER + MARGIN - track.offsetTop;
+    stage.style.top = carried ? `${top}px` : '';
+    run.style.height = carried ? `${end}px` : '';
+    start = run.getBoundingClientRect().top + scrollY - stage.offsetHeight - top;
+    if (!carried) track.classList.remove('overflow-x-hidden');
+    follow();
+  }
+
+  // The menu leads to a card by its address.
+  function open() {
+    const card = cards.find(({ id }) => id && `#${id}` === location.hash);
+    if (card) go(card.offsetLeft - cards[0].offsetLeft);
+  }
+
+  function step(direction: number) {
+    const width = cards[1].offsetLeft - cards[0].offsetLeft;
+    const count = Math.max(1, Math.floor(track.clientWidth / width) - 1);
+    go((Math.round(track.scrollLeft / width) + direction * count) * width, still.matches ? 'instant' : 'smooth');
+  }
+
+  measure();
+  open();
+  addEventListener('load', () => {
+    measure();
+    open();
+  });
+  addEventListener('resize', measure);
+  wide.addEventListener('change', measure);
+  addEventListener('hashchange', open);
+  addEventListener('scroll', follow, { passive: true });
+  // The row moved by itself: a sideways swipe, or the focus on a button out of sight. The page goes along.
+  track.addEventListener('scroll', () => {
+    if (carried && Math.abs(track.scrollLeft - placed) >= 1) go(track.scrollLeft);
+    else follow();
+  });
+  for (const arrow of arrows) arrow.addEventListener('click', () => step(Number(arrow.dataset.step)));
+  section.addEventListener('keydown', (event) => {
+    const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    step(direction);
+  });
+</script>

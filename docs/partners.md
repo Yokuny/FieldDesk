@@ -1,6 +1,6 @@
 # Parceiros
 
-Serviços e dados de terceiros que o Field Desk usa. A lista serve de base para a futura seção "Parceiros" da página de marketing, com as logos: o crédito sai das telas do sistema e fica reunido lá.
+Serviços e dados de terceiros que o Field Desk usa. A lista é a base da seção "Parceiros" da página de marketing (`apps/site/src/components/home/partners.astro`, AD-391): o crédito sai das telas do sistema e fica reunido lá. Por enquanto a seção está em `/preview`, só com os nomes. Serviço que entrar ou sair daqui muda a seção também, e a política de privacidade quando recebe dado de usuário.
 
 Exceção: a atribuição que a licença exige no próprio recurso continua nele (o "© OpenStreetMap" no canto do mapa, `apps/web/src/routes/_private/field/@components/map-leaflet.tsx`).
 
@@ -29,6 +29,7 @@ Descarte domínios de teste (`example`, `evil.com`, `web.test`) e os do próprio
 | Resend | Envio de e-mail | `packages/mail/src/resend.mailProvider.ts` |
 | Zoho Mail | Caixas de e-mail do domínio (`contato@`, `admin@`), fora do código (AD-365) | zona DNS de `fielddesk.com.br` |
 | AWS S3 | Guarda dos arquivos | `apps/api/src/providers/file-storage.ts` |
+| MongoDB Atlas | Banco de dados, em São Paulo | `packages/db`, variável `MONGODB_URI` da API e do worker |
 | IBGE (base `kelvins/municipios-brasileiros`, licença MIT) | Município e coordenadas de cada vara, para filtrar varas por raio | `packages/db/src/municipalities.ts`, `packages/db/src/data/municipalities.json` |
 | DJEN / Comunica PJe (CNJ) | Leitura diária das publicações para a Prospecção; só responde a IP do Brasil (AD-324) | `packages/djen/src/client.ts`, `apps/worker/src/jobs/djen-read.ts` |
 | Google Agenda (Calendar API e OAuth do Google) | Cópia da agenda no calendário "Field Desk" do Google de cada pessoa vinculada | `packages/google-calendar/src/client.ts` |

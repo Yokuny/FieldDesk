@@ -6,12 +6,13 @@ import { FaqList } from '@fielddesk/ui/components/faq-list';
 import Assemble from '../components/home/assemble.astro';
 import BeforeAfter from '../components/home/before-after.astro';
 import { ComingSoon } from '../components/home/coming-soon.js';
-import { Features } from '../components/home/features.js';
+import Features from '../components/home/features.astro';
 import Field from '../components/home/field.astro';
 import FinalCall from '../components/home/final-call.astro';
 import Hero from '../components/home/hero.astro';
 import Linked from '../components/home/linked.astro';
 import Motion from '../components/home/motion.astro';
+import Partners from '../components/home/partners.astro';
 import { Plans } from '../components/home/plans.js';
 import Problem from '../components/home/problem.astro';
 import Safety from '../components/home/safety.astro';
@@ -33,11 +34,7 @@ const FAQ = [
   <Hero />
   <ServiceTypes />
   <Problem />
-  <div class="overflow-x-clip">
-    <Section id="features" title={t('everything_already_linked')} lead={t('each_part_knows_the_other')}>
-      <Features client:visible />
-    </Section>
-  </div>
+  <Features />
   <Assemble />
   <Field />
   <Section title={t('your_way_of_working')}>
@@ -52,6 +49,7 @@ const FAQ = [
     </div>
   </Section>
   <Safety />
+  <Partners />
   <Section id="plans" title={t('one_price_for_the_whole_office')} lead={t('create_account_with_email_then_plan')}>
     <Plans client:visible />
   </Section>
