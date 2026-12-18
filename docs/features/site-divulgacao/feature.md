@@ -5,7 +5,7 @@ descricao: A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva 
 data: 2026-12-18
 status: parcial
 areas: [apps/site, apps/web, apps/api, packages/contracts, packages/ui]
-decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381, AD-382, AD-383, AD-385]
+decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381, AD-382, AD-383, AD-385, AD-393]
 spec: [.specs/features/site-divulgacao]
 ---
 
@@ -74,6 +74,8 @@ sistema.
 
 ## Histórico
 
+- 2026-12-18 — O logo do cabeçalho e do rodapé passa a ser a placa `field-desk-tab.svg` com o nome ao lado, por escolha do
+  usuário (AD-393).
 - 2026-12-18 — Logo das páginas no ar trocado pela versão horizontal oficial, no cabeçalho e no rodapé (detalhe em
   `docs/features/pagina-marketing/feature.md`).
 - 2026-12-18 — O usuário escolheu o clickup.com como base da página de apresentação. O estudo e a spec da página nova ficam em `pagina-marketing`; esta feature segue com o site em volta dela.

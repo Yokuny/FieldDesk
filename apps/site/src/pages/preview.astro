@@ -19,7 +19,7 @@ import Safety from '../components/home/safety.astro';
 import Section from '../components/home/section.astro';
 import ServiceTypes from '../components/home/service-types.astro';
 import SplitTitle from '../components/home/split-title.astro';
-import { Ways } from '../components/home/ways.js';
+import Ways from '../components/home/ways.astro';
 import Page from '../layouts/page.astro';
 
 const FAQ = [
@@ -37,9 +37,7 @@ const FAQ = [
   <Features />
   <Assemble />
   <Field />
-  <Section title={t('your_way_of_working')}>
-    <Ways client:visible />
-  </Section>
+  <Ways />
   <BeforeAfter />
   <Linked />
   <Section label={t('coming_soon')} title={t('from_inspection_to_report')} lead={t('next_step_of_field_desk')}>

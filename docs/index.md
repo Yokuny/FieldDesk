@@ -121,6 +121,8 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-394** (2026-12-18, active) — Na página inicial, a rolagem também passa as abas de "Do seu jeito de trabalhar" e escreve as linhas de "antes × com o Field Desk". A seção
+- **AD-393** (2026-12-18, active) — O logo do site (cabeçalho e rodapé de todas as páginas) é a placa quadrada `field-desk-tab.svg` com o nome `field-desk-wordmark.svg` ao lado
 - **AD-392** (2026-12-18, active) — Os cartões de recursos da página inicial andam de lado com a rolagem da página: a seção fica parada e cada pixel para baixo leva os cartões
 - **AD-391** (2026-12-18, active) — A página inicial do site ganha a seção "Parceiros": os serviços e as bases públicas que o sistema usa, cada um com o que faz aqui. É o único
 - **AD-390** (2026-12-18, active) — O visual da página inicial do site é técnico e sóbrio, com a skill `apple-design` como guia. A tela do produto se parece com o app: linha fi
@@ -129,8 +131,6 @@ _Nenhum._
 - **AD-387** (2026-12-18, active) — O site continua em Astro com ilhas React (AD-377) e ganha a GSAP 3.15.1 com ScrollTrigger, só em `apps/site` e só em duas cenas: a janela do
 - **AD-386** (2026-12-18, active ("a cena mostra só o que o sistema faz hoje" superseded by AD-388 na seção "Em breve")) — Na página inicial do site, o produto aparece em componentes HTML animados, escritos no quadro final da cena: o JavaScript só anima a partir
 - **AD-385** (2026-12-17, active) — Reforça a AD-308 em todo lugar, e não só na tela: o Field Desk é gestor de serviços técnicos em geral, e o usuário é profissional técnico ou
-- **AD-384** (2026-12-16, active) — As cores da marca são sempre marinho e âmbar (as do tema Linho, AD-368), e o Linho passa a ser o tema padrão do app e do site: é o tema de `
-- **AD-383** (2026-12-16, active) — A página de apresentação do site usa ilustrações geradas pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) no topo, no bl
 
 ## Outros documentos
 

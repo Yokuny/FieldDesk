@@ -4,7 +4,7 @@
 
 Tasks T1 a T11 executadas na `main`, com a página em `/preview`, fora dos buscadores. Esta é a conferência da T12, feita
 no site construído (`pnpm --filter site run build`). As páginas no ar seguem com o cabeçalho de antes; mudaram o
-carregamento antecipado da fonte e o logo, que agora é a versão horizontal oficial. A troca da página no ar (T13) espera a aprovação do usuário; a busca
+carregamento antecipado da fonte e o logo, que agora é a placa `field-desk-tab.svg` com o nome (AD-393). A troca da página no ar (T13) espera a aprovação do usuário; a busca
 nos recursos (T14, MKT-07) vem depois dela.
 
 ## Gate
@@ -18,7 +18,7 @@ Cada envio passou por tipos, Biome, testes unitários e estruturais, integraçã
 | MKT-01 | Janela do topo em HTML (`hero.astro`, `office-window.tsx`), com descrição única para leitor de tela e botão de pausar; título, apoio e botões no HTML, vistos com o JavaScript desligado |
 | MKT-02 AC-01 e AC-03 | Tipos de serviço, problema e cartões de recursos. Com mouse, a rolagem leva os cartões (AD-392): 1048x780, 1280x720, 1366x650, 1440x900, 1920x1080 e 820x1100, com ida e volta iguais, cartões inteiros abaixo do cabeçalho, setas, teclado, gesto de lado, endereço do cartão e foco no último botão. No celular, no tablet de toque e com "reduzir movimento", fileira de arrastar; em janela estreita com mouse, as setas |
 | MKT-02 AC-02 | Cena presa, já com o cabeçalho fixo, em 360x640, 390x664, 390x740, 390x844, 768x1024, 1024x768, 1280x720 e 1440x900: mesmas posições na ida e na volta, título abaixo do cabeçalho, ficha e botão inteiros na tela; nenhum arquivo solto passa por cima do título |
-| MKT-03 AC-01 | `field.astro`, `ways.tsx` e `before-after.astro` com cenas próprias |
+| MKT-03 AC-01 | `field.astro`, `ways.astro` e `before-after.astro` com cenas próprias. A rolagem passa as abas e escreve as linhas (AD-394): 1214x704, 1440x900, 1366x650, 820x1180, 800x700, 390x664 e 360x640, com ida e volta iguais, painel inteiro na tela, clique, teclado e clique antes de a seção prender. Em 375x560 e com "reduzir movimento", só o clique |
 | MKT-03 AC-02 | `feature-cards.unit.test.tsx`: só Prospecção e Automação processual dizem o plano, e as duas dizem; a aba "Na Justiça" e o painel do menu também dizem |
 | MKT-03 AC-03 | Busca no texto da página: nenhum "perito"; "perícia" só em "Perícia judicial" e na frase da Prospecção |
 | MKT-04 AC-01 | `plans.unit.test.tsx`: preços mensais e anuais e o Teste lidos de `BILLING_PLAN_CENTS` |
@@ -47,6 +47,8 @@ o custo, e lançar a despesa é um clique da pessoa: por isso a faixa diz "Custo
 - Cena presa pelo teclado: o botão "Começar" recebia o foco ainda invisível; agora aparece na hora, na frente dos arquivos.
 - As quatro abas de "Do seu jeito" estão no HTML; antes só a primeira.
 - Depois do retorno do usuário: logo oficial, cartões de recursos levados pela rolagem e seção de parceiros (AD-391, AD-392).
+- Segundo retorno: logo (AD-393), abas e lista pela rolagem (AD-394). O teste achou as linhas aparecendo prontas antes
+  da hora, porque a chegada da fonte refazia o cálculo da rolagem; corrigido com `invalidateOnRefresh`.
 - No tablet, os pontos do financeiro ficavam grandes demais.
 - Cabeçalho menos transparente, que ficava acinzentado sobre os blocos azul-marinho.
 

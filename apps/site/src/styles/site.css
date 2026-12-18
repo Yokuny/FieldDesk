@@ -118,6 +118,33 @@
   }
 }
 
+/* A section that stays in place while the scroll passes its tabs, and the run of scroll under it. It stays in the middle
+   of the screen, or with the title already gone behind the header where it does not fit. With less motion or without
+   JavaScript there is no run, and the section goes by like the others. */
+@utility tabs-stage {
+  --title: 7rem;
+  position: sticky;
+  top: calc(4.5rem - var(--title));
+  @variant lg {
+    --title: 10.125rem;
+  }
+  @media (min-width: 64rem) and (min-height: 43.5rem), (min-width: 48rem) and (min-height: 46rem) {
+    top: calc(2rem + 50svh - 19rem);
+  }
+}
+
+@utility tabs-run {
+  --run: 72rem;
+  @variant lg {
+    --run: 96rem;
+  }
+  /* All of it, or nothing on a screen too short for the tabs. By `svh`, and not by a media query, so that the bar of
+     the phone browser, which comes and goes with the scroll, does not change the height of the page. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    height: clamp(0rem, (100svh - 39rem) * 1000, var(--run));
+  }
+}
+
 /* Motion (AD-386): the HTML is the final frame. Everything here needs the mark of the script of motion.astro and a
    person who did not ask for less motion; without either, the page is simply there. */
 @media (prefers-reduced-motion: no-preference) {
@@ -140,6 +167,10 @@
   }
   [data-motion] .play-appear {
     animation-name: appear;
+  }
+  /* A tab out of sight waits for its turn to play from the start. */
+  [data-motion] [data-hidden] .play-appear {
+    animation: none;
   }
   [data-motion] .play-leave {
     animation-name: leave;

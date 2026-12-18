@@ -5,7 +5,7 @@ descricao: A página inicial do site refeita com o produto em movimento, em comp
 data: 2026-12-18
 status: em-andamento
 areas: [apps/site, packages/i18n, packages/ui]
-decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388, AD-390, AD-391, AD-392]
+decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388, AD-390, AD-391, AD-392, AD-393, AD-394]
 spec: [.specs/features/pagina-marketing]
 ---
 
@@ -60,6 +60,10 @@ Lighthouse no celular.
 
 ## Histórico
 
+- 2026-12-18 — Retorno do usuário na `/preview`: logo, abas e lista. O logo do site passa a ser a placa
+  `field-desk-tab.svg` com o nome ao lado (AD-393). A rolagem passa as abas, numa seção que fica parada (`ways.astro`),
+  e escreve as linhas de "antes × com" em `before-after.astro` (AD-394). Os quatro painéis das abas ocupam o mesmo
+  lugar, para a seção ter uma altura só, e ficaram mais compactos no celular.
 - 2026-12-18 — Retorno do usuário na `/preview`: recursos e parceiros. Os cartões de recursos andam de lado com a rolagem
   (AD-392) em `features.astro`, e a lista virou dado puro em `features.ts`, com os cartões em `feature-cards.tsx`: a seção
   deixou de ser ilha React. As setas foram para a linha do título e aparecem com mouse. Sem

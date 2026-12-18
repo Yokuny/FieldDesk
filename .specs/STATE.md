@@ -2622,7 +2622,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 
 ## Handoff
 
-- **Feature**: `pagina-marketing` — em andamento: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18, respostas do usuário recebidas, design e tasks prontos e liberados (AD-386, AD-387, AD-388). T1 a T12 prontas em `/preview` (`validation.md`), no visual técnico da AD-390, com os ajustes pedidos pelo usuário (logo oficial, parceiros da AD-391, recursos que andam com a rolagem da AD-392); a página no ar só troca na T13, depois de o usuário aprovar, e a busca nos recursos (T14) vem por último.
+- **Feature**: `pagina-marketing` — em andamento: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18, respostas do usuário recebidas, design e tasks prontos e liberados (AD-386, AD-387, AD-388). T1 a T12 prontas em `/preview` (`validation.md`), no visual técnico da AD-390, com os ajustes pedidos pelo usuário (parceiros da AD-391, recursos que andam com a rolagem da AD-392, logo da AD-393, abas e lista pela rolagem da AD-394); a página no ar só troca na T13, depois de o usuário aprovar, e a busca nos recursos (T14) vem por último.
 - **Feature**: `editor-laudos` — planejada: spec inicial de 2026-12-18 (editor de laudos e resumo do processo, AD-389). Espera as respostas 1 a 8 da usuária de validação e 9 a 12 do usuário; sem código até decidir fornecedor, limite e LGPD.
 
 - **Feature**: `site-divulgacao` — parcial: site no ar em `https://fielddesk.com.br` (T1 a T9, AD-377 a AD-381 e AD-383), páginas públicas fora do app, sem redirecionamento. Vercel, DNS, `www` em 308 e Google Cloud na raiz feitos pelo usuário. Falta o texto final da privacidade e dos termos (pede a nova verificação da marca no Google). A página de marketing nova é a feature `pagina-marketing`.
@@ -2731,5 +2731,21 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Reason**: pedido do usuário em 2026-12-18. No celular o gesto natural é arrastar de lado, e prender a tela pediria uns cinco ou seis gestos para passar por doze cartões, logo antes de outra cena presa.
 - **Trade-off**: a página fica uns 3.200 px mais comprida no computador, e arrastar com o botão do mouse deixa de andar. A fileira é a rolagem do próprio navegador, sem React nem a biblioteca do carrossel, que continua no `apps/web`.
 - **Scope**: `apps/site/src/components/home/features.astro`, `feature-cards.tsx`, `features.ts`.
+- **Date**: 2026-12-18
+- **Status**: active
+
+### AD-393
+- **Decision**: O logo do site (cabeçalho e rodapé de todas as páginas) é a placa quadrada `field-desk-tab.svg` com o nome `field-desk-wordmark.svg` ao lado, os dois direto de `brand/logo/`.
+- **Reason**: escolha do usuário em 2026-12-18, depois de ver o corte pequeno e a versão horizontal no cabeçalho. A 34 px a placa cheia se lê melhor que o mapa em linhas.
+- **Trade-off**: o site deixa de usar a versão horizontal, que o guia da marca indicava para ele; o guia foi atualizado. As páginas públicas do `apps/web` continuam com o corte pequeno.
+- **Scope**: `apps/site/src/components/brand.tsx`, `brand/logo/README.md`.
+- **Date**: 2026-12-18
+- **Status**: active
+
+### AD-394
+- **Decision**: Na página inicial, a rolagem também passa as abas de "Do seu jeito de trabalhar" e escreve as linhas de "antes × com o Field Desk". A seção das abas fica parada e cada aba tem um quarto do percurso; escolher uma aba leva a página ao trecho dela. Vale no computador e no celular. As linhas vão e voltam com a rolagem.
+- **Reason**: pedido do usuário em 2026-12-18. No celular são quatro passos curtos, e não doze cartões como nos recursos (AD-392), então a seção parada cabe.
+- **Trade-off**: a página fica 1.536 px mais comprida no computador e 1.152 px no celular. Em tela com menos de 640 px de altura, com "reduzir movimento" ou sem JavaScript não há percurso, e as abas só trocam pelo clique.
+- **Scope**: `apps/site/src/components/home/ways.astro`, `ways.tsx`, `before-after.astro`, `apps/site/src/styles/site.css` (`tabs-stage`, `tabs-run`).
 - **Date**: 2026-12-18
 - **Status**: active

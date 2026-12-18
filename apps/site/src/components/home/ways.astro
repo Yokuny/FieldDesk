@@ -1,0 +1,15 @@
+---
+// Section 7: ways of working. The section stays in place while the scroll passes the tabs (`tabs-*` of site.css, AD-394).
+import { t } from '@fielddesk/i18n';
+import SplitTitle from './split-title.astro';
+import { Ways } from './ways.js';
+---
+
+<section class="mx-auto w-full max-w-[1160px] px-5 pt-24 lg:pt-36">
+  <div class="tabs-stage flex flex-col gap-10 lg:gap-14" data-stage>
+    <div data-reveal><SplitTitle text={t('your_way_of_working')} size="section" /></div>
+    <Ways client:visible={{ rootMargin: '600px' }} />
+  </div>
+  {/* The scroll the tabs need to go past, while the section above stays in place. */}
+  <div class="tabs-run"></div>
+</section>

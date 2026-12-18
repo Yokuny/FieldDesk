@@ -53,7 +53,9 @@
         "AD-388",
         "AD-390",
         "AD-391",
-        "AD-392"
+        "AD-392",
+        "AD-393",
+        "AD-394"
       ],
       "spec": [
         ".specs/features/pagina-marketing"
@@ -85,7 +87,8 @@
         "AD-381",
         "AD-382",
         "AD-383",
-        "AD-385"
+        "AD-385",
+        "AD-393"
       ],
       "spec": [
         ".specs/features/site-divulgacao"
@@ -3666,6 +3669,18 @@
     {
       "id": "AD-392",
       "decisao": "Os cartões de recursos da página inicial andam de lado com a rolagem da página: a seção fica parada e cada pixel para baixo leva os cartões",
+      "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-393",
+      "decisao": "O logo do site (cabeçalho e rodapé de todas as páginas) é a placa quadrada `field-desk-tab.svg` com o nome `field-desk-wordmark.svg` ao lado",
+      "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-394",
+      "decisao": "Na página inicial, a rolagem também passa as abas de \"Do seu jeito de trabalhar\" e escreve as linhas de \"antes × com o Field Desk\". A seção",
       "data": "2026-12-18",
       "status": "active"
     }
