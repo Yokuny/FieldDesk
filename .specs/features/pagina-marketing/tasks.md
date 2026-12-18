@@ -1,0 +1,60 @@
+# Página de marketing — Tasks
+
+**Design**: `.specs/features/pagina-marketing/design.md`. Um commit por task na `main`, com `pnpm run check` e
+`pnpm --filter site run build` verdes. Até a T12 tudo vive em `/preview`; a página no ar não muda (D9).
+
+Em toda task com cena: quadro final no HTML (D2), textos por `t()` depois de consultar o dicionário, e conferência no
+navegador em 390 e 1440 px, com e sem "reduzir movimento".
+
+### T1 — Base (D1, D3, D4, D7, D9)
+- `gsap` 3.15.1 no `apps/site`; `page.astro` com largura total e `noindex` opcionais; fundo `bg-surface-raised`.
+- `site.css`: `.night`, grão, tempos e curvas. `split-title.astro` e o observador de `data-visible`.
+- `/preview` com o título do topo, o apoio, os botões e a linha da Prospecção.
+- Conferir as outras oito páginas com o fundo novo.
+
+### T2 — Telas do produto (D2)
+- `components/screens/`: janela, celular, cursor com nome, lista de serviços, Prazos, Agenda, Financeiro, laudo, ficha.
+- `demo-office.ts` com os tipos de serviço variados.
+- Conferir cada tela ao lado da tela real do app.
+
+### T3 — Janela do topo (D6, MKT-01)
+- Laço de 18 s, botão de pausar, versão do celular, descrição para leitor de tela.
+- Primeira medida do Lighthouse no celular.
+
+### T4 — Tipos de serviço e o problema (MKT-02)
+- Nomes que se trocam no lugar; rota embolada em três nós ligados às colunas.
+
+### T5 — Carrossel de recursos (D8, D10, MKT-02, MKT-03 AC-02)
+- Onze cartões com a própria janelinha, o primeiro é a Prospecção, e o cartão final.
+- Setas, arraste, teclado e barra de progresso. Teste: recurso que depende de plano mostra o plano.
+
+### T6 — Cena presa (D5, MKT-02 AC-02)
+- Fotos, PDFs e áudios viram a ficha; versão curta no celular; rolagem para a frente e para trás sem salto.
+
+### T7 — Em campo (MKT-03)
+- Bloco `.night` com o celular ao centro e as seis cenas.
+
+### T8 — Jeitos de trabalhar e "antes × com" (MKT-03)
+- Quatro abas (pílulas no celular) e a tabela de pares.
+
+### T9 — Uma coisa puxa a outra e segurança (MKT-04)
+- Duas faixas em sentidos opostos, matriz de 100 pontos e as quatro colunas de segurança.
+
+### T10 — Planos, dúvidas e chamada final (MKT-04)
+- Chave mensal/anual e plano recomendado em `.night`, preços do contrato; a rota chega reta ao botão "Começar".
+
+### T11 — Cabeçalho e rodapé (MKT-06)
+- Menu fixo com o painel de Recursos; tela cheia no celular.
+
+### T12 — Conferência e aprovação (MKT-05)
+- Lista "Conferência" do design, em aparelho de verdade também. `validation.md` com o resultado.
+- **O usuário aprova `/preview`**, no computador e no celular.
+
+### T13 — Troca (D9)
+- `/preview` vira `/`; o cabeçalho novo passa a ser o do site todo.
+- Apagar o `index.astro` antigo, `public/screens/`, as ilustrações da página inicial e as chaves de texto que sobrarem.
+- `docs/partners.md` (a linha das ilustrações passa a citar só `security.webp`), `apps/site/README.md`, skill
+  `fielddesk-mcp` (trecho da ElevenLabs) e `feature.md`.
+
+### T14 — Busca nos recursos (MKT-07)
+- Por último, depois de a página estar no ar.

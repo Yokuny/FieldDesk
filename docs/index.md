@@ -119,6 +119,8 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-387** (2026-12-18, active) — O site continua em Astro com ilhas React (AD-377) e ganha a GSAP 3.15.1 com ScrollTrigger, só em `apps/site` e só em duas cenas: a janela do
+- **AD-386** (2026-12-18, active) — Na página inicial do site, o produto aparece em componentes HTML animados, escritos no quadro final da cena: o JavaScript só anima a partir
 - **AD-385** (2026-12-17, active) — Reforça a AD-308 em todo lugar, e não só na tela: o Field Desk é gestor de serviços técnicos em geral, e o usuário é profissional técnico ou
 - **AD-384** (2026-12-16, active) — As cores da marca são sempre marinho e âmbar (as do tema Linho, AD-368), e o Linho passa a ser o tema padrão do app e do site: é o tema de `
 - **AD-383** (2026-12-16, active) — A página de apresentação do site usa ilustrações geradas pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) no topo, no bl
@@ -127,8 +129,6 @@ _Nenhum._
 - **AD-380** (2026-12-16, active) — O formulário de contato do site envia para `/api/contact` na própria origem, e o `apps/site/vercel.json` repassa `/api/*` para `https://api.
 - **AD-379** (2026-12-16, active) — A identidade visual passa a morar no `packages/ui`: `theme.css` (export `@fielddesk/ui/theme.css`), `FieldDeskMark`/`FieldDeskBanner` e `Faq
 - **AD-378** (2026-12-16, active) — O dicionário pt-BR e o `t()` saem de `apps/web/src/lib/helpers/translate.helper.ts` para o pacote `packages/i18n` (`@fielddesk/i18n`), usado
-- **AD-377** (2026-12-16, active) — O site de divulgação (`apps/site`) é feito em Astro 6.4.8 com `@astrojs/react` 5.0.7 e Tailwind 4, saída estática (HTML pronto na publicação
-- **AD-376** (2026-12-12, active) — O vínculo com o Google Agenda segue as permissões da pessoa: o worker manda para a limpeza (apaga o calendário, revoga e some com o document
 
 ## Outros documentos
 

@@ -2622,7 +2622,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 
 ## Handoff
 
-- **Feature**: `pagina-marketing` — planejada: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18. Espera as respostas do usuário à tabela "Para o usuário" da spec; depois, design com as ADs novas (telas em HTML no lugar das imagens da AD-383 e biblioteca de animação), tasks e código.
+- **Feature**: `pagina-marketing` — planejada: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18, respostas do usuário recebidas, design e tasks prontos (AD-386, AD-387). Sem código: começa pela T1 quando o usuário liberar o design e responder sobre a Prospecção no título (D8).
 
 - **Feature**: `site-divulgacao` — parcial: site no ar em `https://fielddesk.com.br` (T1 a T9, AD-377 a AD-381 e AD-383), páginas públicas fora do app, sem redirecionamento. Vercel, DNS, `www` em 308 e Google Cloud na raiz feitos pelo usuário. Falta o texto final da privacidade e dos termos (pede a nova verificação da marca no Google). A página de marketing nova é a feature `pagina-marketing`.
 
@@ -2671,4 +2671,21 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Supersedes**: nenhuma; amplia a AD-308.
 - **Scope**: `AGENTS.md`, `PRODUCT.md`, `docs/glossary.md`, `docs/roadmap.md`, `docs/features/*/feature.md`, `apps/*/CLAUDE.md`, `apps/web/DESIGN.md`, `.agents/skills/`, `packages/i18n/src/index.ts`, `apps/site/src/pages/`.
 - **Date**: 2026-12-17
+- **Status**: active
+
+### AD-386
+- **Decision**: Na página inicial do site, o produto aparece em **componentes HTML** animados, escritos no quadro final da cena: o JavaScript só anima a partir dele. Saem as capturas de tela e as ilustrações geradas da página inicial. As palavras do app vêm das mesmas chaves do `packages/i18n`; os dados são de um escritório inventado. A cena mostra só o que o sistema faz hoje.
+- **Reason**: pedido do usuário em 2026-12-18: base no clickup.com, que apresenta o sistema em HTML em movimento; a página com capturas e ilustrações foi reprovada por ficar simples e crua. Escrever o quadro final no HTML dá de uma vez a versão sem JavaScript e a de "reduzir movimento".
+- **Trade-off**: a tela em HTML não acompanha sozinha uma mudança de layout do app; a conferência é manual.
+- **Supersedes**: a AD-383 na página inicial. A ilustração de `/security` continua como está.
+- **Scope**: `apps/site/src/components/`, `apps/site/src/pages/`, `apps/site/public/`, `packages/i18n`. Design: `.specs/features/pagina-marketing/design.md`.
+- **Date**: 2026-12-18
+- **Status**: active
+
+### AD-387
+- **Decision**: O site continua em Astro com ilhas React (AD-377) e ganha a **GSAP 3.15.1** com ScrollTrigger, só em `apps/site` e só em duas cenas: a janela do topo e a cena presa na rolagem. O resto do movimento é CSS.
+- **Reason**: o usuário liberou trocar a tecnologia, mas nada do que se viu na base pede outra. O laço longo com vários atores e a seção presa comandada pela rolagem são as duas peças difíceis, e a mesma biblioteca resolve as duas. A licença padrão é gratuita para uso em sites (conferida em 2026-12-18) e só proíbe ferramenta de criar animação que concorra com a dona.
+- **Trade-off**: 46 kB compactados a mais na página inicial; a licença não é de código aberto.
+- **Scope**: `apps/site`. Design: `.specs/features/pagina-marketing/design.md`.
+- **Date**: 2026-12-18
 - **Status**: active

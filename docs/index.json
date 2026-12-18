@@ -17,7 +17,9 @@
         "AD-379",
         "AD-383",
         "AD-384",
-        "AD-385"
+        "AD-385",
+        "AD-386",
+        "AD-387"
       ],
       "spec": [
         ".specs/features/pagina-marketing"
@@ -3589,6 +3591,18 @@
       "id": "AD-385",
       "decisao": "Reforça a AD-308 em todo lugar, e não só na tela: o Field Desk é gestor de serviços técnicos em geral, e o usuário é profissional técnico ou",
       "data": "2026-12-17",
+      "status": "active"
+    },
+    {
+      "id": "AD-386",
+      "decisao": "Na página inicial do site, o produto aparece em componentes HTML animados, escritos no quadro final da cena: o JavaScript só anima a partir",
+      "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-387",
+      "decisao": "O site continua em Astro com ilhas React (AD-377) e ganha a GSAP 3.15.1 com ScrollTrigger, só em `apps/site` e só em duas cenas: a janela do",
+      "data": "2026-12-18",
       "status": "active"
     }
   ]

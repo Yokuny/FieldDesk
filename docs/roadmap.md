@@ -19,7 +19,7 @@ que falta dele (regras do cível com a usuária de validação, primeiras rodada
 
 | Item | Feature | Notas |
 | --- | --- | --- |
-| Página de marketing nova, a partir do clickup.com: produto em movimento, em componentes HTML | `pagina-marketing` | Estudo e spec de 2026-12-18; espera as 7 respostas do usuário |
+| Página de marketing nova, a partir do clickup.com: produto em movimento, em componentes HTML | `pagina-marketing` | Spec, design e tasks de 2026-12-18 (AD-386, AD-387); espera o usuário liberar o design |
 | Fotos e anotações da vistoria no laudo; editar e excluir laudo | `laudo-vistoria` | AD-149 |
 | Rotas de vistoria: serviço de rota próprio (o ponto de partida digitado entrou em 2026-12-10) | `rotas-vistoria` | AD-150, AD-372 |
 | Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 5 prontas; leitura em produção pelo computador do usuário até a Hosteg (AD-328) |
@@ -64,7 +64,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
-- [ ] Context7: a chave do servidor do projeto foi recusada ("Invalid API key", 2026-12-18); criar outra e trocar, como na skill `fielddesk-mcp` — `harness`
+- [ ] Você: reabrir o app Claude para o Context7 do projeto ler a chave nova, e colar a chave no VS Code quando ele pedir — `harness`
 
 
 - [ ] Deploy do worker e da API juntos para o painel da Automação: a linha do dia (`CourtSyncDay`) só começa a ser gravada com o worker novo — `painel-automacao`
@@ -85,7 +85,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a usuária de validação)
 
-- [ ] Você: responder as 7 perguntas da spec da página de marketing (`.specs/features/pagina-marketing/spec.md`, tabela "Para o usuário"); o design começa depois — `pagina-marketing`
+- [ ] Você: liberar o design da página de marketing (`.specs/features/pagina-marketing/design.md`) e decidir se a Prospecção fica no título com o aviso do plano (D8) — `pagina-marketing`
 - [ ] Você: decidir se o serviço particular, a parceria e o tipo próprio ganham o que o judicial já faz sozinho: data da vistoria no cadastro virando compromisso, e o prazo "Entrega do serviço" baixado ao concluir o laudo (hoje `fileReportDelivery`, em `apps/api/src/modules/notifications/notification.service.ts`, procura só "Entrega do laudo"; visto no código, não testado na tela) — `tipo-servico-proprio`, `laudos`
 - [ ] Vídeos de divulgação: refazer o que saiu com "mais perícia, menos burocracia" usando o bordão "Field Desk: menos burocracia, mais tempo para o trabalho técnico." e a linguagem de serviços do `PRODUCT.md` (AD-385) — `nome-field-desk`
 - [ ] Google Agenda: o ponto do AD-373 (regravar um evento apagado o restaura?) ficou sem teste, porque a tela não volta um compromisso cancelado para agendado — `google-agenda`
@@ -140,7 +140,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Google Agenda: o envio pula o evento em qualquer erro definitivo do Google; um 401 ou 403 em todos os eventos termina como enviado sem nada no Google. Pular só no 400 e desconectar no 401/403 (o client passa a dizer o status) — `google-agenda`
 - [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores do Linho, já que e-mail não lê os tokens (AD-368) — `nome-field-desk`
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
-- [ ] Site: página de marketing nova a partir do clickup.com, em marinho e âmbar, com o produto em componentes HTML animados: design e tasks depois das respostas do usuário, e então o código — `pagina-marketing`
+- [ ] Site: página de marketing nova, T1 a T14 de `.specs/features/pagina-marketing/tasks.md`, construída em `/preview` e trocada depois da aprovação do usuário — `pagina-marketing`
 - [ ] Site: subir para o Astro 7 quando o monorepo sair do Vite 7 (o Astro 7 pede Vite 8, AD-377) — `site-divulgacao`
 - [ ] Contato pelo repasse da Vercel: conferir em produção se o limite por IP conta o visitante ou o IP da Vercel (`trust proxy` de um salto; com a Vercel na frente são dois) — `site-divulgacao`, `paginas-publicas`
 - [ ] Site: captura da Automação processual na apresentação quando o escritório de demonstração tiver consultas ao tribunal (hoje a tela sai zerada e o bloco usa Notificações) — `site-divulgacao`
@@ -170,6 +170,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-18 — Respostas do usuário sobre a página de marketing, design e tasks escritos — `pagina-marketing`
+- [x] 2026-12-18 — Context7: chave nova no `~/.zshrc` e nas configurações do Claude Code. A chave antiga ainda valia; a recusa vinha de o app de desktop não ler o `~/.zshrc` e mandar o cabeçalho vazio — `harness`
 - [x] 2026-12-18 — Base da página de marketing escolhida pelo usuário: clickup.com. Estudo completo e spec da página nova escritos — `pagina-marketing`, `site-divulgacao`
 - [x] 2026-12-17 — Bordão "Field Desk: menos burocracia, mais tempo para o trabalho técnico." aprovado pelo usuário (AD-385) — `nome-field-desk`
 - [x] 2026-12-17 — Produto, harness, site e docs falam de serviços técnicos em geral, "da contratação ao recebimento", sem o usuário como perito; `PRODUCT.md` alinhado à AD-308 e bordão novo (AD-385) — `nome-field-desk`
