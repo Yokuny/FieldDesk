@@ -21,7 +21,7 @@ const { photos, audios, documents } = AROEIRA.files;
 <section class="overflow-x-clip pt-24 lg:pt-36" data-assemble>
   <div
     data-stage
-    class="relative mx-auto flex min-h-svh w-full max-w-[1440px] flex-col items-center justify-center gap-5 px-5 py-4 lg:gap-9"
+    class="relative mx-auto flex min-h-svh w-full max-w-[1440px] flex-col items-center justify-center gap-5 px-5 pt-16 pb-2 lg:gap-9"
   >
     <div class="text-center" data-title-place>
       <SplitTitle text={t('loose_files_become_one_service')} size="section" />
@@ -97,7 +97,8 @@ const { photos, audios, documents } = AROEIRA.files;
       </div>
     </div>
 
-    <div data-finish><StartButton /></div>
+    {/* Reached by the keyboard before the end of the scene, the button shows at once, over the files. */}
+    <div data-finish class="relative z-20 focus-within:opacity-100!"><StartButton /></div>
   </div>
 </section>
 
@@ -113,20 +114,21 @@ const { photos, audios, documents } = AROEIRA.files;
 
   // Where the middle of each file starts, in parts of the width and of the height of the screen.
   type Places = Record<string, [x: number, y: number]>;
-  // The upper middle of the screen is free: the title goes up through it.
+  // No file starts in the way of the title, which goes up through the middle of the screen.
   const WIDE: Places = {
     'photo-0': [0.14, 0.24],
     'document-0': [0.82, 0.65],
     'audio-0': [0.2, 0.8],
-    'photo-1': [0.87, 0.24],
+    'photo-1': [0.87, 0.4],
     'document-1': [0.18, 0.61],
     'audio-1': [0.52, 0.86],
     'photo-2': [0.82, 0.8],
   };
+  // On the phone the title takes the whole width, so it stays at the top and the files start under it.
   const NARROW: Places = {
-    'photo-0': [0.25, 0.26],
+    'photo-0': [0.25, 0.42],
     'audio-0': [0.3, 0.68],
-    'photo-1': [0.75, 0.26],
+    'photo-1': [0.75, 0.42],
     'document-0': [0.7, 0.8],
   };
 
@@ -155,14 +157,15 @@ const { photos, audios, documents } = AROEIRA.files;
         invalidateOnRefresh: true,
       },
     });
-    tl.from(find('[data-title-place] h2'), {
-      y: (_index, title: HTMLElement) => {
-        const place = title.parentElement?.getBoundingClientRect();
-        return place ? stage.getBoundingClientRect().height / 2 - (place.top - stage.getBoundingClientRect().top + place.height / 2) : 0;
-      },
-      duration: 2.5,
-    }, 1)
-      .from(find('[data-frame]'), { opacity: 0, duration: 1.2, ease: 'none' }, 2.6)
+    if (places === WIDE)
+      tl.from(find('[data-title-place] h2'), {
+        y: (_index, title: HTMLElement) => {
+          const place = title.parentElement?.getBoundingClientRect();
+          return place ? stage.getBoundingClientRect().height / 2 - (place.top - stage.getBoundingClientRect().top + place.height / 2) : 0;
+        },
+        duration: 2.5,
+      }, 1);
+    tl.from(find('[data-frame]'), { opacity: 0, duration: 1.2, ease: 'none' }, 2.6)
       .from(others, { opacity: 0, duration: 0.8, ease: 'none' }, 5.5);
     for (const [index, piece] of loose.entries()) {
       const at = 2 + index * (4 / loose.length);
@@ -178,7 +181,7 @@ const { photos, audios, documents } = AROEIRA.files;
   motion.add('(min-width: 768px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)', () =>
     assemble(WIDE, 1600),
   );
-  motion.add('(max-width: 767.98px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)', () =>
+  motion.add('(max-width: 767.98px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)', () =>
     assemble(NARROW, 900),
   );
   // The text above can change of height when the font arrives, and with it the place where the scene starts.

@@ -58,7 +58,8 @@ Lighthouse no celular.
 ## Histórico
 
 - 2026-12-18 — T12: conferência em `validation.md`. A fonte do título passa a vir junto com a página (`page.astro`,
-  `@fielddesk/ui/fonts`), as setas do carrossel ganham nome e o conteúdo das abas ganha anel de foco.
+  `@fielddesk/ui/fonts`), também nas páginas no ar; as setas do carrossel ganham nome, as quatro abas ficam no HTML e a
+  cena presa respeita o cabeçalho fixo: no celular o título não sobe mais, fica no alto desde o começo.
 - 2026-12-18 — T10 e T11: planos com a chave Mensal/Anual em `components/home/plans.tsx`, dúvidas, chamada final e o
   cabeçalho fixo em `site-menu.tsx` (painel de recursos no computador, tela cheia no celular). O endereço de um recurso
   (`#finance`) desce até o carrossel e leva ao cartão. Na chamada final a linha entra reta até o botão, com a janela no

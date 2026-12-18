@@ -3,7 +3,8 @@
 **Slug**: `pagina-marketing` · **Data**: 2026-12-18 · Spec: `.specs/features/pagina-marketing/spec.md` · Design: `design.md`
 
 Tasks T1 a T11 executadas na `main`, com a página em `/preview`, fora dos buscadores. Esta é a conferência da T12, feita
-no site construído (`pnpm --filter site run build`). A troca da página no ar (T13) espera a aprovação do usuário; a busca
+no site construído (`pnpm --filter site run build`). As páginas no ar seguem com o cabeçalho de antes e só ganharam o
+carregamento antecipado da fonte. A troca da página no ar (T13) espera a aprovação do usuário; a busca
 nos recursos (T14, MKT-07) vem depois dela.
 
 ## Gate
@@ -16,7 +17,7 @@ Cada envio passou por tipos, Biome, testes unitários e estruturais, integraçã
 | --- | --- |
 | MKT-01 | Janela do topo em HTML (`hero.astro`, `office-window.tsx`), com descrição única para leitor de tela e botão de pausar; título, apoio e botões no HTML, vistos com o JavaScript desligado |
 | MKT-02 AC-01 e AC-03 | Tipos de serviço, problema e carrossel; setas, teclado, arraste e barra de progresso testados em 1440 e 390 px |
-| MKT-02 AC-02 | Cena presa com as mesmas posições na ida e na volta em seis tamanhos; nenhuma peça passa por cima do título em 360, 390, 768, 1024, 1280 e 1440 px |
+| MKT-02 AC-02 | Cena presa, já com o cabeçalho fixo, em 360x640, 390x664, 390x740, 390x844, 768x1024, 1024x768, 1280x720 e 1440x900: mesmas posições na ida e na volta, título abaixo do cabeçalho, ficha e botão inteiros na tela; nenhum arquivo solto passa por cima do título |
 | MKT-03 AC-01 | `field.astro`, `ways.tsx` e `before-after.astro` com cenas próprias |
 | MKT-03 AC-02 | `features.unit.test.tsx`: só Prospecção e Automação processual dizem o plano, e as duas dizem; a aba "Na Justiça" e o painel do menu também dizem |
 | MKT-03 AC-03 | Busca no texto da página: nenhum "perito"; "perícia" só em "Perícia judicial" e na frase da Prospecção |
@@ -24,8 +25,9 @@ Cada envio passou por tipos, Biome, testes unitários e estruturais, integraçã
 | MKT-04 AC-02 | "Começar" no menu fixo e em seis seções |
 | MKT-05 AC-01 | Sem rolagem lateral em 360, 390, 768, 1024 e 1440 px |
 | MKT-05 AC-02 | Com "reduzir movimento": nenhuma animação rodando, cena presa vira a ficha montada, nada apagado, em 1440 e 390 px |
-| MKT-05 AC-03 | Lighthouse no perfil de celular: desempenho 96 e 95, acessibilidade 100, boas práticas 100, sem troca de posição ao carregar |
+| MKT-05 AC-03 | Lighthouse no perfil de celular: desempenho entre 95 e 97, acessibilidade 100, boas práticas 100, sem troca de posição ao carregar |
 | MKT-05 AC-04 | 43 paradas de Tab, todas visíveis e com anel de foco; painel e menu abrem, fecham com Esc e devolvem o foco |
+| JavaScript desligado (design) | Títulos, preços, cartões do carrossel e as quatro abas aparecem. Ficam de fora as respostas das dúvidas, o painel de recursos e o menu do celular, que dependem de abrir |
 | MKT-06 AC-01 | Painel com os onze recursos; cada link desce ao carrossel e leva ao cartão, também pelo endereço direto (`#agenda`) |
 | MKT-07 | Não feito: T14 |
 | AD-388 | `coming-soon.unit.test.tsx`: todo cartão tem o selo "Em breve" e nenhum está entre os recursos; inteligência artificial só é citada ali |
@@ -40,7 +42,11 @@ o custo, e lançar a despesa é um clique da pessoa: por isso a faixa diz "Custo
 
 - A fonte do título agora vem junto com a página: em 430 px o título passava de três para cinco linhas quando ela chegava.
 - Setas do carrossel com nome para leitor de tela e anel de foco no conteúdo das abas.
-- No tablet, um PDF solto cruzava o título da cena presa e os pontos do financeiro ficavam grandes demais.
+- Cena presa: em telas baixas o cabeçalho fixo cobria o título, e no celular e no tablet fotos e um PDF passavam por cima
+  dele. A cena ganhou o espaço do cabeçalho, no celular o título fica parado no alto e os arquivos saem de baixo dele.
+- Cena presa pelo teclado: o botão "Começar" recebia o foco ainda invisível; agora aparece na hora, na frente dos arquivos.
+- As quatro abas de "Do seu jeito" estão no HTML; antes só a primeira.
+- No tablet, os pontos do financeiro ficavam grandes demais.
 - Cabeçalho menos transparente, que ficava acinzentado sobre os blocos azul-marinho.
 
 ## Motores de navegador

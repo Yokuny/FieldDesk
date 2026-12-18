@@ -48,7 +48,10 @@ export function Ways() {
           <TabsContent
             key={value}
             value={value}
-            className="grid gap-10 pt-10 lg:min-h-[400px] lg:grid-cols-2 lg:gap-20 lg:pt-14 rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50"
+            // Every panel is in the HTML: without JavaScript they show one under the other.
+            keepMounted
+            render={({ hidden: _hidden, ...props }) => <div {...props} />}
+            className="grid gap-10 rounded-xl pt-10 focus-visible:ring-3 focus-visible:ring-ring/50 data-hidden:hidden lg:min-h-[400px] lg:grid-cols-2 lg:gap-20 lg:pt-14 noscript:grid!"
           >
             <div className="flex flex-col gap-8">
               <h3 className="title-row text-impact">
