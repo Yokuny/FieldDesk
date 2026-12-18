@@ -171,6 +171,9 @@ const translations: Record<string, string> = {
   prospecting_only_court_complete_plan: 'Prospecção para serviços na Justiça, no plano Completo.',
   no_connection_kept_on_device: 'Sem conexão: guardado no aparelho',
   everything_sent: 'Tudo enviado',
+  pause_animation: 'Pausar animação',
+  hiring: 'Contratação',
+  expert_report: 'Laudo',
   conclusion: 'Conclusão',
   service_story_alt:
     'Exemplo animado: um serviço é cadastrado e o prazo e o honorário nascem com ele; a vistoria é feita no celular, mesmo sem conexão; o laudo é concluído, o serviço passa a entregue e o honorário é recebido.',

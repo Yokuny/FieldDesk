@@ -77,6 +77,16 @@
   color: var(--muted-foreground);
 }
 
+/* Marks of a scale, dark up to `--value` (four marks for each one). */
+@utility ruler {
+  display: block;
+  height: 0.375rem;
+  background:
+    linear-gradient(var(--foreground) 0 0) 0 0 / calc(var(--value) * 22px) 100% no-repeat,
+    var(--border);
+  mask: repeating-linear-gradient(to right, black 0 1px, transparent 1px 5.5px);
+}
+
 /* Motion (AD-386): the HTML is the final frame. Everything here needs the mark of the script of motion.astro and a
    person who did not ask for less motion; without either, the page is simply there. */
 @media (prefers-reduced-motion: no-preference) {

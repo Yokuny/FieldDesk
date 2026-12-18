@@ -60,6 +60,14 @@ export const SERVICES: DemoService[] = [
   },
 ];
 
+const delivered = SERVICES.filter((service) => service.phase === 'delivered').length;
+// The office with the service of the story delivered.
+export const COUNTS = {
+  open: SERVICES.length - delivered,
+  due: SERVICES.filter((service) => service.deadline).length,
+  delivered: delivered + 1,
+};
+
 // Already received, and still to receive without the fee of the story.
 export const FINANCE = { receivedCents: 1230000, receivableCents: 955000 };
 

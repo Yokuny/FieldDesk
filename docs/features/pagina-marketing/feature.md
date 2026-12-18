@@ -51,10 +51,15 @@ Lighthouse no celular.
 ## Pendências
 
 - [ ] Quando o editor de laudos ou o resumo do processo for ao ar, mover o cartão de "Em breve" para o carrossel.
-- [ ] Código, T3 a T14 do `tasks.md`.
+- [ ] Código, T4 a T14 do `tasks.md`.
 
 ## Histórico
 
+- 2026-12-18 — T3: a janela do topo conta a história de um serviço em 25 s, com a GSAP em `hero.astro`. Diverge do
+  `design.md` (D6): o laço passou de 18 para 25 s, para caber o cadastro preenchido campo a campo, que é de onde nascem o prazo e o
+  honorário; a janela tem embaixo os quatro passos (Contratação, Vistoria, Laudo, Recebimento), que mostram onde a
+  história está e levam até ela; o botão de pausar fica sempre visível; celular e laudo entram um de cada vez com a janela
+  apagada atrás; no celular, o resumo do serviço fica embaixo do aparelho, e não por cima, e a cena só começa quando a pessoa chega nela.
 - 2026-12-18 — T2: telas do produto em `apps/site/src/components/screens/` (janela, celular da vistoria, laudo) e o
   escritório inventado em `demo-office.ts`. São React sem JavaScript no navegador, para o `tsc` e os testes as
   conferirem. Conferidas com as telas reais de Serviços, Notificações, Agenda e Financeiro.

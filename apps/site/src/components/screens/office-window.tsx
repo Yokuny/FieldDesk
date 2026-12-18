@@ -15,7 +15,7 @@ import {
   TargetIcon,
   WalletIcon,
 } from 'lucide-react';
-import { AURORA, FINANCE, money, OFFICE_NAME, SERVICES } from './demo-office.js';
+import { AURORA, COUNTS, FINANCE, money, OFFICE_NAME, SERVICES } from './demo-office.js';
 import { Phase, smallBadge } from './phase.js';
 
 // The menu of the app, in its groups and order (apps/web workspace-navigation.tsx).
@@ -45,28 +45,15 @@ const WEEKDAYS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 const DAYS = Array.from({ length: 14 }, (_, index) => index + 8);
 const DUE_DAYS = new Set(SERVICES.map((service) => Number(service.deadline?.split(' ')[1])));
 
-const DELIVERED = SERVICES.filter((service) => service.phase === 'delivered').length + 1;
-const OPEN = SERVICES.length + 1 - DELIVERED;
-
 const rowGrid = 'grid grid-cols-[3.75rem_1fr_9rem_4rem] items-center gap-3 px-5';
 
-// Number over a ruler, as in the strip on top of the lists of the app.
-function Indicator({ label, value, ...props }: { label: string; value: number } & React.ComponentProps<'span'>) {
+// Number over a ruler, as in the strip on top of the lists of the app. The ruler reads the number from `--value`.
+function Indicator({ label, value, name }: { label: string; value: number; name?: string }) {
   return (
-    <div className="flex flex-col gap-1.5">
+    <div data-el={name} style={{ '--value': value } as React.CSSProperties} className="flex flex-col gap-1.5">
       <span className="label-small">{label}</span>
-      <span {...props} className="text-[18px] leading-none font-semibold text-impact tabular-nums">
-        {value}
-      </span>
-      <span className="flex h-1.5 justify-between">
-        {Array.from({ length: 28 }, (_, tick) => (
-          <span
-            // biome-ignore lint/suspicious/noArrayIndexKey: the marks of a ruler, never reordered.
-            key={tick}
-            className={cn('w-px', tick < value * 4 ? 'bg-foreground' : 'bg-border')}
-          />
-        ))}
-      </span>
+      <span className="text-[18px] leading-none font-semibold text-impact tabular-nums">{value}</span>
+      <span className="ruler" />
     </div>
   );
 }
@@ -105,12 +92,9 @@ const Panel = ({ title, children }: { title: string; children: React.ReactNode }
   </div>
 );
 
-// What the system creates alone comes with the amber ring, which fades when the scene goes on.
-const born = 'rounded-sm ring-primary';
-
 function DeadlineRow({ service, day, done }: { service: string; day: string; done?: boolean }) {
   return (
-    <div data-el={done ? 'deadline' : undefined} className={cn('flex h-9 items-center gap-2.5', done && born)}>
+    <div data-el={done ? 'deadline' : undefined} className="flex h-9 items-center gap-2.5">
       <span className="relative size-3.5 shrink-0 rounded-xs border border-foreground/40">
         {done && (
           <span data-el="deadline-check" className="absolute -inset-px grid place-items-center rounded-xs bg-impact">
@@ -137,7 +121,7 @@ function FeeRow({
   ...props
 }: { client: string; cents: number } & React.ComponentProps<'div'>) {
   return (
-    <div {...props} className={cn('flex h-9 items-center gap-3', props.className)}>
+    <div {...props} className="flex h-9 items-center gap-3">
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[12px] font-medium text-impact">{client}</span>
         <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">{t('contracted_fees')}</span>
@@ -217,9 +201,9 @@ export function OfficeWindow() {
           </span>
         </div>
         <div className="grid h-20 shrink-0 grid-cols-3 gap-8 border-y bg-surface-raised px-5 py-3.5">
-          <Indicator data-el="open" label={t('open_expert_cases')} value={OPEN} />
-          <Indicator label={t('deadlines_due_soon')} value={DUE_DAYS.size - 1} />
-          <Indicator data-el="delivered" label={t('services_delivered')} value={DELIVERED} />
+          <Indicator name="open" label={t('open_expert_cases')} value={COUNTS.open} />
+          <Indicator name="due" label={t('deadlines_due_soon')} value={COUNTS.due} />
+          <Indicator name="delivered" label={t('services_delivered')} value={COUNTS.delivered} />
         </div>
         <div className={cn(rowGrid, 'label-small h-8 shrink-0 border-b')}>
           <span>{t('control')}</span>
@@ -253,7 +237,7 @@ export function OfficeWindow() {
           ))}
         </div>
       </div>
-      <svg className="relative h-full w-full overflow-visible border-x bg-surface-raised" aria-hidden>
+      <svg data-el="lines" className="relative h-full w-full overflow-visible border-x bg-surface-raised" aria-hidden>
         <Line d="M0 191h14a6 6 0 0 0 6-6V60a6 6 0 0 1 6-6h14" />
         <Line d="M0 191h14a6 6 0 0 1 6 6v261a6 6 0 0 0 6 6h14" />
         <path
@@ -264,7 +248,7 @@ export function OfficeWindow() {
           className="stroke-primary"
         />
       </svg>
-      <div>
+      <div data-el="panels">
         <Panel title={t('deadlines')}>
           <DeadlineRow done service={AURORA.client} day={AURORA.deadline} />
           <div data-el="deadlines" className="flex flex-col gap-2">
@@ -305,7 +289,7 @@ export function OfficeWindow() {
             <Total name="received" label={t('received')} cents={FINANCE.receivedCents + AURORA.feeCents} />
             <Total name="receivable" label={t('receivable')} cents={FINANCE.receivableCents} />
           </div>
-          <FeeRow data-el="fee" client={AURORA.client} cents={AURORA.feeCents} className={born}>
+          <FeeRow data-el="fee" client={AURORA.client} cents={AURORA.feeCents}>
             <Badge data-el="fee-expected" variant="info" className={cn(smallBadge, 'opacity-0')}>
               {t('expected')}
             </Badge>
@@ -313,7 +297,7 @@ export function OfficeWindow() {
               {t('settled')}
             </Badge>
           </FeeRow>
-          <FeeRow client="Galpão Vila Nova" cents={620000}>
+          <FeeRow data-el="fees" client="Galpão Vila Nova" cents={620000}>
             <Badge variant="info" className={smallBadge}>
               {t('expected')}
             </Badge>

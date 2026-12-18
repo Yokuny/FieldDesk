@@ -19,7 +19,7 @@ const Field = ({ label, children }: { label: string; children: React.ReactNode }
 export function InspectionPhone({ className }: { className?: string }) {
   return (
     <Phone className={className}>
-      <div className="flex flex-1 flex-col gap-4 px-4 pt-2 pb-5 text-left leading-tight">
+      <div data-el="body" className="flex flex-1 flex-col gap-4 px-4 pt-2 pb-5 text-left leading-tight">
         <div>
           <p className="text-[17px] font-semibold tracking-tight text-impact">{t('inspection')}</p>
           <p className="text-[12px] text-muted-foreground">{AURORA.client}</p>
@@ -44,10 +44,14 @@ export function InspectionPhone({ className }: { className?: string }) {
           </div>
         </Field>
         <Field label={t('notes')}>
-          <p className="text-[12px] leading-snug text-impact">{AURORA.finding}</p>
+          <p data-el="finding" className="text-[12px] leading-snug text-impact">
+            {AURORA.finding}
+          </p>
         </Field>
         <Field label={t('audio')}>
-          <AudioClip length="0:42" />
+          <div data-el="audio">
+            <AudioClip length="0:42" />
+          </div>
         </Field>
         <Field label={t('signature')}>
           <div>

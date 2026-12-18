@@ -5,13 +5,26 @@ import { BILLING_PLAN_CENTS } from '@fielddesk/contracts';
 import { t } from '@fielddesk/i18n';
 import { buttonVariants } from '@fielddesk/ui/components/button';
 import { cn } from '@fielddesk/ui/lib/utils';
+import { PauseIcon, PlayIcon } from 'lucide-react';
+import { Cursor } from '../screens/cursor.js';
 import { InspectionPhone } from '../screens/inspection-phone.js';
 import { OfficeWindow } from '../screens/office-window.js';
+import { ReportPage } from '../screens/report-page.js';
+import { ServiceForm } from '../screens/service-form.js';
+import { ServiceSummary } from '../screens/service-summary.js';
 import { largeButton, StartButton } from './start-button.js';
 
 const trial = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(
   BILLING_PLAN_CENTS.trial / 100,
 );
+
+// Steps of the story, which the person can go to.
+const STEPS = [
+  { name: 'hiring', label: t('hiring') },
+  { name: 'inspection', label: t('inspection') },
+  { name: 'report', label: t('expert_report') },
+  { name: 'receipt', label: t('receipt') },
+];
 ---
 
 <section class="mx-auto flex w-full max-w-[1160px] flex-col items-center gap-6 px-5 pt-14 text-center lg:pt-24">
@@ -25,11 +38,284 @@ const trial = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
     <p>{`${t('billing_trial')}: ${trial} ${t('billing_trial_period').toLowerCase()}. ${t('billing_trial_charge')}.`}</p>
     <p>{t('prospecting_only_court_complete_plan')}</p>
   </div>
-  <p class="sr-only">{t('service_story_alt')}</p>
-  <div class="relative mt-10 hidden w-[976px] lg:block xl:w-[1120px]" aria-hidden="true">
-    <OfficeWindow />
-  </div>
-  <div class="mt-8 lg:hidden" aria-hidden="true">
-    <InspectionPhone className="h-[528px]" />
+  <div class="mt-10 flex w-full flex-col items-center" data-story>
+    <p class="sr-only">{t('service_story_alt')}</p>
+    <div class="relative hidden w-[976px] lg:block xl:w-[1120px]" data-stage="window" aria-hidden="true">
+      <div data-el="window"><OfficeWindow /></div>
+      <ServiceForm data-el="form" className="absolute top-12 right-[384px] opacity-0 xl:right-[400px]" />
+      <div data-el="phone" class="absolute top-2 left-1/2 -translate-x-1/2 opacity-0">
+        <InspectionPhone className="h-[528px]" />
+      </div>
+      <div data-el="paper" class="absolute top-2 left-1/2 -translate-x-1/2 opacity-0"><ReportPage /></div>
+      <Cursor data-el="cursor" className="absolute top-0 left-0 opacity-0" />
+    </div>
+    <div class="flex flex-col items-center gap-6 lg:hidden" data-stage="phone" aria-hidden="true">
+      <div data-el="phone"><InspectionPhone className="h-[528px]" /></div>
+      <ServiceSummary className="w-[320px] max-w-full rounded-lg border bg-sheet px-4" />
+    </div>
+    <div class="invisible mt-6 flex h-10 w-full items-center gap-6 motion-reduce:hidden lg:w-[976px] xl:w-[1120px]" data-controls>
+      <div class="hidden flex-1 grid-cols-4 gap-6 lg:grid">
+        {
+          STEPS.map(({ name, label }) => (
+            <button
+              type="button"
+              data-step={name}
+              class="group flex cursor-pointer flex-col gap-2.5 rounded-sm text-left text-sm text-muted-foreground outline-none hover:text-impact focus-visible:ring-2 focus-visible:ring-ring aria-current:font-medium aria-current:text-impact"
+            >
+              <span class="block h-0.5 w-full overflow-hidden rounded-full bg-border">
+                <span data-fill class="block h-full origin-left scale-x-0 bg-impact" />
+              </span>
+              {label}
+            </button>
+          ))
+        }
+      </div>
+      <button
+        type="button"
+        data-pause
+        aria-pressed="false"
+        aria-label={t('pause_animation')}
+        class="group mx-auto grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border bg-sheet text-impact outline-none transition-[scale] duration-100 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring active:scale-95"
+      >
+        <PauseIcon className="size-3.5 group-aria-pressed:hidden" aria-hidden />
+        <PlayIcon className="hidden size-3.5 group-aria-pressed:block" aria-hidden />
+      </button>
+    </div>
   </div>
 </section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { AURORA, COUNTS, FINANCE, money } from '../screens/demo-office.js';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const story = document.querySelector<HTMLElement>('[data-story]');
+  const pause = story?.querySelector<HTMLButtonElement>('[data-pause]');
+  const steps = [...(story?.querySelectorAll<HTMLButtonElement>('[data-step]') ?? [])];
+
+  // The pieces of one stage by the name in `data-el`: the phone exists in both.
+  const pieces = (stage: string) => {
+    const find = gsap.utils.selector(`[data-stage="${stage}"]`);
+    return (...names: string[]) => find(names.map((name) => `[data-el="${name}"]`).join()) as HTMLElement[];
+  };
+  type Pieces = ReturnType<typeof pieces>;
+
+  const scene = () => gsap.timeline({ defaults: { duration: 0.5, ease: 'power3.out' } });
+
+  // Without signal everything is kept in the phone; the signal comes back and everything is sent.
+  function inspection(el: Pieces) {
+    return scene()
+      .to(el('photo'), { opacity: 1, scale: 1, stagger: 0.35 })
+      .to(el('finding'), { opacity: 1 }, '-=0.1')
+      .to(el('audio'), { clipPath: 'inset(0 0% 0 0)', duration: 0.8, ease: 'none' }, '-=0.2')
+      .to(el('signature'), { strokeDashoffset: 0, duration: 0.9, ease: 'power1.inOut' })
+      .to(el('signal'), { opacity: 1 }, '+=0.2')
+      .to(el('offline'), { opacity: 0, duration: 0.25 }, '<')
+      .to(el('sent'), { opacity: 1, duration: 0.25 }, '>');
+  }
+  const emptyInspection = (tl: gsap.core.Timeline, el: Pieces) =>
+    tl
+      .set(el('photo'), { opacity: 0, scale: 0.97 })
+      .set(el('finding', 'sent'), { opacity: 0 })
+      .set(el('audio'), { clipPath: 'inset(0 100% 0 0)' })
+      .set(el('signature'), { strokeDashoffset: 1 })
+      .set(el('signal'), { opacity: 0.25 })
+      .set(el('offline'), { opacity: 1 });
+
+  // Plays while the stage is on the screen and the person did not pause it.
+  function control(tl: gsap.core.Timeline, stage: string, start: string) {
+    let visible = false;
+    const sync = () => tl.paused(!visible || pause?.getAttribute('aria-pressed') === 'true');
+    ScrollTrigger.create({
+      trigger: `[data-stage="${stage}"]`,
+      start,
+      end: 'bottom 10%',
+      onToggle: ({ isActive }) => {
+        visible = isActive;
+        sync();
+      },
+    });
+    const toggle = () => {
+      pause?.setAttribute('aria-pressed', String(pause.getAttribute('aria-pressed') !== 'true'));
+      sync();
+    };
+    pause?.addEventListener('click', toggle);
+    story?.querySelector('[data-controls]')?.classList.remove('invisible');
+    return () => pause?.removeEventListener('click', toggle);
+  }
+
+  const motion = gsap.matchMedia();
+
+  motion.add(
+    {
+      wide: '(min-width: 1280px) and (prefers-reduced-motion: no-preference)',
+      medium: '(min-width: 1024px) and (max-width: 1279.98px) and (prefers-reduced-motion: no-preference)',
+    },
+    () => {
+      const el = pieces('window');
+      const [stage] = gsap.utils.toArray<HTMLElement>('[data-stage="window"]');
+      const [cursor, save, add, complete, check, fee, day] = [
+        'cursor', 'save', 'add', 'complete', 'deadline-check', 'fee-settled', 'agenda-inspection',
+      ].map((name) => el(name)[0]);
+      if (!stage || !cursor || !save || !add || !complete || !check || !fee || !day) return;
+
+      const origin = stage.getBoundingClientRect();
+      const inside = (target: HTMLElement) => {
+        const box = target.getBoundingClientRect();
+        return { x: box.left - origin.left + box.width * 0.6, y: box.top - origin.top + box.height * 0.55 };
+      };
+
+      // Numbers of the window in each moment; the HTML already has the ones of the end.
+      const numbers = {
+        ...COUNTS,
+        received: FINANCE.receivedCents + AURORA.feeCents,
+        receivable: FINANCE.receivableCents,
+      };
+      const write = () => {
+        for (const name of ['open', 'due', 'delivered'] as const) {
+          const [indicator] = el(name);
+          const value = Math.round(numbers[name]);
+          indicator?.style.setProperty('--value', String(value));
+          if (indicator?.children[1]) indicator.children[1].textContent = String(value);
+        }
+        for (const name of ['received', 'receivable'] as const) {
+          const [total] = el(name);
+          if (total) total.textContent = money(gsap.utils.snap(5000, numbers[name]));
+        }
+        for (const [index, step] of steps.entries()) {
+          const start = tl.labels[step.dataset.step ?? ''] ?? 0;
+          const end = tl.labels[steps[index + 1]?.dataset.step ?? ''] ?? tl.duration();
+          const progress = gsap.utils.clamp(0, 1, (tl.time() - start) / (end - start));
+          step.toggleAttribute('aria-current', progress > 0 && progress < 1);
+          gsap.set(step.querySelector('[data-fill]'), { scaleX: progress });
+        }
+      };
+
+      const tl = gsap.timeline({
+        paused: true,
+        repeat: -1,
+        defaults: { duration: 0.5, ease: 'power3.out' },
+        onUpdate: write,
+      });
+      const move = (target: HTMLElement, at?: string) =>
+        tl.to(cursor, { ...inside(target), duration: 0.8, ease: 'power2.inOut' }, at);
+      const press = (target: HTMLElement) =>
+        tl
+          .to([cursor, target], { scale: 0.94, duration: 0.1 }, '+=0.1')
+          .to([cursor, target], { scale: 1, duration: 0.15 });
+      const focus = (piece: HTMLElement[]) =>
+        tl
+          .to(el('window'), { opacity: 0.35, scale: 0.985, duration: 0.6 })
+          .fromTo(piece, { opacity: 0, y: 24, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, immediateRender: false }, '<0.1');
+      const leave = (piece: HTMLElement[]) =>
+        tl
+          .to(piece, { opacity: 0, y: 24, scale: 0.98, duration: 0.4, ease: 'power3.in' })
+          .to(el('window'), { opacity: 1, scale: 1, duration: 0.6 }, '<0.15');
+
+      // The end of the story stays a moment, the content goes out and comes back as the day began.
+      tl.addLabel('hiring', 1.4)
+        .to(el('list', 'panels', 'lines'), { opacity: 0, duration: 0.3, ease: 'none' }, 'hiring')
+        .set(numbers, { open: COUNTS.open, delivered: COUNTS.delivered - 1, received: FINANCE.receivedCents })
+        .set(el('row', 'deadline', 'agenda-deadline', 'agenda-inspection', 'fee', 'nodes'), { opacity: 0 })
+        .set(el('rows'), { y: -54 })
+        .set(el('deadlines', 'fees'), { y: -44 })
+        .set(el('line'), { strokeDashoffset: 1 })
+        .set(el('phase-contracted', 'row-deadline', 'fee-expected'), { opacity: 1 })
+        .set(el('phase-delivered', 'row-no-deadline', 'fee-settled', 'deadline-check', 'value', 'section'), { opacity: 0 })
+        .set(el('deadline-strike'), { scaleX: 0 });
+      emptyInspection(tl, el);
+      tl.to(el('list', 'panels', 'lines'), { opacity: 1, duration: 0.4, ease: 'none' })
+        // The person registers the service once.
+        .set(cursor, { x: origin.width * 0.42, y: origin.height * 0.7 })
+        .to(cursor, { opacity: 1, duration: 0.3 });
+      move(add, '<');
+      press(add);
+      tl.fromTo(
+        el('form'),
+        { opacity: 0, scale: 0.96, transformOrigin: '100% 0%' },
+        { opacity: 1, scale: 1, duration: 0.35, immediateRender: false },
+      ).to(el('value'), { opacity: 1, duration: 0.25, stagger: 0.28 }, '<0.2');
+      move(save, '<0.4');
+      press(save);
+      tl.to(el('form'), { opacity: 0, scale: 0.96, duration: 0.25, ease: 'power3.in' })
+        .to(el('rows'), { y: 0 })
+        .to(el('row'), { opacity: 1 }, '<0.15')
+        .to(numbers, { open: COUNTS.open + 1, due: COUNTS.due + 1, duration: 0.2 }, '<')
+        // The system does the rest: the deadline, also in the agenda, and the expected fee.
+        .to(el('line'), { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }, '+=0.1')
+        .to(el('nodes'), { opacity: 1, duration: 0.2 }, '-=0.2')
+        .to(el('deadlines', 'fees'), { y: 0 }, '-=0.2')
+        .to(el('deadline', 'fee'), { opacity: 1 }, '<0.15')
+        .to(numbers, { receivable: FINANCE.receivableCents + AURORA.feeCents, duration: 0.7, ease: 'power2.out' }, '<')
+        .to(el('agenda-deadline'), { opacity: 1 }, '<0.2')
+        .addLabel('inspection', '+=0.7');
+
+      move(day, 'inspection');
+      press(day);
+      tl.to(day, { opacity: 1, duration: 0.25 }, '<').to(cursor, { opacity: 0, duration: 0.25 }, '+=0.4');
+      focus(el('phone'));
+      tl.add(inspection(el)).to({}, { duration: 0.8 });
+      leave(el('phone'));
+
+      tl.addLabel('report');
+      focus(el('paper'));
+      tl.to(el('section'), { opacity: 1, stagger: 0.35 }, '<0.3')
+        .set(cursor, { x: origin.width * 0.72, y: origin.height * 0.6 })
+        .to(cursor, { opacity: 1, duration: 0.3 });
+      move(complete, '<');
+      press(complete);
+      leave(el('paper'));
+      tl.to(el('phase-contracted'), { opacity: 0, duration: 0.25 })
+        .to(el('phase-delivered'), { opacity: 1, duration: 0.25 }, '<')
+        .to(numbers, { open: COUNTS.open, delivered: COUNTS.delivered, duration: 0.2 }, '<')
+        .addLabel('receipt', '+=0.4');
+
+      move(check, 'receipt');
+      press(check);
+      tl.to(check, { opacity: 1, duration: 0.15 }, '<')
+        .to(el('deadline-strike'), { scaleX: 1, duration: 0.35 })
+        .to(el('row-deadline'), { opacity: 0, duration: 0.2 }, '<')
+        .to(el('row-no-deadline'), { opacity: 1, duration: 0.2 }, '>')
+        .to(numbers, { due: COUNTS.due, duration: 0.2 }, '<');
+      move(fee);
+      press(fee);
+      tl.to(el('fee-expected'), { opacity: 0, duration: 0.2 }, '<')
+        .to(fee, { opacity: 1, duration: 0.2 }, '<')
+        .to(
+          numbers,
+          {
+            received: FINANCE.receivedCents + AURORA.feeCents,
+            receivable: FINANCE.receivableCents,
+            duration: 0.9,
+            ease: 'power2.out',
+          },
+          '<',
+        )
+        .to(cursor, { opacity: 0, duration: 0.3 })
+        .to({}, { duration: 1 });
+
+      const jump = (event: Event) => tl.seek((event.currentTarget as HTMLElement).dataset.step ?? 0, false);
+      for (const step of steps) step.addEventListener('click', jump);
+      const stop = control(tl, 'window', 'top 80%');
+      return () => {
+        stop();
+        for (const step of steps) step.removeEventListener('click', jump);
+      };
+    },
+  );
+
+  motion.add('(max-width: 1023.98px) and (prefers-reduced-motion: no-preference)', () => {
+    const el = pieces('phone');
+    const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { duration: 0.5, ease: 'power3.out' } });
+    tl.to(el('body', 'result'), { opacity: 0, duration: 0.3, ease: 'none' }, '+=2');
+    emptyInspection(tl, el);
+    tl.to(el('body'), { opacity: 1, duration: 0.4, ease: 'none' })
+      .add(inspection(el), '+=0.3')
+      .to(el('result'), { opacity: 1, stagger: 0.5 }, '+=0.5')
+      .to({}, { duration: 2 });
+    // The first screen only shows the top of the phone: the story waits for the person to get to it.
+    return control(tl, 'phone', 'top 60%');
+  });
+</script>
