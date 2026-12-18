@@ -2708,3 +2708,11 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Scope**: `.specs/features/editor-laudos/`, `docs/features/editor-laudos/feature.md`, `docs/roadmap.md`.
 - **Date**: 2026-12-18
 - **Status**: active
+
+### AD-390
+- **Decision**: O visual da página inicial do site é **técnico e sóbrio**, com a skill `apple-design` como guia. A tela do produto se parece com o app: linha fina, rótulo pequeno em maiúsculas, dado de verdade no lugar de barra cinza. Nada de objeto desenhado: foto parece foto, documento tem texto. O movimento entra e para, sem passar do ponto, girar ou balançar, uma coisa de cada vez. O âmbar fica para a ação principal e para o que o sistema faz sozinho. O clickup.com continua a base de estrutura, ordem e interação.
+- **Reason**: pedido do usuário em 2026-12-18, ao ver a primeira versão do topo: "tema meio bobo", "cartunesco"; pediu algo mais técnico, limpo, simples e profissional. A página anterior foi reprovada por ser crua, então a mudança é na forma, sem tirar a janela, a história nem a densidade.
+- **Trade-off**: saem do design da página as peças inclinadas, a rota embolada, os rótulos que se decifram, o cursor com nome, o grão e o anel que gira no botão; a página perde parte da brincadeira da base.
+- **Scope**: `apps/site/src/components/home/`, `apps/site/src/components/screens/`, `apps/site/src/styles/site.css`, `apps/site/public/images/`.
+- **Date**: 2026-12-18
+- **Status**: active

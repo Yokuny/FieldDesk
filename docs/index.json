@@ -50,7 +50,8 @@
         "AD-385",
         "AD-386",
         "AD-387",
-        "AD-388"
+        "AD-388",
+        "AD-390"
       ],
       "spec": [
         ".specs/features/pagina-marketing"
@@ -3645,6 +3646,12 @@
     {
       "id": "AD-389",
       "decisao": "Transcrição de áudio e resumo dos documentos do serviço com inteligência artificial deixam de estar adiados e viram a feature `editor-laudos",
+      "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-390",
+      "decisao": "O visual da página inicial do site é técnico e sóbrio, com a skill `apple-design` como guia. A tela do produto se parece com o app: linha fi",
       "data": "2026-12-18",
       "status": "active"
     }

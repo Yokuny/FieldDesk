@@ -5,7 +5,7 @@ descricao: A página inicial do site refeita com o produto em movimento, em comp
 data: 2026-12-18
 status: em-andamento
 areas: [apps/site, packages/i18n, packages/ui]
-decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388]
+decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388, AD-390]
 spec: [.specs/features/pagina-marketing]
 ---
 
@@ -51,10 +51,18 @@ Lighthouse no celular.
 ## Pendências
 
 - [ ] Quando o editor de laudos ou o resumo do processo for ao ar, mover o cartão de "Em breve" para o carrossel.
-- [ ] Código, T2 a T14 do `tasks.md`.
+- [ ] Código, T3 a T14 do `tasks.md`.
 
 ## Histórico
 
+- 2026-12-18 — T2: telas do produto em `apps/site/src/components/screens/` (janela, celular da vistoria, laudo) e o
+  escritório inventado em `demo-office.ts`. São React sem JavaScript no navegador, para o `tsc` e os testes as
+  conferirem. Conferidas com as telas reais de Serviços, Notificações, Agenda e Financeiro.
+- 2026-12-18 — O usuário achou a primeira versão do topo "meio boba" e "cartunesca" e pediu algo técnico, limpo e
+  profissional, com a skill `apple-design` (AD-390). Diverge do `design.md`: as fotos desenhadas em SVG viram fotos de
+  patologia (trinca, infiltração, armadura exposta) calculadas por um programa, sem lugar nem pessoa real; saem o cursor
+  com nome, o grão, o anel do botão e a curva que passa do ponto. A cena presa (D5) perde a inclinação, a rota embolada e
+  os rótulos que se decifram; o quadro de luz e a fachada dão lugar às fotos novas.
 - 2026-12-18 — Design liberado pelo usuário, com o aviso da Prospecção no topo. T1: GSAP no `apps/site`, opções `wide` e
   `preview` em `page.astro`, cores do bloco escuro, tipografia, observador de movimento e o topo sem a janela. As nove
   páginas no ar foram comparadas com as de antes e saem iguais.

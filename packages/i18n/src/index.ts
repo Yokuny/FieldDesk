@@ -169,6 +169,11 @@ const translations: Record<string, string> = {
   everything_linked_register_once:
     'Serviços, prazos, vistorias, laudos e honorários ligados entre si. Você cadastra uma vez e o resto acompanha.',
   prospecting_only_court_complete_plan: 'Prospecção para serviços na Justiça, no plano Completo.',
+  no_connection_kept_on_device: 'Sem conexão: guardado no aparelho',
+  everything_sent: 'Tudo enviado',
+  conclusion: 'Conclusão',
+  service_story_alt:
+    'Exemplo animado: um serviço é cadastrado e o prazo e o honorário nascem com ele; a vistoria é feita no celular, mesmo sem conexão; o laudo é concluído, o serviço passa a entregue e o honorário é recebido.',
   news: 'Novidades',
   security: 'Segurança',
   support: 'Suporte',

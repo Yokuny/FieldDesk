@@ -5,6 +5,8 @@ import { BILLING_PLAN_CENTS } from '@fielddesk/contracts';
 import { t } from '@fielddesk/i18n';
 import { buttonVariants } from '@fielddesk/ui/components/button';
 import { cn } from '@fielddesk/ui/lib/utils';
+import { InspectionPhone } from '../screens/inspection-phone.js';
+import { OfficeWindow } from '../screens/office-window.js';
 import { largeButton, StartButton } from './start-button.js';
 
 const trial = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(
@@ -12,15 +14,22 @@ const trial = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
 );
 ---
 
-<section class="mx-auto flex w-full max-w-[1120px] flex-col items-center gap-6 px-5 pt-14 text-center lg:pt-24">
-  <h1 class="title-hero max-w-[1080px] text-impact">{t('prospecting_hiring_planning_execution')}</h1>
+<section class="mx-auto flex w-full max-w-[1160px] flex-col items-center gap-6 px-5 pt-14 text-center lg:pt-24">
+  <h1 class="title-hero max-w-[1080px] text-impact lg:max-xl:text-balance">{t('prospecting_hiring_planning_execution')}</h1>
   <p class="lead max-w-2xl">{t('everything_linked_register_once')}</p>
   <div class="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row">
-    <StartButton className="spin-ring" />
+    <StartButton />
     <a href="#plans" class={cn(buttonVariants({ variant: 'outline' }), largeButton, 'bg-sheet')}>{t('see_plans')}</a>
   </div>
   <div class="flex flex-col gap-1 text-sm text-balance text-muted-foreground">
     <p>{`${t('billing_trial')}: ${trial} ${t('billing_trial_period').toLowerCase()}. ${t('billing_trial_charge')}.`}</p>
     <p>{t('prospecting_only_court_complete_plan')}</p>
+  </div>
+  <p class="sr-only">{t('service_story_alt')}</p>
+  <div class="relative mt-10 hidden w-[976px] lg:block xl:w-[1120px]" aria-hidden="true">
+    <OfficeWindow />
+  </div>
+  <div class="mt-8 lg:hidden" aria-hidden="true">
+    <InspectionPhone className="h-[528px]" />
   </div>
 </section>

@@ -121,6 +121,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-390** (2026-12-18, active) — O visual da página inicial do site é técnico e sóbrio, com a skill `apple-design` como guia. A tela do produto se parece com o app: linha fi
 - **AD-389** (2026-12-18, active) — Transcrição de áudio e resumo dos documentos do serviço com inteligência artificial deixam de estar adiados e viram a feature `editor-laudos
 - **AD-388** (2026-12-18, active) — A página inicial do site pode apresentar função que ainda não existe, só numa seção própria "Em breve", com o selo em cada cartão e sem data
 - **AD-387** (2026-12-18, active) — O site continua em Astro com ilhas React (AD-377) e ganha a GSAP 3.15.1 com ScrollTrigger, só em `apps/site` e só em duas cenas: a janela do
@@ -130,7 +131,6 @@ _Nenhum._
 - **AD-383** (2026-12-16, active) — A página de apresentação do site usa ilustrações geradas pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) no topo, no bl
 - **AD-382** (2026-12-16, superseded by AD-383) — A página inicial do site tem uma narração curta da apresentação ("Ouça em 1 minuto"), gerada uma vez pelo MCP da ElevenLabs (plugin no harne
 - **AD-381** (2026-12-16, active) — Endereços e rodapé num lugar só: `packages/contracts/src/site.ts` com `SITE_URL`, `APP_URL` e `SITE_FOOTER` (colunas e caminhos), lidos pelo
-- **AD-380** (2026-12-16, active) — O formulário de contato do site envia para `/api/contact` na própria origem, e o `apps/site/vercel.json` repassa `/api/*` para `https://api.
 
 ## Outros documentos
 
