@@ -1,6 +1,6 @@
 import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
-import { FieldDeskMark } from '@fielddesk/ui/components/field-desk-mark';
+import { FieldDeskBanner } from '@fielddesk/ui/components/field-desk-mark';
 import { cn } from '@fielddesk/ui/lib/utils';
 import {
   BriefcaseBusinessIcon,
@@ -11,11 +11,12 @@ import {
   FilePenLineIcon,
   HouseIcon,
   MapPinnedIcon,
+  PanelLeftIcon,
   SearchIcon,
   TargetIcon,
   WalletIcon,
 } from 'lucide-react';
-import { AURORA, COUNTS, FINANCE, money, OFFICE_NAME, SERVICES } from './demo-office.js';
+import { AURORA, COUNTS, FINANCE, money, SERVICES } from './demo-office.js';
 import { Phase, smallBadge } from './phase.js';
 
 // The menu of the app, in its groups and order (apps/web workspace-navigation.tsx).
@@ -164,9 +165,9 @@ export function OfficeWindow() {
   return (
     <div className="grid h-[544px] grid-cols-[3.25rem_1fr_2.5rem_19.5rem] overflow-hidden rounded-xl border bg-sheet text-left leading-tight shadow-2xl shadow-foreground/15 xl:grid-cols-[11.5rem_1fr_2.5rem_20.5rem]">
       <nav className="flex flex-col gap-3.5 border-r bg-surface-raised px-2 py-3">
-        <span className="flex h-7 items-center gap-2 px-1.5 text-[12px] font-semibold text-impact">
-          <FieldDeskMark className="size-5 shrink-0" />
-          <span className="hidden truncate xl:inline">{OFFICE_NAME}</span>
+        <span className="flex min-h-7 items-center justify-center gap-2">
+          <FieldDeskBanner className="hidden h-auto min-w-0 flex-1 rounded-md [mask-image:linear-gradient(to_right,black_75%,transparent)] xl:block" />
+          <PanelLeftIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
         </span>
         <span className="flex h-7 items-center gap-2 rounded-md border bg-sheet px-2 text-[11px] text-muted-foreground">
           <SearchIcon className="size-3.5 shrink-0" aria-hidden />

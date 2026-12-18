@@ -3,8 +3,8 @@
 **Slug**: `pagina-marketing` · **Data**: 2026-12-18 · Spec: `.specs/features/pagina-marketing/spec.md` · Design: `design.md`
 
 Tasks T1 a T11 executadas na `main`, com a página em `/preview`, fora dos buscadores. Esta é a conferência da T12, feita
-no site construído (`pnpm --filter site run build`). As páginas no ar seguem com o cabeçalho de antes e só ganharam o
-carregamento antecipado da fonte. A troca da página no ar (T13) espera a aprovação do usuário; a busca
+no site construído (`pnpm --filter site run build`). As páginas no ar seguem com o cabeçalho de antes; mudaram o
+carregamento antecipado da fonte e o logo, que agora é a versão horizontal oficial. A troca da página no ar (T13) espera a aprovação do usuário; a busca
 nos recursos (T14, MKT-07) vem depois dela.
 
 ## Gate

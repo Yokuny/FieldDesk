@@ -74,6 +74,8 @@ sistema.
 
 ## Histórico
 
+- 2026-12-18 — Logo das páginas no ar trocado pela versão horizontal oficial, no cabeçalho e no rodapé (detalhe em
+  `docs/features/pagina-marketing/feature.md`).
 - 2026-12-18 — O usuário escolheu o clickup.com como base da página de apresentação. O estudo e a spec da página nova ficam em `pagina-marketing`; esta feature segue com o site em volta dela.
 - 2026-12-17 — Textos de serviço em geral (AD-385): título "Seus serviços técnicos, da contratação ao recebimento, num lugar só."; público como Profissional técnico, Trabalho em campo e Equipe do escritório (fotos renomeadas para `professional.webp` e `field.webp`); Sobre com "Para todo serviço técnico" e "Da contratação ao recebimento", sem "perito" na história nem na missão.
 - 2026-12-16 — Marca sempre marinho e âmbar (AD-384): o Linho virou o tema padrão do app e do site, e a logo quadrada de 120 px para o Google foi gerada do ícone da aba. As ilustrações e as capturas ainda têm violeta, para o refazer do site.

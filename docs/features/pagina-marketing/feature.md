@@ -57,6 +57,11 @@ Lighthouse no celular.
 
 ## Histórico
 
+- 2026-12-18 — Retorno do usuário na `/preview`: logo e clique das abas. O logo do site inteiro passa a ser a versão
+  horizontal do guia (`brand/logo/field-desk-horizontal.svg`, direto do original, em `components/brand.tsx`), no lugar do
+  corte pequeno com o nome redigitado; a janela do produto mostra a faixa do mapa do menu real. O clique falhava só no
+  servidor local: cada `astro build` apagava o cache de bibliotecas do `astro dev` aberto, e as ilhas respondiam 504. Cada
+  um tem agora a sua pasta (`cacheDir` em `apps/site/astro.config.mjs`).
 - 2026-12-18 — T12: conferência em `validation.md`. A fonte do título passa a vir junto com a página (`page.astro`,
   `@fielddesk/ui/fonts`), também nas páginas no ar; as setas do carrossel ganham nome, as quatro abas ficam no HTML e a
   cena presa respeita o cabeçalho fixo: no celular o título não sobe mais, fica no alto desde o começo.
