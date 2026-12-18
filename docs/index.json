@@ -2,10 +2,34 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "pagina-marketing",
+      "feature": "Página de marketing a partir do clickup.com",
+      "descricao": "A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base",
+      "data": "2026-12-18",
+      "status": "planejado",
+      "areas": [
+        "apps/site",
+        "packages/i18n"
+      ],
+      "decisoes": [
+        "AD-308",
+        "AD-377",
+        "AD-379",
+        "AD-383",
+        "AD-384",
+        "AD-385"
+      ],
+      "spec": [
+        ".specs/features/pagina-marketing"
+      ],
+      "planos": [],
+      "doc": "features/pagina-marketing/feature.md"
+    },
+    {
       "slug": "site-divulgacao",
       "feature": "Site de divulgação na raiz do domínio",
       "descricao": "A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva ao cadastro; as páginas públicas saem do app para o site",
-      "data": "2026-12-15",
+      "data": "2026-12-18",
       "status": "parcial",
       "areas": [
         "apps/site",

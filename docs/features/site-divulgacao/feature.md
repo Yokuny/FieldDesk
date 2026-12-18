@@ -2,7 +2,7 @@
 feature: Site de divulgação na raiz do domínio
 slug: site-divulgacao
 descricao: A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva ao cadastro; as páginas públicas saem do app para o site
-data: 2026-12-15
+data: 2026-12-18
 status: parcial
 areas: [apps/site, apps/web, apps/api, packages/contracts, packages/ui]
 decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381, AD-382, AD-383, AD-385]
@@ -11,7 +11,7 @@ spec: [.specs/features/site-divulgacao]
 
 # Site de divulgação na raiz do domínio
 
-**Status**: parcial · **Atualizado**: 2026-12-17 · **Áreas**: `apps/site`, `apps/web`, `apps/api`, `packages/contracts`, `packages/ui`
+**Status**: parcial · **Atualizado**: 2026-12-18 · **Áreas**: `apps/site`, `apps/web`, `apps/api`, `packages/contracts`, `packages/ui`
 
 > Documento vivo. A intenção está em `.specs/features/site-divulgacao/spec.md`.
 > Correlação com o git: `git log --oneline -i --grep='site-divulgacao'`.
@@ -69,11 +69,12 @@ sistema.
 - [x] 2026-12-16 — Agente: T1 a T9 (pacotes, site, páginas, apresentação, telas, ilustrações, conferência e registro).
 - [x] 2026-12-16 — Usuário: projeto `fielddesk-site` na Vercel e DNS no registro.br; site no ar.
 - [x] 2026-12-16 — Usuário: endereços do Google Cloud na raiz e o `www` com 308.
-- [ ] Recriar a estética da página de marketing a partir de um modelo base e de um site de referência escolhidos com o usuário, depois do resto do lançamento (a revisão dos textos e das ilustrações vai junto).
+- [ ] Recriar a página de apresentação a partir do clickup.com: feature própria, `pagina-marketing`.
 - [ ] Seção de parceiros no site (`docs/partners.md`).
 
 ## Histórico
 
+- 2026-12-18 — O usuário escolheu o clickup.com como base da página de apresentação. O estudo e a spec da página nova ficam em `pagina-marketing`; esta feature segue com o site em volta dela.
 - 2026-12-17 — Textos de serviço em geral (AD-385): título "Seus serviços técnicos, da contratação ao recebimento, num lugar só."; público como Profissional técnico, Trabalho em campo e Equipe do escritório (fotos renomeadas para `professional.webp` e `field.webp`); Sobre com "Para todo serviço técnico" e "Da contratação ao recebimento", sem "perito" na história nem na missão.
 - 2026-12-16 — Marca sempre marinho e âmbar (AD-384): o Linho virou o tema padrão do app e do site, e a logo quadrada de 120 px para o Google foi gerada do ícone da aba. As ilustrações e as capturas ainda têm violeta, para o refazer do site.
 - 2026-12-16 — `www` passou a redirecionar com 308 e o Branding do Google Cloud aponta para a raiz (inicial, privacidade e termos). O Google pede nova verificação da marca, que espera o texto final da privacidade e dos termos.

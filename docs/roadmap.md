@@ -19,6 +19,7 @@ que falta dele (regras do cível com a usuária de validação, primeiras rodada
 
 | Item | Feature | Notas |
 | --- | --- | --- |
+| Página de marketing nova, a partir do clickup.com: produto em movimento, em componentes HTML | `pagina-marketing` | Estudo e spec de 2026-12-18; espera as 6 respostas do usuário |
 | Fotos e anotações da vistoria no laudo; editar e excluir laudo | `laudo-vistoria` | AD-149 |
 | Rotas de vistoria: serviço de rota próprio (o ponto de partida digitado entrou em 2026-12-10) | `rotas-vistoria` | AD-150, AD-372 |
 | Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 5 prontas; leitura em produção pelo computador do usuário até a Hosteg (AD-328) |
@@ -63,6 +64,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
+- [ ] Context7: a chave do servidor do projeto foi recusada ("Invalid API key", 2026-12-18); criar outra e trocar, como na skill `fielddesk-mcp` — `harness`
 
 
 - [ ] Deploy do worker e da API juntos para o painel da Automação: a linha do dia (`CourtSyncDay`) só começa a ser gravada com o worker novo — `painel-automacao`
@@ -74,7 +76,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Seção de parceiros no site com os serviços que o sistema de fato usa (`docs/partners.md`); a grade de marcas do modelo saiu com a página Sobre do app (2026-12-16). Montada a seção, apagar a linha temporária "Parceiros" do `AGENTS.md` — `site-divulgacao`
 - [ ] Usuária de validação: foto do topo e fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
 - [ ] Usuária de validação: revisar os textos da página de planos (posicionamento, perguntas frequentes) — `cadastro-checkout`
-- [ ] Você: escolher o modelo base e os sites de referência para recriar a página de marketing (a versão de 2026-12-16 foi reprovada por ficar simples e sem inspiração); a revisão dos textos e das ilustrações fica para o site novo — `site-divulgacao`
+- [ ] Você: responder as 6 perguntas da spec da página de marketing (`.specs/features/pagina-marketing/spec.md`, tabela "Para o usuário"); o design começa depois — `pagina-marketing`
 - [ ] Validar com dinheiro de verdade em `https://app.fielddesk.com.br` — `cadastro-checkout`
   1. Janela anônima: criar um escritório novo (e-mail e CPF/CNPJ seus).
   2. Planos > Teste > PIX: aparecendo o QR Code, pagar os R$ 6 e ver a tela confirmar e entrar sozinha. Aparecendo "PIX indisponível", anotar e pagar por Cartão de crédito ou débito (fatura do Asaas).
@@ -134,10 +136,11 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Código que ficou para trás — agente
 
+- [ ] Concluir o laudo com "Registrar a entrega" não baixa o prazo "Entrega do serviço" (serviço particular, parceria e tipo próprio): `fileReportDelivery` procura só o título "Entrega do laudo" (`apps/api/src/modules/notifications/notification.service.ts`). Vale também para o PDF anexado — `laudos`, `tipo-servico-proprio`
 - [ ] Google Agenda: o envio pula o evento em qualquer erro definitivo do Google; um 401 ou 403 em todos os eventos termina como enviado sem nada no Google. Pular só no 400 e desconectar no 401/403 (o client passa a dizer o status) — `google-agenda`
 - [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores do Linho, já que e-mail não lê os tokens (AD-368) — `nome-field-desk`
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
-- [ ] Site: recriar a estética da página de marketing **partindo de um modelo base e de um site de referência** escolhidos com o usuário, nunca do zero; fica para depois do que falta para o lançamento. A estrutura (Astro, páginas, planos do contrato, contato, rodapé) continua; refazer o visual, as seções e as imagens, tudo em marinho e âmbar (AD-384): as ilustrações e as capturas atuais têm detalhes violeta — `site-divulgacao`
+- [ ] Site: página de marketing nova a partir do clickup.com, em marinho e âmbar, com o produto em componentes HTML animados: design e tasks depois das respostas do usuário, e então o código — `pagina-marketing`
 - [ ] Site: subir para o Astro 7 quando o monorepo sair do Vite 7 (o Astro 7 pede Vite 8, AD-377) — `site-divulgacao`
 - [ ] Contato pelo repasse da Vercel: conferir em produção se o limite por IP conta o visitante ou o IP da Vercel (`trust proxy` de um salto; com a Vercel na frente são dois) — `site-divulgacao`, `paginas-publicas`
 - [ ] Site: captura da Automação processual na apresentação quando o escritório de demonstração tiver consultas ao tribunal (hoje a tela sai zerada e o bloco usa Notificações) — `site-divulgacao`
@@ -167,6 +170,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-18 — Base da página de marketing escolhida pelo usuário: clickup.com. Estudo completo e spec da página nova escritos — `pagina-marketing`, `site-divulgacao`
 - [x] 2026-12-17 — Bordão "Field Desk: menos burocracia, mais tempo para o trabalho técnico." aprovado pelo usuário (AD-385) — `nome-field-desk`
 - [x] 2026-12-17 — Produto, harness, site e docs falam de serviços técnicos em geral, "da contratação ao recebimento", sem o usuário como perito; `PRODUCT.md` alinhado à AD-308 e bordão novo (AD-385) — `nome-field-desk`
 - [x] 2026-12-16 — Google: calendário "Field Desk" do teste local apagado na conta `fielddeskbr@gmail.com`; fica um só "Field Desk" lilás, com as perícias e prazos reais, e o vínculo segue sem pendência (último envio 22:46) — `google-agenda`
