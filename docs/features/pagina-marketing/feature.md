@@ -51,10 +51,17 @@ Lighthouse no celular.
 ## Pendências
 
 - [ ] Quando o editor de laudos ou o resumo do processo for ao ar, mover o cartão de "Em breve" para o carrossel.
-- [ ] Código, T4 a T14 do `tasks.md`.
+- [ ] Código, T6 a T14 do `tasks.md`.
 
 ## Histórico
 
+- 2026-12-18 — T4 e T5, num envio só porque dividem o vocabulário de cenas de `apps/site/src/styles/site.css` (`play-*`
+  com `--at`, `--time` e `--from`, e `take-turns`). Tipos de serviço em quatro lugares com dois nomes que se revezam (o
+  oitavo é "O seu tipo de serviço"). O problema saiu da rota embolada do design para três provas concretas (AD-390): três
+  datas do mesmo prazo, três arquivos soltos, uma planilha com o recebido em branco. Carrossel de onze recursos e o cartão
+  final em `features.tsx`, cada um com a sua telinha em `feature-scenes.tsx`; "Logística" e "Dashboard" com o nome do menu
+  do produto. Sem JavaScript os cartões quebram em linhas, porque sem ele o carrossel não anda. As cenas voltam ao início
+  ao sair da tela.
 - 2026-12-18 — T3: a janela do topo conta a história de um serviço em 25 s, com a GSAP em `hero.astro`. Diverge do
   `design.md` (D6): o laço passou de 18 para 25 s, para caber o cadastro preenchido campo a campo, que é de onde nascem o prazo e o
   honorário; a janela tem embaixo os quatro passos (Contratação, Vistoria, Laudo, Recebimento), que mostram onde a

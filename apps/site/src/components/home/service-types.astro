@@ -1,0 +1,24 @@
+---
+// Section 2: who it is for. Four places with two names each, which take turns; without motion both are there.
+import { t } from '@fielddesk/i18n';
+import { SERVICE_TYPES } from '../screens/demo-office.js';
+
+const TYPES = [...SERVICE_TYPES, t('your_service_type')];
+---
+
+<section class="mx-auto w-full max-w-[1160px] px-5 pt-20 lg:pt-28" data-reveal>
+  <p class="label-small text-center">{t('for_those_who_do_technical_work')}</p>
+  <div class="mt-6 grid grid-cols-2 border-y lg:grid-cols-4" data-scene="loop">
+    {
+      [0, 1, 2, 3].map((place) => (
+        <div
+          class:list={['take-turns', { 'border-l': place % 2 === 1, 'max-lg:border-t lg:border-l': place > 1 }]}
+          style={`--at: ${place * 0.2}s`}
+        >
+          <span>{TYPES[place]}</span>
+          <span>{TYPES[place + 4]}</span>
+        </div>
+      ))
+    }
+  </div>
+</section>

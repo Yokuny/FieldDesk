@@ -1,3 +1,5 @@
+import { t } from '@fielddesk/i18n';
+
 // The invented office of every screen of the home page (AD-386): names, values and days of the week with no month or
 // year, so nothing here ages. The words of the app (phase, "Prazos", "Agenda") are not here: they come from t().
 export const OFFICE_NAME = 'Horizonte Engenharia';
@@ -70,6 +72,66 @@ export const COUNTS = {
 
 // Already received, and still to receive without the fee of the story.
 export const FINANCE = { receivedCents: 1230000, receivableCents: 955000 };
+
+// Names of services, to show who the system is for.
+export const SERVICE_TYPES = [
+  'Vistoria cautelar',
+  'Avaliação de imóvel',
+  'Inspeção predial',
+  'Perícia judicial',
+  'Insalubridade',
+  'Assistência técnica',
+  'Consultoria',
+];
+
+// One service in places that do not talk to each other: three dates, three files and a fee nobody marked.
+export const SCATTERED = {
+  dates: [
+    { place: 'Agenda', text: 'Entrega Aurora', day: '20' },
+    { place: 'E-mail', text: 'Podemos fechar para segunda?', day: '23' },
+    { place: 'Caderno', text: 'Aurora: laudo até quinta', day: '19' },
+  ],
+  files: [
+    { file: 'IMG_4821.jpg' },
+    { file: 'anotações (2).txt', text: 'trinca na parede leste\nabertura 0,8? medir de novo\nfalar com a síndica' },
+    {
+      file: 'laudo_v3.docx',
+      text: 'LAUDO TÉCNICO\nCliente: [preencher]\nVistoria em: [data]\nFotos: [colar aqui]',
+    },
+  ],
+  columns: ['Cliente', 'Valor', 'Entregue', 'Recebido'],
+  sheet: [
+    ['Aurora', '4.800,00', 'sim', ''],
+    ['Vila Nova', '6.200,00', 'sim', ''],
+    ['Aroeira', '3.350,00', 'não', ''],
+  ],
+};
+
+export const PROSPECTING_AREA = 'Raio de 40 km';
+export const PROSPECTS = [
+  { name: 'Avaliação de imóvel', court: '2ª Vara Cível', distance: '12 km' },
+  { name: 'Vícios de construção', court: '5ª Vara Cível', distance: '18 km' },
+  { name: 'Insalubridade', court: '1ª Vara do Trabalho', distance: '27 km' },
+  { name: 'Avaliação de máquinas', court: '3ª Vara Cível', distance: '34 km' },
+];
+
+export const MOVEMENT = {
+  latest: 'Laudo homologado',
+  previous: [
+    { text: 'Juntada de petição', day: 'seg, 9' },
+    { text: 'Intimação das partes', day: 'qua, 4' },
+    { text: 'Vista ao Ministério Público', day: 'seg, 2' },
+  ],
+};
+
+// Where the month and the day of the scenes of the agenda and of the route are.
+export const AGENDA_MONTH = 'Março';
+export const ROUTE_DAY = 'qui, 12 de março';
+export const ROUTE = [
+  { label: t('distance'), value: '46 km' },
+  { label: t('fuel'), value: 'R$ 31,70' },
+  { label: t('tolls_on_route'), value: 'R$ 9,40' },
+];
 
 const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 export const money = (cents: number): string => currency.format(cents / 100);

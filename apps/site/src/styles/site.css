@@ -87,6 +87,23 @@
   mask: repeating-linear-gradient(to right, black 0 1px, transparent 1px 5.5px);
 }
 
+/* Two names in the same place: one under the other, or taking turns when there is motion. */
+@utility take-turns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  height: 5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--impact);
+  @variant lg {
+    font-size: 1.0625rem;
+  }
+}
+
 /* Motion (AD-386): the HTML is the final frame. Everything here needs the mark of the script of motion.astro and a
    person who did not ask for less motion; without either, the page is simply there. */
 @media (prefers-reduced-motion: no-preference) {
@@ -103,7 +120,94 @@
     translate: none;
   }
 
+  /* A piece of a scene and where it comes from. `--at` is when, `--time` is how long, `--from` is the distance. */
+  [data-motion] [class*="play-"] {
+    animation: var(--time, 0.6s) var(--ease-enter) var(--at, 0s) both;
+  }
+  [data-motion] .play-appear {
+    animation-name: appear;
+  }
+  [data-motion] .play-leave {
+    animation-name: leave;
+  }
+  [data-motion] .play-slide {
+    animation-name: slide;
+  }
+  [data-motion] .play-draw {
+    animation-name: draw;
+  }
+  [data-motion] .play-grow-x {
+    animation-name: grow-x;
+  }
+  [data-motion] .play-grow-y {
+    animation-name: grow-y;
+  }
+
+  [data-motion] .take-turns {
+    display: grid;
+    place-items: center;
+    > * {
+      grid-area: 1 / 1;
+      animation: take-turns 9s var(--at) infinite both;
+    }
+    > :last-child {
+      animation-delay: calc(var(--at) - 4.5s);
+    }
+    &:hover > * {
+      animation-play-state: paused;
+    }
+  }
+
   [data-motion] [data-scene]:not([data-visible]) * {
     animation-play-state: paused;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes leave {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes slide {
+  from {
+    translate: var(--from);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes grow-y {
+  from {
+    scale: 1 0;
+  }
+}
+
+/* One name leaves before the other comes in: the second runs half a turn ahead. */
+@keyframes take-turns {
+  0%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  47.5%,
+  97.5% {
+    opacity: 0;
   }
 }

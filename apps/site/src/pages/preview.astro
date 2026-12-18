@@ -2,12 +2,23 @@
 // The new home page while it is built (AD-386): out of the search engines, with no link to it. It becomes index.astro
 // when the user approves it.
 import { t } from '@fielddesk/i18n';
+import { Features } from '../components/home/features.js';
 import Hero from '../components/home/hero.astro';
 import Motion from '../components/home/motion.astro';
+import Problem from '../components/home/problem.astro';
+import Section from '../components/home/section.astro';
+import ServiceTypes from '../components/home/service-types.astro';
 import Page from '../layouts/page.astro';
 ---
 
 <Page title={`Field Desk: ${t('technical_services_management')}`} description={t('everything_linked_register_once')} wide preview>
   <Hero />
+  <ServiceTypes />
+  <Problem />
+  <div class="overflow-x-clip">
+    <Section id="features" title={t('everything_already_linked')} lead={t('each_part_knows_the_other')}>
+      <Features client:visible />
+    </Section>
+  </div>
   <Motion />
 </Page>

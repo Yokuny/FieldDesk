@@ -1,4 +1,5 @@
 import { t } from '@fielddesk/i18n';
+import { cn } from '@fielddesk/ui/lib/utils';
 import { CheckIcon, CloudOffIcon } from 'lucide-react';
 import { AudioClip } from './audio-clip.js';
 import { AURORA } from './demo-office.js';
@@ -65,7 +66,7 @@ export function InspectionPhone({ className }: { className?: string }) {
 }
 
 // A signature drawn in one stroke (pathLength 1, so a scene draws it with the dash offset).
-export function Signature({ className, ...props }: React.ComponentProps<'path'>) {
+export function Signature({ className, stroke, ...props }: React.ComponentProps<'path'>) {
   return (
     <svg viewBox="0 0 160 55" aria-hidden className={className}>
       <path
@@ -77,7 +78,7 @@ export function Signature({ className, ...props }: React.ComponentProps<'path'>)
         pathLength={1}
         strokeDasharray={1}
         {...props}
-        className="stroke-impact"
+        className={cn('stroke-impact', stroke)}
       />
     </svg>
   );

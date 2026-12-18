@@ -12,10 +12,16 @@
   }
   document.documentElement.setAttribute('data-motion', '');
 
+  // Back to the first frame. Whether it plays from there is up to the CSS, by `data-visible`.
+  const restart = (scene: Element) => {
+    for (const animation of scene.getAnimations({ subtree: true })) animation.currentTime = 0;
+  };
+
   const observer = new IntersectionObserver(
     (entries) => {
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting || target.hasAttribute('data-scene')) target.toggleAttribute('data-visible', isIntersecting);
+        if (!isIntersecting && target.matches('[data-scene="replay"]')) restart(target);
       }
     },
     { threshold: 0.15 },
@@ -23,11 +29,6 @@
   for (const target of targets) observer.observe(target);
 
   for (const scene of document.querySelectorAll('[data-scene="replay"]')) {
-    scene.addEventListener('pointerenter', () => {
-      for (const animation of scene.getAnimations({ subtree: true })) {
-        animation.currentTime = 0;
-        animation.play();
-      }
-    });
+    scene.addEventListener('pointerenter', () => restart(scene));
   }
 </script>

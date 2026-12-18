@@ -1,0 +1,73 @@
+---
+// Section 3: the same service scattered in places that do not talk to each other.
+import { t } from '@fielddesk/i18n';
+import { SCATTERED } from '../screens/demo-office.js';
+import { Photo } from '../screens/photo.js';
+import Section from './section.astro';
+
+const COLUMNS = [
+  { title: t('missed_deadline'), text: t('missed_deadline_question') },
+  { title: t('inspection_on_paper'), text: t('photos_and_notes_apart') },
+  { title: t('forgotten_fees'), text: t('delivered_but_not_charged') },
+];
+---
+
+<Section title={t('all_the_rest_weighs')} lead={t('each_place_has_a_piece')}>
+  <div class="grid gap-10 lg:grid-cols-3 lg:gap-0" data-scene="replay">
+    {
+      COLUMNS.map((column, index) => (
+        <div class="flex flex-col gap-6 lg:px-8 lg:first:pl-0 lg:last:pr-0 lg:not-first:border-l">
+          <div class="flex flex-col lg:h-[208px] justify-center gap-2" aria-hidden="true">
+            {index === 0 &&
+              SCATTERED.dates.map(({ place, text, day }, row) => (
+                <div class="play-appear flex items-center gap-3 rounded-md border bg-sheet px-3 py-2.5 text-[13px]" style={`--at: ${0.2 + row * 0.35}s`}>
+                  <span class="w-14 shrink-0 text-[11px] text-muted-foreground">{place}</span>
+                  <span class="min-w-0 flex-1 truncate text-impact">{text}</span>
+                  <span class="relative font-semibold text-impact tabular-nums">
+                    {day}
+                    <span class="play-grow-x absolute inset-x-0 -bottom-0.5 h-0.5 origin-left bg-destructive" style={`--at: ${1.5 + row * 0.15}s`} />
+                  </span>
+                </div>
+              ))}
+            {index === 1 && (
+              <div class="grid grid-cols-3 gap-3 text-center text-[11px] text-muted-foreground">
+                {SCATTERED.files.map(({ file, text }, place) => (
+                  <div class="play-appear flex flex-col items-center gap-2" style={`--at: ${0.4 + place * 0.35}s`}>
+                    <div class="h-28 w-full overflow-hidden rounded-md border bg-sheet p-2.5 text-left text-[9px] leading-snug text-foreground">
+                      {place === 0 && <Photo kind="crack" className="-m-2.5 h-28 w-[calc(100%+1.25rem)] max-w-none" />}
+                      {place > 0 && <p class="whitespace-pre-line">{text}</p>}
+                    </div>
+                    <span class="w-full truncate">{file}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {index === 2 && (
+              <div class="play-appear overflow-hidden rounded-md border bg-border text-[12px] text-impact" style="--at: 0.6s">
+                <div class="grid grid-cols-[1.2fr_1fr_1fr_1fr] gap-px">
+                  {SCATTERED.columns.map((name) => (
+                    <span class="bg-surface-raised px-2.5 py-2 text-[11px] text-muted-foreground">{name}</span>
+                  ))}
+                  {SCATTERED.sheet.map((row, line) =>
+                    row.map((value, cell) => (
+                      <span class="relative h-9 truncate bg-sheet px-2.5 py-2.5 leading-none tabular-nums">
+                        {value}
+                        {cell === 3 && line < 2 && (
+                          <span class="play-appear absolute inset-0 border-[1.5px] border-destructive" style={`--at: ${1.6 + line * 0.3}s`} />
+                        )}
+                      </span>
+                    )),
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <h3 class="text-lg font-semibold tracking-tight text-impact">{column.title}</h3>
+            <p class="text-[15px] leading-relaxed text-muted-foreground">{column.text}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</Section>
