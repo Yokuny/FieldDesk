@@ -18,14 +18,14 @@ Cada envio passou por tipos, Biome, testes unitários e estruturais, integraçã
 | MKT-01 | Janela do topo em HTML (`hero.astro`, `office-window.tsx`), com descrição única para leitor de tela e botão de pausar; título, apoio e botões no HTML, vistos com o JavaScript desligado |
 | MKT-02 AC-01 e AC-03 | Tipos de serviço, problema e cartões de recursos. Com mouse, a rolagem leva os cartões (AD-392): 1048x780, 1280x720, 1366x650, 1440x900, 1920x1080 e 820x1100, com ida e volta iguais, cartões inteiros abaixo do cabeçalho, setas, teclado, gesto de lado, endereço do cartão e foco no último botão. No celular, no tablet de toque e com "reduzir movimento", fileira de arrastar; em janela estreita com mouse, as setas |
 | MKT-02 AC-02 | Cena presa, já com o cabeçalho fixo, em 360x640, 390x664, 390x740, 390x844, 768x1024, 1024x768, 1280x720 e 1440x900: mesmas posições na ida e na volta, título abaixo do cabeçalho, ficha e botão inteiros na tela; nenhum arquivo solto passa por cima do título |
-| MKT-03 AC-01 | `field.astro`, `ways.astro` e `before-after.astro` com cenas próprias. A rolagem passa as abas e escreve as linhas (AD-394): 1214x704, 1440x900, 1366x650, 820x1180, 800x700, 390x664 e 360x640, com ida e volta iguais, painel inteiro na tela, clique, teclado e clique antes de a seção prender. Em 375x560 e com "reduzir movimento", só o clique |
+| MKT-03 AC-01 | `field.astro`, `ways.astro` e `before-after.astro` com cenas próprias. A rolagem passa as abas e escreve as linhas (AD-394): 1214x704, 1440x900, 1366x650, 820x1180, 800x700, 755x841, 430x780, 390x664 e 360x640, com ida e volta iguais, painel inteiro na tela, clique, teclado e clique antes de a seção prender. Em 375x560 e com "reduzir movimento", só o clique |
 | MKT-03 AC-02 | `feature-cards.unit.test.tsx`: só Prospecção e Automação processual dizem o plano, e as duas dizem; a aba "Na Justiça" e o painel do menu também dizem |
 | MKT-03 AC-03 | Busca no texto da página: nenhum "perito"; "perícia" só em "Perícia judicial" e na frase da Prospecção |
 | MKT-04 AC-01 | `plans.unit.test.tsx`: preços mensais e anuais e o Teste lidos de `BILLING_PLAN_CENTS` |
 | MKT-04 AC-02 | "Começar" no menu fixo e em seis seções |
 | MKT-05 AC-01 | Sem rolagem lateral em 360, 390, 768, 1024 e 1440 px |
 | MKT-05 AC-02 | Com "reduzir movimento": nenhuma animação rodando, cena presa vira a ficha montada, nada apagado, em 1440 e 390 px |
-| MKT-05 AC-03 | Lighthouse no perfil de celular: desempenho entre 95 e 97, acessibilidade 100, boas práticas 100, sem troca de posição ao carregar |
+| MKT-05 AC-03 | Lighthouse no perfil de celular: desempenho entre 94 e 97, acessibilidade 100, boas práticas 100, sem troca de posição ao carregar |
 | MKT-05 AC-04 | 43 paradas de Tab, todas visíveis e com anel de foco; painel e menu abrem, fecham com Esc e devolvem o foco |
 | JavaScript desligado (design) | Títulos, preços, cartões de recursos (numa fileira com barra de rolagem) e as quatro abas aparecem. Ficam de fora as respostas das dúvidas, o painel de recursos e o menu do celular, que dependem de abrir |
 | MKT-06 AC-01 | Painel com os onze recursos; cada link desce aos recursos e leva ao cartão, também pelo endereço aberto direto (`#finance`, `#team`) |

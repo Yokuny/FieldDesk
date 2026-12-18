@@ -118,18 +118,19 @@
   }
 }
 
-/* A section that stays in place while the scroll passes its tabs, and the run of scroll under it. It stays in the middle
-   of the screen, or with the title already gone behind the header where it does not fit. With less motion or without
-   JavaScript there is no run, and the section goes by like the others. */
+/* A section that stays in place while the scroll passes its tabs, and the run of scroll under it. With less motion or
+   without JavaScript there is no run, and the section goes by like the others. Both measure the screen by `svh`, and
+   not by a media query: the bar of the phone browser comes and goes with the scroll, and nothing may move with it. The
+   large number turns the space that is left into all or nothing. */
 @utility tabs-stage {
   --title: 7rem;
+  --whole: 41rem;
   position: sticky;
-  top: calc(4.5rem - var(--title));
+  /* In the middle of the screen, or with the title already gone behind the header where the whole does not fit. */
+  top: clamp(4.5rem - var(--title), (100svh - var(--whole) - 5.5rem) * 1000, 2rem + 50svh - var(--whole) / 2);
   @variant lg {
     --title: 10.125rem;
-  }
-  @media (min-width: 64rem) and (min-height: 43.5rem), (min-width: 48rem) and (min-height: 46rem) {
-    top: calc(2rem + 50svh - 19rem);
+    --whole: 38rem;
   }
 }
 
@@ -138,8 +139,6 @@
   @variant lg {
     --run: 96rem;
   }
-  /* All of it, or nothing on a screen too short for the tabs. By `svh`, and not by a media query, so that the bar of
-     the phone browser, which comes and goes with the scroll, does not change the height of the page. */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     height: clamp(0rem, (100svh - 39rem) * 1000, var(--run));
   }
