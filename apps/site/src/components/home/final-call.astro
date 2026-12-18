@@ -1,0 +1,23 @@
+---
+// Section 12: the last call. The line comes straight from outside of the screen to the button.
+import { t } from '@fielddesk/i18n';
+import { InspectionPhone } from '../screens/inspection-phone.js';
+import { OfficeWindow } from '../screens/office-window.js';
+import SplitTitle from './split-title.astro';
+import { StartButton } from './start-button.js';
+---
+
+<section class="night mt-24 overflow-hidden bg-background pt-24 text-foreground lg:mt-36 lg:pt-36" data-scene="replay">
+  <div class="mx-auto max-w-[1160px] px-5 text-center">
+    <SplitTitle text={t('less_bureaucracy_more_technical_work')} size="section" />
+  </div>
+  <div class="mt-10 flex items-center lg:mt-12">
+    <span class="play-grow-x h-px flex-1 origin-left bg-primary [--at:0.3s] [--time:1.2s]" aria-hidden="true"></span>
+    <StartButton />
+    <span class="flex-1"></span>
+  </div>
+  <div class="linen mx-auto mt-16 h-[300px] max-w-[1160px] px-5 text-foreground lg:mt-24 lg:h-[380px]" aria-hidden="true">
+    <div class="hidden lg:block"><OfficeWindow /></div>
+    <div class="flex justify-center lg:hidden"><InspectionPhone className="h-[500px]" /></div>
+  </div>
+</section>

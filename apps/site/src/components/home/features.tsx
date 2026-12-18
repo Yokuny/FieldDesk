@@ -27,6 +27,8 @@ import {
 import { largeButton, StartButton } from './start-button.js';
 
 type Feature = {
+  // Address of the card in the page, for the menu.
+  id: string;
   title: string;
   text: string;
   Scene: () => React.ReactNode;
@@ -35,20 +37,32 @@ type Feature = {
 };
 
 export const FEATURES: Feature[] = [
-  { title: t('prospecting'), text: t('feature_prospecting'), Scene: ProspectingScene, module: 'prospecting' },
-  { title: t('expert_cases'), text: t('feature_services'), Scene: ServicesScene },
-  { title: t('deadlines_and_warnings'), text: t('feature_deadlines'), Scene: DeadlinesScene },
-  { title: t('agenda'), text: t('feature_agenda'), Scene: AgendaScene },
-  { title: t('inspections'), text: t('feature_inspections'), Scene: InspectionsScene },
-  { title: t('logistics'), text: t('feature_logistics'), Scene: RoutesScene },
-  { title: t('expert_reports'), text: t('feature_reports'), Scene: ReportsScene },
-  { title: t('finance'), text: t('feature_finance'), Scene: FinanceScene },
-  { title: t('dashboard'), text: t('feature_dashboard'), Scene: DashboardScene },
-  { title: t('billing_team'), text: t('feature_team'), Scene: TeamScene },
-  { title: t('automation_offer_title'), text: t('feature_court'), Scene: CourtScene, module: 'automation' },
+  {
+    id: 'prospecting',
+    title: t('prospecting'),
+    text: t('feature_prospecting'),
+    Scene: ProspectingScene,
+    module: 'prospecting',
+  },
+  { id: 'services', title: t('expert_cases'), text: t('feature_services'), Scene: ServicesScene },
+  { id: 'deadlines', title: t('deadlines_and_warnings'), text: t('feature_deadlines'), Scene: DeadlinesScene },
+  { id: 'agenda', title: t('agenda'), text: t('feature_agenda'), Scene: AgendaScene },
+  { id: 'inspections', title: t('inspections'), text: t('feature_inspections'), Scene: InspectionsScene },
+  { id: 'logistics', title: t('logistics'), text: t('feature_logistics'), Scene: RoutesScene },
+  { id: 'reports', title: t('expert_reports'), text: t('feature_reports'), Scene: ReportsScene },
+  { id: 'finance', title: t('finance'), text: t('feature_finance'), Scene: FinanceScene },
+  { id: 'dashboard', title: t('dashboard'), text: t('feature_dashboard'), Scene: DashboardScene },
+  { id: 'team', title: t('billing_team'), text: t('feature_team'), Scene: TeamScene },
+  {
+    id: 'court',
+    title: t('automation_offer_title'),
+    text: t('feature_court'),
+    Scene: CourtScene,
+    module: 'automation',
+  },
 ];
 
-const MODULE_PLANS: Record<PlanModule, string> = {
+export const MODULE_PLANS: Record<PlanModule, string> = {
   prospecting: t('prospecting_required'),
   automation: t('automation_required'),
 };
@@ -69,6 +83,18 @@ export function Features() {
     };
   }, [api]);
 
+  // The menu leads to a card by its address: the browser comes down to the section and the cards go to that one.
+  useEffect(() => {
+    if (!api) return;
+    const go = () => {
+      const index = FEATURES.findIndex(({ id }) => `#${id}` === window.location.hash);
+      if (index >= 0) api.scrollTo(index);
+    };
+    go();
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
+  }, [api]);
+
   return (
     // The cards go on to the edge of the screen, past the width of the text.
     <Carousel
@@ -77,6 +103,9 @@ export function Features() {
       aria-label={t('features')}
       className="[&_[data-slot=carousel-content]]:overflow-visible"
     >
+      {FEATURES.map(({ id }) => (
+        <span key={id} id={id} className="absolute -top-80" />
+      ))}
       <CarouselContent className="-ml-4 select-none noscript:flex-wrap noscript:gap-y-5 lg:-ml-5">
         {FEATURES.map(({ title, text, Scene, module }) => (
           <CarouselItem key={title} className="basis-[316px] lg:basis-[360px] lg:pl-5">
