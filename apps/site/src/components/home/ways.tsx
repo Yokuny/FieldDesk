@@ -48,7 +48,7 @@ export function Ways() {
           <TabsContent
             key={value}
             value={value}
-            className="grid gap-10 pt-10 lg:min-h-[400px] lg:grid-cols-2 lg:gap-20 lg:pt-14"
+            className="grid gap-10 pt-10 lg:min-h-[400px] lg:grid-cols-2 lg:gap-20 lg:pt-14 rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <div className="flex flex-col gap-8">
               <h3 className="title-row text-impact">

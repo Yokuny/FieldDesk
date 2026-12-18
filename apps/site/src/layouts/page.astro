@@ -2,6 +2,7 @@
 // One layout for every page: language, title and description of its own (SIT-05), header and footer.
 // `wide`: the sections of the page set their own width and reach the edges of the screen.
 // `preview`: the home page while it is built (AD-386), out of the search engines and over the light linen.
+import geist from '@fielddesk/ui/fonts/geist/geist-latin-wght-normal.woff2?url';
 import '../styles/site.css';
 import { SiteMenu } from '../components/home/site-menu.js';
 import { SiteFooter } from '../components/site-footer.js';
@@ -17,6 +18,8 @@ const { title, description, wide, preview } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* The font comes with the page, so the title does not change its lines when it arrives. */}
+    <link rel="preload" as="font" type="font/woff2" href={geist} crossorigin />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     {preview && <meta name="robots" content="noindex" />}
     <title>{title}</title>

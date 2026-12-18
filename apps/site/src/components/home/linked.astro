@@ -38,7 +38,7 @@ const DOTS = Array.from({ length: 100 }, (_dot, index) => index);
   </div>
 
   <div class="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
-    <div class="order-2 grid grid-cols-20 gap-1 lg:order-none lg:gap-2.5" data-scene="replay" aria-hidden="true">
+    <div class="order-2 grid max-w-md grid-cols-20 gap-1 lg:max-w-none lg:order-none lg:gap-2.5" data-scene="replay" aria-hidden="true">
       {
         DOTS.map((dot) => (
           <span class="relative aspect-square w-full rounded-full bg-border">

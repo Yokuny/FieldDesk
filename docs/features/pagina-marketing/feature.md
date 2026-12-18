@@ -51,11 +51,14 @@ Lighthouse no celular.
 ## Pendências
 
 - [ ] Quando o editor de laudos ou o resumo do processo for ao ar, mover o cartão de "Em breve" para o carrossel.
-- [ ] Código, T12 a T14 do `tasks.md`. Na T13, os links do menu (`site-menu.tsx`) passam de `#plans` para `/#plans`,
+- [ ] O usuário aprova `https://fielddesk.com.br/preview`, no computador e no celular (T12).
+- [ ] Código, T13 (troca da página no ar) e T14 (busca nos recursos). Na T13, os links do menu (`site-menu.tsx`) passam de `#plans` para `/#plans`,
   porque ele vai para todas as páginas, e o rodapé se alinha à largura de 1160 px da página.
 
 ## Histórico
 
+- 2026-12-18 — T12: conferência em `validation.md`. A fonte do título passa a vir junto com a página (`page.astro`,
+  `@fielddesk/ui/fonts`), as setas do carrossel ganham nome e o conteúdo das abas ganha anel de foco.
 - 2026-12-18 — T10 e T11: planos com a chave Mensal/Anual em `components/home/plans.tsx`, dúvidas, chamada final e o
   cabeçalho fixo em `site-menu.tsx` (painel de recursos no computador, tela cheia no celular). O endereço de um recurso
   (`#finance`) desce até o carrossel e leva ao cartão. Na chamada final a linha entra reta até o botão, com a janela no

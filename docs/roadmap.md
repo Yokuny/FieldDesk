@@ -19,7 +19,7 @@ que falta dele (regras do cível com a usuária de validação, primeiras rodada
 
 | Item | Feature | Notas |
 | --- | --- | --- |
-| Página de marketing nova, a partir do clickup.com: produto em movimento, em componentes HTML | `pagina-marketing` | Em construção em `/preview`, fora dos buscadores, desde 2026-12-18 (AD-386, AD-387); a página no ar só troca depois de o usuário aprovar |
+| Página de marketing nova, a partir do clickup.com: produto em movimento, em componentes HTML | `pagina-marketing` | Pronta em `/preview`, fora dos buscadores, desde 2026-12-18 (AD-386, AD-387, AD-390); a página no ar só troca depois de o usuário aprovar |
 | Editor de laudos (áudios transcritos, documentos, fotos, assinaturas e resumo na mesma tela) e resumo do processo em texto e áudio | `editor-laudos` | Pedido do usuário em 2026-12-18; spec inicial escrita, AD-389. Antes do design: respostas, fornecedor, custo e LGPD. Já aparece no design do site como "Em breve" (AD-388) |
 | Fotos e anotações da vistoria no laudo; editar e excluir laudo | `laudo-vistoria` | AD-149 |
 | Rotas de vistoria: serviço de rota próprio (o ponto de partida digitado entrou em 2026-12-10) | `rotas-vistoria` | AD-150, AD-372 |
@@ -85,6 +85,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a usuária de validação)
 
+- [ ] Você: ver `https://fielddesk.com.br/preview` no computador e no celular e aprovar a troca da página inicial — `pagina-marketing`
 - [ ] Usuária de validação: responder as perguntas 1 a 8 da spec do editor de laudos (`.specs/features/editor-laudos/spec.md`), a começar por como os autos chegam até ela — `editor-laudos`
 - [ ] Você: responder as perguntas 9 a 12 da mesma spec (nome da tela, plano e limite, alcance do resumo, ordem com `laudo-vistoria`) — `editor-laudos`
 - [ ] Você: opinião jurídica sobre segredo de justiça e envio dos autos a um serviço de inteligência artificial, antes do design — `editor-laudos`
@@ -142,7 +143,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Google Agenda: o envio pula o evento em qualquer erro definitivo do Google; um 401 ou 403 em todos os eventos termina como enviado sem nada no Google. Pular só no 400 e desconectar no 401/403 (o client passa a dizer o status) — `google-agenda`
 - [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores do Linho, já que e-mail não lê os tokens (AD-368) — `nome-field-desk`
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
-- [ ] Site: página de marketing nova, T1 a T14 de `.specs/features/pagina-marketing/tasks.md`, construída em `/preview` e trocada depois da aprovação do usuário — `pagina-marketing`
+- [ ] Site: página de marketing nova, T13 e T14 de `.specs/features/pagina-marketing/tasks.md`, a troca espera a aprovação do usuário em `/preview` — `pagina-marketing`
 - [ ] Site: subir para o Astro 7 quando o monorepo sair do Vite 7 (o Astro 7 pede Vite 8, AD-377) — `site-divulgacao`
 - [ ] Contato pelo repasse da Vercel: conferir em produção se o limite por IP conta o visitante ou o IP da Vercel (`trust proxy` de um salto; com a Vercel na frente são dois) — `site-divulgacao`, `paginas-publicas`
 - [ ] Site: captura da Automação processual na apresentação quando o escritório de demonstração tiver consultas ao tribunal (hoje a tela sai zerada e o bloco usa Notificações) — `site-divulgacao`

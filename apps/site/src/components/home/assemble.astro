@@ -113,10 +113,10 @@ const { photos, audios, documents } = AROEIRA.files;
 
   // Where the middle of each file starts, in parts of the width and of the height of the screen.
   type Places = Record<string, [x: number, y: number]>;
-  // The middle of the screen is free: the title goes up through it.
+  // The upper middle of the screen is free: the title goes up through it.
   const WIDE: Places = {
     'photo-0': [0.14, 0.24],
-    'document-0': [0.82, 0.41],
+    'document-0': [0.82, 0.65],
     'audio-0': [0.2, 0.8],
     'photo-1': [0.87, 0.24],
     'document-1': [0.18, 0.61],

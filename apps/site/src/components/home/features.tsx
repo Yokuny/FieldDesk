@@ -142,8 +142,8 @@ export function Features() {
           />
         </span>
         <span className="flex gap-2">
-          <CarouselPrevious className="static size-10 translate-y-0 rounded-full bg-sheet" />
-          <CarouselNext className="static size-10 translate-y-0 rounded-full bg-sheet" />
+          <CarouselPrevious aria-label={t('previous')} className="static size-10 translate-y-0 rounded-full bg-sheet" />
+          <CarouselNext aria-label={t('next')} className="static size-10 translate-y-0 rounded-full bg-sheet" />
         </span>
       </div>
     </Carousel>

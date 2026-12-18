@@ -24,7 +24,7 @@ export function SiteMenu() {
   const [menu, setMenu] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-surface-raised/85 backdrop-blur-lg">
+    <header className="sticky top-0 z-40 bg-surface-raised/95 backdrop-blur-lg">
       <div className="mx-auto flex h-16 w-full max-w-[1160px] items-center gap-6 px-5">
         <Brand />
         <nav className="hidden items-center lg:flex" aria-label={t('menu')}>
