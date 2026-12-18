@@ -107,6 +107,17 @@
   }
 }
 
+/* Two strips of facts. With motion they go past in opposite directions, and the copy that closes the turn is shown. */
+@utility strip {
+  display: flex;
+  > ul {
+    flex-wrap: wrap;
+  }
+  > .strip-copy {
+    display: none;
+  }
+}
+
 /* Motion (AD-386): the HTML is the final frame. Everything here needs the mark of the script of motion.astro and a
    person who did not ask for less motion; without either, the page is simply there. */
 @media (prefers-reduced-motion: no-preference) {
@@ -161,6 +172,24 @@
     }
   }
 
+  [data-motion] .strip {
+    width: max-content;
+    animation: strip 44s linear infinite;
+    &[data-back] {
+      animation-direction: reverse;
+    }
+    &:hover {
+      animation-play-state: paused;
+    }
+    > ul {
+      display: flex;
+      flex-wrap: nowrap;
+    }
+  }
+  [data-motion] .strips {
+    mask: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
   [data-motion] [data-scene]:not([data-visible]) * {
     animation-play-state: paused;
   }
@@ -199,6 +228,12 @@
 @keyframes grow-y {
   from {
     scale: 1 0;
+  }
+}
+
+@keyframes strip {
+  to {
+    translate: -50%;
   }
 }
 

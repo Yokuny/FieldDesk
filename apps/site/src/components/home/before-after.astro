@@ -1,0 +1,38 @@
+---
+// Section 8: each thing the person keeps in the head, and where it is in the system.
+import { t } from '@fielddesk/i18n';
+import Section from './section.astro';
+
+const PAIRS = [
+  [t('before_deadline'), t('after_deadline')],
+  [t('before_inspection'), t('after_inspection')],
+  [t('before_report'), t('after_report')],
+  [t('before_receipt'), t('after_receipt')],
+];
+---
+
+<Section title={t('out_of_your_head_into_the_system')}>
+  <div data-scene="replay">
+    <div class="hidden grid-cols-2 gap-10 pb-3 lg:grid" aria-hidden="true">
+      <p class="label-small">{t('before')}</p>
+      <p class="label-small">{t('with_field_desk')}</p>
+    </div>
+    <ul>
+      {
+        PAIRS.map(([before, after], index) => (
+          <li class="relative grid gap-1.5 border-t py-6 last:border-b lg:grid-cols-2 lg:items-baseline lg:gap-10 lg:py-8">
+            <p class="text-[15px] text-muted-foreground lg:text-lg">
+              <span class="sr-only">{t('before')}: </span>
+              {before}
+            </p>
+            <p class="play-appear text-lg font-semibold tracking-tight text-balance text-impact lg:text-[22px] lg:leading-7" style={`--at: ${0.7 + index * 0.4}s`}>
+              <span class="sr-only">{t('with_field_desk')}: </span>
+              {after}
+            </p>
+            <span class="play-grow-x absolute -top-px left-0 h-px w-full origin-left bg-impact" style={`--at: ${0.2 + index * 0.4}s; --time: 0.9s`} aria-hidden="true" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>

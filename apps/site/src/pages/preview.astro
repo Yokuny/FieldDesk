@@ -3,13 +3,18 @@
 // when the user approves it.
 import { t } from '@fielddesk/i18n';
 import Assemble from '../components/home/assemble.astro';
+import BeforeAfter from '../components/home/before-after.astro';
+import { ComingSoon } from '../components/home/coming-soon.js';
 import { Features } from '../components/home/features.js';
 import Field from '../components/home/field.astro';
 import Hero from '../components/home/hero.astro';
+import Linked from '../components/home/linked.astro';
 import Motion from '../components/home/motion.astro';
 import Problem from '../components/home/problem.astro';
+import Safety from '../components/home/safety.astro';
 import Section from '../components/home/section.astro';
 import ServiceTypes from '../components/home/service-types.astro';
+import { Ways } from '../components/home/ways.js';
 import Page from '../layouts/page.astro';
 ---
 
@@ -24,5 +29,17 @@ import Page from '../layouts/page.astro';
   </div>
   <Assemble />
   <Field />
+  <Section title={t('your_way_of_working')}>
+    <Ways client:visible />
+  </Section>
+  <BeforeAfter />
+  <Linked />
+  <Section label={t('coming_soon')} title={t('from_inspection_to_report')} lead={t('next_step_of_field_desk')}>
+    <div class="flex flex-col gap-6">
+      <ComingSoon />
+      <p class="text-[15px] text-muted-foreground">{t('you_analyze_and_sign')}</p>
+    </div>
+  </Section>
+  <Safety />
   <Motion />
 </Page>

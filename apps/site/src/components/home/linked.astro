@@ -1,0 +1,68 @@
+---
+// Section 9: what the system does alone after one action, and the money at a glance.
+import { t } from '@fielddesk/i18n';
+import { AURORA, FINANCE, money } from '../screens/demo-office.js';
+import SplitTitle from './split-title.astro';
+
+// Only what happens without anyone asking.
+const STRIPS = [
+  [t('auto_deadline_created'), t('auto_deadline_in_agenda'), t('auto_fee_expected'), t('auto_due_in_calendar')],
+  [t('auto_delivery_with_report'), t('auto_route_cost'), t('auto_photos_sent'), t('auto_daily_email')],
+];
+const received = FINANCE.receivedCents + AURORA.feeCents;
+const share = Math.round((received / (received + FINANCE.receivableCents)) * 100);
+const DOTS = Array.from({ length: 100 }, (_dot, index) => index);
+---
+
+<section class="mx-auto flex w-full max-w-[1160px] flex-col gap-24 px-5 pt-24 lg:gap-36 lg:pt-36">
+  <div class="grid items-center gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+    <div data-reveal><SplitTitle text={t('one_thing_leads_to_another')} size="section" /></div>
+    <div class="strips flex flex-col gap-3 overflow-hidden" data-scene="loop">
+      {
+        STRIPS.map((strip, index) => (
+          <div class="strip" data-back={index === 1 ? '' : undefined}>
+            {[false, true].map((copy) => (
+              <ul class:list={['flex gap-3 pr-3', { 'strip-copy': copy }]} aria-hidden={copy ? 'true' : undefined}>
+                {strip.map((item) => (
+                  <li class="flex h-11 shrink-0 items-center gap-2.5 rounded-lg border bg-sheet px-4 text-[14px] font-medium whitespace-nowrap text-impact">
+                    <span class="size-1.5 rounded-full bg-primary" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+    <div class="order-2 grid grid-cols-20 gap-1 lg:order-none lg:gap-2.5" data-scene="replay" aria-hidden="true">
+      {
+        DOTS.map((dot) => (
+          <span class="relative aspect-square w-full rounded-full bg-border">
+            {dot < share && <span class="play-appear absolute inset-0 rounded-full bg-impact" style={`--at: ${0.2 + dot * 0.02}s; --time: 0.3s`} />}
+          </span>
+        ))
+      }
+    </div>
+    <div class="flex flex-col gap-8">
+      <div data-reveal><SplitTitle text={t('know_what_came_in')} size="section" /></div>
+      <dl class="grid grid-cols-2">
+        {
+          [
+            { label: t('received'), value: received, mark: 'bg-impact' },
+            { label: t('receivable'), value: FINANCE.receivableCents, mark: 'bg-border' },
+          ].map(({ label, value, mark }) => (
+            <div class="flex flex-col gap-1 border-t pt-4 not-first:pl-5 not-first:border-l">
+              <dt class="flex items-center gap-2 text-[13px] text-muted-foreground"><span class:list={['size-2 rounded-full', mark]} />{label}</dt>
+              <dd class="text-[20px] font-semibold tracking-tight text-impact tabular-nums lg:text-2xl">{money(value)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="text-[13px] text-muted-foreground">{t('example_office')}</p>
+    </div>
+  </div>
+</section>

@@ -147,6 +147,50 @@ export const MOVEMENT = {
   ],
 };
 
+// What is done at the end of the day, for each way of working.
+export const WAYS = {
+  alone: [
+    { text: 'Prazo da entrega criado', detail: 'sex, 20' },
+    { text: 'Vistoria na agenda', detail: 'qui, 12' },
+    { text: 'Laudo em PDF', detail: '14 páginas' },
+    { text: 'Honorário recebido', detail: 'R$ 4.800,00' },
+  ],
+  office: [
+    { text: 'Marina agendou a vistoria', detail: '9:12' },
+    { text: 'Caio anexou as fotos', detail: '10:40' },
+    { text: 'Marina concluiu o laudo', detail: '16:05' },
+    { text: 'Caio lançou a despesa', detail: '16:20' },
+  ],
+  field: [
+    { text: 'Primeira parada feita', detail: '9:50' },
+    { text: '12 fotos guardadas', detail: '9:52' },
+    { text: 'Termo assinado', detail: '9:58' },
+    { text: 'Tudo enviado', detail: '10:31' },
+  ],
+  court: [
+    { text: 'Cadastro preenchido', detail: 'pelo PDF' },
+    { text: 'Prazo do laudo criado', detail: '30 dias' },
+    { text: 'Movimentação nova', detail: 'hoje' },
+    { text: 'Honorário fixado', detail: 'R$ 3.200,00' },
+  ],
+};
+
+// Files of a court case and the audio of an inspection, for what is still to come (AD-388).
+export const COURT_FILE = {
+  name: 'Autos · 412 páginas',
+  transcript: [
+    'Trinca vertical na parede leste do térreo.',
+    'Abertura de 0,8 mm, medida com fissurômetro.',
+    'Sem sinal de umidade no entorno.',
+  ],
+  summary: [
+    { text: 'Pedido: reparo de vícios de construção', page: 'p. 3' },
+    { text: 'Defesa: falta de manutenção do prédio', page: 'p. 87' },
+    { text: 'Nomeação e prazo de 30 dias', page: 'p. 203' },
+    { text: 'Doze quesitos a responder', page: 'p. 218' },
+  ],
+};
+
 // The day in the field and what its way cost.
 export const DAY_STOPS = [
   { time: '9:00', place: 'Edifício Aurora' },

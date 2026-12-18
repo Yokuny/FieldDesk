@@ -51,10 +51,16 @@ Lighthouse no celular.
 ## Pendências
 
 - [ ] Quando o editor de laudos ou o resumo do processo for ao ar, mover o cartão de "Em breve" para o carrossel.
-- [ ] Código, T8 a T14 do `tasks.md`.
+- [ ] Código, T10 a T14 do `tasks.md`.
 
 ## Histórico
 
+- 2026-12-18 — T8, T9 e T9b: abas em `ways.tsx` (no celular as quatro cabem, sem virar pílula), "antes × com" em
+  `before-after.astro`, faixas e matriz de 100 pontos em `linked.astro`, "Em breve" em `coming-soon.tsx` (era `.astro` no
+  design; em TSX o teste do selo alcança os cartões) e segurança em `safety.astro`. Duas frases das faixas mudaram para
+  dizer só o que o sistema faz sozinho: "Custo da rota calculado", porque lançar a despesa é um clique da pessoa, e
+  "Vistoria enviada quando o sinal volta" no lugar do aviso no celular. Os pontos se enchem de marinho, não de âmbar
+  (AD-390).
 - 2026-12-18 — T6: cena presa em `assemble.astro`, com a GSAP. Diverge da D5 (AD-390): os arquivos soltos não inclinam,
   sem rota embolada, sem troca de fundo e sem rótulo decifrado; a ficha aparece com os lugares vazios e cada arquivo
   entra no seu, e a contagem por seção fecha a cena. No celular são quatro peças. Tela baixa demais (menos de 680 px no
