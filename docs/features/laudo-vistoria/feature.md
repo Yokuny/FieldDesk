@@ -41,6 +41,7 @@ A definir no `tasks.md`.
 
 ## Histórico
 
+- 2026-12-18 — Candidata a primeira etapa do editor de laudos (`editor-laudos`, pergunta 12): as fotos e anotações no laudo não dependem de inteligência artificial.
 - 2026-11-01 — Spec criada (`.specs/features/laudo-vistoria/spec.md`).
 
 ## Referências

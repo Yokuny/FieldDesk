@@ -72,7 +72,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Pendências
 
-- [ ] Transcrição do áudio (IA, AD-124) — adiada (AD-145).
+- [ ] Transcrição do áudio — spec em `editor-laudos` (AD-389).
 - [ ] Ponto de partida do mapa por endereço digitado (hoje é a localização do aparelho) — spec em `rotas-vistoria` (AD-150).
 - [ ] Nominatim e OSRM públicos têm limite e nenhuma garantia; com volume, trocar por serviço próprio ou pago (AD-131) — rota própria em `rotas-vistoria` (AD-150).
 - [ ] Imagem de produção da API ainda inexistente — spec em `producao-api` (AD-146).

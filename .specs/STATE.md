@@ -677,7 +677,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: regressão de rota nesses módulos aparece no UAT, não no CI.
 - **Scope**: `docs/features/fundacao-ethica/feature.md`, `docs/roadmap.md`.
 - **Date**: 2026-11-01
-- **Status**: active (Datajud com a chave real superseded by AD-271)
+- **Status**: active (Datajud com a chave real superseded by AD-271; transcrição do áudio e leitura do processo com IA adiadas superseded by AD-389)
 
 ### AD-146
 - **Decision**: As chaves do storage S3 (AD-120) passam a ser **por escritório e por perícia**: `tenants/<tenantId>/office/…` para o que é do escritório (logo) e `tenants/<tenantId>/cases/<caseId>/…` para o que é da perícia, com subpasta por tipo (`inspections/<appointmentId>/<mediaId>`, `reports/<reportId>/…`). Excluir a perícia apaga a pasta dela e devolve a cota. A troca do RustFS local para o bucket S3 de produção é **só configuração** (`S3_*`), sem código. Detalhe e perguntas em aberto em `.specs/features/producao-api/spec.md`.
@@ -2623,6 +2623,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 ## Handoff
 
 - **Feature**: `pagina-marketing` — planejada: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18, respostas do usuário recebidas, design e tasks prontos (AD-386, AD-387). Sem código: começa pela T1 quando o usuário liberar o design e responder sobre a Prospecção no título (D8).
+- **Feature**: `editor-laudos` — planejada: spec inicial de 2026-12-18 (editor de laudos e resumo do processo, AD-389). Espera as respostas 1 a 8 da usuária de validação e 9 a 12 do usuário; sem código até decidir fornecedor, limite e LGPD.
 
 - **Feature**: `site-divulgacao` — parcial: site no ar em `https://fielddesk.com.br` (T1 a T9, AD-377 a AD-381 e AD-383), páginas públicas fora do app, sem redirecionamento. Vercel, DNS, `www` em 308 e Google Cloud na raiz feitos pelo usuário. Falta o texto final da privacidade e dos termos (pede a nova verificação da marca no Google). A página de marketing nova é a feature `pagina-marketing`.
 
@@ -2680,12 +2681,30 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Supersedes**: a AD-383 na página inicial. A ilustração de `/security` continua como está.
 - **Scope**: `apps/site/src/components/`, `apps/site/src/pages/`, `apps/site/public/`, `packages/i18n`. Design: `.specs/features/pagina-marketing/design.md`.
 - **Date**: 2026-12-18
-- **Status**: active
+- **Status**: active ("a cena mostra só o que o sistema faz hoje" superseded by AD-388 na seção "Em breve")
 
 ### AD-387
 - **Decision**: O site continua em Astro com ilhas React (AD-377) e ganha a **GSAP 3.15.1** com ScrollTrigger, só em `apps/site` e só em duas cenas: a janela do topo e a cena presa na rolagem. O resto do movimento é CSS.
 - **Reason**: o usuário liberou trocar a tecnologia, mas nada do que se viu na base pede outra. O laço longo com vários atores e a seção presa comandada pela rolagem são as duas peças difíceis, e a mesma biblioteca resolve as duas. A licença padrão é gratuita para uso em sites (conferida em 2026-12-18) e só proíbe ferramenta de criar animação que concorra com a dona.
 - **Trade-off**: 46 kB compactados a mais na página inicial; a licença não é de código aberto.
 - **Scope**: `apps/site`. Design: `.specs/features/pagina-marketing/design.md`.
+- **Date**: 2026-12-18
+- **Status**: active
+
+### AD-388
+- **Decision**: A página inicial do site pode apresentar função que ainda não existe, só numa seção própria "Em breve", com o selo em cada cartão e sem data, plano ou preço. O resto da página continua mostrando só o que o sistema faz hoje. As primeiras são o editor de laudos e o resumo do processo (`editor-laudos`). A página diz que a transcrição e o resumo vão usar inteligência artificial e que a análise, a conclusão e a assinatura são do profissional.
+- **Reason**: pedido do usuário em 2026-12-18: as funções serão feitas em breve e devem aparecer já. O selo é do agente: publicidade obriga o fornecedor (Código de Defesa do Consumidor, art. 30), e quem assina hoje não recebe essas funções.
+- **Trade-off**: a seção precisa sair se o trabalho for adiado, e cada cartão muda para o carrossel quando a função for ao ar.
+- **Supersedes**: na AD-386, "a cena mostra só o que o sistema faz hoje", só nessa seção.
+- **Scope**: `apps/site/src/components/home/`, `packages/i18n`. Design: `.specs/features/pagina-marketing/design.md` (D11).
+- **Date**: 2026-12-18
+- **Status**: active
+
+### AD-389
+- **Decision**: Transcrição de áudio e resumo dos documentos do serviço com inteligência artificial deixam de estar adiados e viram a feature `editor-laudos`: a tela Laudos passa a ser um editor com o material do serviço ao lado do texto, e o PDF do processo vira visão geral em texto e áudio. A trava da AD-124 continua: nenhum código antes de a spec decidir fornecedor, limite por escritório e LGPD.
+- **Reason**: pedido do usuário em 2026-12-18, para dar mais propósito à tela Laudos.
+- **Trade-off**: volta o custo por uso e o envio de dado pessoal a terceiro, que eram os motivos do adiamento (AD-114, AD-124). As leituras por regras que existem (ata e "Preencher pelo processo", AD-114 e AD-152) continuam valendo até o design dizer o contrário.
+- **Supersedes**: na AD-145, o adiamento da transcrição do áudio e da leitura do processo com IA.
+- **Scope**: `.specs/features/editor-laudos/`, `docs/features/editor-laudos/feature.md`, `docs/roadmap.md`.
 - **Date**: 2026-12-18
 - **Status**: active

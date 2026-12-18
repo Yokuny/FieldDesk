@@ -2,6 +2,35 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "editor-laudos",
+      "feature": "Editor de laudos e resumo do processo",
+      "descricao": "A tela Laudos vira um editor com áudios, documentos, fotos e assinaturas do serviço, e o PDF do processo vira resumo em texto e áudio",
+      "data": "2026-12-18",
+      "status": "planejado",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-114",
+        "AD-124",
+        "AD-145",
+        "AD-149",
+        "AD-152",
+        "AD-308",
+        "AD-339",
+        "AD-388",
+        "AD-389"
+      ],
+      "spec": [
+        ".specs/features/editor-laudos"
+      ],
+      "planos": [],
+      "doc": "features/editor-laudos/feature.md"
+    },
+    {
       "slug": "pagina-marketing",
       "feature": "Página de marketing a partir do clickup.com",
       "descricao": "A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base",
@@ -19,7 +48,8 @@
         "AD-384",
         "AD-385",
         "AD-386",
-        "AD-387"
+        "AD-387",
+        "AD-388"
       ],
       "spec": [
         ".specs/features/pagina-marketing"
@@ -2151,7 +2181,7 @@
       "id": "AD-145",
       "decisao": "Não serão escritos testes e2e de router para `case`, `agenda`, `finance` e `prospecting` além dos que já existem; a cobertura atual (unit de",
       "data": "2026-11-01",
-      "status": "active (Datajud com a chave real superseded by AD-271)"
+      "status": "active (Datajud com a chave real superseded by AD-271; transcrição do áudio e leitura do processo com IA adiadas superseded by AD-389)"
     },
     {
       "id": "AD-146",
@@ -3597,11 +3627,23 @@
       "id": "AD-386",
       "decisao": "Na página inicial do site, o produto aparece em componentes HTML animados, escritos no quadro final da cena: o JavaScript só anima a partir",
       "data": "2026-12-18",
-      "status": "active"
+      "status": "active (\"a cena mostra só o que o sistema faz hoje\" superseded by AD-388 na seção \"Em breve\")"
     },
     {
       "id": "AD-387",
       "decisao": "O site continua em Astro com ilhas React (AD-377) e ganha a GSAP 3.15.1 com ScrollTrigger, só em `apps/site` e só em duas cenas: a janela do",
+      "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-388",
+      "decisao": "A página inicial do site pode apresentar função que ainda não existe, só numa seção própria \"Em breve\", com o selo em cada cartão e sem data",
+      "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-389",
+      "decisao": "Transcrição de áudio e resumo dos documentos do serviço com inteligência artificial deixam de estar adiados e viram a feature `editor-laudos",
       "data": "2026-12-18",
       "status": "active"
     }

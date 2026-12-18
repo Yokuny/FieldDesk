@@ -1,7 +1,7 @@
 # Página de marketing — Design
 
 **Spec**: `.specs/features/pagina-marketing/spec.md`. **Base**: `.specs/features/pagina-marketing/reference.md`.
-Escrito em 2026-12-18, depois das respostas do usuário. Decisões: AD-386 e AD-387.
+Escrito em 2026-12-18, depois das respostas do usuário. Decisões: AD-386, AD-387 e AD-388.
 
 ## Respostas do usuário (2026-12-18)
 
@@ -23,6 +23,7 @@ Escrito em 2026-12-18, depois das respostas do usuário. Decisões: AD-386 e AD-
 | Peças da cena presa | cinco objetos de papel | fotos, PDFs e áudios (D5) |
 | Nome da cena | "Do papel espalhado ao serviço" | "Dos arquivos soltos ao serviço" |
 | Fundo claro | só na página inicial | no site todo, para a cor não mudar ao trocar de página (D3) |
+| Funções que ainda não existem | proibidas, e nenhuma menção a inteligência artificial | entram numa seção só, com o selo "Em breve" (D11, AD-388) |
 | `/security` | — | mantém a ilustração dela; a AD-386 vale só para a página inicial |
 
 ## Overview
@@ -212,12 +213,38 @@ Três peças são divididas com as páginas no ar e por isso só mudam nelas na 
 O HTML das ilhas sai pronto na publicação: texto, cartões e preços existem sem JavaScript. O plano recomendado é o mesmo
 da tela de planos do app.
 
+### D11 — Seção "Em breve" (AD-388)
+
+Pedido do usuário em 2026-12-18: mostrar já na página o editor de laudos e o resumo do processo, que ainda serão feitos
+(`editor-laudos`). Quem assina hoje não recebe essas funções, então elas ficam numa seção própria, entre "Uma coisa puxa a
+outra" e "Segurança", depois de tudo o que já funciona.
+
+- **Rótulo**: EM BREVE
+- **Título**: Da vistoria ao laudo, / tudo na mesma tela.
+- **Apoio**: O próximo passo do Field Desk.
+
+| Cartão | Texto | Cena |
+| --- | --- | --- |
+| Editor de laudos | Áudios transcritos, fotos, documentos e assinaturas ao lado do texto que você escreve. | à esquerda, o material do serviço; a onda do áudio toca e o texto aparece linha a linha; uma foto vai para a página; o cursor da pessoa corrige uma palavra |
+| Resumo do processo | Anexe os documentos do serviço, como os autos de um processo, e tenha a visão geral para ler ou ouvir no caminho. | uma pilha "Autos · 412 páginas" vira quatro linhas, cada uma com a página de origem; embaixo, um áudio de 4 minutos começa a tocar |
+
+- **Linha de fecho**: "A transcrição e o resumo vão usar inteligência artificial. Quem analisa, conclui e assina é você."
+- Cada cartão leva o selo, e não só a seção. Sem data, sem plano, sem preço e sem botão "Começar" ao lado.
+- Nunca "laudo gerado" nem "laudo automático": o sistema prepara, a pessoa escreve.
+- Nada disso entra no topo, na cena presa, no carrossel, nas abas, nos planos ou no menu. A cena presa continua sem
+  transcrição (D5).
+- O que já existe continua com o que é de hoje: assinatura dos presentes, quadro de fotos, pré-visualização em PDF e
+  "Preencher pelo processo".
+- Teste: todo cartão da seção mostra "Em breve" e nenhum deles aparece na tabela de recursos do carrossel.
+- Quando a função for ao ar, o cartão sai daqui e entra no carrossel, no mesmo envio.
+
 ## Riscos
 
 | Risco | O que fazer |
 | --- | --- |
 | Celular lento: React, GSAP e carrossel juntos derrubam a nota de 90 | ilhas só ao aparecer; medir na T3, e não só no fim |
 | Cena presa pula no Safari do iPhone quando a barra de endereço some | altura em `svh`; conferir em aparelho de verdade na T12 |
+| "Em breve" lido como promessa de quem assina hoje | selo em cada cartão, longe dos planos, sem data; tirar a seção se o trabalho for adiado |
 | Muitas cenas cansam | cena presa, degradê de borda e traço âmbar aparecem uma vez; um laço por vez à vista no celular |
 | Tela em HTML envelhece quando o app muda | palavras do app vêm do mesmo dicionário; a conferência da T12 compara com o app |
 

@@ -20,6 +20,7 @@ que falta dele (regras do cível com a usuária de validação, primeiras rodada
 | Item | Feature | Notas |
 | --- | --- | --- |
 | Página de marketing nova, a partir do clickup.com: produto em movimento, em componentes HTML | `pagina-marketing` | Spec, design e tasks de 2026-12-18 (AD-386, AD-387); espera o usuário liberar o design |
+| Editor de laudos (áudios transcritos, documentos, fotos, assinaturas e resumo na mesma tela) e resumo do processo em texto e áudio | `editor-laudos` | Pedido do usuário em 2026-12-18; spec inicial escrita, AD-389. Antes do design: respostas, fornecedor, custo e LGPD. Já aparece no design do site como "Em breve" (AD-388) |
 | Fotos e anotações da vistoria no laudo; editar e excluir laudo | `laudo-vistoria` | AD-149 |
 | Rotas de vistoria: serviço de rota próprio (o ponto de partida digitado entrou em 2026-12-10) | `rotas-vistoria` | AD-150, AD-372 |
 | Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 5 prontas; leitura em produção pelo computador do usuário até a Hosteg (AD-328) |
@@ -31,11 +32,10 @@ Em paralelo: validação do que já existe pela usuária de validação, com peq
 | Item | Notas |
 | --- | --- |
 | Automação DJEN: nomeação do próprio escritório na caixa de nomeações, intimações dos serviços com texto e prazo, partes e advogados no preenchimento | Módulo próprio, depois da Prospecção pelo DJEN (AD-320); o Datajud só acompanha os processos do escritório (AD-281) |
-| IA: leitura do PDF da ata, redação do laudo e transcrição do áudio | Spec própria com provedor, limite por tenant e LGPD (AD-114, AD-124); adiado (AD-145) |
 | Cartão dentro do Field Desk em vez da fatura do Asaas | Dados do cartão passariam pela API (PCI-DSS); PIX e boleto já são no Field Desk (AD-251, `cadastro-checkout`) |
 | Assinatura pelo Field Desk: trocar de plano, cancelar e ver faturas | Hoje pelo suporte (`cadastro-checkout`, AD-230) |
 | Trocar o e-mail da conta | `acesso-email` |
-| PDF escaneado (sem texto): OCR | Ata na importação e anexo do laudo (`importacao-processos`, `anexar-laudo`) |
+| PDF escaneado (sem texto): OCR | Ata na importação e anexo do laudo (`importacao-processos`, `anexar-laudo`); os autos do processo entram em `editor-laudos` |
 | Gerar PDF fora da requisição (fila) | Só com volume (`documentos-pdf`) |
 | Escala da consulta diária ao Datajud: consultas em paralelo entre tribunais e uma por vez dentro do tribunal; não consultar todo processo todo dia; acordo ou chave própria com o CNJ | Só com volume: aperta por volta de algumas centenas de lotes por dia (10 a 15 mil processos, estimativa). Detalhe nas pendências de `automacao-datajud` |
 
@@ -86,6 +86,9 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 ### Validar e confirmar — você (e a usuária de validação)
 
 - [ ] Você: liberar o design da página de marketing (`.specs/features/pagina-marketing/design.md`) e decidir se a Prospecção fica no título com o aviso do plano (D8) — `pagina-marketing`
+- [ ] Usuária de validação: responder as perguntas 1 a 8 da spec do editor de laudos (`.specs/features/editor-laudos/spec.md`), a começar por como os autos chegam até ela — `editor-laudos`
+- [ ] Você: responder as perguntas 9 a 12 da mesma spec (nome da tela, plano e limite, alcance do resumo, ordem com `laudo-vistoria`) — `editor-laudos`
+- [ ] Você: opinião jurídica sobre segredo de justiça e envio dos autos a um serviço de inteligência artificial, antes do design — `editor-laudos`
 - [ ] Você: decidir se o serviço particular, a parceria e o tipo próprio ganham o que o judicial já faz sozinho: data da vistoria no cadastro virando compromisso, e o prazo "Entrega do serviço" baixado ao concluir o laudo (hoje `fileReportDelivery`, em `apps/api/src/modules/notifications/notification.service.ts`, procura só "Entrega do laudo"; visto no código, não testado na tela) — `tipo-servico-proprio`, `laudos`
 - [ ] Vídeos de divulgação: refazer o que saiu com "mais perícia, menos burocracia" usando o bordão "Field Desk: menos burocracia, mais tempo para o trabalho técnico." e a linguagem de serviços do `PRODUCT.md` (AD-385) — `nome-field-desk`
 - [ ] Google Agenda: o ponto do AD-373 (regravar um evento apagado o restaura?) ficou sem teste, porque a tela não volta um compromisso cancelado para agendado — `google-agenda`

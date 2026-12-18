@@ -68,13 +68,14 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Pendências
 
-- [ ] Redação com IA (LAU-04): provedor, limite por tenant e LGPD numa spec própria (AD-124) — adiada (AD-145).
+- [ ] Tela vira editor de laudos, com transcrição e resumo: spec em `editor-laudos` (AD-389). Redação com IA (LAU-04) é a pergunta 7 dela.
 - [ ] Texto-base da biblioteca NR-15/NR-16 precisa de revisão técnica e jurídica; atualizar é deploy (AD-127).
 - [ ] Sumário do PDF sem número de página (o Word tem, AD-125).
 - [ ] Laudo concluído por engano não reabre; só sai excluindo a perícia (AD-126) — spec em `laudo-vistoria` (AD-149).
 
 ## Histórico
 
+- 2026-12-18 — Futuro da tela especificado em `editor-laudos`: áudios, documentos, fotos e assinaturas do serviço ao lado do texto (AD-389).
 - 2026-12-17 — Título, papel de quem assina e capa seguem o tipo do serviço: perícia "Laudo pericial" e "Perito(a) do Juízo", assistência "Parecer técnico" e "Assistente Técnico(a)", Parceria e Serviço particular "Laudo técnico" e "Responsável técnico" (AD-385; `apps/api/src/modules/documents/report.templates.ts`, `report.docx.ts`, `report.service.ts`).
 - 2026-12-03 — Fotos do rascunho e PDF anexado passam a ficar na pasta do serviço (`tenants/<t>/cases/<caseId>/reports/…`); excluir o serviço apaga a pasta inteira e o assinante só devolve a cota (AD-340, `producao-api`).
 - 2026-12-02 — "Registrar a entrega" continua chamada direta, sem evento `report:delivered` (AD-337); fotos do rascunho e PDF anexado vão direto ao bucket no plano de `arquivos-s3` (AD-334).

@@ -5,7 +5,7 @@ descricao: A página inicial do site refeita com o produto em movimento, em comp
 data: 2026-12-18
 status: planejado
 areas: [apps/site, packages/i18n]
-decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387]
+decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388]
 spec: [.specs/features/pagina-marketing]
 ---
 
@@ -49,10 +49,13 @@ Lighthouse no celular.
 ## Pendências
 
 - [ ] Usuário: liberar o design e dizer se a Prospecção fica no título com o aviso do plano (`design.md`, D8).
+- [ ] Quando o editor de laudos ou o resumo do processo for ao ar, mover o cartão de "Em breve" para o carrossel.
 - [ ] Código, T1 a T14 do `tasks.md`.
 
 ## Histórico
 
+- 2026-12-18 — Pedido do usuário: a página já apresenta o editor de laudos e o resumo do processo (`editor-laudos`). Entram
+  numa seção própria com o selo "Em breve" (`design.md`, D11; AD-388), o que muda a regra de mostrar só o que existe.
 - 2026-12-18 — Respostas do usuário: cena presa com fotos, PDFs e áudios que viram a ficha de um serviço; fundo linho quase
   branco; título "Prospecção, contratação, planejamento e execução em um lugar só"; segundo botão "Ver planos"; sem
   depoimento por agora. Busca no carrossel e automação do serviço não judicial ficaram sem resposta: vale o padrão da

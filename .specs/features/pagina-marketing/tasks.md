@@ -41,6 +41,10 @@ navegador em 390 e 1440 px, com e sem "reduzir movimento".
 ### T9 — Uma coisa puxa a outra e segurança (MKT-04)
 - Duas faixas em sentidos opostos, matriz de 100 pontos e as quatro colunas de segurança.
 
+### T9b — Em breve (D11, AD-388)
+- `components/home/coming-soon.astro` com os dois cartões, o selo em cada um e a linha de fecho.
+- Teste: todo cartão tem o selo e nenhum está na tabela de recursos.
+
 ### T10 — Planos, dúvidas e chamada final (MKT-04)
 - `components/home/plans.tsx` com a chave mensal/anual e o plano recomendado em `.night`, preços do contrato e teste
   próprio (o preço muda com a chave, então não ficam todos na tela ao mesmo tempo); a rota chega reta ao botão "Começar".
