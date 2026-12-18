@@ -30,6 +30,7 @@
   line-height: 2.25rem;
   font-weight: 600;
   letter-spacing: -0.03em;
+  text-wrap: balance;
   @variant lg {
     font-size: 3rem;
     line-height: 3.3125rem;
@@ -41,6 +42,7 @@
   line-height: 3rem;
   font-weight: 600;
   letter-spacing: -0.04em;
+  text-wrap: balance;
   @variant lg {
     font-size: 5rem;
     line-height: 5.5rem;
@@ -52,6 +54,7 @@
   line-height: 2rem;
   font-weight: 600;
   letter-spacing: -0.02em;
+  text-wrap: balance;
   @variant lg {
     font-size: 2.5rem;
     line-height: 2.875rem;

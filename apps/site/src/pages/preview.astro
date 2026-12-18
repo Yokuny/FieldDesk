@@ -2,7 +2,9 @@
 // The new home page while it is built (AD-386): out of the search engines, with no link to it. It becomes index.astro
 // when the user approves it.
 import { t } from '@fielddesk/i18n';
+import Assemble from '../components/home/assemble.astro';
 import { Features } from '../components/home/features.js';
+import Field from '../components/home/field.astro';
 import Hero from '../components/home/hero.astro';
 import Motion from '../components/home/motion.astro';
 import Problem from '../components/home/problem.astro';
@@ -20,5 +22,7 @@ import Page from '../layouts/page.astro';
       <Features client:visible />
     </Section>
   </div>
+  <Assemble />
+  <Field />
   <Motion />
 </Page>

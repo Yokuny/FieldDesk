@@ -51,10 +51,15 @@ Lighthouse no celular.
 ## Pendências
 
 - [ ] Quando o editor de laudos ou o resumo do processo for ao ar, mover o cartão de "Em breve" para o carrossel.
-- [ ] Código, T6 a T14 do `tasks.md`.
+- [ ] Código, T8 a T14 do `tasks.md`.
 
 ## Histórico
 
+- 2026-12-18 — T6: cena presa em `assemble.astro`, com a GSAP. Diverge da D5 (AD-390): os arquivos soltos não inclinam,
+  sem rota embolada, sem troca de fundo e sem rótulo decifrado; a ficha aparece com os lugares vazios e cada arquivo
+  entra no seu, e a contagem por seção fecha a cena. No celular são quatro peças. Tela baixa demais (menos de 680 px no
+  computador e 620 px no celular) ou "reduzir movimento" mostram a ficha montada, sem prender a rolagem. T7: bloco de
+  campo em `field.astro`, com as seis cenas em `field-scenes.tsx`; "Na tela" virou "No celular".
 - 2026-12-18 — T4 e T5, num envio só porque dividem o vocabulário de cenas de `apps/site/src/styles/site.css` (`play-*`
   com `--at`, `--time` e `--from`, e `take-turns`). Tipos de serviço em quatro lugares com dois nomes que se revezam (o
   oitavo é "O seu tipo de serviço"). O problema saiu da rota embolada do design para três provas concretas (AD-390): três

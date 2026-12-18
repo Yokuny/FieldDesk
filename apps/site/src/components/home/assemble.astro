@@ -1,0 +1,186 @@
+---
+// Section 5: loose files become the record of one service as the page scrolls (D5). The markup is the assembled record;
+// the script only says where each file was before. Without motion, or on a screen too short for it, nothing is pinned.
+import { t } from '@fielddesk/i18n';
+import { FileTextIcon } from 'lucide-react';
+import { AudioClip } from '../screens/audio-clip.js';
+import { AROEIRA, money } from '../screens/demo-office.js';
+import { Phase } from '../screens/phase.js';
+import { Photo } from '../screens/photo.js';
+import SplitTitle from './split-title.astro';
+import { StartButton } from './start-button.js';
+
+const FACTS = [
+  { label: t('contracting_party'), value: AROEIRA.client },
+  { label: t('deadline'), value: AROEIRA.deadline },
+  { label: t('fees'), value: money(AROEIRA.feeCents) },
+];
+const { photos, audios, documents } = AROEIRA.files;
+---
+
+<section class="overflow-x-clip pt-24 lg:pt-36" data-assemble>
+  <div
+    data-stage
+    class="relative mx-auto flex min-h-svh w-full max-w-[1440px] flex-col items-center justify-center gap-5 px-5 py-4 lg:gap-9"
+  >
+    <div class="text-center" data-title-place>
+      <SplitTitle text={t('loose_files_become_one_service')} size="section" />
+    </div>
+    <p class="sr-only">{t('loose_files_alt')}</p>
+
+    <div class="relative w-full max-w-[880px] text-[12px] leading-tight" aria-hidden="true">
+      <div data-frame class="absolute inset-0 rounded-xl border bg-sheet shadow-2xl shadow-foreground/10"></div>
+      <div data-frame class="relative flex items-center gap-3 border-b px-4 py-3.5 md:px-6">
+        <span class="text-muted-foreground tabular-nums">{AROEIRA.control}</span>
+        <span class="min-w-0 flex-1 truncate text-[15px] font-semibold text-impact">{AROEIRA.name}</span>
+        <Phase phase={AROEIRA.phase} />
+      </div>
+      <div data-frame class="relative grid grid-cols-[1.5fr_0.8fr_1.1fr] divide-x border-b md:grid-cols-3">
+        {
+          FACTS.map(({ label, value }) => (
+            <div class="flex flex-col gap-1 px-3 py-2.5 first:pl-4 md:px-6">
+              <p class="label-small">{label}</p>
+              <p class="truncate font-medium text-impact tabular-nums">{value}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="relative grid gap-4 p-4 md:grid-cols-[1.9fr_1fr] md:gap-6 md:p-6">
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-col gap-2">
+            <p data-frame class="label-small flex justify-between">{t('photos')}<span data-count>{photos.length}</span></p>
+            <div class="grid grid-cols-3 gap-2 md:gap-3">
+              {
+                photos.map(({ kind, file }, index) => (
+                  <div class="relative">
+                    <div data-frame class="absolute inset-0 rounded-md border bg-surface-raised" />
+                    <div data-piece={`photo-${index}`} class="relative z-10">
+                      <Photo kind={kind} className="aspect-[4/3] rounded-md" />
+                      <span data-file class="absolute top-full left-0 mt-1.5 text-[11px] text-muted-foreground opacity-0">{file}</span>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <p data-frame class="label-small flex justify-between">{t('audios')}<span data-count>{audios.length}</span></p>
+            <div class="grid grid-cols-2 gap-2 md:gap-3">
+              {
+                audios.map((length, index) => (
+                  <div class="relative">
+                    <div data-frame class="absolute inset-0 rounded-md border bg-surface-raised" />
+                    <div data-piece={`audio-${index}`} class="relative z-10">
+                      <AudioClip length={length} />
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 content-start gap-2 md:grid-cols-1">
+          <p data-frame class="label-small col-span-full flex justify-between">{t('attachments')}<span data-count>{documents.length}</span></p>
+          {
+            documents.map(({ file, size }, index) => (
+              <div class="relative">
+                <div data-frame class="absolute inset-0 rounded-md border bg-surface-raised" />
+                <div data-piece={`document-${index}`} class="relative z-10 flex items-center gap-2.5 rounded-md border bg-sheet px-3 py-2.5">
+                  <FileTextIcon className="size-4 shrink-0 text-muted-foreground" />
+                  <span class="min-w-0 flex-1 truncate font-medium text-impact">{file}</span>
+                  <span class="text-[11px] text-muted-foreground tabular-nums max-md:hidden">{size}</span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div data-finish><StartButton /></div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('[data-assemble]');
+  const find = gsap.utils.selector(section);
+  const [stage] = find('[data-stage]') as HTMLElement[];
+
+  // Where the middle of each file starts, in parts of the width and of the height of the screen.
+  type Places = Record<string, [x: number, y: number]>;
+  // The middle of the screen is free: the title goes up through it.
+  const WIDE: Places = {
+    'photo-0': [0.14, 0.24],
+    'document-0': [0.82, 0.41],
+    'audio-0': [0.2, 0.8],
+    'photo-1': [0.87, 0.24],
+    'document-1': [0.18, 0.61],
+    'audio-1': [0.52, 0.86],
+    'photo-2': [0.82, 0.8],
+  };
+  const NARROW: Places = {
+    'photo-0': [0.25, 0.26],
+    'audio-0': [0.3, 0.68],
+    'photo-1': [0.75, 0.26],
+    'document-0': [0.7, 0.8],
+  };
+
+  function assemble(places: Places, distance: number) {
+    if (!section || !stage) return;
+    // The place of a file in the record does not move, so it can be measured in the middle of the scene.
+    const away = (axis: 'x' | 'y', target: HTMLElement) => {
+      const [box, place] = [stage.getBoundingClientRect(), target.parentElement?.getBoundingClientRect() ?? target.getBoundingClientRect()];
+      const [x, y] = places[target.dataset.piece ?? ''] ?? [0, 0];
+      return axis === 'x'
+        ? x * box.width - (place.left - box.left + place.width / 2)
+        : y * box.height - (place.top - box.top + place.height / 2);
+    };
+    const pieces = find('[data-piece]') as HTMLElement[];
+    const loose = Object.keys(places).map((name) => pieces.find((piece) => piece.dataset.piece === name)).filter((piece) => !!piece);
+    const others = pieces.filter((piece) => !loose.includes(piece));
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'power2.inOut' },
+      scrollTrigger: {
+        trigger: stage,
+        start: 'top top',
+        end: `+=${distance}`,
+        pin: true,
+        scrub: 0.4,
+        invalidateOnRefresh: true,
+      },
+    });
+    tl.from(find('[data-title-place] h2'), {
+      y: (_index, title: HTMLElement) => {
+        const place = title.parentElement?.getBoundingClientRect();
+        return place ? stage.getBoundingClientRect().height / 2 - (place.top - stage.getBoundingClientRect().top + place.height / 2) : 0;
+      },
+      duration: 2.5,
+    }, 1)
+      .from(find('[data-frame]'), { opacity: 0, duration: 1.2, ease: 'none' }, 2.6)
+      .from(others, { opacity: 0, duration: 0.8, ease: 'none' }, 5.5);
+    for (const [index, piece] of loose.entries()) {
+      const at = 2 + index * (4 / loose.length);
+      tl.from(piece, { x: () => away('x', piece), y: () => away('y', piece), scale: 1.12, duration: 2.6 }, at)
+        .from(piece.querySelectorAll('[data-file]'), { opacity: 1, duration: 0.6, ease: 'none' }, at);
+    }
+    tl.from(find('[data-count]'), { opacity: 0, duration: 0.4, stagger: 0.2, ease: 'none' }, 8.2)
+      .from(find('[data-finish]'), { opacity: 0, duration: 0.6, ease: 'none' }, 8.6)
+      .to({}, { duration: 0.8 });
+  }
+
+  const motion = gsap.matchMedia();
+  motion.add('(min-width: 768px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)', () =>
+    assemble(WIDE, 1600),
+  );
+  motion.add('(max-width: 767.98px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)', () =>
+    assemble(NARROW, 900),
+  );
+  // The text above can change of height when the font arrives, and with it the place where the scene starts.
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+</script>

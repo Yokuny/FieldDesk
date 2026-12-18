@@ -25,6 +25,7 @@ export const AURORA = {
   object: 'Registro do estado do edifício antes do início da obra no terreno vizinho.',
   finding: 'Trinca vertical na parede leste do térreo, com 0,8 mm de abertura e 1,42 m de extensão.',
   caption: 'Figura 1. Parede leste, térreo.',
+  stamp: 'Rua das Acácias, 210 · qui, 12 · 9:14',
   attendee: 'Helena Prado, síndica',
   conclusion: 'A trinca é anterior à obra. Recomenda-se nova leitura a cada 30 dias, com selo de gesso.',
 };
@@ -107,6 +108,28 @@ export const SCATTERED = {
   ],
 };
 
+// The service of the scene in the middle of the page and the files that were away from it.
+export const AROEIRA = {
+  control: '046',
+  name: 'Inspeção predial',
+  client: 'Condomínio Aroeira',
+  phase: 'contracted',
+  deadline: 'seg, 16',
+  feeCents: 335000,
+  files: {
+    photos: [
+      { kind: 'crack', file: 'IMG_4821.jpg' },
+      { kind: 'moisture', file: 'IMG_4822.jpg' },
+      { kind: 'rebar', file: 'IMG_4830.jpg' },
+    ],
+    audios: ['0:42', '1:15'],
+    documents: [
+      { file: 'contrato.pdf', size: '1,2 MB' },
+      { file: 'planta.pdf', size: '3,8 MB' },
+    ],
+  },
+} as const;
+
 export const PROSPECTING_AREA = 'Raio de 40 km';
 export const PROSPECTS = [
   { name: 'Avaliação de imóvel', court: '2ª Vara Cível', distance: '12 km' },
@@ -124,10 +147,18 @@ export const MOVEMENT = {
   ],
 };
 
+// The day in the field and what its way cost.
+export const DAY_STOPS = [
+  { time: '9:00', place: 'Edifício Aurora' },
+  { time: '11:15', place: 'Condomínio Aroeira' },
+  { time: '14:30', place: 'Residencial Jatobá' },
+  { time: '16:00', place: 'Colégio Sabiá' },
+];
+
 // Where the month and the day of the scenes of the agenda and of the route are.
 export const AGENDA_MONTH = 'Março';
 export const ROUTE_DAY = 'qui, 12 de março';
-export const ROUTE = [
+export const TRAVEL = [
   { label: t('distance'), value: '46 km' },
   { label: t('fuel'), value: 'R$ 31,70' },
   { label: t('tolls_on_route'), value: 'R$ 9,40' },

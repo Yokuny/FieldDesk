@@ -9,8 +9,8 @@ import {
   money,
   PROSPECTING_AREA,
   PROSPECTS,
-  ROUTE,
   ROUTE_DAY,
+  TRAVEL,
 } from '../screens/demo-office.js';
 import { Signature } from '../screens/inspection-phone.js';
 import { smallBadge } from '../screens/phase.js';
@@ -202,7 +202,7 @@ export const RoutesScene = () => (
       </svg>
     </div>
     <div className="-mx-4 -mt-3 grid grid-cols-3 border-t">
-      {ROUTE.map(({ label, value }, index) => (
+      {TRAVEL.map(({ label, value }, index) => (
         <span
           key={label}
           style={{ '--at': `${1.8 + index * 0.2}s` } as React.CSSProperties}

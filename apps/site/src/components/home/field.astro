@@ -1,0 +1,87 @@
+---
+// Section 6: the work in the field, the only navy block of the middle of the page.
+import { t } from '@fielddesk/i18n';
+import { InspectionPhone } from '../screens/inspection-phone.js';
+import {
+  ConnectionScene,
+  DayRouteScene,
+  PhotoScene,
+  ReportPhotoScene,
+  SignatureScene,
+  TravelScene,
+} from './field-scenes.js';
+import SplitTitle from './split-title.astro';
+import { StartButton } from './start-button.js';
+
+const SIDES = {
+  kept: [t('photos_with_caption'), t('notes'), t('audio'), t('signature')],
+  report: [t('photo_grid'), t('attendees'), t('inspection_day_and_time'), t('documents')],
+};
+const SCENES = [
+  { title: t('day_route'), text: t('field_route'), Scene: DayRouteScene },
+  { title: t('photos'), text: t('field_photos'), Scene: PhotoScene },
+  { title: t('signature'), text: t('field_signature'), Scene: SignatureScene },
+  { title: t('connection'), text: t('field_connection'), Scene: ConnectionScene },
+  { title: t('travel'), text: t('field_travel'), Scene: TravelScene },
+  { title: t('expert_report'), text: t('field_report'), Scene: ReportPhotoScene },
+];
+---
+
+<section class="night mt-24 bg-background text-foreground lg:mt-36">
+  <div class="mx-auto flex w-full max-w-[1160px] flex-col gap-16 px-5 py-24 lg:gap-24 lg:py-36">
+    <div class="flex flex-col items-center gap-5 text-center" data-reveal>
+      <SplitTitle text={t('no_signal_work_goes_on')} size="night" />
+      <p class="lead max-w-xl">{t('kept_on_phone_until_connection')}</p>
+    </div>
+
+    <div class="grid items-center gap-x-0 gap-y-10 lg:grid-cols-[1fr_auto_1fr]" data-scene="replay">
+      <div class="order-2 lg:order-none">
+        <p class="label-small pb-3">{t('no_connection')}</p>
+        {
+          SIDES.kept.map((item, index) => (
+            <div class="relative border-t py-4 text-[15px] text-impact lg:last:border-b">
+              <span class="play-appear block" style={`--at: ${0.3 + index * 0.3}s`}>{item}</span>
+              <span class="play-grow-x absolute inset-x-0 -top-px h-px origin-right bg-impact/60 max-lg:hidden" style={`--at: ${0.2 + index * 0.3}s; --time: 0.8s`} />
+            </div>
+          ))
+        }
+      </div>
+      <div class="order-1 flex flex-col items-center gap-5 lg:order-none lg:px-0">
+        <p class="label-small">{t('on_the_phone')}</p>
+        <div aria-hidden="true"><InspectionPhone className="h-[500px]" /></div>
+      </div>
+      <div class="order-3 lg:order-none">
+        <p class="label-small pb-3 lg:pl-10">{t('in_the_report')}</p>
+        {
+          SIDES.report.map((item, index) => (
+            <div class="relative border-t py-4 text-[15px] text-impact lg:pl-10 lg:last:border-b">
+              <span class="play-appear block" style={`--at: ${1.7 + index * 0.3}s`}>{item}</span>
+              <span class="play-grow-x absolute inset-x-0 -top-px h-px origin-left bg-impact/60 max-lg:hidden" style={`--at: ${1.6 + index * 0.3}s; --time: 0.8s`} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="grid border-t sm:grid-cols-2 sm:border-l lg:grid-cols-3">
+      {
+        SCENES.map(({ title, text, Scene }) => (
+          <div class="flex flex-col border-b sm:border-r" data-scene="replay">
+            <div class="flex h-52 items-center justify-center pt-7 sm:h-60 sm:px-7 text-[13px] leading-tight" aria-hidden="true">
+              <Scene />
+            </div>
+            <div class="flex flex-col gap-1.5 py-7 sm:px-7">
+              <h3 class="text-lg font-semibold tracking-tight text-impact">{title}</h3>
+              <p class="text-[15px] leading-snug text-muted-foreground">{text}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col items-center gap-7 text-center" data-reveal>
+      <h2 class="title-row text-impact">{t('the_office_goes_with_you')}</h2>
+      <StartButton className="bg-foreground text-background hover:bg-foreground/90" />
+    </div>
+  </div>
+</section>

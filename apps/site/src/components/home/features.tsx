@@ -80,7 +80,8 @@ export function Features() {
       <CarouselContent className="-ml-4 select-none noscript:flex-wrap noscript:gap-y-5 lg:-ml-5">
         {FEATURES.map(({ title, text, Scene, module }) => (
           <CarouselItem key={title} className="basis-[316px] lg:basis-[360px] lg:pl-5">
-            <div className={card} data-scene="replay">
+            {/* The observer of motion.astro marks the scene before React arrives. */}
+            <div className={card} data-scene="replay" suppressHydrationWarning>
               <div className="h-[268px] shrink-0 border-b bg-surface-raised px-5 pt-5" aria-hidden>
                 <Scene />
               </div>
