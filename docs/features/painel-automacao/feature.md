@@ -63,8 +63,8 @@ pnpm vitest run apps/worker/src/jobs/court-refresh.int.test.ts apps/api/src/modu
 
 ## Pendências
 
-- [ ] Conferir no navegador a página logada (lista, filtros, links das roscas e a nota "contados desde"); os componentes do painel já foram conferidos isolados (ver Histórico).
-- [ ] Deploy do worker e da API juntos: a linha do dia só começa a ser gravada com o worker novo.
+- [x] 2026-12-06 — Página logada conferida no computador; falta o celular (`docs/roadmap.md`).
+- [x] 2026-11-30 — Worker e API no ar com a linha do dia, gravada todos os dias desde 2026-12-01 (conferido em produção em 2026-12-19).
 
 ## Histórico
 

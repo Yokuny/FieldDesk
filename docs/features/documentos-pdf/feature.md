@@ -66,7 +66,7 @@ pnpm vitest run apps/api/src/modules/documentos apps/api/src/modules/identity pa
 ## Pendências
 
 - [ ] Protocolar o prazo "Entrega do laudo" ou receber parcela não lança movimentação sozinho (AD-121).
-- [ ] Imagem de produção da API (hoje só existe `Dockerfile.dev`) precisa do Chromium e das variáveis `S3_*` — spec em `producao-api` (AD-146).
+- [x] 2026-12-03 — Imagem de produção da API no ar (`Dockerfile`, `producao-api`), com PDF conferido em produção em 2026-12-04.
 - [ ] Gerar PDF é síncrono na requisição; com volume, avaliar fila ou limite de páginas simultâneas.
 
 ## Histórico

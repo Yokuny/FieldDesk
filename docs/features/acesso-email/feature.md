@@ -42,7 +42,7 @@ A usuária de validação pediu que a segurança do login ficasse com o provedor
 
 ## Pendências
 
-- [ ] Na Railway: `MAIL_PROVIDER=resend`, `RESEND_API_KEY` e `MAIL_FROM` com domínio verificado no Resend (AD-219); remover `SMTP_FROM` e as `SMTP_*`, que a produção não usa (AD-222).
+- [x] 2026-11-21 — Railway com `MAIL_PROVIDER=resend`, chave e remetente de domínio verificado (AD-219), sem as `SMTP_*` (AD-222); domínio trocado para `fielddesk.com.br` em 2026-12-07.
 - [ ] Trocar o e-mail da conta (fora de escopo).
 
 ## Histórico

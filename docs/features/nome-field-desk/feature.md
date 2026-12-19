@@ -76,12 +76,12 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 ## Pendências
 
 - [ ] Usuário: busca por radical no INPI e decisão sobre o pedido de registro da marca.
-- [ ] Usuário: confirmar as escolhas do agente que faltam (remetente `noreply@fielddesk.com.br`, logotipo depois dos textos).
-- [ ] Site de divulgação em `apps/site`, na raiz do domínio (AD-363): pede spec própria.
+- [ ] Usuário: confirmar o remetente `noreply@fielddesk.com.br`, escolhido pelo agente.
+- [x] 2026-12-16 — Site de divulgação em `apps/site`, na raiz do domínio (AD-363, `site-divulgacao`).
 - [x] Fechamento: `validation.md` e plano arquivado.
 - [x] Segundo envio: `vercel.json`, produção no `RUN_BOOK.md` e linhas dos `feature.md` que nomeiam recurso real.
-- [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308.
-- [ ] Logotipo e ícone novos.
+- [x] 2026-12-17 — `PRODUCT.md` alinhado à AD-308 (AD-385).
+- [x] 2026-12-09 — Logotipo e ícones (AD-366 a AD-369).
 - [ ] Conferência visual no navegador (UAT acima).
 - [x] Domínio `fielddesk.com.br` registrado pelo usuário (2026-12-07), com o DNS do registro.br.
 - [x] Perguntas do plano respondidas pelo usuário e spec escrita.

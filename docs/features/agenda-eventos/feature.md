@@ -58,7 +58,7 @@ pnpm vitest run apps/api/src/modules/agenda packages/db/src/models/calendar-entr
 
 ## Pendências
 
-- [ ] Conferência visual no navegador.
+- [x] 2026-12-06 — Agenda conferida no navegador local.
 - [ ] Financeiro no feed iCal (o link do calendário externo não carrega a matriz de permissões).
 
 ## Histórico

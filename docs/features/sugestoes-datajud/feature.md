@@ -41,8 +41,8 @@ Testes listados em `.specs/features/sugestoes-datajud/validation.md`. Na tela: u
 
 ## Pendências
 
-- [ ] Railway: pôr `DATAJUD_API_KEY` também no serviço da API (sem ela a busca pelo número responde `court_unavailable`) de `.specs/features/sugestoes-datajud/tasks.md`.
-- [ ] Antes do deploy, apagar de novo os dados do Datajud em produção (roadmap).
+- [x] 2026-12-03 — `DATAJUD_API_KEY` na API e no worker da Railway. **Vencida desde 2026-12-10**: o CNJ trocou a chave (ver `automacao-datajud`).
+- [x] 2026-11-28 — Dados do Datajud apagados em produção antes da primeira rodada; linha de base do TRT16 gravada no mesmo dia.
 
 ## Histórico
 

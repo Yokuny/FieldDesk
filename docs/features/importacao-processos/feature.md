@@ -72,7 +72,7 @@ pnpm vitest run apps/api/src/modules/pericia packages/contracts packages/db/src/
 ## Pendências
 
 - [ ] PDF escaneado (sem texto) não é lido (AD-114); o OCR entra no design de `editor-laudos`, que precisa ler autos escaneados.
-- [ ] Excluir e mesclar partes (duplicadas por nome sem documento, AD-115).
+- [ ] Excluir uma parte; juntar as repetidas pelo nome já existe em Partes (`partes-servico`).
 - [ ] CSV aceita uma parte e um advogado por polo; o resto se ajusta na tela.
 - [ ] Os padrões da ata foram escritos sobre o cabeçalho do PJe; validar com atas reais de outros tribunais e ajustar `extractMinutes`.
 

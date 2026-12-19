@@ -6,10 +6,10 @@ pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a featur
 
 ## Prioridade — próximos a implementar
 
-Pedido do usuário em 2026-12-06: os mais urgentes, na frente de "Agora" e do checklist de lançamento. Os dois
-começam pela spec (`fielddesk-spec-driven`), com as perguntas respondidas antes do design. O terceiro pedido do dia, o
-Datajud nos Tribunais de Justiça, foi entregue (AD-353, e o disjuntor por tribunal na AD-355): está em "Resolvidos", e o
-que falta dele (regras do cível com a usuária de validação, primeiras rodadas nos logs) em "Validar e confirmar".
+Pedido do usuário em 2026-12-06: os mais urgentes, na frente de "Agora" e do checklist de lançamento. Começa pela
+spec (`fielddesk-spec-driven`), com as perguntas respondidas antes do design. Dos outros dois pedidos do dia, o relato de
+problema (AD-354, AD-356, AD-357) e o Datajud nos Tribunais de Justiça (AD-353, AD-355) foram entregues: estão em
+"Resolvidos", e as regras do cível com a usuária de validação, em "Validar e confirmar".
 
 | Item | Feature | Notas |
 | --- | --- | --- |
@@ -22,7 +22,6 @@ que falta dele (regras do cível com a usuária de validação, primeiras rodada
 | Editor de laudos (áudios transcritos, documentos, fotos, assinaturas e resumo na mesma tela) e resumo do processo em texto e áudio | `editor-laudos` | Pedido do usuário em 2026-12-18; spec inicial escrita, AD-389. Antes do design: respostas, fornecedor, custo e LGPD. Já aparece no design do site como "Em breve" (AD-388) |
 | Fotos e anotações da vistoria no laudo; editar e excluir laudo | `laudo-vistoria` | AD-149 |
 | Rotas de vistoria: serviço de rota próprio (o ponto de partida digitado entrou em 2026-12-10) | `rotas-vistoria` | AD-150, AD-372 |
-| Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 5 prontas; leitura em produção pelo computador do usuário até a Hosteg (AD-328) |
 
 Em paralelo: validação do que já existe pela usuária de validação, com pequenas correções direto na `main` (AD-143).
 
@@ -42,20 +41,23 @@ Em paralelo: validação do que já existe pela usuária de validação, com peq
 
 `[ ]` aberto. Ao resolver, marque `[x]`, acrescente a data e mova para "Resolvidos".
 
+### Urgente
+
+- [ ] Você: trocar a `DATAJUD_API_KEY` na Railway, na API e no worker (e no `.env` local), pela chave publicada em `https://datajud-wiki.cnj.jus.br/api-publica/acesso`. O CNJ mudou a chave e recusa a nossa (401): desde 2026-12-10 nenhum processo recebe movimento do tribunal, e a busca do processo pelo número também falha — `automacao-datajud`, `sugestoes-datajud`
+- [ ] Você: decidir o espaço do banco de produção antes de encher. O cluster nasceu gratuito (M0, limite de 512 MB somando dados e índices) e já tem 227 MB; as publicações do DJEN somam 192 MB em 30 dias, com retenção de 90. No ritmo atual, o limite chega entre o fim de janeiro e o começo de fevereiro de 2027 (estimativa). Subir o plano do Atlas ou guardar menos dias — `prospeccao-djen`, `producao-api`
+
 ### Antes do lançamento — checklist
 
 Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. Cada item, ao começar, confere primeiro o que já existe.
 
-- [ ] Chaves secretas fora do front-end: conferir o bundle do `apps/web` e as variáveis `VITE_*` — `fundacao`
-- [ ] Forçar o HTTPS (redirecionamento e HSTS na hospedagem do web e da API) — `producao-api`
-- [ ] Banner de consentimento de cookies — `paginas-publicas`
-- [ ] Imagem de prévia para as redes sociais (Open Graph) — `paginas-publicas`
-- [ ] Favicon conferido em todos os tamanhos (hoje `apps/web/public/favicon.svg` e os ícones do manifest) — `paginas-publicas`
-- [ ] Sitemap e `robots.txt` — `paginas-publicas`
-- [ ] Velocidade de carregamento conferida (Lighthouse nas páginas públicas e no app) — `fundacao`
-- [ ] Nenhum link quebrado — `paginas-publicas`
+- [ ] HSTS na API (`api.fielddesk.com.br`); o redirecionamento para HTTPS nos quatro endereços e o HSTS do site e do app já estão no ar — `producao-api`
+- [ ] Banner de consentimento de cookies: decidir junto com o analytics; hoje o site não grava cookie nenhum — `paginas-publicas`
+- [ ] Imagem de prévia para as redes sociais (`og:image`); título e descrição de compartilhamento já estão em todas as páginas do site — `paginas-publicas`
+- [ ] Favicon: falta no site o ícone do iPhone (`apple-touch-icon`) e o `favicon.ico`; o SVG está nos dois e o app já tem os ícones de instalação — `paginas-publicas`
+- [ ] Sitemap e `robots.txt` (os dois respondem 404 em `https://fielddesk.com.br`) — `paginas-publicas`
+- [ ] Velocidade de carregamento do app (Lighthouse); o site já foi medido no celular: desempenho de 94 a 98 (2026-12-18) — `fundacao`
 - [ ] Validação nos formulários conferida (públicos e do app) — `fundacao`
-- [ ] Proteção contra spam nos formulários públicos (contato e cadastro) — `paginas-publicas`
+- [ ] Proteção contra spam nos formulários públicos: o limite de envios por IP já existe no contato e no cadastro; decidir se precisa de mais uma barreira contra robôs — `paginas-publicas`
 - [ ] Analytics configurado — `paginas-publicas`
 
 ### Ir ao ar — você
@@ -63,12 +65,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] `.env` local: tirar as sobras de SMTP de outro projeto (Zoho, remetente Checkduplo) e voltar ao provedor do Field Desk — `acesso-email`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
-- [ ] Você: reabrir o app Claude para o Context7 do projeto ler a chave nova, e colar a chave no VS Code quando ele pedir — `harness`
-
-
-- [ ] Deploy do worker e da API juntos para o painel da Automação: a linha do dia (`CourtSyncDay`) só começa a ser gravada com o worker novo — `painel-automacao`
-- [ ] Conferir na tela, depois do deploy, o cadastro com os quatro tipos de serviço, a fase por tipo e o filtro pronto "Serviços finalizados" (AD-310) — `servico-enums`
-- [ ] Conferir a primeira rodada do worker com a `sugestoes-datajud` (05:00 de 28/11): linha de base do TRT16 com data de autuação e assuntos, sugestão de preencher se faltar vara ou autuação — `sugestoes-datajud`
+- [ ] Você: colar a chave do Context7 no VS Code quando ele pedir (no app Claude já funciona) — `harness`
+- [ ] Conferir na tela o cadastro com os quatro tipos de serviço e a fase por tipo (AD-310; o filtro pronto foi conferido em 2026-12-06) — `servico-enums`
 - [ ] Escritório ETHICA em produção com assinatura só no banco (sem Asaas): sem `customerId`, então a conferência da AD-402 não mexe nele; acesso e Automação até 31/12/2027, gravados à mão em 2026-11-22. Antes dessa data, assinar de verdade pelo app ou estender a data, senão o acesso fecha — `automacao-datajud`
 - [ ] Conferir com a usuária de validação: aviso na intenção de pagamento (12548, 12165) e sugestão de recebimento no alvará emitido e na RPV ou precatório pago (AD-274, AD-279) — `automacao-datajud`
 - [ ] Usuária de validação: decidir se o Teste só permite uma pessoa (bloquear convites até o primeiro plano pago); hoje a diferença "Só você" × "Quantas pessoas quiser" está só no texto da tela de planos (AD-247) — `cadastro-checkout`
@@ -86,6 +84,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Você: abrir `https://fielddesk.com.br` num iPhone e num Android de verdade e dizer se algo trava ou sai do lugar — `pagina-marketing`
 - [ ] Você: escolher a foto real da página Segurança, no lugar da ilustração gerada — `pagina-marketing`
 - [ ] Você: decidir se o repositório do GitHub passa a ser privado (hoje é público, com o código e a lista completa de serviços) e se a política de privacidade continua citando cada serviço pelo nome (AD-396) — `pagina-marketing`
+- [ ] Você: decidir se a busca nos recursos (T14 de `.specs/features/pagina-marketing/tasks.md`) ainda faz falta, agora que o menu abre o painel com os onze recursos (AD-392) — `pagina-marketing`
 - [ ] Usuária de validação: responder as perguntas 1 a 8 da spec do editor de laudos (`.specs/features/editor-laudos/spec.md`), a começar por como os autos chegam até ela — `editor-laudos`
 - [ ] Você: responder as perguntas 9 a 12 da mesma spec (nome da tela, plano e limite, alcance do resumo, ordem com `laudo-vistoria`) — `editor-laudos`
 - [ ] Você: opinião jurídica sobre segredo de justiça e envio dos autos a um serviço de inteligência artificial, antes do design — `editor-laudos`
@@ -95,45 +94,34 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Google Agenda: conferir o rodapé do compromisso e do prazo em 360 px e no tema claro (o navegador do agente não abre a sessão local) — `google-agenda`
 - [ ] Usuária de validação: responder as questões 1 a 14 da spec das intimações (como reconhece que a publicação é para ela, tipos de intimação, prazo de cada um, dias úteis ou corridos, a partir de quando) — `intimacoes-djen`
 - [ ] Usuário: responder as questões 15 (plano que libera as sugestões de intimação) e 16 (quantos dias a leitura volta para ver publicação cancelada) da spec — `intimacoes-djen`
-- [ ] Confirmar as escolhas do agente na troca de nome: remetente `noreply@fielddesk.com.br`, logotipo depois dos textos — `nome-field-desk`
-
-
+- [ ] Confirmar o remetente `noreply@fielddesk.com.br`, escolhido pelo agente — `nome-field-desk`
 - [ ] Usuária de validação: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
 - [ ] Em espera (decisão do usuário em 2026-12-03: o leitor do DJEN no notebook basta por enquanto). Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324); até lá a leitura do DJEN roda no computador do usuário (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker — `prospeccao-djen`
 - [ ] Usuário: deixar o Docker Desktop abrindo no login do Mac (Settings → General → "Start Docker Desktop when you sign in"), para o leitor do DJEN (`docker-compose.djen.yml`) voltar sozinho — `prospeccao-djen`
-- [ ] Usuário: antes de ligar a leitura do DJEN na Hosteg, confirmar o plano do Atlas e medir o tamanho das collections de `DjenPublication` e `ProspectProcess` depois de alguns dias de leitura (a base cresce até a retenção de 90 dias, AD-326) — `prospeccao-djen`
-
+- [ ] Usuário: antes de ligar a leitura do DJEN na Hosteg, confirmar que o plano do Atlas aguenta a base cheia (tamanho medido em 2026-12-19, em "Urgente") — `prospeccao-djen`
 - [ ] Conferir no celular o painel da Automação (no computador conferido em 2026-12-06) — `painel-automacao`
 - [ ] Conferir no celular a hierarquia nova do Dashboard, do Início e de Serviços (AD-313; no computador, nos três temas, conferido em 2026-12-06) — `dashboard`
 - [ ] Decidir os pontos da skill `dashboard-design` que contrariam o Dashboard atual: barras no lugar da área empilhada da Entrada de serviços (AD-255 recusou barras), rosca só até 3 partes (hoje 4 + "Demais") e âmbar no a receber (hoje roxo "previsto") — `dashboard`
-- [ ] Rota de 16 a 22 dez: conferir se a vistoria de Viamão (-30.0700…, -51.0352…) já aparece no mapa; se ainda aparecer "Endereço não localizado", reescrever o local à mão (copiar pode trazer caractere invisível) — `logistica-paginas`
-- [ ] Desfazer o lançamento avulso de "Honorários prévios" de R$ 1.110,00 do 5019106-45.2025.8.24.0064: anular o lançamento e registrar o valor como recebimento do honorário fixado — `prazos-recebimentos`
 - [ ] Perguntar à usuária de validação se os honorários prévios devem abater sozinhos o honorário fixado (hoje são lançamento à parte; só o recebimento registrado no honorário abate o saldo) — `prazos-recebimentos`
 - [ ] Conferir na tela o diálogo "Deslocamento já lançado" ao lançar duas vezes o deslocamento dos mesmos dias (o resto do item foi conferido em 2026-12-06) — `custo-deslocamento`
-- [ ] Apagar à mão no Financeiro as despesas de deslocamento duplicadas que já existem (lançadas antes da AD-301, vencem no dia do lançamento e a tela nova não as acha) — `custo-deslocamento`
 - [ ] Perguntar à usuária de validação se o compromisso automático da data da perícia do serviço deve passar de "Vistoria" para o tipo novo "Perícia" (hoje segue Vistoria, AD-302) — `agenda-eventos`
 - [ ] Rodar `/impeccable init` para trazer o `PRODUCT.md` ao formato atual do impeccable (faltam Positioning, Operating Context, Evidence on Hand e Product Principles; o init preserva o que já está lá e pergunta o resto) — `gestao-escritorio`
-- [ ] Entrar de novo pelo e-mail no seu navegador: a passkey de teste do Playwright (2026-11-24) substituiu a do seu computador (APA-05) — `gestao-escritorio`
-- [ ] Depois do deploy do worker, conferir nos logs que nenhum `court_refresh_batch` desiste antes das 23:00 e quantas chamadas leva um dia com o tribunal fora (AD-355) — `automacao-datajud`
 - [ ] Conferir com a usuária de validação a lista única de Notificações: Abertas/Resolvidas no lugar das cinco situações e o número do menu contando prazos vencidos, sugestões e avisos (AD-282) — `notificacoes-processo-unico`
 - [ ] Usuária de validação: conferir as regras das sugestões (suspensão, retomada, acordo, desistência, sentença → qual situação ou fase) e, nos processos cíveis (AD-353), se o alvará de levantamento (12548) deve sugerir o recebimento em vez de só avisar e se o trânsito em julgado é a hora de cobrar — `automacao-datajud`
-- [ ] Depois do deploy, conferir nos logs `datajud.request` as primeiras rodadas com TJ (tentativas por tribunal; o índice do CNJ estava de 4 a 7 semanas atrasado em 2026-12-06) e os movimentos de um serviço cível em Movimentações — `automacao-datajud`
-- [ ] Conferir a seção Movimentações num serviço real com o plano com Automação (publicações do DJEN com o trecho, o texto inteiro e o link; movimentos do Datajud) e o aviso de movimentação no dia seguinte — `automacao-datajud`, `movimentacoes-djen`
+- [ ] Com a chave nova do Datajud, conferir em Movimentações os movimentos do tribunal num serviço cível e o aviso de movimentação no dia seguinte (até 2026-12-19 não houve movimento novo para avisar; as publicações do DJEN foram conferidas em 2026-12-06) — `automacao-datajud`, `movimentacoes-djen`
 - [ ] Conferir a meta do ano sem meta cadastrada e com o papel gestor (com meta e admin conferido em 2026-12-06) — `meta-receita`
-
 - [ ] Confirmar as perguntas em aberto das specs: `central-notificacoes`, `automacao-datajud`, `laudo-vistoria`, `rotas-vistoria` (do ponto de partida já decididas, AD-372; falta o serviço de rota)
-- [ ] Ativar e entrar com digital/PIN de verdade num computador e num celular — `acesso-aparelho`
-- [ ] Conferir as telas no navegador: `agenda-eventos`, `anexar-laudo`, `fase-assistencia`, `novo-laudo`, `partes-servico`, `preencher-pdfs`, `rotina-servico`, `servicos`, listas em tabela no celular (Início, serviço aberto, parte, modelos, Automação e regras — AD-319); ainda não renderizados pelo agente: apoio no trajeto (busca de lugares), aviso de despesa de deslocamento repetida e movimentações com dados; UAT geral com o seed — `fundacao`
+- [ ] Ativar e entrar com digital/PIN de verdade num celular (no computador já há duas ativadas em produção, uma no Windows e uma no Mac) — `acesso-aparelho`
+- [ ] Conferir as telas no navegador: `anexar-laudo`, `fase-assistencia`, `novo-laudo`, `partes-servico`, `preencher-pdfs`, `rotina-servico`; listas em tabela no celular (Início, serviço aberto, parte, modelos, Automação e regras, AD-319); apoio no trajeto (busca de lugares); UAT geral com o seed — `fundacao`
 - [ ] Conferir no celular: gráfico de serviços (`dashboard`), telas e exportação das listas (`filtros-lista`)
 - [ ] PDF com a fonte Source Sans em produção — `biblioteca-modelos`
 - [ ] Revisar os textos das fases (`fase-servico`) e os textos-base do laudo e da biblioteca NR-15/NR-16 (`laudo-montagem`, `laudos`, `novo-laudo`)
 - [ ] Testar a leitura com atas e processos reais de outros tribunais — `importacao-processos`, `laudo-montagem`
 - [ ] Assinar o feed num Google Agenda de verdade — `prazos-recebimentos`
 - [ ] Conferir em `/court-divisions` criar uma vara, votar numa sugestão e salvar a nota (tela, botões Correto/Errado e formulários conferidos em 2026-12-06) — `contatos-varas`
-- [ ] Voto concorrente em sugestão de vara pode se perder e a gravação sugestão + vencedor não é atômica (baixo risco) — `contatos-varas`
 - [ ] Decidir, vendo os sete temas, se as séries de gráfico deixam de ser pastel (hoje 1,7 a 3,2:1) e se a bolinha de tom dos selos escurece (hoje a partir de 2,4:1) — `temas`
 - [ ] Conferir se o acento Coral do tema Céu não se confunde com o vermelho de atraso e de erro — `temas`
-- [ ] Conferir a Logística no navegador e no celular (hub, Mapa com a faixa de dias, Planejamento de rota, Serviços agendados, intervalo de datas, assinaturas e termo em PDF) e confirmar observações internas fora do PDF — `logistica-paginas`
+- [ ] Conferir a Logística no celular e, no computador, o Mapa com a faixa de dias, os Serviços agendados e o intervalo de datas (hub e edição da rota conferidos em 2026-12-06, termo em PDF com fotos e assinatura em 2026-12-04); confirmar observações internas fora do PDF — `logistica-paginas`
 - [ ] Conferir no navegador a aba "Para perito" com resultado de verdade ("vi", "Cadastrar serviço" e a linha abrindo a página do processo) e o "Fechar" da página do processo até o serviço salvo — `prospeccao-djen`
 - [ ] Conferir no Planejamento de rota o ponto de partida digitado: endereço, coordenadas, endereço não encontrado e a partida mantida ao recarregar — `rotas-vistoria`
 - [ ] Conferir o tour guiado com o menu recolhido, no celular e como operador, e revisar os textos (menu aberto conferido em 2026-12-06) — `tour-guiado`
@@ -144,35 +132,46 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Google Agenda: o envio pula o evento em qualquer erro definitivo do Google; um 401 ou 403 em todos os eventos termina como enviado sem nada no Google. Pular só no 400 e desconectar no 401/403 (o client passa a dizer o status) — `google-agenda`
 - [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores do Linho, já que e-mail não lê os tokens (AD-368) — `nome-field-desk`
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
-- [ ] Site: decidir se a busca nos recursos (T14 de `.specs/features/pagina-marketing/tasks.md`) ainda faz falta, agora que o menu abre o painel com os onze recursos (AD-392) — `pagina-marketing`
 - [ ] Site: subir para o Astro 7 quando o monorepo sair do Vite 7 (o Astro 7 pede Vite 8, AD-377) — `site-divulgacao`
 - [ ] Contato pelo repasse da Vercel: conferir em produção se o limite por IP conta o visitante ou o IP da Vercel (`trust proxy` de um salto; com a Vercel na frente são dois) — `site-divulgacao`, `paginas-publicas`
-
 - [ ] Avisar o navegador das passkeys apagadas no servidor (sinal `unknownCredential`/`allAcceptedCredentials` do WebAuthn), para o gerenciador de senhas parar de sugerir as antigas; pede a API distinguir passkey inexistente de outra falha — `acesso-aparelho`
 - [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante); entra na spec das intimações (INT-04) — `movimentacoes-djen`, `intimacoes-djen`
-
 - [ ] No Histórico de auditoria, a linha "Criou" de um registro já excluído continua link e abre "não encontrado" — `gestao-escritorio`
-- [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker`, o cadastro de serviço e os da Prospecção); sozinhos passam — `gestao-membros`
+- [ ] Testes de tela que às vezes estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx`, `auth`, `range-picker`, cadastro de serviço, Prospecção); sozinhos passam, e em 2026-12-19 a suíte inteira passou duas vezes; causa não achada — `gestao-membros`, `fundacao`
 - [ ] Conferir a tela de planos no celular (a emulação de celular do navegador do agente troca o aparelho e derruba a sessão local; precisa de um aparelho de verdade) — `prospeccao-djen`
 - [ ] Aviso no sino quando o pacote completo está para vencer, como o da Automação — `prospeccao-djen`
 - [ ] Aviso no sino no dia do retorno de uma oportunidade (`Lead.followUpOn`): exige o módulo `prospecting` nas notificações e um aviso sem serviço — `prospeccao-djen`
 - [ ] Linha clicável de tabela sem acesso por teclado (Tab + Enter): escolha do serviço, prazos e movimentações do serviço eram botões antes da AD-319, e nenhuma listagem tem; decidir com o usuário entre foco na linha ou link na `TableIdentity` — `gestao-escritorio`
 - [ ] Sugestões expiradas legíveis sem o módulo (D2) e evidência da sugestão no diário de bordo — `automacao-datajud`
 - [ ] Criar a receita junto com o recebimento quando o serviço não tem honorário em aberto (hoje a tela manda lançar no Financeiro) — `automacao-datajud`
+- [ ] Avisar quando o CNJ recusar a chave do Datajud: hoje a rodada termina como concluída, e só o log mostra a recusa; a Automação parou em 2026-12-10 sem ninguém ver — `automacao-datajud`
 - [ ] Medir um lote cheio do Datajud (50 números de fixtures públicas, nunca de produção): tempo de resposta e se o `size` corta resultados; toda a conta de escala depende disso — `automacao-datajud`
 - [ ] Resposta truncada do Datajud (`truncated`) refazer a busca em vez de virar "não encontrado", e juntar o mesmo número de escritórios diferentes no mesmo lote — `automacao-datajud`
 - [ ] Movimentação automática ao protocolar o laudo ou receber parcela (AD-121) — `documentos-pdf`
 - [ ] Foto da vistoria excluída aparece no diário com o id da foto como recurso (o id não é ObjectId e o `describeRequest` o trata como texto); o mesmo vale para outros caminhos com UUID — `gestao-escritorio`
-- [ ] Excluir e mesclar partes duplicadas — `importacao-processos`
+- [ ] Excluir uma parte (juntar as repetidas pelo nome já existe em Partes) — `importacao-processos`
 - [ ] Sumário do PDF do laudo com número de página — `laudos`
 - [ ] Imagens do Word importado como modelo — `biblioteca-modelos`
 - [ ] Relatório financeiro separar as categorias novas (hoje em "Outras despesas"); excluir e renomear tipo de serviço e categoria — `servicos`
 - [ ] Confirmar a busca de endereço no formato novo quando o OpenStreetMap voltar a aceitar (AD-214) — `custo-deslocamento`
-- [ ] Investigar o estouro de tempo esporádico dos testes de tela — `fundacao`
-- [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
+- [ ] Voto concorrente em sugestão de vara pode se perder e a gravação sugestão + vencedor não é atômica (baixo risco) — `contatos-varas`
+- [ ] Varas: a lista devolve no máximo 500 e a busca pelo nome é feita no navegador. Produção já tem 1.798 varas (2026-12-19), então sem filtro a lista corta e a busca não acha todas; levar a busca para o servidor — `contatos-varas`, `prospeccao-djen`
 
 ## Resolvidos
 
+- [x] 2026-12-19 — Roadmap conferido item por item com o código, o site no ar e o banco de produção (só leitura): os feitos baixados, os feitos em parte só com o que falta — `fundacao`
+- [x] 2026-12-19 — Front-end sem chave secreta: nenhum segredo nos arquivos do app no ar, que só lê `VITE_API_URL` e `VITE_APP_VERSION` — `fundacao`
+- [x] 2026-12-19 — Site sem link quebrado: oito páginas, links de fora e âncoras conferidos no ar — `paginas-publicas`
+- [x] 2026-12-19 — Painel da Automação com a linha do dia gravada em produção todos os dias desde 01/12 — `painel-automacao`
+- [x] 2026-12-19 — Primeira rodada da `sugestoes-datajud` conferida em produção: linha de base do TRT16 em 28/11 com data de autuação e quatro assuntos; das sugestões de preencher, sete aceitas e três recusadas — `sugestoes-datajud`
+- [x] 2026-12-19 — Processos de TJ no Datajud conferidos em produção: nove com data, assuntos e movimentos; em 07/12 o TJRS respondeu na 14ª tentativa e o TJSC na 26ª, em 09/12 na 1ª e na 11ª — `automacao-datajud`
+- [x] 2026-12-19 — Disjuntor do Datajud conferido: nenhum lote desistiu desde 02/12; no pior dia (07/12, TJSC) foram 26 tentativas, com resposta às 15:49 (AD-355) — `automacao-datajud`
+- [x] 2026-12-19 — Lançamento avulso de honorários prévios de um processo do TJSC anulado, com o recebimento registrado no honorário fixado — `prazos-recebimentos`
+- [x] 2026-12-19 — Despesas de deslocamento repetidas anuladas: não sobrou nenhuma ativa em dobro no mesmo serviço — `custo-deslocamento`
+- [x] 2026-12-19 — Vistoria da rota de dezembro que não aparecia no mapa: local reescrito em 07/12, com as coordenadas lidas pelo sistema e sem caractere invisível — `logistica-paginas`
+- [x] 2026-12-19 — Entrada por digital ou PIN refeita depois da passkey de teste de 24/11 — `gestao-escritorio`, `acesso-aparelho`
+- [x] 2026-12-19 — Context7 respondendo no app Claude com a chave nova — `harness`
+- [x] 2026-12-19 — Prospecção pelo DJEN sai de "Agora": etapas 1 a 5 prontas e no ar, a última em 2026-11-30 (AD-320 a AD-324, AD-329), com a leitura pelo computador do usuário até a Hosteg (AD-328) — `prospeccao-djen`
 - [x] 2026-12-19 — Trocar de plano mantém a assinatura atual até a nova ser paga (AD-401), e a conferência diária no Asaas retira o estorno que o webhook não trouxe (AD-402); conferido no sandbox — `cadastro-checkout`
 - [x] 2026-12-19 — Planos em tabela comparativa e rodapé com Legal, WhatsApp e a linha "Já tenho conta" (AD-400) — `pagina-marketing`
 - [x] 2026-12-18 — Página de marketing nova aprovada por você e no ar em `https://fielddesk.com.br`, com a seção de parceiros; menu, fundo branco e rodapé novos em todas as páginas do site (AD-399) — `pagina-marketing`, `site-divulgacao`

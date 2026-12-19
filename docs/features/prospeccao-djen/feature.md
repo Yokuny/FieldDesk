@@ -86,7 +86,7 @@ enquanto o computador está desligado.
 
 - [ ] Usuária de validação: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento.
 - [ ] Usuário: migrar a hospedagem para a Hosteg (AD-324); até lá a leitura roda no computador da equipe (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker.
-- [ ] Usuário: antes de ligar na Hosteg, confirmar o plano do Atlas e medir o tamanho das collections do DJEN depois de alguns dias (`docs/roadmap.md`).
+- [ ] Usuário: decidir o espaço do banco. Medido em 2026-12-19: 192 MB de publicações em 30 dias de leitura (retenção de 90, AD-326), 227 MB no total, num cluster criado com limite de 512 MB; estimativa de encher entre o fim de janeiro e o começo de fevereiro de 2027.
 - [ ] Etapa 4: e-mail semanal de termos novos e confirmação manual da cidade do órgão sem cidade reconhecível.
 - [ ] Varas criadas pela leitura do DJEN: um nome mal resolvido cria vara errada para todos. Elas se reconhecem por ter `djenOrgIds` e nenhuma sugestão; a limpeza é apagar essas (ou tirar o id do órgão) e a regra mais estrita de cidade fica para depois.
 - [ ] Menores adiados da etapa 3: reler um dia só acrescenta etapas; `DjenReadDay` nunca é apagado; a busca de `djenOrgIds` não filtra por tribunal; nomes de órgão sem "de" antes da cidade.

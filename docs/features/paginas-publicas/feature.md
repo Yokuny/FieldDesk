@@ -68,7 +68,7 @@ páginas e elas valem para qualquer visitante, logado ou não (AD-248).
 
 ## Pendências
 
-- [ ] `CONTACT_EMAIL` na Railway; sem ela o formulário responde indisponível.
+- [x] 2026-12-09 — `CONTACT_EMAIL` na Railway em `contato@fielddesk.com.br`, com uma mensagem de produção recebida.
 - [x] 2026-12-16 — Grade de parceiros com marcas de outras empresas removida na ida para o site; a seção de parceiros reais fica no `site-divulgacao`.
 - [ ] Foto do topo e fundadores (foto, nome e cargo) da página Sobre — a usuária de validação envia.
 

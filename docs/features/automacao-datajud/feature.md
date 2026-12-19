@@ -2,7 +2,7 @@
 feature: Automação Datajud (premium)
 slug: automacao-datajud
 descricao: Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa
-data: 2026-12-06
+data: 2026-12-19
 status: parcial
 areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db]
 decisoes: [AD-268, AD-269, AD-270, AD-271, AD-274, AD-275, AD-276, AD-277, AD-278, AD-279, AD-280, AD-281, AD-286, AD-287, AD-303, AD-314, AD-353, AD-355, AD-360]
@@ -11,7 +11,7 @@ spec: [.specs/features/automacao-datajud, .specs/features/disjuntor-datajud]
 
 # Automação Datajud (premium)
 
-**Status**: parcial · **Atualizado**: 2026-12-06 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`
+**Status**: parcial · **Atualizado**: 2026-12-19 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`
 
 > Documento vivo. A intenção está em `.specs/features/automacao-datajud/`.
 > Correlação com o git: `git log --oneline -i --grep='automacao-datajud'`.
@@ -61,14 +61,16 @@ A definir.
 ## Pendências
 
 - [ ] **Escala (estimativa de 2026-12-06, sem medição de lote cheio)**: o desenho atual serve a dezenas ou poucas centenas de escritórios, não a mil. Com 30 a 100 mil processos seriam 600 a 2.000 lotes por dia e (1) o worker consulta um lote por vez (`WORKER_CONCURRENCY` 1; 2.000 lotes a 40 s são 22 horas), e subir os laços hoje faria vários lotes baterem no mesmo tribunal: falta o limite de um por tribunal; (2) o disjuntor (AD-355) foi feito para tribunal fora do ar, e num tribunal grande que responde 1 em 4 (TJSP na medição) cada falha segura todos os lotes dele; (3) consultar todo processo todo dia desperdiça chamadas num índice com 4 a 7 semanas de atraso; (4) o teto é a API pública do CNJ, compartilhada e saturada: pede acordo ou chave própria. Fila, gravação por lote e limite do dia aguentam o volume. Antes de tudo, medir um lote de 50.
-- [ ] Conferir nos logs, depois do deploy, que nenhum `court_refresh_batch` termina `final: true` antes das 23:00 e quantas chamadas leva um dia com o tribunal fora (AD-355). `worker.court_held` só aparece com tribunal de mais de 50 processos.
-- [ ] Chave do CNJ recusada (401/403) agora encerra o lote como `done`, não `failed`: o sinal é `refused: true` no log e `datajud_requests_total{outcome="auth"}`; nenhum alerta olha isso ainda.
+- [x] 2026-12-19 — Nenhum lote desistiu desde 02/12; no pior dia (07/12, TJSC) foram 26 tentativas, com resposta às 15:49 (AD-355).
+- [ ] **Chave do CNJ recusada desde 2026-12-10** (401 nos três tribunais, conferido em 2026-12-19): o CNJ publicou uma chave nova. Falta o usuário trocar a `DATAJUD_API_KEY` na API e no worker da Railway e no `.env` local.
+- [ ] Avisar quando a chave é recusada: o lote encerra como `done`, não `failed`, e o sinal fica só no log (`refused: true`) e em `datajud_requests_total{outcome="auth"}`.
 - [ ] Com `WORKER_CONCURRENCY` maior que 1, a consulta de teste deixa de ser única (até uma por laço); hoje é 1.
 - [ ] Usuário: confirmar o estudo do pagamento (AD-274, `.specs/features/automacao-datajud/context.md`).
-- [ ] Conferir nos logs `datajud.request` as primeiras rodadas com TJ: quantas tentativas cada tribunal leva e se algum nunca responde (TJMS e TJPR só deram 504/429 em 2026-12-06).
+- [x] 2026-12-19 — Primeiras rodadas com TJ: em 07/12 o TJRS levou 14 tentativas e o TJSC 26; em 09/12, 1 e 11. TJMS e TJPR seguem sem processo para conferir.
 
 ## Histórico
 
+- 2026-12-19 — Conferência em produção: os dez processos acompanhados não têm resposta desde 10/12 porque o CNJ trocou a chave pública; a rodada termina como concluída e nada avisa. Registrado em "Urgente" no roadmap; nenhum código mudou.
 - 2026-12-06 — A seção "No tribunal" saiu da página do serviço: os movimentos do Datajud passaram para a seção Movimentações, com as publicações do DJEN (feature `movimentacoes-djen`, AD-360). O acompanhamento, as sugestões e os avisos não mudaram.
 - 2026-12-06 — Avaliação de escala do acompanhamento diário, a pedido do usuário: registrada nas pendências e no roadmap ("Depois" e medição do lote cheio em "A fazer"); nada a mudar com um processo em produção.
 - 2026-12-06 — Disjuntor por tribunal implementado (AD-355, confirmada pelo usuário; supersede o limite de 12 tentativas da AD-286). Divergência do design da spec: a regra ficou em `runCourtBatch`, dentro de `court-refresh.ts`, e não no handler de `apps/worker/src/jobs/index.ts`, para ser testada sem montar os handlers. Coberto por teste de integração; não rodou contra o Datajud real.

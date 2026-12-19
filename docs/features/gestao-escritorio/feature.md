@@ -69,10 +69,10 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Pendências
 
-- [ ] Entradas do diário de ajuste de permissões e de exclusões ficam sem rótulo legível (só o id).
-- [ ] A exportação ZIP (AD-122) não inclui o diário de bordo.
+- [x] 2026-12-05 — Exclusões e trocas de permissão com nome legível no Histórico de auditoria (AD-348).
+- [x] 2026-12-05 — Histórico de auditoria na exportação ZIP (AD-349).
 - [ ] Ordem dos blocos do início não é configurável.
-- [ ] Trocar papel e desativar membro continuam sem rota (só no banco) — spec em `gestao-membros` (AD-148).
+- [x] 2026-12-06 — Trocar o perfil, desativar, reativar e excluir membro em Usuários (`gestao-membros`, AD-148, AD-333).
 
 ## Histórico
 

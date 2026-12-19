@@ -44,7 +44,7 @@ A entrada pelo e-mail (AD-155) passa a valer só no aparelho em que a pessoa cri
 
 ## Pendências
 
-- [ ] Conferir a ativação e a entrada com a digital/PIN de verdade num computador e num celular (os testes automáticos simulam o autenticador).
+- [ ] Conferir a ativação e a entrada com digital ou PIN num celular; no computador há duas ativadas em produção, uma no Windows e uma no Mac (2026-12-19).
 
 ## Histórico
 

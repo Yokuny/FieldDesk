@@ -58,8 +58,8 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 - [ ] Membro com matriz de permissões já salva antes desta feature não vê "Varas" até o admin liberar em Usuários → Permissões (o seed de demonstração já vem com o acesso).
 - [ ] Voto concorrente pode se perder (lê e regrava a lista de votos) e a gravação da sugestão e do vencedor não é atômica; adiado, risco baixo.
-- [ ] Base inicial de varas: vem da carga dos órgãos pelo DJEN (`prospeccao-djen`, etapa 3), no lugar da planilha dos TRTs.
-- [ ] A lista devolve no máximo 500 varas e a busca pelo nome é no navegador; com a carga do DJEN, a busca precisa ir para o servidor (etapa 3).
+- [x] 2026-12-19 — Base inicial de varas carregada pela leitura do DJEN (`prospeccao-djen`, etapa 3): 1.798 em produção.
+- [ ] A lista devolve no máximo 500 varas e a busca pelo nome é no navegador; com 1.798 em produção ela já corta, e a busca precisa ir para o servidor.
 
 ## Histórico
 

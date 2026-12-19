@@ -79,7 +79,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 - [x] UAT visual das telas com os três logins do `ACC.md` (perícias, detalhe, agenda, financeiro, conta; operador sem financeiro).
 - [ ] Assinatura real do feed num Google Agenda e envio por SMTP real.
 - [ ] Aviso diário roda num timer em memória: com mais de uma réplica da API, mandaria e-mail duplicado; API fora do ar às 07:00 perde o dia — spec em `avisos-notificacoes` (AD-147).
-- [ ] Juízo reduzir o honorário fixado abaixo do já recebido só aparece no log (`domain_event.handler_failed`).
+- [x] 2026-12-05 — Honorário fixado abaixo do já recebido é recusado na edição do serviço (AD-345).
 
 ## Histórico
 

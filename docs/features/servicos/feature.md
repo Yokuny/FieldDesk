@@ -71,7 +71,7 @@ pnpm vitest run apps/api/src/modules/case/service.router.e2e.test.ts apps/web/sr
 
 ## Pendências
 
-- [ ] Conferência visual das telas no navegador (o navegador interno recusou abrir a página local em 2026-11-02).
+- [x] 2026-12-06 — Telas de Serviços conferidas no navegador local.
 - [ ] Relatório financeiro por categoria soma as categorias novas em "Outras despesas".
 - [ ] Excluir ou renomear tipo de serviço e categoria criados pelo escritório.
 - [ ] Banco de teste local criado antes de 2026-11-02 guarda o índice antigo do número do processo: apague `Tenant_1_processNumber_1` de `cases` (o servidor troca sozinho no banco da aplicação).
