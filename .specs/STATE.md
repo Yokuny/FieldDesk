@@ -2618,7 +2618,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: cada imagem gasta créditos do plano e trocar o estilo é gerar de novo; imagens ilustrativas precisam da revisão do usuário para não parecerem banco de imagem genérico.
 - **Scope**: `apps/site/public/images/`, `apps/site/src/pages/index.astro`, `packages/i18n`, `docs/partners.md`, `.agents/skills/fielddesk-mcp/SKILL.md`.
 - **Date**: 2026-12-16
-- **Status**: active
+- **Status**: superseded by AD-403
 
 ### AD-400
 - **Decision**: Os planos da página inicial são uma tabela comparativa, no modelo do shadcnblocks escolhido pelo usuário: uma coluna por plano, uma linha por recurso com um botão de detalhe, e a chave Mensal/Anual. Abaixo de 1024 px cada plano é um cartão. No rodapé, "Legal" é a terceira coluna, "Já tenho conta" tem uma linha própria com o botão "Entrar", e o contato ganha o WhatsApp.
@@ -2818,5 +2818,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: escritório que ninguém abre não é conferido, e os e-mails e o calendário dele seguem até a data gravada. O controle de uma vez por dia fica na memória da API: depois de um deploy, confere de novo. Data dada à mão dentro do período de uma cobrança estornada também volta.
 - **Supersedes**: a AD-251 e a AD-352 em quando a API consulta o Asaas, a AD-232 no estorno que levava toda data ao início do período, e a AD-341 na releitura depois do estorno.
 - **Scope**: `apps/api/src/modules/identity/{billing,auth}.*`, `apps/api/src/providers/asaas-client.ts`, `apps/api/src/app.ts`.
+- **Date**: 2026-12-19
+- **Status**: active
+
+### AD-403
+- **Decision**: A página Segurança usa uma foto real, e não uma ilustração gerada. A foto é do Unsplash, escolhida pelo usuário, e fica guardada no repositório como `.webp`; o site não chama o Unsplash. O autor e o endereço da foto ficam em `docs/partners.md`.
+- **Reason**: pedido do usuário em 2026-12-19: prefere foto real a imagem gerada.
+- **Trade-off**: a foto mostra um lugar real, com um letreiro em inglês ao fundo. A licença do Unsplash libera o uso comercial sem pedir crédito, mas é de direitos autorais: não trata da imagem das duas pessoas que aparecem, o segurança de costas e uma mulher ao fundo.
+- **Supersedes**: a AD-383, que já não tinha nenhuma outra imagem no ar desde a AD-399.
+- **Scope**: `apps/site/public/images/security.webp`, `apps/site/src/pages/security.astro`, `packages/i18n/src/index.ts`, `docs/partners.md`, `.agents/skills/fielddesk-mcp/SKILL.md`.
 - **Date**: 2026-12-19
 - **Status**: active

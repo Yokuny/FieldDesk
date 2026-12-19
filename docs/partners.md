@@ -36,4 +36,4 @@ Descarte domínios de teste (`example`, `evil.com`, `web.test`) e os do próprio
 | Google, Instagram e LinkedIn (busca do Google) | Atalhos de busca do advogado (nome + OAB) na página do processo da Prospecção | `apps/web/src/routes/_private/prospecting/details/@components/process-panels.tsx` |
 | Vercel | Hospedagem do site de divulgação (`fielddesk.com.br`) e repasse de `/api/*` para a API (AD-380, AD-381) | `apps/site/vercel.json` |
 | WhatsApp | Conversa com o Field Desk, pelo link do rodapé do site | `apps/site/src/components/site-footer.astro` |
-| ElevenLabs (geração de imagens) | Ilustração da página Segurança do site, gerada uma vez e guardada no repositório (AD-383) | `apps/site/public/images/security.webp` |
+| Unsplash | Foto da página Segurança do site, de Collin (`@fuerte`), guardada no repositório (AD-403). Uso gratuito pela licença do Unsplash: https://unsplash.com/photos/8FxJi5wuwKc | `apps/site/public/images/security.webp` |

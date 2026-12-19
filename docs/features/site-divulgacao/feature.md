@@ -5,7 +5,7 @@ descricao: A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva 
 data: 2026-12-18
 status: parcial
 areas: [apps/site, apps/web, apps/api, packages/contracts, packages/ui]
-decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381, AD-382, AD-383, AD-385, AD-393, AD-396, AD-399]
+decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381, AD-382, AD-383, AD-385, AD-393, AD-396, AD-399, AD-403]
 spec: [.specs/features/site-divulgacao]
 ---
 
@@ -22,7 +22,7 @@ spec: [.specs/features/site-divulgacao]
   `fielddesk-site` na Vercel, `www` redirecionando para a raiz).
 - **Página de apresentação** (`/`): é a da feature `pagina-marketing`, no ar desde 2026-12-18 (AD-399). A primeira versão,
   com capturas de tela e ilustrações, saiu.
-- Ilustração da página Segurança gerada uma vez na ElevenLabs e guardada no repositório (AD-383).
+- Foto da página Segurança, do Unsplash, guardada no repositório (AD-403).
 - **Páginas públicas** que saíram do app para o site, com o mesmo texto: Sobre (sem a grade de parceiros), Novidades,
   Segurança, Suporte, Contato, Termos de uso e Política de privacidade, mais a página 404.
 - O rodapé do app (Entrar, convite, planos) leva às páginas do site; as rotas antigas saíram do app, sem

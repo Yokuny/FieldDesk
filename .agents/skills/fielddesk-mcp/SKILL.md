@@ -42,7 +42,7 @@ Sem o MCP presente ou pedindo login, diga ao usuário para:
 - **Claude Code**: `claude plugin marketplace add elevenlabs/plugin`, `claude plugin install elevenlabs@elevenlabs` (uma vez por máquina, se o projeto não instalar sozinho), depois `claude mcp login plugin:elevenlabs:elevenlabs` e aprovar no navegador; em seguida `/reload-plugins` ou sessão nova.
 - **VS Code**: iniciar o servidor `elevenlabs` do `.vscode/mcp.json` e aprovar o login no navegador.
 
-Toda geração gasta os créditos do plano Starter: uma chamada por peça, nunca repetir a chamada para tentar de novo. Imagem ou áudio usado no produto (site, app) é arquivo versionado no repositório; o site e o app não chamam a ElevenLabs em tempo de execução nem guardam chave dela. Hoje o uso é o da ilustração da página Segurança do site (AD-383, AD-399). A ElevenLabs é parceiro de terceiro: registrar em `docs/partners.md` quando o que foi gerado for ao ar.
+Toda geração gasta os créditos do plano Starter: uma chamada por peça, nunca repetir a chamada para tentar de novo. Imagem ou áudio usado no produto (site, app) é arquivo versionado no repositório; o site e o app não chamam a ElevenLabs em tempo de execução nem guardam chave dela. Hoje nada da ElevenLabs está no ar: a ilustração da página Segurança deu lugar a uma foto (AD-403). A ElevenLabs é parceiro de terceiro: registrar em `docs/partners.md` quando o que foi gerado for ao ar.
 
 ## Datajud (não é MCP)
 

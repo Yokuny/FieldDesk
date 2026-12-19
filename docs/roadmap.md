@@ -82,7 +82,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 ### Validar e confirmar — você (e a usuária de validação)
 
 - [ ] Você: abrir `https://fielddesk.com.br` num iPhone e num Android de verdade e dizer se algo trava ou sai do lugar — `pagina-marketing`
-- [ ] Você: escolher a foto real da página Segurança, no lugar da ilustração gerada — `pagina-marketing`
 - [ ] Você: decidir se o repositório do GitHub passa a ser privado (hoje é público, com o código e a lista completa de serviços) e se a política de privacidade continua citando cada serviço pelo nome (AD-396) — `pagina-marketing`
 - [ ] Você: decidir se a busca nos recursos (T14 de `.specs/features/pagina-marketing/tasks.md`) ainda faz falta, agora que o menu abre o painel com os onze recursos (AD-392) — `pagina-marketing`
 - [ ] Usuária de validação: responder as perguntas 1 a 8 da spec do editor de laudos (`.specs/features/editor-laudos/spec.md`), a começar por como os autos chegam até ela — `editor-laudos`
@@ -159,6 +158,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-19 — Foto real na página Segurança, escolhida por você, no lugar da ilustração gerada (AD-403) — `pagina-marketing`
 - [x] 2026-12-19 — Roadmap conferido item por item com o código, o site no ar e o banco de produção (só leitura): os feitos baixados, os feitos em parte só com o que falta — `fundacao`
 - [x] 2026-12-19 — Front-end sem chave secreta: nenhum segredo nos arquivos do app no ar, que só lê `VITE_API_URL` e `VITE_APP_VERSION` — `fundacao`
 - [x] 2026-12-19 — Site sem link quebrado: oito páginas, links de fora e âncoras conferidos no ar — `paginas-publicas`

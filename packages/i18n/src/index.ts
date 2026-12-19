@@ -306,8 +306,7 @@ const translations: Record<string, string> = {
   about_team_text: 'Cadastra os processos, agenda as vistorias e lança as despesas.',
   privacy_policy: 'Política de privacidade',
   security_description: 'Como o Field Desk protege os dados do seu escritório e dos seus serviços.',
-  security_image_alt:
-    'Mesa de trabalho com notebook mostrando um escudo, celular pedindo a digital e pastas trancadas, uma por escritório',
+  security_image_alt: 'Segurança uniformizado, de costas, de guarda na entrada de um prédio',
   security_access_title: 'Entrada sem senha',
   security_access_text:
     'O Field Desk não usa senha. A entrada confirma o e-mail com um link ou código e termina na passkey do aparelho (digital, rosto ou PIN). Cada pessoa tem acesso em um computador e um celular, e remove um aparelho em Minha conta.',

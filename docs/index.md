@@ -121,6 +121,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-403** (2026-12-19, active) — A página Segurança usa uma foto real, e não uma ilustração gerada. A foto é do Unsplash, escolhida pelo usuário, e fica guardada no repositó
 - **AD-402** (2026-12-19, active) — A API confere as cobranças de cada escritório no Asaas uma vez por dia, quando alguém dele abre o sistema (`GET /auth/session`, que não espe
 - **AD-401** (2026-12-19, active) — Ao escolher outro plano, a assinatura que está valendo continua no Asaas até a nova ser paga. A nova nasce em `Tenant.billing.pendingSubscri
 - **AD-399** (2026-12-18, active) — A página nova é a inicial do site desde 2026-12-18, e todas as páginas usam a mesma moldura: menu fixo, fundo branco e rodapé em bloco, sem
@@ -130,7 +131,6 @@ _Nenhum._
 - **AD-395** (2026-12-18, active) — Na página inicial nova, o fundo é branco puro, o rodapé é um bloco azul-marinho de borda a borda e os parceiros passam numa fileira de placa
 - **AD-394** (2026-12-18, active) — Na página inicial, a rolagem também passa as abas de "Do seu jeito de trabalhar" e escreve as linhas de "antes × com o Field Desk". A seção
 - **AD-393** (2026-12-18, active) — O logo do site (cabeçalho e rodapé de todas as páginas) é a placa quadrada `field-desk-tab.svg` com o nome `field-desk-wordmark.svg` ao lado
-- **AD-392** (2026-12-18, active) — Os cartões de recursos da página inicial andam de lado com a rolagem da página: a seção fica parada e cada pixel para baixo leva os cartões
 
 ## Outros documentos
 

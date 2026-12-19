@@ -145,7 +145,8 @@
         "AD-397",
         "AD-398",
         "AD-399",
-        "AD-400"
+        "AD-400",
+        "AD-403"
       ],
       "spec": [
         ".specs/features/pagina-marketing"
@@ -180,7 +181,8 @@
         "AD-385",
         "AD-393",
         "AD-396",
-        "AD-399"
+        "AD-399",
+        "AD-403"
       ],
       "spec": [
         ".specs/features/site-divulgacao"
@@ -3627,7 +3629,7 @@
       "id": "AD-383",
       "decisao": "A página de apresentação do site usa ilustrações geradas pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) no topo, no bl",
       "data": "2026-12-16",
-      "status": "active"
+      "status": "superseded by AD-403"
     },
     {
       "id": "AD-400",
@@ -3740,6 +3742,12 @@
     {
       "id": "AD-402",
       "decisao": "A API confere as cobranças de cada escritório no Asaas uma vez por dia, quando alguém dele abre o sistema (`GET /auth/session`, que não espe",
+      "data": "2026-12-19",
+      "status": "active"
+    },
+    {
+      "id": "AD-403",
+      "decisao": "A página Segurança usa uma foto real, e não uma ilustração gerada. A foto é do Unsplash, escolhida pelo usuário, e fica guardada no repositó",
       "data": "2026-12-19",
       "status": "active"
     }
