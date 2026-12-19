@@ -26,9 +26,9 @@ export const BILLING_PLAN_CENTS: Record<BillingPlan, number> = {
   complete_yearly: 122400,
 };
 
-// Card subscriptions: one live per office (CHK-08). The automation plans are the base plan plus the Automação
-// Datajud (AD-275); the complete package adds the Prospecção to them (AD-329): paying one extends the access and its
-// modules together.
+// Card subscriptions: one live per office (CHK-08), replaced when the new one is paid (AD-401). The automation plans are
+// the base plan plus the Automação Datajud (AD-275); the complete package adds the Prospecção to them (AD-329): paying
+// one extends the access and its modules together.
 export const SUBSCRIPTION_PLANS = [
   'monthly',
   'yearly',

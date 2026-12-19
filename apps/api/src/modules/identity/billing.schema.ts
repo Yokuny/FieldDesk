@@ -1,4 +1,3 @@
-import type { SubscriptionPlan } from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 import type { AsaasClient } from '../../providers/asaas-client.js';
@@ -47,17 +46,18 @@ export const asaasWebhookSchema = z.object({ event: z.string(), payment: asaasPa
 
 export type AsaasWebhook = z.infer<typeof asaasWebhookSchema>;
 
-export type BillingTenant = {
+// The dates a payment moves: the access and the modules of its plan (AD-275, AD-329).
+export const ACCESS_DATES = ['accessUntil', 'automationUntil', 'prospectingUntil'] as const;
+export type AccessDates = Partial<Record<(typeof ACCESS_DATES)[number], Date>>;
+
+export type BillingTenant = AccessDates & {
   id: string;
   name: string;
   document: string;
-  accessUntil?: Date;
-  automationUntil?: Date;
-  prospectingUntil?: Date;
   billing?: {
     customerId?: string;
     subscriptionId?: string;
-    subscriptionPlan?: SubscriptionPlan;
+    pendingSubscriptionId?: string;
     trialPaymentId?: string;
     trialInvoiceUrl?: string;
     paidAt?: Date;

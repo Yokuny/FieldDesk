@@ -64,7 +64,7 @@ describe('createAsaasClient', () => {
     expect(fetchImpl.mock.calls.map((call) => call[0])).toEqual([
       'https://asaas/v3/payments/pay_1/pixQrCode',
       'https://asaas/v3/payments/pay_1/identificationField',
-      'https://asaas/v3/payments?customer=cus_1&limit=10',
+      'https://asaas/v3/payments?customer=cus_1&limit=100',
     ]);
   });
 

@@ -1,10 +1,4 @@
-import {
-  type DocumentTextStyle,
-  REPORT_FONTS,
-  SUBSCRIPTION_PLANS,
-  type SubscriptionPlan,
-  TEXT_ALIGNMENTS,
-} from '@fielddesk/contracts';
+import { type DocumentTextStyle, REPORT_FONTS, TEXT_ALIGNMENTS } from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 export type TenantStatus = 'provisioned' | 'active' | 'suspended';
@@ -12,8 +6,9 @@ export type TenantStatus = 'provisioned' | 'active' | 'suspended';
 // AD-230: Asaas data the payment reconciliation needs.
 export type TenantBilling = {
   customerId?: string;
+  // AD-401: the subscription that renews, and the new one still waiting for its first payment.
   subscriptionId?: string;
-  subscriptionPlan?: SubscriptionPlan;
+  pendingSubscriptionId?: string;
   trialPaymentId?: string;
   trialInvoiceUrl?: string;
   paidAt?: Date;
@@ -82,7 +77,7 @@ const tenantSchema = new Schema<TenantDocument>(
         {
           customerId: String,
           subscriptionId: String,
-          subscriptionPlan: { type: String, enum: SUBSCRIPTION_PLANS },
+          pendingSubscriptionId: String,
           trialPaymentId: String,
           trialInvoiceUrl: String,
           paidAt: Date,

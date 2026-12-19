@@ -1,6 +1,6 @@
 import { Tenant } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
-import type { BillingTenant } from './billing.schema.js';
+import type { AccessDates, BillingTenant } from './billing.schema.js';
 
 const toBillingTenant = (tenant: {
   _id: { toString: () => string };
@@ -43,35 +43,29 @@ export const updateBilling = async (tenantId: string, data: Partial<NonNullable<
     await Tenant.updateOne({ _id: tenantId }, { $set: set });
   });
 
-// The paid modules a plan extends with the access (AD-275, AD-329).
-export type PlanModules = { automation: boolean; prospecting: boolean };
-
-// The dates a plan moves: the access and those of its modules. Only these, so a refund of a plan without a module
-// never writes that module's date.
-const datesOf = (accessUntil: Date, modules: PlanModules) => ({
-  accessUntil,
-  ...(modules.automation ? { automationUntil: accessUntil } : {}),
-  ...(modules.prospecting ? { prospectingUntil: accessUntil } : {}),
-});
-
-// $max: the same payment received twice (or CONFIRMED then RECEIVED) gives the same date. Paid, nothing is
-// pending any more: the plans screen stops checking Asaas (AD-251).
-export const extendAccess = async (tenantId: string, accessUntil: Date, modules: PlanModules) =>
-  withDbTiming('billing.extendAccess', async () => {
+// AD-401: the pending subscription becomes the live one, unless another has taken its place meanwhile.
+export const setLiveSubscription = async (tenantId: string, subscriptionId: string) =>
+  withDbTiming('billing.setLiveSubscription', async () => {
     await Tenant.updateOne(
-      { _id: tenantId },
-      {
-        $max: datesOf(accessUntil, modules),
-        $set: { 'billing.paidAt': new Date() },
-        $unset: { 'billing.pendingSince': 1 },
-      },
+      { _id: tenantId, 'billing.pendingSubscriptionId': subscriptionId },
+      { $set: { 'billing.subscriptionId': subscriptionId }, $unset: { 'billing.pendingSubscriptionId': 1 } },
     );
   });
 
-// AD-232: $min — refund or chargeback brings the access back to the start of the period it had paid.
-export const revokeAccess = async (tenantId: string, accessUntil: Date, modules: PlanModules) =>
-  withDbTiming('billing.revokeAccess', async () => {
-    await Tenant.updateOne({ _id: tenantId }, { $min: datesOf(accessUntil, modules) });
+// $max: the same payment received twice (or CONFIRMED then RECEIVED) gives the same date. Paid, nothing is
+// pending any more: the plans screen stops checking Asaas (AD-251).
+export const extendAccess = async (tenantId: string, dates: AccessDates) =>
+  withDbTiming('billing.extendAccess', async () => {
+    await Tenant.updateOne(
+      { _id: tenantId },
+      { $max: dates, $set: { 'billing.paidAt': new Date() }, $unset: { 'billing.pendingSince': 1 } },
+    );
+  });
+
+// AD-402: only while the date is the one read, so a payment that arrived meanwhile wins.
+export const lowerAccess = async (tenantId: string, key: keyof AccessDates, current: Date, until: Date) =>
+  withDbTiming('billing.lowerAccess', async () => {
+    await Tenant.updateOne({ _id: tenantId, [key]: current }, { $set: { [key]: until } });
   });
 
 // AD-275, AD-329: until when the office has each paid module (absent = never had it).

@@ -52,7 +52,7 @@ export const createAuthRouter = (deps: AuthRouterDeps): Router => {
   // No validToken: signing out has to work (and clear the cookie) even with the
   // session already invalid.
   router.post('/signout', authController.signout);
-  router.get('/session', deps.validToken, authController.session);
+  router.get('/session', deps.validToken, authController.session(deps.asaas));
   router.get(
     '/users',
     deps.validToken,

@@ -167,7 +167,7 @@ export const buildApp = (
   app.use('/tenant/activity-log', createActivityLogRouter({ validToken }));
   app.use('/tenant', createTeamInviteRouter({ validToken, mailProvider, inviteBaseUrl }));
   app.use('/invites', createInviteRouter());
-  app.use('/auth', createAuthRouter({ validToken, mailProvider, accessUrl: `${env.CORS_ORIGIN}/auth` }));
+  app.use('/auth', createAuthRouter({ validToken, mailProvider, accessUrl: `${env.CORS_ORIGIN}/auth`, asaas }));
   app.use(
     '/billing',
     createBillingRouter({

@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import type { Role } from '@fielddesk/contracts';
 import { connect, disconnect, hashToken, Session, Tenant, User, wallClockToUtc } from '@fielddesk/db';
+import { createLogMailProvider } from '@fielddesk/mail';
 import cookieParser from 'cookie-parser';
 import express from 'express';
 import * as jwt from 'jsonwebtoken';
@@ -11,7 +12,7 @@ import { createAuthMiddleware } from '../../middlewares/authentication.middlewar
 import { errorHandler } from '../../middlewares/error-handler.middleware.js';
 import { type AsaasClient, type AsaasPayment, AsaasUnavailableError } from '../../providers/asaas-client.js';
 import { buildAuthDeps } from './auth.deps.js';
-import { getSessionView } from './auth.service.js';
+import { createAuthRouter } from './auth.router.js';
 import { createBillingRouter } from './billing.router.js';
 
 const DEVICE = 'test-agent';
@@ -54,9 +55,7 @@ const buildTestApp = (asaas?: AsaasClient) => {
   app.get('/closed-check', validToken, (_req, res) => {
     res.json({ ok: true });
   });
-  app.get('/session-check', validToken, async (req, res) => {
-    res.json(await getSessionView(req.tenantUser));
-  });
+  app.use('/auth', createAuthRouter({ validToken, mailProvider: createLogMailProvider(), accessUrl: '/auth', asaas }));
   app.use(errorHandler);
   return app;
 };
@@ -189,7 +188,7 @@ describe('billing routes (AD-230)', () => {
     expect(again.body.message).toBe('trial_unavailable');
   });
 
-  it('subscription: the second one replaces the first, renewals extend from the due date plus 5 days (CHK-08)', async () => {
+  it('subscription: changing plan before paying drops the unpaid one; renewals extend from the due date plus 5 days (CHK-08)', async () => {
     const { tenant, cookie } = await seed();
     const asaas = fakeAsaas();
     const app = buildTestApp(asaas);
@@ -202,19 +201,59 @@ describe('billing routes (AD-230)', () => {
     expect(asaas.deleteSubscription).toHaveBeenCalledWith('sub_1');
     expect(asaas.createSubscription).toHaveBeenLastCalledWith(expect.objectContaining({ externalReference: 'yearly' }));
 
-    // A replaced subscription from before AD-351 (no plan in the charge) grants nothing, and is logged.
+    // A charge without the plan of its subscription (AD-351) grants nothing, and is logged.
     await webhook(app, { id: 'pay_9', subscription: 'sub_1', dueDate: '2026-11-18' });
     expect((await Tenant.findById(tenant._id).lean())?.billing?.paidAt).toBeUndefined();
     expect(String(logged.mock.calls.at(-1)?.[0])).toContain('unknown_subscription');
 
-    await webhook(app, { id: 'pay_10', subscription: 'sub_2', dueDate: '2026-11-18' });
+    const payment = { id: 'pay_10', subscription: 'sub_2', externalReference: 'yearly', dueDate: '2026-11-18' };
+    await webhook(app, payment);
     // CONFIRMED then RECEIVED of the same charge: same date (idempotent).
-    await webhook(app, { id: 'pay_10', subscription: 'sub_2', dueDate: '2026-11-18' }, 'PAYMENT_RECEIVED');
+    await webhook(app, payment, 'PAYMENT_RECEIVED');
     const saved = await Tenant.findById(tenant._id).lean();
     expect(saved?.accessUntil).toEqual(dayStart('2027-11-23'));
 
     const open = await request(app).get('/closed-check').set('Cookie', cookie).set('User-Agent', DEVICE);
     expect(open.status).toBe(200);
+  });
+
+  it('AD-401: the paid subscription stays alive until the new one is paid, even if Asaas fails to remove it', async () => {
+    const { tenant, cookie } = await seed();
+    const asaas = fakeAsaas();
+    const app = buildTestApp(asaas);
+    const pay = (plan: string) =>
+      request(app).post('/billing/pay').set('Cookie', cookie).set('User-Agent', DEVICE).send({ plan });
+    const billing = async () => (await Tenant.findById(tenant._id).lean())?.billing;
+    const charge = (id: string, subscription: string, externalReference: string, dueDate = '2026-11-18') => ({
+      id,
+      subscription,
+      externalReference,
+      dueDate,
+    });
+
+    await pay('monthly');
+    await webhook(app, charge('pay_a', 'sub_1', 'monthly'));
+    expect(await billing()).toMatchObject({ subscriptionId: 'sub_1' });
+    expect((await billing())?.pendingSubscriptionId).toBeUndefined();
+
+    // Two upgrades abandoned on the invoice: only the unpaid one goes away, and the paid plan keeps renewing.
+    await pay('automation_monthly');
+    await pay('complete_monthly');
+    expect(asaas.deleteSubscription.mock.calls).toEqual([['sub_2']]);
+    await webhook(app, charge('pay_b', 'sub_1', 'monthly', '2026-12-18'));
+    expect(await billing()).toMatchObject({ subscriptionId: 'sub_1', pendingSubscriptionId: 'sub_3' });
+    expect(asaas.deleteSubscription.mock.calls).toEqual([['sub_2']]);
+
+    // The upgrade is paid with Asaas failing: the webhook still answers 200 and the next event removes the old one.
+    asaas.deleteSubscription.mockRejectedValueOnce(new AsaasUnavailableError(500));
+    const upgrade = charge('pay_c', 'sub_3', 'complete_monthly', '2026-12-20');
+    expect((await webhook(app, upgrade)).status).toBe(200);
+    expect((await Tenant.findById(tenant._id).lean())?.prospectingUntil).toEqual(dayStart('2027-01-25'));
+    expect(await billing()).toMatchObject({ subscriptionId: 'sub_1', pendingSubscriptionId: 'sub_3' });
+    await webhook(app, upgrade, 'PAYMENT_RECEIVED');
+    expect(asaas.deleteSubscription).toHaveBeenLastCalledWith('sub_1');
+    expect(await billing()).toMatchObject({ subscriptionId: 'sub_3' });
+    expect((await billing())?.pendingSubscriptionId).toBeUndefined();
   });
 
   it('AD-351: a replaced subscription still grants and takes back what its charge paid', async () => {
@@ -254,24 +293,25 @@ describe('billing routes (AD-230)', () => {
 
   it('premium (AD-275): troca o plano base, estende o acesso e o módulo; a sessão mostra o módulo; estorno tira os dois', async () => {
     const { tenant, cookie } = await seed();
-    const asaas = fakeAsaas();
-    const app = buildTestApp(asaas);
+    const app = buildTestApp(fakeAsaas());
     const pay = (plan: string) =>
       request(app).post('/billing/pay').set('Cookie', cookie).set('User-Agent', DEVICE).send({ plan });
     const saved = async () => Tenant.findById(tenant._id).lean();
 
     await pay('monthly');
     await pay('automation_monthly');
-    expect(asaas.deleteSubscription).toHaveBeenCalledWith('sub_1');
-    expect((await saved())?.billing?.subscriptionPlan).toBe('automation_monthly');
-
-    const payment = { id: 'pay_p', subscription: 'sub_2', dueDate: '2026-11-18' };
+    const payment = {
+      id: 'pay_p',
+      subscription: 'sub_2',
+      externalReference: 'automation_monthly',
+      dueDate: '2026-11-18',
+    };
     await webhook(app, payment);
     expect((await saved())?.accessUntil).toEqual(dayStart('2026-12-23'));
     expect((await saved())?.automationUntil).toEqual(dayStart('2026-12-23'));
 
-    const session = await request(app).get('/session-check').set('Cookie', cookie).set('User-Agent', DEVICE);
-    expect(session.body.tenant.automationUntil).toBe(dayStart('2026-12-23').toISOString());
+    const session = await request(app).get('/auth/session').set('Cookie', cookie).set('User-Agent', DEVICE);
+    expect(session.body.data.tenant.automationUntil).toBe(dayStart('2026-12-23').toISOString());
 
     await webhook(app, payment, 'PAYMENT_REFUNDED');
     expect((await saved())?.automationUntil).toEqual(dayStart('2026-11-18'));
@@ -279,7 +319,7 @@ describe('billing routes (AD-230)', () => {
     expect((await saved())?.prospectingUntil).toBeUndefined();
   });
 
-  it('pacote completo (AD-329): com acesso e Automação já em dia, ainda estende a Prospecção; estorno tira os três', async () => {
+  it('pacote completo (AD-329): com acesso e Automação já em dia, ainda estende a Prospecção; estorno tira só o que ele deu', async () => {
     const { tenant, cookie } = await seed();
     const asaas = fakeAsaas();
     const app = buildTestApp(asaas);
@@ -292,23 +332,27 @@ describe('billing routes (AD-230)', () => {
     );
 
     await pay('complete_monthly');
-    expect((await saved())?.billing?.subscriptionPlan).toBe('complete_monthly');
     expect(asaas.createSubscription).toHaveBeenCalledWith(expect.objectContaining({ valueCents: 12000 }));
 
-    const payment = { id: 'pay_c', subscription: 'sub_1', dueDate: '2026-11-18' };
+    const payment = {
+      id: 'pay_c',
+      subscription: 'sub_1',
+      externalReference: 'complete_monthly',
+      dueDate: '2026-11-18',
+    };
     await webhook(app, payment);
     expect(await saved()).toMatchObject({
       accessUntil: dayStart('2027-01-10'),
       automationUntil: dayStart('2027-01-10'),
       prospectingUntil: dayStart('2026-12-23'),
     });
-    const session = await request(app).get('/session-check').set('Cookie', cookie).set('User-Agent', DEVICE);
-    expect(session.body.tenant.prospectingUntil).toBe(dayStart('2026-12-23').toISOString());
+    const session = await request(app).get('/auth/session').set('Cookie', cookie).set('User-Agent', DEVICE);
+    expect(session.body.data.tenant.prospectingUntil).toBe(dayStart('2026-12-23').toISOString());
 
     await webhook(app, payment, 'PAYMENT_REFUNDED');
     expect(await saved()).toMatchObject({
-      accessUntil: dayStart('2026-11-18'),
-      automationUntil: dayStart('2026-11-18'),
+      accessUntil: dayStart('2027-01-10'),
+      automationUntil: dayStart('2027-01-10'),
       prospectingUntil: dayStart('2026-11-18'),
     });
   });
@@ -354,8 +398,9 @@ describe('billing routes (AD-230)', () => {
     const accessOf = async () => (await Tenant.findById(tenant._id).lean())?.accessUntil;
     await request(app).post('/billing/pay').set('Cookie', cookie).set('User-Agent', DEVICE).send({ plan: 'monthly' });
 
-    const first = { id: 'pay_a', subscription: 'sub_1', dueDate: '2026-11-18', confirmedDate: '2026-11-18' };
-    const second = { id: 'pay_b', subscription: 'sub_1', dueDate: '2026-12-18', confirmedDate: '2026-12-18' };
+    const monthly = { subscription: 'sub_1', externalReference: 'monthly' };
+    const first = { ...monthly, id: 'pay_a', dueDate: '2026-11-18', confirmedDate: '2026-11-18' };
+    const second = { ...monthly, id: 'pay_b', dueDate: '2026-12-18', confirmedDate: '2026-12-18' };
     await webhook(app, first);
     await webhook(app, second);
     expect(await accessOf()).toEqual(dayStart('2027-01-23'));
@@ -382,7 +427,7 @@ describe('billing routes (AD-230)', () => {
       request(app).post('/billing/pay').set('Cookie', cookie).set('User-Agent', DEVICE).send({ plan });
     await pay('monthly');
     await pay('single_month');
-    const renewal = { id: 'pay_s', subscription: 'sub_1', dueDate: '2026-11-18', confirmedDate: '2026-11-18' };
+    const renewal = { id: 'pay_s', subscription: 'sub_1', externalReference: 'monthly', dueDate: '2026-11-18' };
     const single = { id: 'pay_m', externalReference: 'single_month', dueDate: '2026-11-25', paymentDate: '2026-11-25' };
     await webhook(app, renewal);
     await webhook(app, single, 'PAYMENT_RECEIVED');
@@ -394,6 +439,83 @@ describe('billing routes (AD-230)', () => {
     ] as AsaasPayment[]);
     await webhook(app, renewal, 'PAYMENT_REFUNDED');
     expect((await Tenant.findById(tenant._id).lean())?.accessUntil).toEqual(dayStart('2026-12-30'));
+  });
+
+  it('AD-402: the daily check of the session takes back a refund the webhook did not bring, once', async () => {
+    const { tenant, cookie } = await seed();
+    const asaas = fakeAsaas();
+    const app = buildTestApp(asaas);
+    const saved = async () => Tenant.findById(tenant._id).lean();
+    const monthly = { id: 'pay_a', customer: 'cus_1', subscription: 'sub_1', externalReference: 'monthly' };
+    const yearly = { id: 'pay_b', customer: 'cus_1', subscription: 'sub_2', externalReference: 'complete_yearly' };
+    const charges = (yearlyStatus: string): AsaasPayment[] => [
+      { ...yearly, status: yearlyStatus, dueDate: '2098-12-20' },
+      { ...monthly, status: 'CONFIRMED', dueDate: '2098-12-18' },
+    ];
+    await request(app).post('/billing/pay').set('Cookie', cookie).set('User-Agent', DEVICE).send({ plan: 'monthly' });
+    await webhook(app, { ...monthly, dueDate: '2098-12-18' });
+    await webhook(app, { ...yearly, dueDate: '2098-12-20' });
+    expect(await saved()).toMatchObject({
+      accessUntil: dayStart('2099-12-25'),
+      prospectingUntil: dayStart('2099-12-25'),
+    });
+
+    const day = 24 * 3600_000;
+    const now = Date.now();
+    const clock = vi.spyOn(Date, 'now');
+    const session = async (days: number) => {
+      clock.mockReturnValue(now + days * day);
+      const res = await request(app).get('/auth/session').set('Cookie', cookie).set('User-Agent', DEVICE);
+      expect(res.status).toBe(200);
+    };
+    const checks = (count: number) => vi.waitFor(() => expect(asaas.listPayments).toHaveBeenCalledTimes(count));
+
+    // A chargeback under dispute is taken back too; the month still paid stays, the modules end.
+    asaas.listPayments.mockResolvedValue(charges('CHARGEBACK_DISPUTE'));
+    await session(0);
+    await checks(1);
+    await vi.waitFor(async () =>
+      expect(await saved()).toMatchObject({
+        accessUntil: dayStart('2099-01-23'),
+        automationUntil: dayStart('2098-12-20'),
+        prospectingUntil: dayStart('2098-12-20'),
+      }),
+    );
+    // Same day: no other call to Asaas.
+    await session(0.5);
+    expect(asaas.listPayments).toHaveBeenCalledTimes(1);
+
+    // The refunded charge stays on the list: a date given since then by support is not touched again.
+    await Tenant.updateOne({ _id: tenant._id }, { prospectingUntil: dayStart('2100-01-01') });
+    asaas.listPayments.mockResolvedValue(charges('REFUNDED'));
+    await session(1.1);
+    await checks(2);
+    // Asaas out: the session answers and nothing changes.
+    asaas.listPayments.mockRejectedValueOnce(new AsaasUnavailableError(500));
+    await session(2.2);
+    await checks(3);
+    clock.mockRestore();
+    expect(await saved()).toMatchObject({
+      accessUntil: dayStart('2099-01-23'),
+      prospectingUntil: dayStart('2100-01-01'),
+    });
+  });
+
+  it('refund of another payment keeps the month the trial still pays', async () => {
+    const { tenant, cookie } = await seed();
+    const asaas = fakeAsaas();
+    const app = buildTestApp(asaas);
+    const pay = (plan: string) =>
+      request(app).post('/billing/pay').set('Cookie', cookie).set('User-Agent', DEVICE).send({ plan });
+    await pay('trial');
+    await pay('single_month');
+    const trial = { id: 'pay_1', externalReference: 'trial', dueDate: '2026-11-18', confirmedDate: '2026-11-18' };
+    const single = { id: 'pay_2', externalReference: 'single_month', dueDate: '2026-11-25', paymentDate: '2026-11-25' };
+    await webhook(app, trial);
+    await webhook(app, single, 'PAYMENT_RECEIVED');
+    asaas.listPayments.mockResolvedValue([{ ...trial, customer: 'cus_1', status: 'CONFIRMED' }]);
+    await webhook(app, single, 'PAYMENT_REFUNDED');
+    expect((await Tenant.findById(tenant._id).lean())?.accessUntil).toEqual(dayStart('2026-12-23'));
   });
 
   it('refund of the trial closes the office, even with paidAt already set by the trial itself', async () => {
@@ -455,9 +577,10 @@ describe('billing routes (AD-230)', () => {
     const app = buildTestApp(asaas);
     const view = () => request(app).get('/billing').set('Cookie', cookie).set('User-Agent', DEVICE);
 
-    // Open and nothing pending: no Asaas call.
+    // Open and nothing pending: only the check of the day (AD-402).
     await view();
-    expect(asaas.listPayments).not.toHaveBeenCalled();
+    await view();
+    expect(asaas.listPayments).toHaveBeenCalledTimes(1);
 
     await request(app)
       .post('/billing/pay')
@@ -525,7 +648,14 @@ describe('billing routes (AD-230)', () => {
       { $set: { 'billing.paidAt': new Date('2026-10-01') }, $unset: { 'billing.pendingSince': 1 } },
     );
     asaas.listPayments.mockResolvedValue([
-      { id: 'pay_r', customer: 'cus_1', subscription: 'sub_1', status: 'CONFIRMED', dueDate: '2026-11-18' },
+      {
+        id: 'pay_r',
+        customer: 'cus_1',
+        subscription: 'sub_1',
+        externalReference: 'monthly',
+        status: 'CONFIRMED',
+        dueDate: '2026-11-18',
+      },
     ]);
 
     const view = await request(app).get('/billing').set('Cookie', cookie).set('User-Agent', DEVICE);

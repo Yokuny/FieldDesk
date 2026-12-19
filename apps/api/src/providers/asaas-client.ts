@@ -34,7 +34,8 @@ export type AsaasClient = {
   // The first charge of the subscription, with the invoice the card is taken on.
   firstPayment: (subscriptionId: string) => Promise<AsaasCharge>;
   getPayment: (id: string) => Promise<AsaasPayment>;
-  // The latest charges of the customer; a short wait, since the plans screen asks for them (AD-251).
+  // The latest charges of the customer, as many as Asaas gives at once; a short wait, since the plans screen asks for
+  // them (AD-251).
   listPayments: (customer: string) => Promise<AsaasPayment[]>;
   pixQrCode: (id: string) => Promise<{ encodedImage: string; payload: string; expirationDate: string }>;
   boletoLine: (id: string) => Promise<{ identificationField: string }>;
@@ -121,7 +122,7 @@ export const createAsaasClient = (options: {
       (
         await call<{ data: AsaasPayment[] }>(
           'GET',
-          `/payments?customer=${customer}&limit=10`,
+          `/payments?customer=${customer}&limit=100`,
           undefined,
           CHECK_TIMEOUT_MS,
         )

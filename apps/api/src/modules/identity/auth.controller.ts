@@ -3,8 +3,10 @@ import type { MailProvider } from '@fielddesk/mail';
 import type { Request, Response } from 'express';
 import { clearCookieOptions, cookieOptions } from '../../config/cookie.config.js';
 import { extractToken } from '../../middlewares/authentication.middleware.js';
+import type { AsaasClient } from '../../providers/asaas-client.js';
 import type { ListUsersQuery } from './auth.schema.js';
 import * as authService from './auth.service.js';
+import * as billingService from './billing.service.js';
 
 const deviceOf = (req: Request) => (req.headers['user-agent'] as string | undefined) ?? 'unknown';
 
@@ -47,10 +49,13 @@ export const signout = async (req: Request, res: Response): Promise<void> => {
   res.json(respObj({ message: 'signed_out_successfully' }));
 };
 
-export const session = async (req: Request, res: Response): Promise<void> => {
-  const data = await authService.getSessionView(req.tenantUser);
-  res.json(respObj({ data }));
-};
+export const session =
+  (asaas?: AsaasClient) =>
+  async (req: Request, res: Response): Promise<void> => {
+    const { tenant } = req.tenantUser;
+    res.json(respObj({ data: await authService.getSessionView(req.tenantUser) }));
+    if (asaas && tenant) void billingService.requestCheck(asaas, tenant);
+  };
 
 export const listUsers = async (req: Request, res: Response): Promise<void> => {
   const { active } = req.query as ListUsersQuery;

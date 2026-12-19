@@ -22,6 +22,7 @@ import {
 import type { MailProvider } from '@fielddesk/mail';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
+import type { AsaasClient } from '../../providers/asaas-client.js';
 
 export type {
   AccessKeyVerify,
@@ -58,7 +59,13 @@ export const userDirectoryQuerySchema = z.object({}).strict();
 export const userIdParamSchema = z.object({ id: idSchema }).strict();
 
 // `accessUrl`: screen that receives the link of the access key e-mail (`/auth`).
-export type AuthRouterDeps = { validToken: RequestHandler; mailProvider: MailProvider; accessUrl: string };
+// `asaas`: the session asks for the daily check of the payments (AD-402); absent = not configured.
+export type AuthRouterDeps = {
+  validToken: RequestHandler;
+  mailProvider: MailProvider;
+  accessUrl: string;
+  asaas?: AsaasClient;
+};
 
 export type UserForSignin = {
   id: string;
