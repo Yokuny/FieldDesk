@@ -153,6 +153,12 @@ export const buildApp = (
     res.json(respObj({ data: { service: 'api' } }));
   });
 
+  // Temporary (2026-12-19): the caller's own address as the API sees it behind Railway and Vercel, to fix the per-IP limits.
+  app.get('/client-address', (req, res) => {
+    const { 'x-forwarded-for': forwardedFor, 'x-real-ip': realIp, 'x-vercel-forwarded-for': vercelFor } = req.headers;
+    res.json(respObj({ data: { ip: req.ip, socket: req.socket.remoteAddress, forwardedFor, realIp, vercelFor } }));
+  });
+
   // No validToken (same pattern as /health): Prometheus request and database metrics. Off in
   // production, where the API is public and nothing scrapes it (AD-153).
   if (env.NODE_ENV !== 'production') {
