@@ -65,10 +65,11 @@ export const buildApp = (
   const app = express();
   // Railway puts one proxy in front of the API: `req.ip` is the visitor, so the per-IP limits hold (AD-249).
   app.set('trust proxy', 1);
-  // The API does not announce its framework, and no response is sniffed into another type (AD-285).
+  // The API does not announce its framework, no response is sniffed into another type (AD-285), and the browser
+  // only comes back by HTTPS, for the same two years as the site and the app on Vercel.
   app.disable('x-powered-by');
   app.use((_req, res, next) => {
-    res.set('X-Content-Type-Options', 'nosniff');
+    res.set({ 'X-Content-Type-Options': 'nosniff', 'Strict-Transport-Security': 'max-age=63072000' });
     next();
   });
 

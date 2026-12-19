@@ -22,6 +22,7 @@ describe('buildApp', () => {
 
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ success: true, data: { service: 'api' }, message: '' });
+    expect(res.headers['strict-transport-security']).toBe('max-age=63072000');
   });
 });
 
