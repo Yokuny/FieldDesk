@@ -60,7 +60,8 @@
         "AD-396",
         "AD-397",
         "AD-398",
-        "AD-399"
+        "AD-399",
+        "AD-400"
       ],
       "spec": [
         ".specs/features/pagina-marketing"
@@ -3623,6 +3624,12 @@
       "id": "AD-383",
       "decisao": "A página de apresentação do site usa ilustrações geradas pelo MCP da ElevenLabs (plugin no harness, conta Starter do usuário) no topo, no bl",
       "data": "2026-12-16",
+      "status": "active"
+    },
+    {
+      "id": "AD-400",
+      "decisao": "Os planos da página inicial são uma tabela comparativa, no modelo do shadcnblocks escolhido pelo usuário: uma coluna por plano, uma linha po",
+      "data": "2026-12-19",
       "status": "active"
     },
     {

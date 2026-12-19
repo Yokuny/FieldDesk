@@ -68,3 +68,11 @@ cenas, cena presa e cartões levados pela rolagem andando. **Não conferido**: i
   do painel chegam ao lugar certo; na inicial, sem recarregar.
 - Termos e privacidade: a seção aberta pelo índice e o próprio índice param abaixo do menu fixo.
 - `/preview`, as capturas de tela e as ilustrações antigas não existem mais no site construído.
+
+## Planos em tabela e rodapé (AD-400)
+
+- Em 1440, 1280, 1024, 1023, 768, 390 e 360 px: tabela a partir de 1024 px e cartões abaixo, nada cortado, sem rolagem lateral.
+- A chave troca os três preços e os nomes sem mexer na altura da página, com mouse, toque e teclado.
+- Os catorze detalhes abrem com mouse, toque e teclado, cada um com o seu texto e dentro da tela; Esc fecha e devolve o foco.
+- As marcas da tabela batem com os planos do contrato (`AUTOMATION_PLANS`, `PROSPECTING_PLANS`).
+- Rodapé: colunas Produto, Ajuda e Legal, links legais uma vez só, "Entrar" na linha da conta e o WhatsApp clicável também no símbolo.

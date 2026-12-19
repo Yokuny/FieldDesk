@@ -5,7 +5,7 @@ descricao: A página inicial do site refeita com o produto em movimento, em comp
 data: 2026-12-18
 status: parcial
 areas: [apps/site, packages/i18n, packages/ui]
-decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388, AD-390, AD-391, AD-392, AD-393, AD-394, AD-395, AD-396, AD-397, AD-398, AD-399]
+decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388, AD-390, AD-391, AD-392, AD-393, AD-394, AD-395, AD-396, AD-397, AD-398, AD-399, AD-400]
 spec: [.specs/features/pagina-marketing]
 ---
 
@@ -28,6 +28,8 @@ spec: [.specs/features/pagina-marketing]
 - Página nova no ar em `https://fielddesk.com.br` (`apps/site/src/pages/index.astro`), uma seção por arquivo em
   `apps/site/src/components/home/`.
 - O menu fixo, o fundo branco e o rodapé em bloco valem para todas as páginas do site (AD-399).
+- Planos numa tabela comparativa, em `apps/site/src/components/home/plans.tsx`: no computador, uma coluna por plano e uma
+  linha por recurso; abaixo de 1024 px, um cartão por plano (AD-400).
 
 ## Por que
 
@@ -55,10 +57,17 @@ Lighthouse no celular.
 - [ ] Quando o editor de laudos ou o resumo do processo for ao ar, mover o cartão de "Em breve" para o carrossel.
 - [x] 2026-12-18 — O usuário aprovou a troca (T12) e a página nova virou a inicial (T13).
 - [ ] Conferir a página num iPhone e num Android de verdade; até aqui foram os motores do Chrome e do Safari no computador.
+- [ ] Trocar a ilustração da página Segurança (`apps/site/public/images/security.webp`) por uma foto real, escolhida pelo
+  usuário.
 - [ ] Rever a T14: com a rolagem levando os cartões e o painel de recursos no menu, a busca pode não fazer falta (AD-392).
 
 ## Histórico
 
+- 2026-12-19 — Pedidos do usuário (AD-400). Planos no modelo de tabela do shadcnblocks, com a chave Mensal/Anual na
+  primeira coluna e um botão de detalhe em cada linha, que abre com mouse, toque e teclado. As linhas vêm da lista de
+  recursos do menu (`features.ts`), e o que cada plano tem, do contrato. No celular, o segundo e o terceiro cartão listam só
+  o que acrescentam. No rodapé, a coluna "Legal" entrou no lugar de "Já tenho conta", que virou uma linha própria com
+  "Continue de onde parou." e o "Entrar"; saiu o "Começar" e entrou o WhatsApp no contato.
 - 2026-12-18 — Troca aprovada pelo usuário (AD-399): a página de `/preview` virou a inicial, e as outras oito páginas ganharam
   o menu, o fundo branco e o rodapé novos. Saíram a página anterior, as capturas de tela, seis ilustrações, o cabeçalho e o
   rodapé antigos e 27 textos sem uso.

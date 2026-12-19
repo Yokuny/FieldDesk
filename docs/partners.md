@@ -35,4 +35,5 @@ Descarte domínios de teste (`example`, `evil.com`, `web.test`) e os do próprio
 | Google Agenda (Calendar API e OAuth do Google) | Cópia da agenda no calendário "Field Desk" do Google de cada pessoa vinculada | `packages/google-calendar/src/client.ts` |
 | Google, Instagram e LinkedIn (busca do Google) | Atalhos de busca do advogado (nome + OAB) na página do processo da Prospecção | `apps/web/src/routes/_private/prospecting/details/@components/process-panels.tsx` |
 | Vercel | Hospedagem do site de divulgação (`fielddesk.com.br`) e repasse de `/api/*` para a API (AD-380, AD-381) | `apps/site/vercel.json` |
+| WhatsApp | Conversa com o Field Desk, pelo link do rodapé do site | `apps/site/src/components/site-footer.astro` |
 | ElevenLabs (geração de imagens) | Ilustração da página Segurança do site, gerada uma vez e guardada no repositório (AD-383) | `apps/site/public/images/security.webp` |

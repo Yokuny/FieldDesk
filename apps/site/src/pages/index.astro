@@ -47,9 +47,13 @@ const FAQ = [
   </Section>
   <Safety />
   <Partners />
-  <Section id="plans" title={t('one_price_for_the_whole_office')} lead={t('create_account_with_email_then_plan')}>
+  <section id="plans" class="mx-auto flex w-full max-w-[1160px] flex-col gap-10 px-5 pt-24 lg:gap-16 lg:pt-36">
+    <div class="flex flex-col items-center gap-4 text-center" data-reveal>
+      <SplitTitle text={t('one_price_for_the_whole_office')} size="section" />
+      <p class="lead max-w-2xl text-balance">{t('create_account_with_email_then_plan')}</p>
+    </div>
     <Plans client:visible />
-  </Section>
+  </section>
   <section class="mx-auto grid w-full max-w-[1160px] gap-10 px-5 pt-24 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:pt-36">
     <div data-reveal><SplitTitle text={t('billing_faq_title')} size="section" /></div>
     <FaqList client:visible items={FAQ} />

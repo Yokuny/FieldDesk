@@ -2620,6 +2620,15 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-16
 - **Status**: active
 
+### AD-400
+- **Decision**: Os planos da página inicial são uma tabela comparativa, no modelo do shadcnblocks escolhido pelo usuário: uma coluna por plano, uma linha por recurso com um botão de detalhe, e a chave Mensal/Anual. Abaixo de 1024 px cada plano é um cartão. No rodapé, "Legal" é a terceira coluna, "Já tenho conta" tem uma linha própria com o botão "Entrar", e o contato ganha o WhatsApp.
+- **Reason**: pedido do usuário em 2026-12-19. O detalhe de cada linha abre num popover, e não na dica do modelo, porque a dica não abre com o toque.
+- **Trade-off**: a tabela e os cartões estão os dois no HTML, e a largura da tela escolhe um. Do modelo mudam duas coisas: o plano recomendado segue marcado, como no app, e no celular o segundo e o terceiro cartão listam só o que acrescentam, para não repetir dez linhas. O rodapé deixa de ter "Começar", que continua no menu fixo.
+- **Supersedes**: a AD-395 no ponto do botão da chamada e do "Entrar" no rodapé, e no telefone que ficava de fora.
+- **Scope**: `apps/site/src/components/home/plans.tsx`, `apps/site/src/components/site-footer.astro`, `apps/site/src/pages/index.astro`, `packages/i18n/src/index.ts`.
+- **Date**: 2026-12-19
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `pagina-marketing` — parcial: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18, respostas do usuário recebidas, design e tasks prontos e liberados (AD-386, AD-387, AD-388). T1 a T13 prontas e no ar em `https://fielddesk.com.br` (`validation.md`, AD-399), no visual técnico da AD-390, com os ajustes pedidos pelo usuário (parceiros da AD-391, recursos que andam com a rolagem da AD-392, logo da AD-393, abas e lista pela rolagem da AD-394, fundo branco, rodapé e fileira de parceiros da AD-395, nomes, logos e textos dos parceiros da AD-396 à AD-398). Falta decidir se a busca nos recursos (T14) ainda faz falta e conferir num iPhone e num Android de verdade.

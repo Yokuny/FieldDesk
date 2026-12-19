@@ -127,6 +127,12 @@ const translations: Record<string, string> = {
   inspection_on_paper: 'Vistoria no papel',
   forgotten_fees: 'Honorário esquecido',
   on_yearly_plan: 'no plano anual',
+  to_follow_cases_in_court: 'Para acompanhar os processos na Justiça',
+  to_find_new_services_in_court: 'Para encontrar novos serviços na Justiça',
+  court_suggestions: 'Sugestões para aprovar',
+  nomination_notice: 'Aviso de nomeação',
+  continue_where_you_left_off: 'Continue de onde parou.',
+  whatsapp: 'WhatsApp',
   create_account_with_email_then_plan: 'Crie a conta com o seu e-mail e escolha o plano em seguida.',
   // Home page of the site (MKT, AD-386): `\n` marks where the second, lighter half of a title begins.
   technical_services_management: 'gestão de serviços técnicos',
