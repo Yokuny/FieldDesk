@@ -15,6 +15,8 @@ const escapeHtml = (value: string): string =>
 
 export const send = async (deps: ContactRouterDeps, message: ContactMessage): Promise<void> => {
   if (!deps.inbox) throw new CustomError('contact_not_configured', 503);
+  // Only a robot fills the trap: it gets the same answer as everyone, and nothing is sent.
+  if (message.website) return;
   const field = (label: string, value: string) => `<p><strong>${label}:</strong> ${escapeHtml(value)}</p>`;
   const { sent } = await deps.mailProvider.send(
     deps.inbox,

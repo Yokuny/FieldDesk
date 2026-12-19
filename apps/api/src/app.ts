@@ -63,8 +63,6 @@ export const buildApp = (
   registerAllSubscribers();
 
   const app = express();
-  // Railway puts one proxy in front of the API: `req.ip` is the visitor, so the per-IP limits hold (AD-249).
-  app.set('trust proxy', 1);
   // The API does not announce its framework, no response is sniffed into another type (AD-285), and the browser
   // only comes back by HTTPS, for the same two years as the site and the app on Vercel.
   app.disable('x-powered-by');
@@ -151,12 +149,6 @@ export const buildApp = (
 
   app.get('/health', (_req, res) => {
     res.json(respObj({ data: { service: 'api' } }));
-  });
-
-  // Temporary (2026-12-19): the caller's own address as the API sees it behind Railway and Vercel, to fix the per-IP limits.
-  app.get('/client-address', (req, res) => {
-    const { 'x-forwarded-for': forwardedFor, 'x-real-ip': realIp, 'x-vercel-forwarded-for': vercelFor } = req.headers;
-    res.json(respObj({ data: { ip: req.ip, socket: req.socket.remoteAddress, forwardedFor, realIp, vercelFor } }));
   });
 
   // No validToken (same pattern as /health): Prometheus request and database metrics. Off in

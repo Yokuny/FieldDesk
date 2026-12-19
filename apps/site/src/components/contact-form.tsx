@@ -18,7 +18,7 @@ const SUBJECT_LABELS: Record<ContactSubject, string> = {
   partnership: t('partnerships'),
 };
 const SUBJECT_ITEMS = CONTACT_SUBJECTS.map((value) => ({ value, label: SUBJECT_LABELS[value] }));
-const DEFAULTS: ContactMessage = { name: '', email: '', phone: '', subject: 'support', message: '' };
+const DEFAULTS: ContactMessage = { name: '', email: '', phone: '', subject: 'support', message: '', website: '' };
 
 // PUB-01/02 (AD-249): the message goes by e-mail to the Field Desk. `/api/contact` is the site's own origin: the
 // Vercel passes it to the API (AD-380). The API answers a translation key in `message`, translated here.
@@ -151,6 +151,15 @@ export function ContactForm() {
               <FormMessage />
             </FormItem>
           )}
+        />
+        {/* Trap for robots (AD-406): out of sight, of the keyboard and of screen readers. */}
+        <input
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden
+          className="absolute -left-[9999px]"
+          {...form.register('website')}
         />
         {errorMessage && (
           <ItemDescription role="alert" className="line-clamp-none text-destructive col-span-2 lg:col-span-3">

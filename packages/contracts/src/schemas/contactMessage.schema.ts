@@ -11,6 +11,8 @@ export const contactMessageSchema = z
     phone: z.string().trim().min(8, 'telefone inválido').max(30),
     subject: z.enum(CONTACT_SUBJECTS),
     message: z.string().trim().min(1, 'escreva a mensagem').max(5000),
+    // Trap for robots (AD-406): the form hides it, so a person always leaves it empty.
+    website: z.string().max(500).optional(),
   })
   .strict();
 export type ContactMessage = z.infer<typeof contactMessageSchema>;

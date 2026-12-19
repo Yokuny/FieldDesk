@@ -16,16 +16,15 @@ const MESSAGE = {
 const buildApp = (deps: { inbox?: string; sent?: boolean }) => {
   const mailProvider: MailProvider = { send: vi.fn(async () => ({ sent: deps.sent ?? true })) };
   const app = express();
-  // As in app.ts: the visitor IP comes from the proxy (AD-249).
-  app.set('trust proxy', 1);
   app.use(express.json());
   app.use('/contact', createContactRouter({ mailProvider, inbox: deps.inbox }));
   app.use(errorHandler);
   return { app, send: mailProvider.send as ReturnType<typeof vi.fn> };
 };
 
+// As in production: Railway says who connected; through Vercel, the visitor comes in its own header (AD-406).
 const post = (app: express.Express, ip: string, body: object = MESSAGE) =>
-  request(app).post('/contact').set('X-Forwarded-For', ip).send(body);
+  request(app).post('/contact').set('X-Real-IP', '203.0.113.1').set('X-Vercel-Forwarded-For', ip).send(body);
 
 describe('POST /contact (AD-249)', () => {
   it('sends the message to the configured inbox only, with the visitor text escaped (PUB-02)', async () => {
@@ -46,6 +45,13 @@ describe('POST /contact (AD-249)', () => {
     const { app, send } = buildApp({ inbox: 'contato@fielddesk.com.br' });
     const res = await post(app, '10.0.0.2', { ...MESSAGE, subject: 'spam', to: 'x@y.com' });
     expect(res.status).toBe(400);
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it('answers a robot that filled the trap as sent, without sending (AD-406)', async () => {
+    const { app, send } = buildApp({ inbox: 'contato@fielddesk.com.br' });
+    const res = await post(app, '10.0.0.7', { ...MESSAGE, website: 'https://spam.example' });
+    expect(res.body).toMatchObject({ success: true, data: { sent: true } });
     expect(send).not.toHaveBeenCalled();
   });
 

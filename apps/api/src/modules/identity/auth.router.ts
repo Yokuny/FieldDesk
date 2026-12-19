@@ -2,8 +2,10 @@ import { Router } from 'express';
 import { isAdmin, isMember } from '../../middlewares/authorization.middleware.js';
 import {
   accessKeyRateLimit,
+  accessKeyVisitorRateLimit,
   accessVerifyRateLimit,
   passkeyRateLimit,
+  publicMailRateLimit,
 } from '../../middlewares/rate-limit.middleware.js';
 import { tenantAssignmentCheck } from '../../middlewares/tenant-assign.middleware.js';
 import { validBody, validParams, validParsedQuery } from '../../middlewares/validation.middleware.js';
@@ -28,6 +30,8 @@ export const createAuthRouter = (deps: AuthRouterDeps): Router => {
   // ACE-01/03/04 (AD-155): access by e-mail key, no password.
   router.post(
     '/access-key',
+    publicMailRateLimit,
+    accessKeyVisitorRateLimit,
     accessKeyRateLimit,
     validBody(accessKeyRequestSchema),
     authController.requestAccessKey(deps.mailProvider, deps.accessUrl),

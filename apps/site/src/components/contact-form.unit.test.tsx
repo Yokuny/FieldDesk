@@ -37,6 +37,7 @@ describe('contact form of the site', () => {
       phone: '11 99999-0000',
       subject: 'support',
       message: 'Quero saber do plano anual.',
+      website: '',
     });
     expect(await screen.findByText('Mensagem enviada')).toBeInTheDocument();
   });

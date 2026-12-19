@@ -2,11 +2,21 @@ import type { Request } from 'express';
 import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import { CustomError } from './error-handler.middleware.js';
 
+// Who connected to Railway, which replaces any value the caller sends (AD-406). Without it (development), the socket.
+const connectionIp = (req: Request): string => ipKeyGenerator(req.get('x-real-ip') ?? req.ip ?? 'unknown');
+
+// The visitor: through the site and the app, the connection is Vercel's and the visitor comes in its own header. A
+// direct call can forge that header, so a public route that sends e-mail also has `publicMailRateLimit`.
+const visitorIp = (req: Request): string => {
+  const behindVercel = req.get('x-vercel-forwarded-for');
+  return behindVercel ? ipKeyGenerator(behindVercel) : connectionIp(req);
+};
+
 // Key by normalized e-mail + IP (synchronous — our version does not need the
 // reference's async keyGenerator, which checked the clinic subscription).
 const emailAndIpKeyGenerator = (req: Request): string => {
   const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : 'sem-email';
-  return `${email}:${ipKeyGenerator(req.ip ?? 'unknown')}`;
+  return `${email}:${visitorIp(req)}`;
 };
 
 // The client always gets the same key (`too_many_attempts`); `scope` only
@@ -32,6 +42,11 @@ const rejectWithTooManyRequests = (
 
 // FND-14: protects access (AD-155) and invite; both by normalized e-mail + IP.
 export const accessKeyRateLimit = rejectWithTooManyRequests('access_key');
+// The key goes to any e-mail typed, so one visitor also has a limit over all of them (an office shares the IP).
+export const accessKeyVisitorRateLimit = rejectWithTooManyRequests('access_key_visitor', visitorIp, 20);
+// Every public route that sends e-mail, by connection: room for the visitors that share a Vercel address, and the
+// ceiling of who calls the API directly with a forged visitor.
+export const publicMailRateLimit = rejectWithTooManyRequests('public_mail', connectionIp, 100);
 // Checking the key and creating the office: a body with the link has no e-mail, so the key is
 // mostly the IP — more room than asking for keys. The code itself dies after 5 wrong tries.
 export const accessVerifyRateLimit = rejectWithTooManyRequests('access_verify', emailAndIpKeyGenerator, 20);
@@ -40,8 +55,7 @@ export const passkeyRateLimit = rejectWithTooManyRequests('passkey', emailAndIpK
 export const inviteRateLimit = rejectWithTooManyRequests('invite');
 
 // Contact page (AD-249): public, the e-mail of the form is the visitor's to change — the key is the IP alone.
-const ipKeyOnly = (req: Request): string => `contact:${ipKeyGenerator(req.ip ?? 'unknown')}`;
-export const contactRateLimit = rejectWithTooManyRequests('contact', ipKeyOnly);
+export const contactRateLimit = rejectWithTooManyRequests('contact', visitorIp);
 
 // Feedback (AD-354): 10 per person each hour, after `validToken`. A send that failed does not count, so trying
 // again never spends the limit.
