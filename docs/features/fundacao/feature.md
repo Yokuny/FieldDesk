@@ -97,7 +97,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
-- 2026-12-19 — Checklist de lançamento: cada tela do app num arquivo próprio, com o arquivo inicial de 2,8 MB para 1,0 MB (AD-404). Arquivos do app e do site comparados com os valores dos `.env`: nenhuma chave secreta.
+- 2026-12-19 — Checklist de lançamento: cada tela do app num arquivo próprio, com o arquivo inicial de 2,8 MB para 1,0 MB (AD-404). Em produção, na tela de entrar pelo celular (Lighthouse): desempenho de 64 para 82 a 84, e o conteúdo principal de 5,8 s para 3,6 a 3,8 s. O SEO marca 63 de propósito: o `robots.txt` do app o deixa fora dos buscadores. Arquivos do app e do site comparados com os valores dos `.env`: nenhuma chave secreta.
 - 2026-12-19 — Validação conferida no navegador (Contato, cadastro, agenda, financeiro, partes, varas e cadastro de serviço). Todo formulário tem schema; a atuação do cadastro mostrava a mensagem do Zod em inglês, e o texto padrão passou a ser em português (AD-405).
 - 2026-11-25 — Menu lateral recolhido: o botão de abrir/fechar mostra o atalho `⌘B` no lugar do ícone; aberto, segue o ícone. `SidebarTrigger` (`packages/ui/src/components/sidebar.tsx`) passa a aceitar o conteúdo do botão, com o ícone como padrão.
 - 2026-11-22 — URL sem aspas em texto que parece número (`?q=123`): `parseSearch`/`stringifySearch` próprios em `apps/web/src/router.tsx` e `page`/`limit` com `z.coerce.number()` (AD-257).

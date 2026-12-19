@@ -80,10 +80,16 @@ páginas e elas valem para qualquer visitante, logado ou não (AD-248).
 - [x] 2026-12-19 — Foto do topo da página Sobre, escolhida pelo usuário.
 - [ ] Fundadores (foto, nome e cargo) na página Sobre — a usuária de validação envia.
 
+Limites aceitos (AD-406):
+
+- O teto de 100 pedidos em 15 minutos por conexão soma todos os visitantes que saem pelo mesmo endereço da Vercel: um
+  ataque grande pelo site pode segurar por alguns minutos o Contato e o pedido de chave de todos.
+- Se o navegador ou o gerenciador de senhas preencher sozinho o campo isca, a mensagem some sem aviso.
+
 ## Histórico
 
 - 2026-12-19 — Checklist de lançamento: imagem de prévia, `favicon.ico`, ícone do iPhone, sitemap e `robots.txt`; `/about/` leva a `/about`, e a página 404 deixou de declarar um endereço que não existe (era o único link quebrado, em 335). Plano em `plans/2026-12-19-checklist-lancamento.md`.
-- 2026-12-19 — Limite de envios: em produção todos os visitantes dividiam o mesmo, porque a API via o endereço da Railway. Passa a contar o visitante, e o Contato ganha um campo isca (AD-406).
+- 2026-12-19 — Limite de envios: em produção todos os visitantes dividiam o mesmo, porque a API via o endereço da Railway. Passa a contar o visitante, e o Contato ganha um campo isca (AD-406). Conferido em produção: o mesmo visitante tem a mesma contagem pelo app e direto na API, mesmo inventando o `X-Real-IP`; dois visitantes ao mesmo tempo não foram testados.
 - 2026-12-19 — Análise de visitas e banner de cookies ficam de fora até o sistema próprio de marketing do usuário, com UTM (AD-407).
 - 2026-12-19 — Pedido do usuário: foto aérea de campos no topo da Sobre, no lugar do degradê, e Segurança no mesmo modelo da
   Sobre, num layout só, com o título acima da foto. Em Segurança, os seis assuntos continuam: dois viraram os fatos com o

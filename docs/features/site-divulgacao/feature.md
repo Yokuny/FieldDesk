@@ -2,16 +2,16 @@
 feature: Site de divulgação na raiz do domínio
 slug: site-divulgacao
 descricao: A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva ao cadastro; as páginas públicas saem do app para o site
-data: 2026-12-18
+data: 2026-12-19
 status: parcial
 areas: [apps/site, apps/web, apps/api, packages/contracts, packages/ui]
-decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381, AD-382, AD-383, AD-385, AD-393, AD-396, AD-399, AD-403]
+decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381, AD-382, AD-383, AD-385, AD-393, AD-396, AD-399, AD-403, AD-406, AD-407]
 spec: [.specs/features/site-divulgacao]
 ---
 
 # Site de divulgação na raiz do domínio
 
-**Status**: parcial · **Atualizado**: 2026-12-18 · **Áreas**: `apps/site`, `apps/web`, `apps/api`, `packages/contracts`, `packages/ui`
+**Status**: parcial · **Atualizado**: 2026-12-19 · **Áreas**: `apps/site`, `apps/web`, `apps/api`, `packages/contracts`, `packages/ui`
 
 > Documento vivo. A intenção está em `.specs/features/site-divulgacao/spec.md`.
 > Correlação com o git: `git log --oneline -i --grep='site-divulgacao'`.
@@ -69,6 +69,7 @@ sistema.
 
 ## Histórico
 
+- 2026-12-19 — Sitemap, `robots.txt`, imagem de prévia, ícones e um endereço só por página (sem barra no fim), no checklist de lançamento; detalhe em `paginas-publicas`. Lighthouse no celular, em produção: 99 de desempenho e 100 nos demais.
 - 2026-12-18 — A página de apresentação nova (`pagina-marketing`) entrou no ar, e todas as páginas ganharam o menu fixo, o
   fundo branco e o rodapé em bloco (AD-399). O índice dos termos e da privacidade para abaixo do menu fixo.
 - 2026-12-18 — As páginas Início, Segurança, Novidades e Suporte deixam de citar o serviço de pagamento pelo nome (AD-396).
