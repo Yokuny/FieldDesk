@@ -2,16 +2,16 @@
 feature: Imagem de produção da API e arquivos por perícia
 slug: producao-api
 descricao: API na Railway (Dockerfile com Chromium), web na Vercel e arquivos no S3 em pastas por escritório e por serviço
-data: 2026-12-04
+data: 2026-12-19
 status: parcial
 areas: [apps/api, apps/web, infra]
-decisoes: [AD-119, AD-120, AD-129, AD-146, AD-153, AD-202, AD-339, AD-340]
+decisoes: [AD-119, AD-120, AD-129, AD-146, AD-153, AD-202, AD-339, AD-340, AD-406]
 spec: [.specs/features/producao-api]
 ---
 
 # Imagem de produção da API e arquivos por perícia
 
-**Status**: parcial · **Atualizado**: 2026-12-16 · **Áreas**: `apps/api`, `apps/web`, `infra`
+**Status**: parcial · **Atualizado**: 2026-12-19 · **Áreas**: `apps/api`, `apps/web`, `infra`
 
 > Documento vivo. Hospedagem feita (PRD-02, AD-153); pastas por serviço (PRD-01) feitas com as respostas da usuária de validação
 > (AD-340, `.specs/features/producao-api/design.md`).
@@ -53,6 +53,7 @@ Só existe a imagem de desenvolvimento, e as pastas do storage são por tipo de 
 
 ## Histórico
 
+- 2026-12-19 — Checklist de lançamento: a API passa a mandar HSTS de dois anos e `nosniff` em toda resposta (`apps/api/src/app.ts`); o site e o app já tinham. O endereço do visitante foi medido em produção com uma rota temporária, já apagada (AD-406).
 - 2026-12-16 — Pagamento vencido da Railway tirado do roadmap por decisão do usuário: a API e o worker vão sair da Railway para a Hosteg (São Paulo). Até a mudança, a suspensão da Railway derruba o app.
 - 2026-12-08 — A API ganhou usuário de banco próprio, `fielddesk-api`, com `readWrite` só no banco `fielddesk` (conferido: cria collection, índice e índice de busca), no lugar do administrador do cluster. O deploy de 2026-12-07 tinha falhado porque a `MONGODB_URI` da API ficou com um usuário sem permissão de criar collections; o de 2026-12-08 12:48 UTC subiu. Qual usuário a API usa não tem conferência por fora (o cluster gratuito não lista as conexões por usuário). Cadeia no `.env.prod.local` como `PROD_API_MONGODB_URI`.
 - 2026-12-04 — Conferido em produção no Chrome do usuário (Claude in Chrome): fotos do `002-2026-ETH` no painel do serviço e no registro da vistoria, fotos e assinatura dentro do PDF do termo e logo na tela do Escritório, todos lidos das chaves novas.

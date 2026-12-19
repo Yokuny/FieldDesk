@@ -6,7 +6,7 @@ pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a featur
 
 ## Prioridade — próximos a implementar
 
-Pedido do usuário em 2026-12-06: os mais urgentes, na frente de "Agora" e do checklist de lançamento. Começa pela
+Pedido do usuário em 2026-12-06: os mais urgentes, na frente de "Agora". Começa pela
 spec (`fielddesk-spec-driven`), com as perguntas respondidas antes do design. Dos outros dois pedidos do dia, o relato de
 problema (AD-354, AD-356, AD-357) e o Datajud nos Tribunais de Justiça (AD-353, AD-355) foram entregues: estão em
 "Resolvidos", e as regras do cível com a usuária de validação, em "Validar e confirmar".
@@ -29,6 +29,7 @@ Em paralelo: validação do que já existe pela usuária de validação, com peq
 
 | Item | Notas |
 | --- | --- |
+| Sistema próprio de gestão de marketing, com os parâmetros UTM dos links | Ideia do usuário (2026-12-19), no lugar de uma ferramenta de análise de visitas. Se gravar cookie ou identificador do visitante, rever o banner e a política de privacidade (AD-407) |
 | Automação DJEN: nomeação do próprio escritório na caixa de nomeações, intimações dos serviços com texto e prazo, partes e advogados no preenchimento | Módulo próprio, depois da Prospecção pelo DJEN (AD-320); o Datajud só acompanha os processos do escritório (AD-281) |
 | Cartão dentro do Field Desk em vez da fatura do Asaas | Dados do cartão passariam pela API (PCI-DSS); PIX e boleto já são no Field Desk (AD-251, `cadastro-checkout`) |
 | Assinatura pelo Field Desk: trocar de plano, cancelar e ver faturas | Hoje pelo suporte (`cadastro-checkout`, AD-230) |
@@ -45,20 +46,6 @@ Em paralelo: validação do que já existe pela usuária de validação, com peq
 
 - [ ] Você: trocar a `DATAJUD_API_KEY` na Railway, na API e no worker (e no `.env` local), pela chave publicada em `https://datajud-wiki.cnj.jus.br/api-publica/acesso`. O CNJ mudou a chave e recusa a nossa (401): desde 2026-12-10 nenhum processo recebe movimento do tribunal, e a busca do processo pelo número também falha — `automacao-datajud`, `sugestoes-datajud`
 - [ ] Você: decidir o espaço do banco de produção antes de encher. O cluster nasceu gratuito (M0, limite de 512 MB somando dados e índices) e já tem 227 MB; as publicações do DJEN somam 192 MB em 30 dias, com retenção de 90. No ritmo atual, o limite chega entre o fim de janeiro e o começo de fevereiro de 2027 (estimativa). Subir o plano do Atlas ou guardar menos dias — `prospeccao-djen`, `producao-api`
-
-### Antes do lançamento — checklist
-
-Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. Cada item, ao começar, confere primeiro o que já existe.
-
-- [ ] HSTS na API (`api.fielddesk.com.br`); o redirecionamento para HTTPS nos quatro endereços e o HSTS do site e do app já estão no ar — `producao-api`
-- [ ] Banner de consentimento de cookies: decidir junto com o analytics; hoje o site não grava cookie nenhum — `paginas-publicas`
-- [ ] Imagem de prévia para as redes sociais (`og:image`); título e descrição de compartilhamento já estão em todas as páginas do site — `paginas-publicas`
-- [ ] Favicon: falta no site o ícone do iPhone (`apple-touch-icon`) e o `favicon.ico`; o SVG está nos dois e o app já tem os ícones de instalação — `paginas-publicas`
-- [ ] Sitemap e `robots.txt` (os dois respondem 404 em `https://fielddesk.com.br`) — `paginas-publicas`
-- [ ] Velocidade de carregamento do app (Lighthouse); o site já foi medido no celular: desempenho de 94 a 98 (2026-12-18) — `fundacao`
-- [ ] Validação nos formulários conferida (públicos e do app) — `fundacao`
-- [ ] Proteção contra spam nos formulários públicos: o limite de envios por IP já existe no contato e no cadastro; decidir se precisa de mais uma barreira contra robôs — `paginas-publicas`
-- [ ] Analytics configurado — `paginas-publicas`
 
 ### Ir ao ar — você
 
@@ -132,7 +119,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores do Linho, já que e-mail não lê os tokens (AD-368) — `nome-field-desk`
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
 - [ ] Site: subir para o Astro 7 quando o monorepo sair do Vite 7 (o Astro 7 pede Vite 8, AD-377) — `site-divulgacao`
-- [ ] Contato pelo repasse da Vercel: conferir em produção se o limite por IP conta o visitante ou o IP da Vercel (`trust proxy` de um salto; com a Vercel na frente são dois) — `site-divulgacao`, `paginas-publicas`
 - [ ] Avisar o navegador das passkeys apagadas no servidor (sinal `unknownCredential`/`allAcceptedCredentials` do WebAuthn), para o gerenciador de senhas parar de sugerir as antigas; pede a API distinguir passkey inexistente de outra falha — `acesso-aparelho`
 - [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante); entra na spec das intimações (INT-04) — `movimentacoes-djen`, `intimacoes-djen`
 - [ ] No Histórico de auditoria, a linha "Criou" de um registro já excluído continua link e abre "não encontrado" — `gestao-escritorio`
@@ -158,6 +144,9 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-19 — Checklist de lançamento concluído: HSTS na API (`producao-api`); imagem de prévia, ícones, sitemap, `robots.txt` e links (`paginas-publicas`); app mais leve e validação dos formulários (`fundacao`); campo isca no Contato e limite por visitante no Contato e no pedido de chave (AD-406, `paginas-publicas`)
+- [x] 2026-12-19 — Análise de visitas e banner de cookies: decidido ficar sem os dois até o sistema próprio de marketing (AD-407) — `paginas-publicas`
+- [x] 2026-12-19 — Limite de envios medido em produção: contava o endereço da Railway, o mesmo para todos; passa a contar o visitante (AD-406) — `site-divulgacao`, `paginas-publicas`
 - [x] 2026-12-19 — Foto do topo da página Sobre, escolhida por você, e Segurança no mesmo modelo da Sobre — `paginas-publicas`
 - [x] 2026-12-19 — Foto real na página Segurança, escolhida por você, no lugar da ilustração gerada (AD-403) — `pagina-marketing`
 - [x] 2026-12-19 — Roadmap conferido item por item com o código, o site no ar e o banco de produção (só leitura): os feitos baixados, os feitos em parte só com o que falta — `fundacao`

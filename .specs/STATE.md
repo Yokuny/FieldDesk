@@ -1509,7 +1509,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: sem guardar a mensagem, um e-mail que falha se perde (o visitante vê o erro e tenta de novo); a resposta é feita fora do Ethica, pelo e-mail do visitante.
 - **Scope**: `packages/contracts/src/schemas/contactMessage.schema.ts`, `apps/api/src/modules/contact/`, `apps/api/src/app.ts`, `apps/api/src/config/env.config.ts`, `apps/api/src/middlewares/rateLimit.middleware.ts`, `apps/web/src/routes/_public/`.
 - **Date**: 2026-11-21
-- **Status**: active
+- **Status**: active (leitura do IP pelo `trust proxy` superseded by AD-406)
 
 ### AD-250
 - **Decision**: A página de planos (`/billing`) segue o modelo de preços da Vercel, mantendo o carrossel: três cartões (Teste, Mensal e Anual) com o preço por mês em destaque e a cobrança abaixo (Anual: R$ 51,00/mês, R$ 612,00 cobrados por ano), o que cada plano acrescenta ao anterior com ícone por item, e a ação no rodapé do cartão. A Mensalidade avulsa deixa de ter cartão e coluna próprios e vira a opção "Prefere boleto ou PIX? Pague um mês avulso" dentro do Mensal (mesmo preço; o plano `single_month` continua igual na API). Abaixo dos cartões, três destaques comuns a todos os planos e a comparação com grupos (preço e pagamento, equipe, dia a dia) e cabeçalho fixo no desktop. Supersede a parte visual da AD-247; preços e regras não mudam.
@@ -2827,5 +2827,38 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: a foto mostra um lugar real, com um letreiro em inglês ao fundo. A licença do Unsplash libera o uso comercial sem pedir crédito, mas é de direitos autorais: não trata da imagem das duas pessoas que aparecem, o segurança de costas e uma mulher ao fundo.
 - **Supersedes**: a AD-383, que já não tinha nenhuma outra imagem no ar desde a AD-399.
 - **Scope**: `apps/site/public/images/security.webp`, `apps/site/src/pages/security.astro`, `packages/i18n/src/index.ts`, `docs/partners.md`, `.agents/skills/fielddesk-mcp/SKILL.md`.
+- **Date**: 2026-12-19
+- **Status**: active
+
+### AD-404
+- **Decision**: Cada tela do `apps/web` é um **arquivo próprio** no pacote: o componente da página não é exportado do `index.tsx`/`route.tsx`, e o teste o lê por `Route.options.component`. Três segundos depois de entrar, o app busca em segundo plano os arquivos das outras telas, para o service worker guardá-los. Um endereço de `/assets/` que não existe responde 404, e não o `index.html`.
+- **Reason**: o `autoCodeSplitting` do TanStack Router não separa componente exportado; as 42 telas iam no arquivo inicial (2,8 MB, desempenho 64 no Lighthouse). A busca em segundo plano mantém o campo sem internet (AD-128). Com o `index.html` no lugar de um arquivo de publicação antiga, o navegador recebia uma página onde esperava código.
+- **Trade-off**: a primeira visita ainda baixa o app inteiro, só que depois da tela aberta; sem internet antes dessa busca terminar, uma tela nunca aberta não abre.
+- **Scope**: `apps/web/src/routes/**`, `vercel.json`, `tests/structural/route-split.structural.test.ts`, skill `fielddesk-web-standards`.
+- **Date**: 2026-12-19
+- **Status**: active
+
+### AD-405
+- **Decision**: O texto padrão de validação do Zod é em português e mora em `packages/contracts/src/validation-messages.ts` ("preencha este campo", "valor inválido", "no mínimo/máximo N caracteres"), ligado ao importar o pacote. Mensagem escrita no schema continua valendo na frente dele.
+- **Reason**: campo sem mensagem própria mostrava o texto do Zod em inglês com os valores internos, achado na atuação do cadastro. Um padrão só cobre os schemas de hoje e os próximos.
+- **Trade-off**: é configuração global do Zod: vale para todo processo que importa `@fielddesk/contracts`, inclusive os logs da API.
+- **Scope**: `packages/contracts/src/`.
+- **Date**: 2026-12-19
+- **Status**: active
+
+### AD-406
+- **Decision**: O limite de envios conta o **visitante**: `X-Vercel-Forwarded-For` quando o pedido vem pelo site ou pelo app, e `X-Real-IP` (quem conectou na Railway) quando vem direto. O pedido de chave de acesso ganha um limite por visitante (20 em 15 minutos), além do por e-mail. Toda rota pública que envia e-mail tem um teto por conexão (100 em 15 minutos). O Contato tem um **campo isca**: preenchido, responde como enviado e não envia. Sem CAPTCHA. O `trust proxy` sai.
+- **Reason**: medido em produção em 2026-12-19: o `req.ip` era o endereço da própria Railway, então todos os visitantes dividiam o mesmo limite, e cinco mensagens de qualquer um fechavam o Contato para todos por 15 minutos. O cabeçalho da Vercel pode ser inventado por quem chama a API direto; o da Railway é sempre trocado por ela, e por isso segura o teto.
+- **Trade-off**: depende dos cabeçalhos da Vercel e da Railway; na mudança para a Hosteg (AD-324), medir de novo quem preenche o `X-Real-IP`. Robô feito para o Field Desk passa pelo campo isca e fica só com os limites. Os contadores ficam na memória da API e zeram a cada publicação.
+- **Supersedes**: a AD-249 em como a API lê o IP do visitante (`trust proxy`).
+- **Scope**: `apps/api/src/middlewares/rate-limit.middleware.ts`, `apps/api/src/modules/{contact,identity}/`, `apps/site/src/components/contact-form.tsx`.
+- **Date**: 2026-12-19
+- **Status**: active
+
+### AD-407
+- **Decision**: O site e o app vão ao ar **sem ferramenta de análise de visitas e sem banner de cookies**. A medição de marketing, com os parâmetros UTM dos links, fica para um sistema próprio do usuário, no futuro.
+- **Reason**: escolha do usuário em 2026-12-19. O único cookie é o da sessão de quem entra, estritamente necessário, que não depende de consentimento na LGPD; um banner pediria permissão para nada.
+- **Trade-off**: até lá não se sabe quantas pessoas visitam o site nem de onde vêm. Quando o sistema próprio entrar, se gravar cookie ou identificador de visitante, o banner e a política de privacidade voltam à pauta junto.
+- **Scope**: `apps/site`, `apps/web`.
 - **Date**: 2026-12-19
 - **Status**: active

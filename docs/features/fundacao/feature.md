@@ -2,16 +2,16 @@
 feature: Fundação do Field Desk
 slug: fundacao
 descricao: Base do monorepo (harness, api modular com eventos, web padronizada) e domínio inicial de perícias, agenda, financeiro e prospecção
-data: 2026-11-15
+data: 2026-12-19
 status: parcial
 areas: [apps/api, apps/web, packages/contracts, packages/db, packages/ui, harness, docs, infra, tests]
-decisoes: [AD-001, AD-038, AD-039, AD-036, AD-102, AD-103, AD-104, AD-105, AD-106, AD-107, AD-154, AD-198]
+decisoes: [AD-001, AD-038, AD-039, AD-036, AD-102, AD-103, AD-104, AD-105, AD-106, AD-107, AD-154, AD-198, AD-404, AD-405]
 spec: [.specs/features/fundacao]
 ---
 
 # Fundação do Field Desk
 
-**Status**: parcial · **Atualizado**: 2026-11-18 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`, `packages/ui`, `harness`, `docs`, `infra`, `tests`
+**Status**: parcial · **Atualizado**: 2026-12-19 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`, `packages/ui`, `harness`, `docs`, `infra`, `tests`
 
 > Documento vivo. Onde divergir do plano (congelado), **o código é a fonte da verdade**.
 > Correlação com o git: `git log --oneline -i --grep='fundacao'`.
@@ -97,6 +97,8 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-19 — Checklist de lançamento: cada tela do app num arquivo próprio, com o arquivo inicial de 2,8 MB para 1,0 MB (AD-404). Arquivos do app e do site comparados com os valores dos `.env`: nenhuma chave secreta.
+- 2026-12-19 — Validação conferida no navegador (Contato, cadastro, agenda, financeiro, partes, varas e cadastro de serviço). Todo formulário tem schema; a atuação do cadastro mostrava a mensagem do Zod em inglês, e o texto padrão passou a ser em português (AD-405).
 - 2026-11-25 — Menu lateral recolhido: o botão de abrir/fechar mostra o atalho `⌘B` no lugar do ícone; aberto, segue o ícone. `SidebarTrigger` (`packages/ui/src/components/sidebar.tsx`) passa a aceitar o conteúdo do botão, com o ícone como padrão.
 - 2026-11-22 — URL sem aspas em texto que parece número (`?q=123`): `parseSearch`/`stringifySearch` próprios em `apps/web/src/router.tsx` e `page`/`limit` com `z.coerce.number()` (AD-257).
 - 2026-11-21 — `seed:templates`: biblioteca do escritório com modelos de laudo e parecer em todas as áreas, para a conferência visual (`RUN_BOOK.md`).

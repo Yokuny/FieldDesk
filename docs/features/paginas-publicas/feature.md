@@ -5,7 +5,7 @@ descricao: Rodapé comum das páginas sem login com Sobre, Novidades, Segurança
 data: 2026-11-21
 status: parcial
 areas: [apps/site, apps/web, apps/api, packages/contracts]
-decisoes: [AD-248, AD-249, AD-308, AD-381, AD-403]
+decisoes: [AD-248, AD-249, AD-308, AD-381, AD-403, AD-406, AD-407]
 spec: [.specs/features/paginas-publicas]
 ---
 
@@ -33,7 +33,10 @@ spec: [.specs/features/paginas-publicas]
 - **Suporte**: perguntas de uso e as mesmas perguntas de planos da tela `/billing` do app numa lista só, e o link para o
   Contato.
 - **Contato**: endereço e e-mail do Field Desk no topo e o formulário (nome, e-mail, telefone, assunto e mensagem) que envia a mensagem por e-mail à caixa do
-  Field Desk (`CONTACT_EMAIL`) e mostra "Mensagem enviada" (AD-249). Até 5 envios por IP a cada 15 minutos.
+  Field Desk (`CONTACT_EMAIL`) e mostra "Mensagem enviada" (AD-249). Até 5 envios por visitante
+  a cada 15 minutos e um campo isca contra robôs (AD-406).
+- Link compartilhado com imagem de prévia, ícones em todos os tamanhos, sitemap e `robots.txt`; o app fica fora dos
+  buscadores. Sem análise de visitas e sem banner de cookies, por decisão do usuário (AD-407).
 - **Novidades**: o que mudou no Field Desk, do mais novo ao mais antigo.
 - **Termos de uso** e **Política de privacidade**: versão final escrita a partir do que o sistema faz (dados, parceiros,
   retenção, cookie de sessão, direitos da LGPD), em vigor desde 2026-12-16. O controlador é o MEI do usuário (CNPJ
@@ -55,15 +58,18 @@ páginas e elas valem para qualquer visitante, logado ou não (AD-248).
 - `packages/i18n/src/index.ts` — textos (`about_*`, `security_*`, `support_faq_*`) e `BILLING_FAQ`, comum ao Suporte e
   à tela de planos do app.
 - `packages/contracts/src/schemas/contactMessage.schema.ts` — `contactMessageSchema`, `CONTACT_SUBJECTS`.
-- `apps/api/src/modules/contact/` — `POST /contact` público: limite por IP (`contactRateLimit`), e-mail à
-  `CONTACT_EMAIL` com o texto escapado; a API confia no primeiro proxy (`trust proxy`) para ler o IP do visitante.
+- `apps/api/src/modules/contact/` — `POST /contact` público: limite por visitante (`contactRateLimit`) e por conexão
+  (`publicMailRateLimit`), campo isca `website` e e-mail à `CONTACT_EMAIL` com o texto escapado.
+- `apps/site/src/layouts/page.astro` — endereço canônico, Open Graph e ícones de toda página; a imagem é
+  `apps/site/public/images/share.png`, feita a partir de `brand/logo/share.html`.
+- `apps/site/astro.config.mjs` — sitemap e um endereço só por página, sem barra no fim (com `apps/site/vercel.json`).
 - `apps/site/src/pages/news.astro` — lista das novidades: entrega que o escritório percebe ganha uma linha aqui.
 
 ## Como testar
 
 - `apps/web/src/routes/_public/route.unit.test.tsx` — links do rodapé do app para o site.
 - `apps/site/src/components/contact-form.unit.test.tsx` — envio e erro do Contato.
-- `apps/api/src/modules/contact/contact.router.e2e.test.ts` — envio só à caixa configurada, 400, 503, 502 e 429 por IP.
+- `apps/api/src/modules/contact/contact.router.e2e.test.ts` — envio só à caixa configurada, 400, 503, 502 e 429 por visitante e campo isca.
 - Manual: `CONTACT_EMAIL` no `.env` (com `MAIL_PROVIDER=log` a mensagem aparece no log da API), `pnpm --filter site run
   dev` e enviar pelo `/contact`.
 
@@ -76,6 +82,9 @@ páginas e elas valem para qualquer visitante, logado ou não (AD-248).
 
 ## Histórico
 
+- 2026-12-19 — Checklist de lançamento: imagem de prévia, `favicon.ico`, ícone do iPhone, sitemap e `robots.txt`; `/about/` leva a `/about`, e a página 404 deixou de declarar um endereço que não existe (era o único link quebrado, em 335). Plano em `plans/2026-12-19-checklist-lancamento.md`.
+- 2026-12-19 — Limite de envios: em produção todos os visitantes dividiam o mesmo, porque a API via o endereço da Railway. Passa a contar o visitante, e o Contato ganha um campo isca (AD-406).
+- 2026-12-19 — Análise de visitas e banner de cookies ficam de fora até o sistema próprio de marketing do usuário, com UTM (AD-407).
 - 2026-12-19 — Pedido do usuário: foto aérea de campos no topo da Sobre, no lugar do degradê, e Segurança no mesmo modelo da
   Sobre, num layout só, com o título acima da foto. Em Segurança, os seis assuntos continuam: dois viraram os fatos com o
   texto ao lado, três foram para a grade, e "Encontrou uma falha?" fecha o texto. Saiu a linha "Field Desk · Atualizado

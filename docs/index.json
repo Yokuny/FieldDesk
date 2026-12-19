@@ -2,6 +2,34 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "acesso-email",
+      "feature": "Acesso por e-mail (sem senha)",
+      "descricao": "Entrar e criar o escritório só com o e-mail, pela chave de acesso (link e código) enviada à caixa de e-mail da pessoa",
+      "data": "2026-12-19",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-155",
+        "AD-156",
+        "AD-157",
+        "AD-144",
+        "AD-219",
+        "AD-220",
+        "AD-222",
+        "AD-406"
+      ],
+      "spec": [
+        ".specs/features/acesso-email"
+      ],
+      "planos": [],
+      "doc": "features/acesso-email/feature.md"
+    },
+    {
       "slug": "automacao-datajud",
       "feature": "Automação Datajud (premium)",
       "descricao": "Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa",
@@ -84,6 +112,78 @@
         ".specs/features/cadastro-checkout/plans/2026-12-19-troca-e-conferencia-diaria.md"
       ],
       "doc": "features/cadastro-checkout/feature.md"
+    },
+    {
+      "slug": "fundacao",
+      "feature": "Fundação do Field Desk",
+      "descricao": "Base do monorepo (harness, api modular com eventos, web padronizada) e domínio inicial de perícias, agenda, financeiro e prospecção",
+      "data": "2026-12-19",
+      "status": "parcial",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db",
+        "packages/ui",
+        "harness",
+        "docs",
+        "infra",
+        "tests"
+      ],
+      "decisoes": [
+        "AD-001",
+        "AD-038",
+        "AD-039",
+        "AD-036",
+        "AD-102",
+        "AD-103",
+        "AD-104",
+        "AD-105",
+        "AD-106",
+        "AD-107",
+        "AD-154",
+        "AD-198",
+        "AD-404",
+        "AD-405"
+      ],
+      "spec": [
+        ".specs/features/fundacao"
+      ],
+      "planos": [
+        ".specs/features/fundacao/plans/2026-10-29-fundacao.md"
+      ],
+      "doc": "features/fundacao/feature.md"
+    },
+    {
+      "slug": "producao-api",
+      "feature": "Imagem de produção da API e arquivos por perícia",
+      "descricao": "API na Railway (Dockerfile com Chromium), web na Vercel e arquivos no S3 em pastas por escritório e por serviço",
+      "data": "2026-12-19",
+      "status": "parcial",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "infra"
+      ],
+      "decisoes": [
+        "AD-119",
+        "AD-120",
+        "AD-129",
+        "AD-146",
+        "AD-153",
+        "AD-202",
+        "AD-339",
+        "AD-340",
+        "AD-406"
+      ],
+      "spec": [
+        ".specs/features/producao-api"
+      ],
+      "planos": [
+        ".specs/features/producao-api/plans/2026-11-09-s3-acesso-por-escritorio.md",
+        ".specs/features/producao-api/plans/2026-12-03-pastas-por-servico.md"
+      ],
+      "doc": "features/producao-api/feature.md"
     },
     {
       "slug": "editor-laudos",
@@ -769,36 +869,6 @@
       "doc": "features/prazos-recebimentos/feature.md"
     },
     {
-      "slug": "producao-api",
-      "feature": "Imagem de produção da API e arquivos por perícia",
-      "descricao": "API na Railway (Dockerfile com Chromium), web na Vercel e arquivos no S3 em pastas por escritório e por serviço",
-      "data": "2026-12-04",
-      "status": "parcial",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "infra"
-      ],
-      "decisoes": [
-        "AD-119",
-        "AD-120",
-        "AD-129",
-        "AD-146",
-        "AD-153",
-        "AD-202",
-        "AD-339",
-        "AD-340"
-      ],
-      "spec": [
-        ".specs/features/producao-api"
-      ],
-      "planos": [
-        ".specs/features/producao-api/plans/2026-11-09-s3-acesso-por-escritorio.md",
-        ".specs/features/producao-api/plans/2026-12-03-pastas-por-servico.md"
-      ],
-      "doc": "features/producao-api/feature.md"
-    },
-    {
       "slug": "arquivos-s3",
       "feature": "Arquivos direto no S3",
       "descricao": "Navegador envia e baixa anexos, mídias da vistoria e arquivos do laudo direto do bucket por link assinado de 15 minutos",
@@ -1213,13 +1283,16 @@
         "AD-249",
         "AD-308",
         "AD-381",
-        "AD-403"
+        "AD-403",
+        "AD-406",
+        "AD-407"
       ],
       "spec": [
         ".specs/features/paginas-publicas"
       ],
       "planos": [
-        ".specs/features/paginas-publicas/plans/2026-11-21-paginas-do-rodape.md"
+        ".specs/features/paginas-publicas/plans/2026-11-21-paginas-do-rodape.md",
+        ".specs/features/paginas-publicas/plans/2026-12-19-checklist-lancamento.md"
       ],
       "doc": "features/paginas-publicas/feature.md"
     },
@@ -1244,45 +1317,6 @@
       ],
       "planos": [],
       "doc": "features/tour-guiado/feature.md"
-    },
-    {
-      "slug": "fundacao",
-      "feature": "Fundação do Field Desk",
-      "descricao": "Base do monorepo (harness, api modular com eventos, web padronizada) e domínio inicial de perícias, agenda, financeiro e prospecção",
-      "data": "2026-11-15",
-      "status": "parcial",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db",
-        "packages/ui",
-        "harness",
-        "docs",
-        "infra",
-        "tests"
-      ],
-      "decisoes": [
-        "AD-001",
-        "AD-038",
-        "AD-039",
-        "AD-036",
-        "AD-102",
-        "AD-103",
-        "AD-104",
-        "AD-105",
-        "AD-106",
-        "AD-107",
-        "AD-154",
-        "AD-198"
-      ],
-      "spec": [
-        ".specs/features/fundacao"
-      ],
-      "planos": [
-        ".specs/features/fundacao/plans/2026-10-29-fundacao.md"
-      ],
-      "doc": "features/fundacao/feature.md"
     },
     {
       "slug": "acesso-aparelho",
@@ -1436,33 +1470,6 @@
       ],
       "planos": [],
       "doc": "features/rotina-servico/feature.md"
-    },
-    {
-      "slug": "acesso-email",
-      "feature": "Acesso por e-mail (sem senha)",
-      "descricao": "Entrar e criar o escritório só com o e-mail, pela chave de acesso (link e código) enviada à caixa de e-mail da pessoa",
-      "data": "2026-11-02",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db"
-      ],
-      "decisoes": [
-        "AD-155",
-        "AD-156",
-        "AD-157",
-        "AD-144",
-        "AD-219",
-        "AD-220",
-        "AD-222"
-      ],
-      "spec": [
-        ".specs/features/acesso-email"
-      ],
-      "planos": [],
-      "doc": "features/acesso-email/feature.md"
     },
     {
       "slug": "servicos",
@@ -1703,12 +1710,7 @@
       "doc": "features/laudo-vistoria/feature.md"
     }
   ],
-  "planos_nao_arquivados": [
-    {
-      "arquivo": ".specs/plans/2026-12-19-checklist-lancamento.md",
-      "titulo": "Checklist antes do lançamento"
-    }
-  ],
+  "planos_nao_arquivados": [],
   "specs_sem_registro": [],
   "decisoes": [
     {
@@ -2831,7 +2833,7 @@
       "id": "AD-249",
       "decisao": "A página Contato (`/contact`) segue o modelo shadcnblocks da perita com um formulário (nome, e-mail, telefone, assunto e mensagem) que envia",
       "data": "2026-11-21",
-      "status": "active"
+      "status": "active (leitura do IP pelo `trust proxy` superseded by AD-406)"
     },
     {
       "id": "AD-250",
@@ -3754,6 +3756,30 @@
     {
       "id": "AD-403",
       "decisao": "A página Segurança usa uma foto real, e não uma ilustração gerada. A foto é do Unsplash, escolhida pelo usuário, e fica guardada no repositó",
+      "data": "2026-12-19",
+      "status": "active"
+    },
+    {
+      "id": "AD-404",
+      "decisao": "Cada tela do `apps/web` é um arquivo próprio no pacote: o componente da página não é exportado do `index.tsx`/`route.tsx`, e o teste o lê po",
+      "data": "2026-12-19",
+      "status": "active"
+    },
+    {
+      "id": "AD-405",
+      "decisao": "O texto padrão de validação do Zod é em português e mora em `packages/contracts/src/validation-messages.ts` (\"preencha este campo\", \"valor i",
+      "data": "2026-12-19",
+      "status": "active"
+    },
+    {
+      "id": "AD-406",
+      "decisao": "O limite de envios conta o visitante: `X-Vercel-Forwarded-For` quando o pedido vem pelo site ou pelo app, e `X-Real-IP` (quem conectou na Ra",
+      "data": "2026-12-19",
+      "status": "active"
+    },
+    {
+      "id": "AD-407",
+      "decisao": "O site e o app vão ao ar sem ferramenta de análise de visitas e sem banner de cookies. A medição de marketing, com os parâmetros UTM dos lin",
       "data": "2026-12-19",
       "status": "active"
     }
