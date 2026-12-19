@@ -1,7 +1,7 @@
 ---
 // Section 11: the services and the public data the system runs on (AD-391, docs/partners.md), in a row that goes by alone
-// and along with the finger or the mouse (AD-395). The text names only the widely known ones (AD-396) and stays in one or
-// two broad words, with no detail of how the system is built. The logos come from brand/partners (AD-397).
+// and along with the finger or the mouse (AD-395). Each one is an area of the work with a broad text, with no detail of how
+// the system is built (AD-398). The logos come from brand/partners (AD-397).
 import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
 import { BlocksIcon, ScaleIcon } from 'lucide-react';
@@ -16,17 +16,19 @@ import payment from '../../../../../brand/partners/payment.svg?url&no-inline';
 import routes from '../../../../../brand/partners/routes.svg?url&no-inline';
 import SplitTitle from './split-title.astro';
 
+const LGPD_URL = 'https://www.gov.br/mds/pt-br/acesso-a-informacao/governanca/integridade/campanhas/lgpd';
+const [beforeLgpd, afterLgpd] = t('we_follow_the_lgpd').split('LGPD');
 const PARTNERS = [
-  { name: 'Google', text: t('agenda'), logo: google },
-  { name: t('courts'), text: t('processes'), icon: ScaleIcon },
-  { name: t('map'), text: t('navigation'), logo: map },
-  { name: 'AWS', text: t('storage'), logo: aws },
-  { name: t('routes'), text: t('travel'), logo: routes },
-  { name: t('payment'), text: t('billing_charge'), logo: payment },
+  { name: t('agenda'), text: t('appointments_deadlines_and_reminders'), logo: google },
+  { name: t('courts'), text: t('public_information_of_court_cases'), icon: ScaleIcon },
+  { name: t('localization'), text: t('addresses_maps_and_navigation'), logo: map },
+  { name: t('files'), text: t('management_of_documents_photos_and_media'), logo: aws },
+  { name: t('logistics'), text: t('routes_visits_and_travel'), logo: routes },
+  { name: t('finance'), text: t('financial_management_charges_and_payments'), logo: payment },
   { name: 'IBGE', text: t('public_data'), logo: ibge },
-  { name: t('email'), text: t('communication'), logo: email },
-  { name: t('data'), text: t('security'), logo: database },
-  { name: t('cloud'), text: t('infrastructure'), logo: hosting },
+  { name: t('communication'), text: t('notices_messages_and_support'), logo: email },
+  { name: t('data'), lgpd: true, logo: database },
+  { name: t('infrastructure'), text: t('availability_performance_and_security'), logo: hosting },
 ];
 ---
 
@@ -41,14 +43,17 @@ const PARTNERS = [
       {
         [false, true].map((copy) => (
           <ul class:list={['flex justify-center gap-x-4 gap-y-10 pt-4 pr-4 lg:gap-x-6 lg:pr-6', { 'strip-copy': copy }]} aria-hidden={copy ? 'true' : undefined}>
-            {PARTNERS.map(({ name, text, logo, icon: Icon }) => (
-              <li class="group flex w-36 shrink-0 flex-col items-center gap-1.5 text-center lg:w-44">
+            {PARTNERS.map(({ name, text, lgpd, logo, icon: Icon }) => (
+              <li class="group flex w-36 shrink-0 flex-col items-center gap-1.5 text-center sm:w-44 lg:w-48">
                 <span class="mb-2.5 grid size-28 place-items-center rounded-3xl border bg-linear-to-b from-surface-raised to-sheet text-impact transition duration-400 ease-enter group-hover:-translate-y-2 group-hover:shadow-xl group-hover:shadow-foreground/10 lg:size-34">
                   {logo && <img src={logo} alt="" loading="lazy" draggable="false" class="h-11 w-20 object-contain lg:h-13 lg:w-24" />}
                   {Icon && <Icon className="size-10 lg:size-12" strokeWidth={1.25} aria-hidden />}
                 </span>
                 <h3 class="text-[15px] leading-snug font-semibold tracking-tight text-impact">{name}</h3>
-                <p class="text-[13px] leading-snug text-balance text-muted-foreground">{text}</p>
+                <p class="text-[13px] leading-snug text-balance text-muted-foreground">
+                  {text}
+                  {lgpd && <>{beforeLgpd}<a href={LGPD_URL} draggable="false" tabindex={copy ? -1 : undefined} class="-mx-2 px-2 py-3 text-foreground underline underline-offset-2">LGPD</a>{afterLgpd}</>}
+                </p>
               </li>
             ))}
           </ul>
@@ -65,11 +70,14 @@ const PARTNERS = [
   let x = 0;
 
   row?.addEventListener('pointerdown', (event) => {
+    if ((event.target as Element).closest('a')) return;
     x = event.clientX;
     row.setPointerCapture(event.pointerId);
     row.toggleAttribute('data-held', true);
   });
   row?.addEventListener('lostpointercapture', () => row.removeAttribute('data-held'));
+  // The browser scrolls the row to show the link that got the focus: undone when the focus leaves.
+  row?.addEventListener('focusout', () => row.parentElement?.scrollTo({ left: 0 }));
   row?.addEventListener('pointermove', (event) => {
     const [loop] = row.getAnimations();
     if (!loop || !row.hasPointerCapture(event.pointerId)) return;

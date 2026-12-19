@@ -1,6 +1,6 @@
 # Parceiros
 
-Serviços e dados de terceiros que o Field Desk usa. A lista é a base da seção "Parceiros" da página de marketing (`apps/site/src/components/home/partners.astro`, AD-391): o crédito sai das telas do sistema. Por enquanto a seção está em `/preview`, só com Google, AWS e IBGE pelo nome; os outros aparecem pelo que fazem (AD-396), com os logos de `brand/partners/` (AD-397). Esta lista completa é interna. Serviço que entrar ou sair daqui muda a seção também, e a política de privacidade quando recebe dado de usuário.
+Serviços e dados de terceiros que o Field Desk usa. A lista é a base da seção "Parceiros" da página de marketing (`apps/site/src/components/home/partners.astro`, AD-391): o crédito sai das telas do sistema. Por enquanto a seção está em `/preview`, com os logos de `brand/partners/` (AD-397) e um texto por área ampla, sem o nome do serviço, menos o IBGE (AD-398). Esta lista completa é interna. Serviço que entrar ou sair daqui muda a seção também, e a política de privacidade quando recebe dado de usuário.
 
 Exceção: a atribuição que a licença exige no próprio recurso continua nele (o "© OpenStreetMap" no canto do mapa, `apps/web/src/routes/_private/field/@components/map-leaflet.tsx`).
 

@@ -121,6 +121,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-398** (2026-12-18, active) — Cada placa de parceiro tem como título uma área ampla do trabalho (Agenda, Arquivos, Logística, Financeiro, Comunicação…) e como descrição u
 - **AD-397** (2026-12-18, active) — As placas de parceiros levam os logos que o usuário forneceu, em `brand/partners/`: Google, AWS, IBGE, Google Maps (Mapa), ícone de rotas da
 - **AD-396** (2026-12-18, active) — A seção de parceiros mostra pelo nome só o que todo mundo conhece: Google, AWS e IBGE. Os outros aparecem pelo que fazem, em linguagem comum
 - **AD-395** (2026-12-18, active) — Na página inicial nova, o fundo é branco puro, o rodapé é um bloco azul-marinho de borda a borda e os parceiros passam numa fileira de placa
@@ -130,7 +131,6 @@ _Nenhum._
 - **AD-391** (2026-12-18, active) — A página inicial do site ganha a seção "Parceiros": os serviços e as bases públicas que o sistema usa, cada um com o que faz aqui. É o único
 - **AD-390** (2026-12-18, active) — O visual da página inicial do site é técnico e sóbrio, com a skill `apple-design` como guia. A tela do produto se parece com o app: linha fi
 - **AD-389** (2026-12-18, active) — Transcrição de áudio e resumo dos documentos do serviço com inteligência artificial deixam de estar adiados e viram a feature `editor-laudos
-- **AD-388** (2026-12-18, active) — A página inicial do site pode apresentar função que ainda não existe, só numa seção própria "Em breve", com o selo em cada cartão e sem data
 
 ## Outros documentos
 

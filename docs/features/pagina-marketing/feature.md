@@ -5,7 +5,7 @@ descricao: A página inicial do site refeita com o produto em movimento, em comp
 data: 2026-12-18
 status: em-andamento
 areas: [apps/site, packages/i18n, packages/ui]
-decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388, AD-390, AD-391, AD-392, AD-393, AD-394, AD-395, AD-396, AD-397]
+decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388, AD-390, AD-391, AD-392, AD-393, AD-394, AD-395, AD-396, AD-397, AD-398]
 spec: [.specs/features/pagina-marketing]
 ---
 
@@ -60,6 +60,7 @@ Lighthouse no celular.
 
 ## Histórico
 
+- 2026-12-18 — Textos dos parceiros por área ampla, no modelo dado pelo usuário, com link para a página da LGPD (AD-398).
 - 2026-12-18 — Logos nas placas de parceiros, com os SVGs do usuário em `brand/partners/`, e textos de uma ou duas palavras,
   sem detalhe de como o sistema é feito (AD-397). A seção de segurança deixou de citar São Paulo.
 - 2026-12-18 — Parceiros em linguagem comum (AD-396): só Google, AWS e IBGE pelo nome, os outros pelo que fazem. De doze

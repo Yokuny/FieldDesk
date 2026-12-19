@@ -209,7 +209,8 @@
       animation-direction: reverse;
     }
     /* Not after a touch, which leaves the hover behind. */
-    &[data-held] {
+    &[data-held],
+    &:focus-within {
       animation-play-state: paused;
     }
     @media (hover: hover) {

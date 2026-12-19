@@ -58,7 +58,8 @@
         "AD-394",
         "AD-395",
         "AD-396",
-        "AD-397"
+        "AD-397",
+        "AD-398"
       ],
       "spec": [
         ".specs/features/pagina-marketing"
@@ -3703,6 +3704,12 @@
     {
       "id": "AD-397",
       "decisao": "As placas de parceiros levam os logos que o usuário forneceu, em `brand/partners/`: Google, AWS, IBGE, Google Maps (Mapa), ícone de rotas da",
+      "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-398",
+      "decisao": "Cada placa de parceiro tem como título uma área ampla do trabalho (Agenda, Arquivos, Logística, Financeiro, Comunicação…) e como descrição u",
       "data": "2026-12-18",
       "status": "active"
     }
