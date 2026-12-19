@@ -2622,7 +2622,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 
 ## Handoff
 
-- **Feature**: `pagina-marketing` — em andamento: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18, respostas do usuário recebidas, design e tasks prontos e liberados (AD-386, AD-387, AD-388). T1 a T12 prontas em `/preview` (`validation.md`), no visual técnico da AD-390, com os ajustes pedidos pelo usuário (parceiros da AD-391, recursos que andam com a rolagem da AD-392, logo da AD-393, abas e lista pela rolagem da AD-394); a página no ar só troca na T13, depois de o usuário aprovar, e a busca nos recursos (T14) vem por último.
+- **Feature**: `pagina-marketing` — em andamento: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18, respostas do usuário recebidas, design e tasks prontos e liberados (AD-386, AD-387, AD-388). T1 a T12 prontas em `/preview` (`validation.md`), no visual técnico da AD-390, com os ajustes pedidos pelo usuário (parceiros da AD-391, recursos que andam com a rolagem da AD-392, logo da AD-393, abas e lista pela rolagem da AD-394, fundo branco, rodapé e fileira de parceiros da AD-395, nomes dos parceiros da AD-396); a página no ar só troca na T13, depois de o usuário aprovar, e a busca nos recursos (T14) vem por último.
 - **Feature**: `editor-laudos` — planejada: spec inicial de 2026-12-18 (editor de laudos e resumo do processo, AD-389). Espera as respostas 1 a 8 da usuária de validação e 9 a 12 do usuário; sem código até decidir fornecedor, limite e LGPD.
 
 - **Feature**: `site-divulgacao` — parcial: site no ar em `https://fielddesk.com.br` (T1 a T9, AD-377 a AD-381 e AD-383), páginas públicas fora do app, sem redirecionamento. Vercel, DNS, `www` em 308 e Google Cloud na raiz feitos pelo usuário. Falta o texto final da privacidade e dos termos (pede a nova verificação da marca no Google). A página de marketing nova é a feature `pagina-marketing`.
@@ -2747,5 +2747,23 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Reason**: pedido do usuário em 2026-12-18. No celular são quatro passos curtos, e não doze cartões como nos recursos (AD-392), então a seção parada cabe.
 - **Trade-off**: a página fica 1.536 px mais comprida no computador e 1.152 px no celular. Em tela com menos de 640 px de altura, com "reduzir movimento" ou sem JavaScript não há percurso, e as abas só trocam pelo clique.
 - **Scope**: `apps/site/src/components/home/ways.astro`, `ways.tsx`, `before-after.astro`, `apps/site/src/styles/site.css` (`tabs-stage`, `tabs-run`).
+- **Date**: 2026-12-18
+- **Status**: active
+
+### AD-395
+- **Decision**: Na página inicial nova, o fundo é **branco puro**, o rodapé é um bloco azul-marinho de borda a borda e os parceiros passam numa fileira de placas. O rodapé e a fileira seguem dois modelos do shadcnblocks escolhidos pelo usuário. A chamada final virou a primeira linha do rodapé, e a seção que a trazia saiu. Cada placa tem o ícone do que o serviço faz aqui, com o nome e a descrição sempre à vista.
+- **Reason**: pedido do usuário em 2026-12-18. O modelo do rodapé já começa com chamada e botão: com a seção azul logo acima, seriam duas iguais coladas.
+- **Trade-off**: do modelo do rodapé ficam de fora o telefone, as redes e a assinatura de e-mails, que não existem; no lugar entram o e-mail, o endereço e o "Entrar". Dos parceiros ficam de fora o título em degradê e o brilho colorido (AD-390) e os logos (AD-396).
+- **Supersedes**: o "linho bem claro, quase branco" das respostas de 2026-12-18 na spec, e a AD-391 só no ponto "entram só os nomes, em texto".
+- **Scope**: `apps/site/src/components/home/footer.astro`, `partners.astro`, `site-menu.tsx`, `apps/site/src/layouts/page.astro`, `apps/site/src/styles/site.css`, `brand/logo/field-desk-{tab,wordmark}-reversed.svg`. As páginas no ar mudam só na T13.
+- **Date**: 2026-12-18
+- **Status**: active
+
+### AD-396
+- **Decision**: A seção de parceiros mostra pelo nome só o que todo mundo conhece: **Google**, **AWS** e **IBGE**. Os outros aparecem pelo que fazem, em linguagem comum ("Sistema de e-mail", "Dados dos tribunais", "Rotas"). As páginas de divulgação também deixam de citar o serviço de pagamento. Os ícones das placas serão trocados pelos SVGs que o usuário vai fornecer.
+- **Reason**: pedido do usuário em 2026-12-18. A página fala com quem usa o sistema, e a lista exata de fornecedores só ajuda quem quer copiar.
+- **Trade-off**: continuam com nome a política de privacidade e os termos, que dizem com quem os dados são compartilhados e quem cobra, a tela de planos do app, onde o cliente vê a cobrança, o crédito do mapa exigido pela licença e o botão que abre o Google Maps ou o Waze.
+- **Supersedes**: a AD-391 no ponto em que os serviços entram pelo nome.
+- **Scope**: `apps/site/src/components/home/partners.astro`, `packages/i18n/src/index.ts`, `docs/partners.md` (lista interna, completa).
 - **Date**: 2026-12-18
 - **Status**: active

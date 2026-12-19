@@ -1,37 +1,83 @@
 ---
-// Section 11: the services and the public data the system runs on (AD-391, docs/partners.md). Names only, with what each
-// one does here: the logos have rules of their own.
+// Section 11: the services and the public data the system runs on (AD-391, docs/partners.md), in a row that goes by alone
+// and along with the finger or the mouse (AD-395). Only the widely known names appear; the others are called by what they
+// do here, and every tile has the icon of that, not a logo (AD-396).
 import { t } from '@fielddesk/i18n';
-import Section from './section.astro';
+import { Badge } from '@fielddesk/ui/components/badge';
+import {
+  ArchiveIcon,
+  BlocksIcon,
+  CalendarDaysIcon,
+  CreditCardIcon,
+  DatabaseIcon,
+  GlobeIcon,
+  MailIcon,
+  MapIcon,
+  MapPinnedIcon,
+  RouteIcon,
+  ScaleIcon,
+} from 'lucide-react';
+import SplitTitle from './split-title.astro';
 
 const PARTNERS = [
-  { name: 'DJEN (CNJ)', text: t('partner_court_notices') },
-  { name: 'Datajud (CNJ)', text: t('partner_court_movements') },
-  { name: 'IBGE', text: t('partner_municipalities') },
-  { name: 'Google Agenda', text: t('partner_calendar') },
-  { name: 'OpenStreetMap', text: t('partner_map') },
-  { name: 'OSRM', text: t('partner_route') },
-  { name: 'Google Maps, Waze', text: t('partner_navigation') },
-  { name: 'Asaas', text: t('partner_payment') },
-  { name: 'Resend', text: t('partner_email') },
-  { name: 'Amazon Web Services', text: t('partner_files') },
-  { name: 'MongoDB Atlas', text: t('partner_database') },
-  { name: 'Vercel', text: t('partner_hosting') },
+  { name: 'Google', text: t('partner_google'), icon: CalendarDaysIcon },
+  { name: t('court_data'), text: t('partner_courts'), icon: ScaleIcon },
+  { name: t('map'), text: t('partner_map'), icon: MapIcon },
+  { name: 'AWS', text: t('partner_files'), icon: ArchiveIcon },
+  { name: t('routes'), text: t('partner_route'), icon: RouteIcon },
+  { name: t('payment_system'), text: t('partner_payment'), icon: CreditCardIcon },
+  { name: 'IBGE', text: t('partner_municipalities'), icon: MapPinnedIcon },
+  { name: t('email_system'), text: t('partner_email'), icon: MailIcon },
+  { name: t('database'), text: t('partner_database'), icon: DatabaseIcon },
+  { name: t('hosting'), text: t('partner_hosting'), icon: GlobeIcon },
 ];
 ---
 
-<Section label={t('partners')} title={t('field_desk_does_not_work_alone')} lead={t('services_and_public_data_in_use')}>
-  <div class="flex flex-col gap-5" data-reveal>
-    <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-3 lg:grid-cols-4">
+<section class="mx-auto flex w-full max-w-[1160px] flex-col items-center gap-10 px-5 pt-24 lg:gap-14 lg:pt-36">
+  <div class="flex flex-col items-center gap-4 text-center" data-reveal>
+    <Badge variant="outline" className="h-7 px-3 text-[13px]"><BlocksIcon aria-hidden />{t('partners')}</Badge>
+    <SplitTitle text={t('field_desk_does_not_work_alone')} size="section" />
+    <p class="lead max-w-lg text-balance">{t('what_works_with_the_system')}</p>
+  </div>
+  <div class="strips w-full overflow-hidden" data-scene="loop">
+    <div class="strip touch-pan-y select-none [--time:80s] motion-safe:cursor-grab motion-safe:active:cursor-grabbing" data-drag>
       {
-        PARTNERS.map(({ name, text }) => (
-          <li class="flex min-h-36 flex-col justify-between gap-5 bg-sheet p-4 md:p-5 lg:min-h-40">
-            <h3 class="text-[17px] leading-snug font-semibold tracking-tight text-impact lg:text-lg">{name}</h3>
-            <p class="text-[13px] leading-snug text-muted-foreground lg:text-[14px]">{text}</p>
-          </li>
+        [false, true].map((copy) => (
+          <ul class:list={['flex justify-center gap-x-4 gap-y-10 pt-4 pr-4 lg:gap-x-6 lg:pr-6', { 'strip-copy': copy }]} aria-hidden={copy ? 'true' : undefined}>
+            {PARTNERS.map(({ name, text, icon: Icon }) => (
+              <li class="group flex w-36 shrink-0 flex-col items-center gap-1.5 text-center lg:w-44">
+                <span class="mb-2.5 grid size-28 place-items-center rounded-3xl border bg-linear-to-b from-surface-raised to-sheet text-impact transition duration-400 ease-enter group-hover:-translate-y-2 group-hover:shadow-xl group-hover:shadow-foreground/10 lg:size-34">
+                  <Icon className="size-9 lg:size-10" strokeWidth={1.25} aria-hidden />
+                </span>
+                <h3 class="text-[15px] leading-snug font-semibold tracking-tight text-impact">{name}</h3>
+                <p class="text-[13px] leading-snug text-balance text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ul>
         ))
       }
-    </ul>
-    <p class="text-[13px] text-muted-foreground">{t('names_belong_to_their_owners')}</p>
+    </div>
   </div>
-</Section>
+  <p class="text-center text-[13px] text-muted-foreground">{t('names_belong_to_their_owners')}</p>
+</section>
+
+<script>
+  // The drag moves the time of the same animation that carries the row, so it goes on from where it was left.
+  const row = document.querySelector<HTMLElement>('[data-drag]');
+  let x = 0;
+
+  row?.addEventListener('pointerdown', (event) => {
+    x = event.clientX;
+    row.setPointerCapture(event.pointerId);
+    row.toggleAttribute('data-held', true);
+  });
+  row?.addEventListener('lostpointercapture', () => row.removeAttribute('data-held'));
+  row?.addEventListener('pointermove', (event) => {
+    const [loop] = row.getAnimations();
+    if (!loop || !row.hasPointerCapture(event.pointerId)) return;
+    const turn = Number(loop.effect?.getComputedTiming().duration);
+    const moved = ((x - event.clientX) / (row.offsetWidth / 2)) * turn;
+    x = event.clientX;
+    loop.currentTime = (Number(loop.currentTime) + moved + turn) % turn;
+  });
+</script>

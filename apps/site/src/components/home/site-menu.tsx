@@ -24,7 +24,7 @@ export function SiteMenu() {
   const [menu, setMenu] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-surface-raised/95 backdrop-blur-lg">
+    <header className="sticky top-0 z-40 bg-sheet/95 backdrop-blur-lg">
       <div className="mx-auto flex h-16 w-full max-w-[1160px] items-center gap-6 px-5">
         <Brand />
         <nav className="hidden items-center lg:flex" aria-label={t('menu')}>
@@ -72,7 +72,7 @@ export function SiteMenu() {
             </SheetTrigger>
             <SheetContent
               showCloseButton={false}
-              className="overflow-y-auto overscroll-contain bg-surface-raised data-[side=right]:w-full data-[side=right]:border-l-0 data-[side=right]:sm:max-w-none"
+              className="overflow-y-auto overscroll-contain bg-sheet data-[side=right]:w-full data-[side=right]:border-l-0 data-[side=right]:sm:max-w-none"
             >
               <div className="flex h-16 shrink-0 items-center justify-between px-5">
                 <SheetTitle className="text-base font-semibold">{t('menu')}</SheetTitle>
@@ -93,7 +93,7 @@ export function SiteMenu() {
                   </a>
                 ))}
               </nav>
-              <div className="sticky bottom-0 mt-auto grid grid-cols-2 gap-3 bg-surface-raised px-5 pt-4 pb-6">
+              <div className="sticky bottom-0 mt-auto grid grid-cols-2 gap-3 bg-sheet px-5 pt-4 pb-6">
                 <a href={`${APP_URL}/auth`} className={cn(buttonVariants({ variant: 'outline' }), largeButton)}>
                   {t('sign_in')}
                 </a>

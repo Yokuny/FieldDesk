@@ -55,7 +55,9 @@
         "AD-391",
         "AD-392",
         "AD-393",
-        "AD-394"
+        "AD-394",
+        "AD-395",
+        "AD-396"
       ],
       "spec": [
         ".specs/features/pagina-marketing"
@@ -88,7 +90,8 @@
         "AD-382",
         "AD-383",
         "AD-385",
-        "AD-393"
+        "AD-393",
+        "AD-396"
       ],
       "spec": [
         ".specs/features/site-divulgacao"
@@ -3681,6 +3684,18 @@
     {
       "id": "AD-394",
       "decisao": "Na página inicial, a rolagem também passa as abas de \"Do seu jeito de trabalhar\" e escreve as linhas de \"antes × com o Field Desk\". A seção",
+      "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-395",
+      "decisao": "Na página inicial nova, o fundo é branco puro, o rodapé é um bloco azul-marinho de borda a borda e os parceiros passam numa fileira de placa",
+      "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-396",
+      "decisao": "A seção de parceiros mostra pelo nome só o que todo mundo conhece: Google, AWS e IBGE. Os outros aparecem pelo que fazem, em linguagem comum",
       "data": "2026-12-18",
       "status": "active"
     }

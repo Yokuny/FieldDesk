@@ -73,7 +73,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Escritório ETHICA em produção com assinatura só no banco (sem Asaas): `subscriptionPlan: automation_monthly`, acesso e Automação até 31/12/2027, gravados à mão em 2026-11-22. Antes dessa data, assinar de verdade pelo app ou estender a data, senão o acesso fecha — `automacao-datajud`
 - [ ] Conferir com a usuária de validação: aviso na intenção de pagamento (12548, 12165) e sugestão de recebimento no alvará emitido e na RPV ou precatório pago (AD-274, AD-279) — `automacao-datajud`
 - [ ] Usuária de validação: decidir se o Teste só permite uma pessoa (bloquear convites até o primeiro plano pago); hoje a diferença "Só você" × "Quantas pessoas quiser" está só no texto da tela de planos (AD-247) — `cadastro-checkout`
-- [ ] Seção de parceiros: pronta em `/preview` (AD-391). Quando a página for ao ar (T13), apagar a linha temporária "Parceiros" do `AGENTS.md`; você decide se entram os logos — `pagina-marketing`
+- [ ] Seção de parceiros: pronta em `/preview` (AD-391, AD-396). Quando a página for ao ar (T13), apagar a linha temporária "Parceiros" do `AGENTS.md` — `pagina-marketing`
 - [ ] Usuária de validação: foto do topo e fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
 - [ ] Usuária de validação: revisar os textos da página de planos (posicionamento, perguntas frequentes) — `cadastro-checkout`
 - [ ] Validar com dinheiro de verdade em `https://app.fielddesk.com.br` — `cadastro-checkout`
@@ -86,6 +86,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 ### Validar e confirmar — você (e a usuária de validação)
 
 - [ ] Você: ver `https://fielddesk.com.br/preview` no computador e no celular e aprovar a troca da página inicial — `pagina-marketing`
+- [ ] Você: mandar os SVGs das placas de parceiros, em `brand/partners/` (lista nas pendências da feature) — `pagina-marketing`
+- [ ] Você: decidir se o repositório do GitHub passa a ser privado (hoje é público, com o código e a lista completa de serviços) e se a política de privacidade continua citando cada serviço pelo nome (AD-396) — `pagina-marketing`
 - [ ] Usuária de validação: responder as perguntas 1 a 8 da spec do editor de laudos (`.specs/features/editor-laudos/spec.md`), a começar por como os autos chegam até ela — `editor-laudos`
 - [ ] Você: responder as perguntas 9 a 12 da mesma spec (nome da tela, plano e limite, alcance do resumo, ordem com `laudo-vistoria`) — `editor-laudos`
 - [ ] Você: opinião jurídica sobre segredo de justiça e envio dos autos a um serviço de inteligência artificial, antes do design — `editor-laudos`

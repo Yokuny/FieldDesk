@@ -20,7 +20,7 @@ Os arquivos SVG desta pasta são os originais. Tudo o mais é exportado a partir
 | Logo do Google | `png/field-desk-google-120.png` | Branding da tela de consentimento do Google: o `-square` em 120 px, fundo até a borda |
 | Só o nome | `field-desk-wordmark.svg` | Texto corrido, rodapé, onde o símbolo não cabe |
 
-Cada versão também existe em negativo (`-reversed`, para fundo escuro) e em uma cor (`-black`, `-white` e, no símbolo, `-navy`).
+Em negativo (`-reversed`, para fundo escuro) existem a horizontal, a empilhada, os dois símbolos, o ícone da aba e o nome. No ícone em negativo a placa é branca, então a rota usa o âmbar escuro. Em uma cor (`-black`, `-white` e, nos símbolos, `-navy`) existem a horizontal e os dois símbolos.
 
 O corte pequeno é outro desenho, feito para tamanhos pequenos. Ele mantém o quadro, a água, a rota e o check, e tira as ruas e as etapas, que viram ruído abaixo de 64 px.
 

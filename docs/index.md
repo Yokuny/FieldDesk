@@ -121,6 +121,8 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-396** (2026-12-18, active) — A seção de parceiros mostra pelo nome só o que todo mundo conhece: Google, AWS e IBGE. Os outros aparecem pelo que fazem, em linguagem comum
+- **AD-395** (2026-12-18, active) — Na página inicial nova, o fundo é branco puro, o rodapé é um bloco azul-marinho de borda a borda e os parceiros passam numa fileira de placa
 - **AD-394** (2026-12-18, active) — Na página inicial, a rolagem também passa as abas de "Do seu jeito de trabalhar" e escreve as linhas de "antes × com o Field Desk". A seção
 - **AD-393** (2026-12-18, active) — O logo do site (cabeçalho e rodapé de todas as páginas) é a placa quadrada `field-desk-tab.svg` com o nome `field-desk-wordmark.svg` ao lado
 - **AD-392** (2026-12-18, active) — Os cartões de recursos da página inicial andam de lado com a rolagem da página: a seção fica parada e cada pixel para baixo leva os cartões
@@ -129,8 +131,6 @@ _Nenhum._
 - **AD-389** (2026-12-18, active) — Transcrição de áudio e resumo dos documentos do serviço com inteligência artificial deixam de estar adiados e viram a feature `editor-laudos
 - **AD-388** (2026-12-18, active) — A página inicial do site pode apresentar função que ainda não existe, só numa seção própria "Em breve", com o selo em cada cartão e sem data
 - **AD-387** (2026-12-18, active) — O site continua em Astro com ilhas React (AD-377) e ganha a GSAP 3.15.1 com ScrollTrigger, só em `apps/site` e só em duas cenas: a janela do
-- **AD-386** (2026-12-18, active ("a cena mostra só o que o sistema faz hoje" superseded by AD-388 na seção "Em breve")) — Na página inicial do site, o produto aparece em componentes HTML animados, escritos no quadro final da cena: o JavaScript só anima a partir
-- **AD-385** (2026-12-17, active) — Reforça a AD-308 em todo lugar, e não só na tela: o Field Desk é gestor de serviços técnicos em geral, e o usuário é profissional técnico ou
 
 ## Outros documentos
 

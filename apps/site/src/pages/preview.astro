@@ -8,7 +8,6 @@ import BeforeAfter from '../components/home/before-after.astro';
 import { ComingSoon } from '../components/home/coming-soon.js';
 import Features from '../components/home/features.astro';
 import Field from '../components/home/field.astro';
-import FinalCall from '../components/home/final-call.astro';
 import Hero from '../components/home/hero.astro';
 import Linked from '../components/home/linked.astro';
 import Motion from '../components/home/motion.astro';
@@ -55,6 +54,5 @@ const FAQ = [
     <div data-reveal><SplitTitle text={t('billing_faq_title')} size="section" /></div>
     <FaqList client:visible items={FAQ} />
   </section>
-  <FinalCall />
   <Motion />
 </Page>

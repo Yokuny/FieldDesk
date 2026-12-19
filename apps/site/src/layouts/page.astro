@@ -1,9 +1,11 @@
 ---
 // One layout for every page: language, title and description of its own (SIT-05), header and footer.
 // `wide`: the sections of the page set their own width and reach the edges of the screen.
-// `preview`: the home page while it is built (AD-386), out of the search engines and over the light linen.
+// `preview`: the home page while it is built (AD-386), out of the search engines, over
+// white, and with the menu and the footer that every page gets when it is approved.
 import geist from '@fielddesk/ui/fonts/geist/geist-latin-wght-normal.woff2?url';
 import '../styles/site.css';
+import Footer from '../components/home/footer.astro';
 import { SiteMenu } from '../components/home/site-menu.js';
 import { SiteFooter } from '../components/site-footer.js';
 import { SiteHeader } from '../components/site-header.js';
@@ -27,14 +29,15 @@ const { title, description, wide, preview } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
   </head>
-  <body class={preview ? 'bg-surface-raised text-foreground' : 'bg-background text-foreground'}>
+  <body class={preview ? 'bg-sheet text-foreground' : 'bg-background text-foreground'}>
     {preview && <SiteMenu client:idle />}
     <div class="flex min-h-dvh w-full min-w-0 flex-col px-4 py-6 md:px-6">
       {!preview && <SiteHeader />}
       <main class={wide ? '-mx-4 flex flex-1 flex-col md:-mx-6' : 'mx-auto flex w-full max-w-6xl flex-1 flex-col'}>
         <slot />
       </main>
-      <SiteFooter />
+      {!preview && <SiteFooter />}
     </div>
+    {preview && <Footer />}
   </body>
 </html>

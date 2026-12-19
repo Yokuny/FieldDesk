@@ -9,7 +9,7 @@
 @theme {
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-travel: cubic-bezier(0.5, 0, 0.5, 1);
-  /* The white of the product screens and cards, over the light linen of the page. */
+  /* The white of the product screens and cards, and the white of the page (AD-395). */
   --color-sheet: white;
 }
 
@@ -204,12 +204,18 @@
 
   [data-motion] .strip {
     width: max-content;
-    animation: strip 44s linear infinite;
+    animation: strip var(--time, 44s) linear infinite;
     &[data-back] {
       animation-direction: reverse;
     }
-    &:hover {
+    /* Not after a touch, which leaves the hover behind. */
+    &[data-held] {
       animation-play-state: paused;
+    }
+    @media (hover: hover) {
+      &:hover {
+        animation-play-state: paused;
+      }
     }
     > ul {
       display: flex;

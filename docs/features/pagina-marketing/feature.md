@@ -5,7 +5,7 @@ descricao: A página inicial do site refeita com o produto em movimento, em comp
 data: 2026-12-18
 status: em-andamento
 areas: [apps/site, packages/i18n, packages/ui]
-decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388, AD-390, AD-391, AD-392, AD-393, AD-394]
+decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388, AD-390, AD-391, AD-392, AD-393, AD-394, AD-395, AD-396]
 spec: [.specs/features/pagina-marketing]
 ---
 
@@ -53,13 +53,20 @@ Lighthouse no celular.
 - [ ] Quando o editor de laudos ou o resumo do processo for ao ar, mover o cartão de "Em breve" para o carrossel.
 - [ ] O usuário aprova `https://fielddesk.com.br/preview`, no computador e no celular (T12).
 - [ ] Código, T13 (troca da página no ar) e T14 (busca nos recursos). Na T13, os links do menu (`site-menu.tsx`) passam de `#plans` para `/#plans`,
-  porque ele vai para todas as páginas, e o rodapé se alinha à largura de 1160 px da página.
-  Na T13 também sai a linha temporária "Parceiros" do `AGENTS.md`, porque a seção passa a estar no ar (AD-391).
-- [ ] O usuário decide se a seção de parceiros leva os logos; cada marca tem regra própria de uso (AD-391).
+  porque ele vai para todas as páginas.
+  Na T13 também sai a linha temporária "Parceiros" do `AGENTS.md`, porque a seção passa a estar no ar (AD-391),
+  e o fundo branco e o rodapé `footer.astro` passam a valer para todas as páginas, no lugar de `site-footer.tsx` (AD-395).
+- [ ] O usuário manda os SVGs das placas de parceiros (AD-396), em `brand/partners/`: `google`, `aws` e `ibge` com o logo
+  oficial; `courts`, `map`, `routes`, `payment`, `email`, `database` e `hosting` com um ícone do assunto, sem marca.
 - [ ] Rever a T14: com a rolagem levando os cartões e o painel de recursos no menu, a busca pode não fazer falta (AD-392).
 
 ## Histórico
 
+- 2026-12-18 — Parceiros em linguagem comum (AD-396): só Google, AWS e IBGE pelo nome, os outros pelo que fazem. De doze
+  placas para dez: as duas do Google viraram uma, e as duas bases dos tribunais também.
+- 2026-12-18 — Retorno do usuário na `/preview`: fundo, rodapé e parceiros (AD-395). Fundo branco puro; rodapé novo em
+  `footer.astro`, que leva a chamada final (`final-call.astro` saiu); parceiros numa fileira que anda sozinha, para sob o
+  mouse e acompanha o arraste. O logo ganhou a versão em negativo da placa e do nome, para o bloco azul.
 - 2026-12-18 — Retorno do usuário na `/preview`: logo, abas e lista. O logo do site passa a ser a placa
   `field-desk-tab.svg` com o nome ao lado (AD-393). A rolagem passa as abas, numa seção que fica parada (`ways.astro`),
   e escreve as linhas de "antes × com" em `before-after.astro` (AD-394). Os quatro painéis das abas ocupam o mesmo

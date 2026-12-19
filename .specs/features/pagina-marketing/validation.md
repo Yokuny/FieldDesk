@@ -22,10 +22,10 @@ Cada envio passou por tipos, Biome, testes unitários e estruturais, integraçã
 | MKT-03 AC-02 | `feature-cards.unit.test.tsx`: só Prospecção e Automação processual dizem o plano, e as duas dizem; a aba "Na Justiça" e o painel do menu também dizem |
 | MKT-03 AC-03 | Busca no texto da página: nenhum "perito"; "perícia" só em "Perícia judicial" e na frase da Prospecção |
 | MKT-04 AC-01 | `plans.unit.test.tsx`: preços mensais e anuais e o Teste lidos de `BILLING_PLAN_CENTS` |
-| MKT-04 AC-02 | "Começar" no menu fixo e em seis seções |
+| MKT-04 AC-02 | "Começar" no menu fixo, em cinco seções e no rodapé |
 | MKT-05 AC-01 | Sem rolagem lateral em 360, 390, 768, 1024 e 1440 px |
 | MKT-05 AC-02 | Com "reduzir movimento": nenhuma animação rodando, cena presa vira a ficha montada, nada apagado, em 1440 e 390 px |
-| MKT-05 AC-03 | Lighthouse no perfil de celular: desempenho entre 94 e 97, acessibilidade 100, boas práticas 100, sem troca de posição ao carregar |
+| MKT-05 AC-03 | Lighthouse no perfil de celular: desempenho entre 94 e 98, acessibilidade 100, boas práticas 100, sem troca de posição ao carregar |
 | MKT-05 AC-04 | 43 paradas de Tab, todas visíveis e com anel de foco; painel e menu abrem, fecham com Esc e devolvem o foco |
 | JavaScript desligado (design) | Títulos, preços, cartões de recursos (numa fileira com barra de rolagem) e as quatro abas aparecem. Ficam de fora as respostas das dúvidas, o painel de recursos e o menu do celular, que dependem de abrir |
 | MKT-06 AC-01 | Painel com os onze recursos; cada link desce aos recursos e leva ao cartão, também pelo endereço aberto direto (`#finance`, `#team`) |
@@ -49,6 +49,9 @@ o custo, e lançar a despesa é um clique da pessoa: por isso a faixa diz "Custo
 - Depois do retorno do usuário: logo oficial, cartões de recursos levados pela rolagem e seção de parceiros (AD-391, AD-392).
 - Segundo retorno: logo (AD-393), abas e lista pela rolagem (AD-394). O teste achou as linhas aparecendo prontas antes
   da hora, porque a chegada da fonte refazia o cálculo da rolagem; corrigido com `invalidateOnRefresh`.
+- Terceiro retorno: fundo branco, rodapé em bloco e fileira de parceiros (AD-395). Em 1440, 755, 390 e 360 px a fileira
+  anda, para sob o mouse, acompanha o arraste e o dedo, dá a volta e não prende a rolagem da página; com "reduzir
+  movimento" ou sem JavaScript todos aparecem em grade. O rodapé vai de borda a borda, sem nada cortado.
 - No tablet, os pontos do financeiro ficavam grandes demais.
 - Cabeçalho menos transparente, que ficava acinzentado sobre os blocos azul-marinho.
 
