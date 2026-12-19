@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@astrojs/react": "5.0.7",
+    "@astrojs/sitemap": "3.7.8",
     "@fielddesk/contracts": "workspace:*",
     "@fielddesk/i18n": "workspace:*",
     "@fielddesk/ui": "workspace:*",

@@ -86,6 +86,7 @@ Esse estado não é o logo. Fica reservado para indicar status no produto, como 
 - `*.svg`: os originais.
 - `png/`: PNG transparente em alta resolução.
 - `web/`: favicon (`favicon.svg`, `favicon.ico`, 16/32/48 px), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `maskable-512.png`, `site.webmanifest` e `head-snippet.html`.
+- `share.html`: imagem de prévia do link nas redes sociais (1200×630). Para exportar, abra o arquivo numa janela de 1200×630 e salve a captura em `apps/site/public/images/share.png` (Chrome: `--headless --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --screenshot=<saída> file://<caminho>/share.html`).
 - `board/`: prancha de apresentação (`slides/*.png`, gerada de `board/spec.json`).
 
 - O avatar do workspace e o ícone do serviço da API na Railway apontam para `png/field-desk-tab-1024.png` no GitHub: não renomeie nem mova esse arquivo, e o repositório precisa seguir público.

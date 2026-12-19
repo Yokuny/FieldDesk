@@ -1,4 +1,5 @@
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
@@ -8,7 +9,9 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://fielddesk.com.br',
   output: 'static',
-  integrations: [react()],
+  // One address per page, as the links write it: the canonical, the sitemap and the Vercel redirect agree.
+  trailingSlash: 'never',
+  integrations: [react(), sitemap()],
   server: { port: 14321 },
   vite: {
     // The build starts a Vite server of its own; in the same folder it would erase the libraries of an open `astro dev`.

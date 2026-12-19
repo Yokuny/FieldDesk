@@ -1,0 +1,3 @@
+# The system needs sign-in; what is for search engines is in https://fielddesk.com.br.
+User-agent: *
+Disallow: /

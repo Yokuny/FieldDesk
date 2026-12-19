@@ -1,6 +1,7 @@
 ---
 // One layout for every page: language, title and description of its own (SIT-05), menu and footer.
 // `wide`: the sections of the page set their own width and reach the edges of the screen.
+import { t } from '@fielddesk/i18n';
 import geist from '@fielddesk/ui/fonts/geist/geist-latin-wght-normal.woff2?url';
 import '../styles/site.css';
 import SiteFooter from '../components/site-footer.astro';
@@ -9,20 +10,36 @@ import { SiteMenu } from '../components/site-menu.js';
 export type Props = { title: string; description: string; wide?: boolean };
 
 const { title, description, wide } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+// Picture of the link shared in WhatsApp, LinkedIn and the like (1200×630), drawn from brand/logo/share.html.
+const shareImage = new URL('/images/share.png', Astro.site);
+// The "not found" page answers for any address: it has none of its own.
+const found = url.pathname !== '/404';
 ---
 
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {/* The font comes with the page, so the title does not change its lines when it arrives. */}
     <link rel="preload" as="font" type="font/woff2" href={geist} crossorigin />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {found && <link rel="canonical" href={url} />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Field Desk" />
+    <meta property="og:locale" content="pt_BR" />
+    {found && <meta property="og:url" content={url} />}
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Field Desk: ${t('technical_services_management')}`} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="flex min-h-dvh flex-col bg-sheet text-foreground">
     <SiteMenu client:idle />
