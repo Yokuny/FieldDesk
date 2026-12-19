@@ -1,47 +1,29 @@
 ---
-// How the Field Desk protects the data, only what the system does today, in the shadcnblocks article model: the
-// title, the lead and who signs it centered, the photo, then the sections.
+// How the Field Desk protects the data, only what the system does today.
 import { t } from '@fielddesk/i18n';
-import Page from '../layouts/page.astro';
-
-const sections = [
-  { title: t('security_access_title'), text: t('security_access_text') },
-  { title: t('security_office_title'), text: t('security_office_text') },
-  { title: t('security_roles_title'), text: t('security_roles_text') },
-  { title: t('security_files_title'), text: t('security_files_text') },
-  { title: t('security_payment_title'), text: t('security_payment_text') },
-  { title: t('security_report_title'), text: t('security_report_text') },
-];
-const updatedOn = new Date('2026-12-16T12:00:00Z').toLocaleDateString('pt-BR', { dateStyle: 'long' });
+import Story from '../layouts/story.astro';
 ---
 
-<Page title={`${t('security')} · Field Desk`} description={t('security_description')}>
-  <article class="mx-auto flex w-full max-w-5xl flex-col items-center gap-4 pt-12 text-center">
-    <h1 class="max-w-3xl text-5xl font-semibold text-pretty md:text-6xl">{t('security')}</h1>
-    <p class="max-w-3xl text-lg text-muted-foreground md:text-xl">{t('security_description')}</p>
-    <div class="flex flex-col items-center gap-1 text-sm md:flex-row md:gap-2 md:text-base">
-      <div class="flex items-center gap-2">
-        <img src="/favicon.svg" alt="" class="size-8 rounded-full border" />
-        <span class="font-semibold">Field Desk</span>
-      </div>
-      <span class="text-muted-foreground">{t('updated_on')} {updatedOn}</span>
-    </div>
-    <img
-      src="/images/security.webp"
-      alt={t('security_image_alt')}
-      width="2048"
-      height="1152"
-      class="mt-4 mb-8 aspect-video w-full rounded-lg border object-cover"
-    />
-    <div class="flex w-full max-w-3xl flex-col gap-10 text-left">
-      {
-        sections.map((section) => (
-          <section class="flex flex-col gap-3">
-            <h2 class="text-2xl font-semibold tracking-tight">{section.title}</h2>
-            <p class="text-lg leading-8 text-muted-foreground">{section.text}</p>
-          </section>
-        ))
-      }
-    </div>
-  </article>
-</Page>
+<Story
+  title={t('security')}
+  description={t('security_description')}
+  photo={{ src: '/images/security.webp', alt: t('security_image_alt') }}
+  facts={[
+    { label: t('access'), value: t('security_access_title') },
+    { label: t('privacy'), value: t('security_office_title') },
+  ]}
+  story={[
+    t('security_access_text'),
+    t('security_office_text'),
+    `${t('security_report_title')} ${t('security_report_text')}`,
+  ]}
+  section={{
+    title: t('data_protection'),
+    text: t('security_description'),
+    cards: [
+      { title: t('security_roles_title'), text: t('security_roles_text') },
+      { title: t('security_files_title'), text: t('security_files_text') },
+      { title: t('security_payment_title'), text: t('security_payment_text') },
+    ],
+  }}
+/>

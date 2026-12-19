@@ -5,13 +5,13 @@ descricao: Rodapé comum das páginas sem login com Sobre, Novidades, Segurança
 data: 2026-11-21
 status: parcial
 areas: [apps/site, apps/web, apps/api, packages/contracts]
-decisoes: [AD-248, AD-249, AD-308, AD-381]
+decisoes: [AD-248, AD-249, AD-308, AD-381, AD-403]
 spec: [.specs/features/paginas-publicas]
 ---
 
 # Páginas públicas do rodapé
 
-**Status**: parcial · **Atualizado**: 2026-12-16 · **Áreas**: `apps/site`, `apps/web`, `apps/api`, `packages/contracts`
+**Status**: parcial · **Atualizado**: 2026-12-19 · **Áreas**: `apps/site`, `apps/web`, `apps/api`, `packages/contracts`
 
 > Documento vivo. Spec do formulário de contato em `.specs/features/paginas-publicas/spec.md` e plano em
 > `.specs/features/paginas-publicas/plans/` (congelados).
@@ -24,9 +24,10 @@ spec: [.specs/features/paginas-publicas]
 - O rodapé fecha as páginas sem login do app (Entrar, convite, planos) e todas as do site: marca, promessa do produto,
   colunas **Produto** (Sobre, Novidades, Segurança), **Ajuda** (Suporte, Contato) e **Legal** (Termos de uso,
   Política de privacidade) e o "© ano Field Desk".
-- **Sobre**: dois fatos do produto ao lado da história do Field Desk e a grade "Para quem é o Field Desk" (perito
-  judicial, assistente técnico, equipe do escritório). A grade de parceiros com logos de outras empresas saiu na ida
-  para o site. A foto do topo e os fundadores esperam o material da usuária de validação.
+- **Sobre** e **Segurança** usam o mesmo modelo, `apps/site/src/layouts/story.astro`: título, foto, dois fatos ao lado do
+  texto e uma grade de três cartões. As fotos são do Unsplash, guardadas no repositório (`docs/partners.md`).
+- **Sobre**: a história do Field Desk e a grade "Para quem é o Field Desk" (profissional técnico, trabalho em campo, equipe
+  do escritório). Os fundadores esperam o material da usuária de validação.
 - **Segurança**: entrada sem senha com passkey, dados separados por escritório, papéis conferidos no servidor, arquivos
   privados por escritório e pagamento na fatura do Asaas.
 - **Suporte**: perguntas de uso e as mesmas perguntas de planos da tela `/billing` do app numa lista só, e o link para o
@@ -48,7 +49,7 @@ páginas e elas valem para qualquer visitante, logado ou não (AD-248).
 - `packages/contracts/src/site.ts` — `SITE_FOOTER` (colunas e links) e `SITE_URL`, usados pelo rodapé do app e do site.
 - `apps/web/src/routes/_public/@components/public-footer.tsx` — rodapé do app, com links para o site.
 - `apps/site/src/pages/{about,news,security,support,contact,terms,privacy}.astro` — as páginas; as de texto usam
-  `apps/site/src/layouts/document.astro`.
+  `apps/site/src/layouts/document.astro`, e Sobre e Segurança, `apps/site/src/layouts/story.astro`.
 - `apps/site/src/components/contact-form.tsx` — formulário do Contato, enviado a `/api/contact` (repasse da Vercel
   para a API, AD-380).
 - `packages/i18n/src/index.ts` — textos (`about_*`, `security_*`, `support_faq_*`) e `BILLING_FAQ`, comum ao Suporte e
@@ -70,10 +71,15 @@ páginas e elas valem para qualquer visitante, logado ou não (AD-248).
 
 - [x] 2026-12-09 — `CONTACT_EMAIL` na Railway em `contato@fielddesk.com.br`, com uma mensagem de produção recebida.
 - [x] 2026-12-16 — Grade de parceiros com marcas de outras empresas removida na ida para o site; a seção de parceiros reais fica no `site-divulgacao`.
-- [ ] Foto do topo e fundadores (foto, nome e cargo) da página Sobre — a usuária de validação envia.
+- [x] 2026-12-19 — Foto do topo da página Sobre, escolhida pelo usuário.
+- [ ] Fundadores (foto, nome e cargo) na página Sobre — a usuária de validação envia.
 
 ## Histórico
 
+- 2026-12-19 — Pedido do usuário: foto aérea de campos no topo da Sobre, no lugar do degradê, e Segurança no mesmo modelo da
+  Sobre, num layout só, com o título acima da foto. Em Segurança, os seis assuntos continuam: dois viraram os fatos com o
+  texto ao lado, três foram para a grade, e "Encontrou uma falha?" fecha o texto. Saiu a linha "Field Desk · Atualizado
+  em", que o modelo da Sobre não tem.
 - 2026-12-19 — Segurança com foto real no lugar da ilustração gerada (AD-403).
 - 2026-12-16 — Segurança no modelo de artigo do shadcnblocks: título, descrição e "Field Desk · Atualizado em" centralizados, a ilustração larga (`apps/site/public/images/security.webp`, gerada uma vez na ElevenLabs, já em marinho e âmbar) e as seções abaixo. A descrição passou a falar em serviços (AD-308).
 - 2026-12-16 — Contato e Suporte nos modelos do shadcnblocks que o usuário escolheu. Contato: endereço e e-mail no topo, campos só com a linha de baixo e o nome dentro (o rótulo fica para leitor de tela), assunto ao lado do telefone e "Enviar agora". Suporte: título e o caminho para o Contato à esquerda, as perguntas de uso e de planos numa lista só à direita, a primeira aberta, com `<details>` sem script; saíram as chaves `support_use_title` e `support_talk_text`.

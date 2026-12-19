@@ -22,7 +22,7 @@ spec: [.specs/features/site-divulgacao]
   `fielddesk-site` na Vercel, `www` redirecionando para a raiz).
 - **Página de apresentação** (`/`): é a da feature `pagina-marketing`, no ar desde 2026-12-18 (AD-399). A primeira versão,
   com capturas de tela e ilustrações, saiu.
-- Foto da página Segurança, do Unsplash, guardada no repositório (AD-403).
+- Fotos das páginas Sobre e Segurança, do Unsplash, guardadas no repositório (AD-403).
 - **Páginas públicas** que saíram do app para o site, com o mesmo texto: Sobre (sem a grade de parceiros), Novidades,
   Segurança, Suporte, Contato, Termos de uso e Política de privacidade, mais a página 404.
 - O rodapé do app (Entrar, convite, planos) leva às páginas do site; as rotas antigas saíram do app, sem

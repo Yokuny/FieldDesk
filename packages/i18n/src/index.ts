@@ -285,6 +285,7 @@ const translations: Record<string, string> = {
   terms_of_use: 'Termos de uso',
   about: 'Sobre',
   about_title: 'Sobre o Field Desk',
+  about_image_alt: 'Vista aérea de uma estrada de terra entre campos verdes',
   about_areas_label: 'Para todo serviço técnico',
   about_areas_value: 'Judicial, particular ou do escritório',
   about_scope_label: 'Do começo ao fim',
@@ -307,6 +308,9 @@ const translations: Record<string, string> = {
   privacy_policy: 'Política de privacidade',
   security_description: 'Como o Field Desk protege os dados do seu escritório e dos seus serviços.',
   security_image_alt: 'Segurança uniformizado, de costas, de guarda na entrada de um prédio',
+  access: 'Acesso',
+  privacy: 'Privacidade',
+  data_protection: 'Proteção dos dados',
   security_access_title: 'Entrada sem senha',
   security_access_text:
     'O Field Desk não usa senha. A entrada confirma o e-mail com um link ou código e termina na passkey do aparelho (digital, rosto ou PIN). Cada pessoa tem acesso em um computador e um celular, e remove um aparelho em Minha conta.',

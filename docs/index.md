@@ -31,7 +31,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Planos não arquivados (`.specs/plans/`)
 
-_Nenhum._
+- [Checklist antes do lançamento](../.specs/plans/2026-12-19-checklist-lancamento.md)
 
 ## Features (61)
 

@@ -70,7 +70,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Escritório ETHICA em produção com assinatura só no banco (sem Asaas): sem `customerId`, então a conferência da AD-402 não mexe nele; acesso e Automação até 31/12/2027, gravados à mão em 2026-11-22. Antes dessa data, assinar de verdade pelo app ou estender a data, senão o acesso fecha — `automacao-datajud`
 - [ ] Conferir com a usuária de validação: aviso na intenção de pagamento (12548, 12165) e sugestão de recebimento no alvará emitido e na RPV ou precatório pago (AD-274, AD-279) — `automacao-datajud`
 - [ ] Usuária de validação: decidir se o Teste só permite uma pessoa (bloquear convites até o primeiro plano pago); hoje a diferença "Só você" × "Quantas pessoas quiser" está só no texto da tela de planos (AD-247) — `cadastro-checkout`
-- [ ] Usuária de validação: foto do topo e fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
+- [ ] Usuária de validação: fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
 - [ ] Usuária de validação: revisar os textos da página de planos (posicionamento, perguntas frequentes) — `cadastro-checkout`
 - [ ] Validar com dinheiro de verdade em `https://app.fielddesk.com.br` — `cadastro-checkout`
   1. Janela anônima: criar um escritório novo (e-mail e CPF/CNPJ seus).
@@ -158,6 +158,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-19 — Foto do topo da página Sobre, escolhida por você, e Segurança no mesmo modelo da Sobre — `paginas-publicas`
 - [x] 2026-12-19 — Foto real na página Segurança, escolhida por você, no lugar da ilustração gerada (AD-403) — `pagina-marketing`
 - [x] 2026-12-19 — Roadmap conferido item por item com o código, o site no ar e o banco de produção (só leitura): os feitos baixados, os feitos em parte só com o que falta — `fundacao`
 - [x] 2026-12-19 — Front-end sem chave secreta: nenhum segredo nos arquivos do app no ar, que só lê `VITE_API_URL` e `VITE_APP_VERSION` — `fundacao`
