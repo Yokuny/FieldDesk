@@ -2622,7 +2622,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 
 ## Handoff
 
-- **Feature**: `pagina-marketing` — em andamento: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18, respostas do usuário recebidas, design e tasks prontos e liberados (AD-386, AD-387, AD-388). T1 a T12 prontas em `/preview` (`validation.md`), no visual técnico da AD-390, com os ajustes pedidos pelo usuário (parceiros da AD-391, recursos que andam com a rolagem da AD-392, logo da AD-393, abas e lista pela rolagem da AD-394, fundo branco, rodapé e fileira de parceiros da AD-395, nomes dos parceiros da AD-396); a página no ar só troca na T13, depois de o usuário aprovar, e a busca nos recursos (T14) vem por último.
+- **Feature**: `pagina-marketing` — em andamento: estudo do clickup.com (`reference.md`) e spec da página inicial nova do site escritos em 2026-12-18, respostas do usuário recebidas, design e tasks prontos e liberados (AD-386, AD-387, AD-388). T1 a T12 prontas em `/preview` (`validation.md`), no visual técnico da AD-390, com os ajustes pedidos pelo usuário (parceiros da AD-391, recursos que andam com a rolagem da AD-392, logo da AD-393, abas e lista pela rolagem da AD-394, fundo branco, rodapé e fileira de parceiros da AD-395, nomes e logos dos parceiros da AD-396 e da AD-397); a página no ar só troca na T13, depois de o usuário aprovar, e a busca nos recursos (T14) vem por último.
 - **Feature**: `editor-laudos` — planejada: spec inicial de 2026-12-18 (editor de laudos e resumo do processo, AD-389). Espera as respostas 1 a 8 da usuária de validação e 9 a 12 do usuário; sem código até decidir fornecedor, limite e LGPD.
 
 - **Feature**: `site-divulgacao` — parcial: site no ar em `https://fielddesk.com.br` (T1 a T9, AD-377 a AD-381 e AD-383), páginas públicas fora do app, sem redirecionamento. Vercel, DNS, `www` em 308 e Google Cloud na raiz feitos pelo usuário. Falta o texto final da privacidade e dos termos (pede a nova verificação da marca no Google). A página de marketing nova é a feature `pagina-marketing`.
@@ -2765,5 +2765,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: continuam com nome a política de privacidade e os termos, que dizem com quem os dados são compartilhados e quem cobra, a tela de planos do app, onde o cliente vê a cobrança, o crédito do mapa exigido pela licença e o botão que abre o Google Maps ou o Waze.
 - **Supersedes**: a AD-391 no ponto em que os serviços entram pelo nome.
 - **Scope**: `apps/site/src/components/home/partners.astro`, `packages/i18n/src/index.ts`, `docs/partners.md` (lista interna, completa).
+- **Date**: 2026-12-18
+- **Status**: active
+
+### AD-397
+- **Decision**: As placas de parceiros levam os logos que o usuário forneceu, em `brand/partners/`: Google, AWS, IBGE, Google Maps (Mapa), ícone de rotas da AWS (Rotas), Asaas (Pagamento), Zoho (E-mail), MongoDB (Dados) e Azure (Nuvem). "Tribunais" fica com ícone de linha. Título e descrição têm uma ou duas palavras amplas ("Armazenamento", "Comunicação"), sem dizer como ou onde. A seção de segurança da mesma página também deixa de citar São Paulo.
+- **Reason**: escolha do usuário em 2026-12-18: as descrições contavam detalhes demais de como o sistema é feito, e deviam ser genéricas e abrangentes.
+- **Trade-off**: os logos do Asaas, do MongoDB e do Zoho mostram o serviço que o texto não cita. O do Azure só representa a hospedagem: o Field Desk não está hospedado lá (`docs/partners.md`), e o usuário manteve a escolha depois de avisado.
+- **Supersedes**: a AD-391 e a AD-395 no ponto em que os logos ficam de fora.
+- **Scope**: `brand/partners/`, `apps/site/src/components/home/partners.astro`, `packages/i18n/src/index.ts`.
 - **Date**: 2026-12-18
 - **Status**: active

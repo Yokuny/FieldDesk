@@ -1,35 +1,32 @@
 ---
 // Section 11: the services and the public data the system runs on (AD-391, docs/partners.md), in a row that goes by alone
-// and along with the finger or the mouse (AD-395). Only the widely known names appear; the others are called by what they
-// do here, and every tile has the icon of that, not a logo (AD-396).
+// and along with the finger or the mouse (AD-395). The text names only the widely known ones (AD-396) and stays in one or
+// two broad words, with no detail of how the system is built. The logos come from brand/partners (AD-397).
 import { t } from '@fielddesk/i18n';
 import { Badge } from '@fielddesk/ui/components/badge';
-import {
-  ArchiveIcon,
-  BlocksIcon,
-  CalendarDaysIcon,
-  CreditCardIcon,
-  DatabaseIcon,
-  GlobeIcon,
-  MailIcon,
-  MapIcon,
-  MapPinnedIcon,
-  RouteIcon,
-  ScaleIcon,
-} from 'lucide-react';
+import { BlocksIcon, ScaleIcon } from 'lucide-react';
+import aws from '../../../../../brand/partners/aws.svg?url&no-inline';
+import database from '../../../../../brand/partners/database.svg?url&no-inline';
+import email from '../../../../../brand/partners/email.svg?url&no-inline';
+import google from '../../../../../brand/partners/google.svg?url&no-inline';
+import hosting from '../../../../../brand/partners/hosting.svg?url&no-inline';
+import ibge from '../../../../../brand/partners/ibge.svg?url&no-inline';
+import map from '../../../../../brand/partners/map.svg?url&no-inline';
+import payment from '../../../../../brand/partners/payment.svg?url&no-inline';
+import routes from '../../../../../brand/partners/routes.svg?url&no-inline';
 import SplitTitle from './split-title.astro';
 
 const PARTNERS = [
-  { name: 'Google', text: t('partner_google'), icon: CalendarDaysIcon },
-  { name: t('court_data'), text: t('partner_courts'), icon: ScaleIcon },
-  { name: t('map'), text: t('partner_map'), icon: MapIcon },
-  { name: 'AWS', text: t('partner_files'), icon: ArchiveIcon },
-  { name: t('routes'), text: t('partner_route'), icon: RouteIcon },
-  { name: t('payment_system'), text: t('partner_payment'), icon: CreditCardIcon },
-  { name: 'IBGE', text: t('partner_municipalities'), icon: MapPinnedIcon },
-  { name: t('email_system'), text: t('partner_email'), icon: MailIcon },
-  { name: t('database'), text: t('partner_database'), icon: DatabaseIcon },
-  { name: t('hosting'), text: t('partner_hosting'), icon: GlobeIcon },
+  { name: 'Google', text: t('agenda'), logo: google },
+  { name: t('courts'), text: t('processes'), icon: ScaleIcon },
+  { name: t('map'), text: t('navigation'), logo: map },
+  { name: 'AWS', text: t('storage'), logo: aws },
+  { name: t('routes'), text: t('travel'), logo: routes },
+  { name: t('payment'), text: t('billing_charge'), logo: payment },
+  { name: 'IBGE', text: t('public_data'), logo: ibge },
+  { name: t('email'), text: t('communication'), logo: email },
+  { name: t('data'), text: t('security'), logo: database },
+  { name: t('cloud'), text: t('infrastructure'), logo: hosting },
 ];
 ---
 
@@ -37,17 +34,18 @@ const PARTNERS = [
   <div class="flex flex-col items-center gap-4 text-center" data-reveal>
     <Badge variant="outline" className="h-7 px-3 text-[13px]"><BlocksIcon aria-hidden />{t('partners')}</Badge>
     <SplitTitle text={t('field_desk_does_not_work_alone')} size="section" />
-    <p class="lead max-w-lg text-balance">{t('what_works_with_the_system')}</p>
+    <p class="lead max-w-lg text-balance">{t('services_that_support_your_work')}</p>
   </div>
   <div class="strips w-full overflow-hidden" data-scene="loop">
     <div class="strip touch-pan-y select-none [--time:80s] motion-safe:cursor-grab motion-safe:active:cursor-grabbing" data-drag>
       {
         [false, true].map((copy) => (
           <ul class:list={['flex justify-center gap-x-4 gap-y-10 pt-4 pr-4 lg:gap-x-6 lg:pr-6', { 'strip-copy': copy }]} aria-hidden={copy ? 'true' : undefined}>
-            {PARTNERS.map(({ name, text, icon: Icon }) => (
+            {PARTNERS.map(({ name, text, logo, icon: Icon }) => (
               <li class="group flex w-36 shrink-0 flex-col items-center gap-1.5 text-center lg:w-44">
                 <span class="mb-2.5 grid size-28 place-items-center rounded-3xl border bg-linear-to-b from-surface-raised to-sheet text-impact transition duration-400 ease-enter group-hover:-translate-y-2 group-hover:shadow-xl group-hover:shadow-foreground/10 lg:size-34">
-                  <Icon className="size-9 lg:size-10" strokeWidth={1.25} aria-hidden />
+                  {logo && <img src={logo} alt="" loading="lazy" draggable="false" class="h-11 w-20 object-contain lg:h-13 lg:w-24" />}
+                  {Icon && <Icon className="size-10 lg:size-12" strokeWidth={1.25} aria-hidden />}
                 </span>
                 <h3 class="text-[15px] leading-snug font-semibold tracking-tight text-impact">{name}</h3>
                 <p class="text-[13px] leading-snug text-balance text-muted-foreground">{text}</p>

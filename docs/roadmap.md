@@ -86,7 +86,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 ### Validar e confirmar — você (e a usuária de validação)
 
 - [ ] Você: ver `https://fielddesk.com.br/preview` no computador e no celular e aprovar a troca da página inicial — `pagina-marketing`
-- [ ] Você: mandar os SVGs das placas de parceiros, em `brand/partners/` (lista nas pendências da feature) — `pagina-marketing`
 - [ ] Você: decidir se o repositório do GitHub passa a ser privado (hoje é público, com o código e a lista completa de serviços) e se a política de privacidade continua citando cada serviço pelo nome (AD-396) — `pagina-marketing`
 - [ ] Usuária de validação: responder as perguntas 1 a 8 da spec do editor de laudos (`.specs/features/editor-laudos/spec.md`), a começar por como os autos chegam até ela — `editor-laudos`
 - [ ] Você: responder as perguntas 9 a 12 da mesma spec (nome da tela, plano e limite, alcance do resumo, ordem com `laudo-vistoria`) — `editor-laudos`
@@ -175,6 +174,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-18 — Você mandou os SVGs das placas de parceiros (AD-397) — `pagina-marketing`
 - [x] 2026-12-18 — Design da página de marketing liberado pelo usuário, com a Prospecção no título e o aviso do plano embaixo dos botões — `pagina-marketing`
 - [x] 2026-12-18 — Respostas do usuário sobre a página de marketing, design e tasks escritos — `pagina-marketing`
 - [x] 2026-12-18 — Context7: chave nova no `~/.zshrc` e nas configurações do Claude Code. A chave antiga ainda valia; a recusa vinha de o app de desktop não ler o `~/.zshrc` e mandar o cabeçalho vazio — `harness`

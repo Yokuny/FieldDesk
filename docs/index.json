@@ -57,7 +57,8 @@
         "AD-393",
         "AD-394",
         "AD-395",
-        "AD-396"
+        "AD-396",
+        "AD-397"
       ],
       "spec": [
         ".specs/features/pagina-marketing"
@@ -3696,6 +3697,12 @@
     {
       "id": "AD-396",
       "decisao": "A seção de parceiros mostra pelo nome só o que todo mundo conhece: Google, AWS e IBGE. Os outros aparecem pelo que fazem, em linguagem comum",
+      "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-397",
+      "decisao": "As placas de parceiros levam os logos que o usuário forneceu, em `brand/partners/`: Google, AWS, IBGE, Google Maps (Mapa), ícone de rotas da",
       "data": "2026-12-18",
       "status": "active"
     }
