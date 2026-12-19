@@ -1373,7 +1373,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: com dois pagamentos valendo ao mesmo tempo (avulsa + assinatura), estornar um fecha o acesso mesmo com o outro pago; resolver exigiria guardar os pagamentos no banco.
 - **Scope**: `apps/api/src/modules/identity/billing.{service,repository}.ts`.
 - **Date**: 2026-11-18
-- **Status**: active (trade-off superseded by AD-341)
+- **Status**: active (trade-off superseded by AD-341; estorno de toda data superseded by AD-402)
 
 ### AD-233
 - **Decision**: O tour guiado do primeiro acesso usa o `Popover` de `packages/ui` ancorado no item do menu lateral (prop `anchor` do `Positioner` do Base UI) e o `Dialog` quando não há item para destacar (boas-vindas e celular); o destaque é um atributo `data-tour-active` no alvo com uma regra de CSS global. Sem biblioteca de tour. O tour só aponta para o menu, sem trocar de página, e os passos saem das mesmas seções que montam o menu (AD-137). O estado é a preferência `onboardingDismissed` que a API já guardava por pessoa: `false` abre o tour, concluir ou pular grava `true`, "Ver tour" no menu do usuário volta a `false`.
@@ -1525,7 +1525,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: a conferência só acontece com a tela aberta (sem varredura em segundo plano); escritório com o acesso vencido e sem cobrança nova não é conferido. O limite de 30 s fica na memória de cada instância da API. O QR Code do PIX depende de chave Pix na conta do Asaas.
 - **Scope**: `packages/contracts/src/schemas/billing.schema.ts`, `packages/db/src/models/tenant.model.ts`, `apps/api/src/providers/asaasClient.ts`, `apps/api/src/modules/identity/billing.*`, `apps/web/src/routes/_public/billing/`.
 - **Date**: 2026-11-21
-- **Status**: active
+- **Status**: active (quando consulta o Asaas superseded by AD-402)
 
 ### AD-252
 - **Decision**: `LinkList`/`LinkListItem` (`apps/web/src/components/link-list.tsx`) passa ao desenho do `item.html` do usuário: sem moldura nem cartão branco, linhas separadas por fio (fio em cima da lista e embaixo de cada linha), ícone no ladrilho do `LinkCard` (quadrado `bg-muted` cujo recorte se abre no hover) à esquerda do título, rótulo abaixo, seta `ArrowUpRight` discreta sem botão que sobe na diagonal no hover (como no `LinkCard`) e, no hover/foco, fundo `accent` subindo da base da linha. Tipografia só por `ItemTitle`/`ItemDescription`. A lista ocupa sempre a largura toda do bloco: saem `columns`, `size="xl"` e `media` (sem uso); a linha já é `w-full text-left`, então os `<button>` dos usos não repetem essas classes. No Início, Próximos compromissos e Serviços parados deixam a grade de duas colunas e ficam um embaixo do outro.
@@ -2245,7 +2245,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: supersede o trade-off da **AD-232** sem guardar os pagamentos no banco; a leitura cobre as 10 cobranças mais recentes do cliente no Asaas.
 - **Scope**: `apps/api/src/modules/identity/billing.{service,controller}.ts`.
 - **Date**: 2026-12-05
-- **Status**: active
+- **Status**: active (releitura superseded by AD-402)
 
 ### AD-342
 - **Decision**: A rodada de hora em hora do resumo do dia lê numa consulta só quem já recebeu o `digest:<dia>` (por canal, e-mail e push, `sentAt` gravado) entre os destinatários da rodada, pelo índice único `{ User, channel, key }`, e pula essas pessoas antes de montar e tentar a trava. A trava por pessoa (`deliverOnce`) continua valendo para quem ainda não recebeu, e é ela que impede o envio duplo entre duas rodadas ao mesmo tempo.
@@ -2325,7 +2325,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: supersede a regra "cobrança de assinatura trocada é ignorada" (CHK-08 da `cadastro-checkout`) sem guardar a lista de assinaturas no banco: o plano vem do Asaas. Assinaturas que já existiam sem a referência seguem com a regra antiga até serem trocadas ou receberem a referência no Asaas.
 - **Scope**: `apps/api/src/providers/asaas-client.ts`, `apps/api/src/modules/identity/billing.service.ts`.
 - **Date**: 2026-12-06
-- **Status**: active
+- **Status**: active (exceção da cobrança sem plano superseded by AD-401)
 
 ### AD-352
 - **Decision**: A conferência das cobranças no Asaas pela tela de planos (CHK-14, AD-251) roda também com o acesso aberto enquanto houver uma cobrança criada nos últimos 7 dias à espera (`billing.pendingSince`), que é o caso do upgrade para a Automação ou a Prospecção. Com o acesso fechado segue como antes (primeiro pagamento ou renovação do cartão). O limite de uma consulta a cada 30 s por escritório continua.
@@ -2333,7 +2333,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: amplia a regra de quando a tela consulta o Asaas, sem mudar o que ela aplica (só estende, como o webhook). Uma cobrança abandonada faz a tela consultar o Asaas por até 7 dias enquanto alguém a mantiver aberta.
 - **Scope**: `apps/api/src/modules/identity/billing.service.ts`.
 - **Date**: 2026-12-06
-- **Status**: active
+- **Status**: superseded by AD-402
 
 ### AD-353
 - **Decision**: O acompanhamento no tribunal passa a incluir os processos de TJ (perícias cíveis e assistências com processo estadual): todo número de TRT, TRF ou TJ é acompanhado, e `TRACKED_COURT_TYPES` sai do código. O tribunal do Distrito Federal é `TJDFT` (o índice `api_publica_tjdf` não existe). Supersede o item (1) da AD-277; o resto dela segue.
@@ -2801,4 +2801,22 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: saem as capturas de tela e as ilustrações da página anterior; da AD-383 fica só a ilustração da página Segurança. Sai também a regra temporária "Parceiros" do `AGENTS.md`: a seção está no ar, quem não é citado pelo nome segue a AD-396 e a AD-398, e a lista completa continua em `docs/partners.md`.
 - **Scope**: `apps/site`, `packages/i18n/src/index.ts`, `AGENTS.md`.
 - **Date**: 2026-12-18
+- **Status**: active
+
+### AD-401
+- **Decision**: Ao escolher outro plano, a assinatura que está valendo **continua no Asaas até a nova ser paga**. A nova nasce em `Tenant.billing.pendingSubscriptionId`; a primeira cobrança paga dela (webhook ou conferência) apaga a anterior no Asaas e a promove a `subscriptionId`. Pagar de novo apaga só a pendente anterior, que ninguém pagou. Se o Asaas falhar ao apagar, a nova continua pendente e o próximo aviso ou conferência tenta de novo; o webhook responde 200. `billing.subscriptionPlan` e a regra de exceção que o lia saem: o plano vem na cobrança (AD-351).
+- **Reason**: escolha do usuário em 2026-12-19, ao comparar a cobrança com as boas práticas de SaaS: quem abria a fatura do upgrade e desistia ficava sem renovação, sem aviso nenhum.
+- **Trade-off**: por alguns instantes há duas assinaturas no Asaas; se a renovação da antiga cair entre o pagamento da nova e a confirmação, o cartão paga as duas (estorno pelo suporte). Assinatura nova abandonada fica no Asaas, sem cartão, até a próxima tentativa ou pagamento.
+- **Supersedes**: o CHK-08 da `cadastro-checkout` no momento em que a anterior é encerrada, e a AD-351 na exceção da cobrança sem plano (produção não tem nenhuma, conferido em 2026-12-19).
+- **Scope**: `apps/api/src/modules/identity/billing.{service,repository,schema}.ts`, `packages/db/src/models/tenant.model.ts`.
+- **Date**: 2026-12-19
+- **Status**: active
+
+### AD-402
+- **Decision**: A API confere as cobranças de cada escritório no Asaas **uma vez por dia**, quando alguém dele abre o sistema (`GET /auth/session`, que não espera a resposta) ou a tela de planos. Com o acesso fechado ou cobrança criada nos últimos 7 dias, segue a cada 30 s na tela de planos. A conferência aplica o pago e também **retira o estornado** (`REFUNDED`, `CHARGEBACK_REQUESTED`, `CHARGEBACK_DISPUTE`). Cada data (acesso, Automação, Prospecção) só volta se estiver dentro do período que a cobrança estornada pagou, e vai até o início dele ou até o que outra cobrança paga ainda cobre. O webhook de estorno usa a mesma regra. A leitura passa de 10 para 100 cobranças.
+- **Reason**: escolha do usuário em 2026-12-19: estorno ou chargeback com o aviso perdido deixava o acesso até o fim do período, até um ano no plano anual. No `apps/worker` (AD-267) a rotina pediria um pacote novo com o client e as regras da cobrança, e a chave do Asaas em mais um serviço; o acesso só importa para quem abre o sistema.
+- **Trade-off**: escritório que ninguém abre não é conferido, e os e-mails e o calendário dele seguem até a data gravada. O controle de uma vez por dia fica na memória da API: depois de um deploy, confere de novo. Data dada à mão dentro do período de uma cobrança estornada também volta.
+- **Supersedes**: a AD-251 e a AD-352 em quando a API consulta o Asaas, a AD-232 no estorno que levava toda data ao início do período, e a AD-341 na releitura depois do estorno.
+- **Scope**: `apps/api/src/modules/identity/{billing,auth}.*`, `apps/api/src/providers/asaas-client.ts`, `apps/api/src/app.ts`.
+- **Date**: 2026-12-19
 - **Status**: active

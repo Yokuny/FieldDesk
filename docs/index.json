@@ -2,6 +2,45 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "cadastro-checkout",
+      "feature": "Cadastro com checkout",
+      "descricao": "Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso",
+      "data": "2026-12-19",
+      "status": "parcial",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db",
+        "harness"
+      ],
+      "decisoes": [
+        "AD-402",
+        "AD-401",
+        "AD-352",
+        "AD-351",
+        "AD-230",
+        "AD-231",
+        "AD-232",
+        "AD-341",
+        "AD-244",
+        "AD-245",
+        "AD-246",
+        "AD-247",
+        "AD-155",
+        "AD-220",
+        "AD-098"
+      ],
+      "spec": [
+        ".specs/features/cadastro-checkout"
+      ],
+      "planos": [
+        ".specs/features/cadastro-checkout/plans/2026-11-21-pix-boleto-nativo.md",
+        ".specs/features/cadastro-checkout/plans/2026-12-19-troca-e-conferencia-diaria.md"
+      ],
+      "doc": "features/cadastro-checkout/feature.md"
+    },
+    {
       "slug": "editor-laudos",
       "feature": "Editor de laudos e resumo do processo",
       "descricao": "A tela Laudos vira um editor com áudios, documentos, fotos e assinaturas do serviço, e o PDF do processo vira resumo em texto e áudio",
@@ -384,42 +423,6 @@
       ],
       "planos": [],
       "doc": "features/biblioteca-modelos/feature.md"
-    },
-    {
-      "slug": "cadastro-checkout",
-      "feature": "Cadastro com checkout",
-      "descricao": "Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso",
-      "data": "2026-12-06",
-      "status": "parcial",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db",
-        "harness"
-      ],
-      "decisoes": [
-        "AD-352",
-        "AD-351",
-        "AD-230",
-        "AD-231",
-        "AD-232",
-        "AD-341",
-        "AD-244",
-        "AD-245",
-        "AD-246",
-        "AD-247",
-        "AD-155",
-        "AD-220",
-        "AD-098"
-      ],
-      "spec": [
-        ".specs/features/cadastro-checkout"
-      ],
-      "planos": [
-        ".specs/features/cadastro-checkout/plans/2026-11-21-pix-boleto-nativo.md"
-      ],
-      "doc": "features/cadastro-checkout/feature.md"
     },
     {
       "slug": "dashboard",
@@ -2718,7 +2721,7 @@
       "id": "AD-232",
       "decisao": "Estorno (`PAYMENT_REFUNDED`) e chargeback (`PAYMENT_CHARGEBACK_REQUESTED`) de uma cobrança do Ethica devolvem o acesso ao início do período",
       "data": "2026-11-18",
-      "status": "active (trade-off superseded by AD-341)"
+      "status": "active (trade-off superseded by AD-341; estorno de toda data superseded by AD-402)"
     },
     {
       "id": "AD-233",
@@ -2832,7 +2835,7 @@
       "id": "AD-251",
       "decisao": "PIX e boleto são pagos na tela do Ethica (`/billing/payment/<id>`, QR Code e copia e cola, ou linha digitável e PDF); cartão de crédito e dé",
       "data": "2026-11-21",
-      "status": "active"
+      "status": "active (quando consulta o Asaas superseded by AD-402)"
     },
     {
       "id": "AD-252",
@@ -3372,7 +3375,7 @@
       "id": "AD-341",
       "decisao": "Depois do estorno ou chargeback de uma cobrança (AD-232), a API lê as últimas cobranças do escritório no Asaas (a mesma leitura da tela de p",
       "data": "2026-12-05",
-      "status": "active"
+      "status": "active (releitura superseded by AD-402)"
     },
     {
       "id": "AD-342",
@@ -3432,13 +3435,13 @@
       "id": "AD-351",
       "decisao": "A assinatura do escritório nasce no Asaas com o plano na `externalReference`, que toda cobrança dela herda. O pagamento, o estorno e o charg",
       "data": "2026-12-06",
-      "status": "active"
+      "status": "active (exceção da cobrança sem plano superseded by AD-401)"
     },
     {
       "id": "AD-352",
       "decisao": "A conferência das cobranças no Asaas pela tela de planos (CHK-14, AD-251) roda também com o acesso aberto enquanto houver uma cobrança criad",
       "data": "2026-12-06",
-      "status": "active"
+      "status": "superseded by AD-402"
     },
     {
       "id": "AD-353",
@@ -3726,6 +3729,18 @@
       "id": "AD-399",
       "decisao": "A página nova é a inicial do site desde 2026-12-18, e todas as páginas usam a mesma moldura: menu fixo, fundo branco e rodapé em bloco, sem",
       "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-401",
+      "decisao": "Ao escolher outro plano, a assinatura que está valendo continua no Asaas até a nova ser paga. A nova nasce em `Tenant.billing.pendingSubscri",
+      "data": "2026-12-19",
+      "status": "active"
+    },
+    {
+      "id": "AD-402",
+      "decisao": "A API confere as cobranças de cada escritório no Asaas uma vez por dia, quando alguém dele abre o sistema (`GET /auth/session`, que não espe",
+      "data": "2026-12-19",
       "status": "active"
     }
   ]

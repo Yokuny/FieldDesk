@@ -69,7 +69,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Deploy do worker e da API juntos para o painel da Automação: a linha do dia (`CourtSyncDay`) só começa a ser gravada com o worker novo — `painel-automacao`
 - [ ] Conferir na tela, depois do deploy, o cadastro com os quatro tipos de serviço, a fase por tipo e o filtro pronto "Serviços finalizados" (AD-310) — `servico-enums`
 - [ ] Conferir a primeira rodada do worker com a `sugestoes-datajud` (05:00 de 28/11): linha de base do TRT16 com data de autuação e assuntos, sugestão de preencher se faltar vara ou autuação — `sugestoes-datajud`
-- [ ] Escritório ETHICA em produção com assinatura só no banco (sem Asaas): `subscriptionPlan: automation_monthly`, acesso e Automação até 31/12/2027, gravados à mão em 2026-11-22. Antes dessa data, assinar de verdade pelo app ou estender a data, senão o acesso fecha — `automacao-datajud`
+- [ ] Escritório ETHICA em produção com assinatura só no banco (sem Asaas): sem `customerId`, então a conferência da AD-402 não mexe nele; acesso e Automação até 31/12/2027, gravados à mão em 2026-11-22. Antes dessa data, assinar de verdade pelo app ou estender a data, senão o acesso fecha — `automacao-datajud`
 - [ ] Conferir com a usuária de validação: aviso na intenção de pagamento (12548, 12165) e sugestão de recebimento no alvará emitido e na RPV ou precatório pago (AD-274, AD-279) — `automacao-datajud`
 - [ ] Usuária de validação: decidir se o Teste só permite uma pessoa (bloquear convites até o primeiro plano pago); hoje a diferença "Só você" × "Quantas pessoas quiser" está só no texto da tela de planos (AD-247) — `cadastro-checkout`
 - [ ] Usuária de validação: foto do topo e fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
@@ -140,6 +140,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Código que ficou para trás — agente
 
+- [ ] Conferir no sandbox do Asaas o status da cobrança depois de um estorno parcial concluído (no cartão só sai no dia seguinte ao pagamento): se virar `REFUNDED`, a conferência tiraria o acesso inteiro (AD-402) — `cadastro-checkout`
 - [ ] Google Agenda: o envio pula o evento em qualquer erro definitivo do Google; um 401 ou 403 em todos os eventos termina como enviado sem nada no Google. Pular só no 400 e desconectar no 401/403 (o client passa a dizer o status) — `google-agenda`
 - [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores do Linho, já que e-mail não lê os tokens (AD-368) — `nome-field-desk`
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
@@ -172,6 +173,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-19 — Trocar de plano mantém a assinatura atual até a nova ser paga (AD-401), e a conferência diária no Asaas retira o estorno que o webhook não trouxe (AD-402); conferido no sandbox — `cadastro-checkout`
 - [x] 2026-12-19 — Planos em tabela comparativa e rodapé com Legal, WhatsApp e a linha "Já tenho conta" (AD-400) — `pagina-marketing`
 - [x] 2026-12-18 — Página de marketing nova aprovada por você e no ar em `https://fielddesk.com.br`, com a seção de parceiros; menu, fundo branco e rodapé novos em todas as páginas do site (AD-399) — `pagina-marketing`, `site-divulgacao`
 - [x] 2026-12-18 — Você mandou os SVGs das placas de parceiros (AD-397) — `pagina-marketing`

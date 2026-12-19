@@ -2,16 +2,16 @@
 feature: Cadastro com checkout
 slug: cadastro-checkout
 descricao: Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso
-data: 2026-12-06
+data: 2026-12-19
 status: parcial
 areas: [apps/api, apps/web, packages/contracts, packages/db, harness]
-decisoes: [AD-352, AD-351, AD-230, AD-231, AD-232, AD-341, AD-244, AD-245, AD-246, AD-247, AD-155, AD-220, AD-098]
+decisoes: [AD-402, AD-401, AD-352, AD-351, AD-230, AD-231, AD-232, AD-341, AD-244, AD-245, AD-246, AD-247, AD-155, AD-220, AD-098]
 spec: [.specs/features/cadastro-checkout]
 ---
 
 # Cadastro com checkout
 
-**Status**: parcial · **Atualizado**: 2026-12-06 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`, `harness`
+**Status**: parcial · **Atualizado**: 2026-12-19 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`, `harness`
 
 > Documento vivo. Requisitos e desenho em `.specs/features/cadastro-checkout/` (`spec.md`, `design.md`).
 > Correlação com o git: `git log --oneline -i --grep='cadastro-checkout'`.
@@ -21,8 +21,9 @@ spec: [.specs/features/cadastro-checkout]
 - Entrada com **Criar conta**: e-mail → chave → nome, escritório e CPF ou CNPJ → passkey do aparelho. O escritório nasce sem acesso.
 - Tela de planos em `/billing` (AD-245), no modelo de preços da Vercel (AD-250): barra com a marca e Sair, os cartões em carrossel com o Mensal no centro e recomendado (AD-246), cada um com o preço por mês, a cobrança e o que acrescenta ao plano anterior; três destaques comuns; a tabela "Compare os planos" em grupos com Pagar no cabeçalho; "Precisa de ajuda?" ao lado das perguntas frequentes. Planos: **teste** (R$ 6 pelo primeiro mês, uma vez, AD-247), **mensal** (R$ 60) e **anual** (R$ 612, R$ 51 por mês) no cartão, e **mensalidade avulsa** (R$ 60) por boleto, PIX ou cartão, oferecida dentro do cartão Mensal. Só o admin paga, os demais veem os preços e o aviso. Sair continua.
 - Forma de pagamento (AD-251): mensal e anual abrem a fatura do Asaas no cartão. Teste e mensalidade avulsa perguntam **PIX**, **boleto** ou **cartão de crédito ou débito**: PIX e boleto abrem a tela do Field Desk `/billing/payment/<id>` (QR Code e copia e cola, ou linha digitável e PDF, com botão de copiar); o cartão abre a fatura do Asaas. A tela espera o pagamento e entra no sistema sozinha.
-- Pagamento confirmado pelo Asaas libera o acesso até o fim do período, mais 5 dias de carência (o teste também, AD-231). O aviso chega pelo webhook; com a tela de planos ou de pagamento aberta e o acesso fechado, a API também confere as cobranças recentes no Asaas (primeiro pagamento, cobrança dos últimos 7 dias ou renovação da assinatura), no máximo uma vez a cada 30 s por escritório (AD-251), o que basta em dev, sem túnel. Acabou o período, toda entrada volta à tela de planos.
-- Estorno ou chargeback tira o período que o pagamento tinha pago, e as outras cobranças ainda pagas do escritório devolvem o período delas (AD-341); disputa vencida devolve. Estorno parcial não muda o acesso.
+- Trocar de plano mantém a assinatura atual até a nova ser paga (AD-401): quem desiste na fatura continua com o plano que tinha, e ele segue renovando.
+- Pagamento confirmado pelo Asaas libera o acesso até o fim do período, mais 5 dias de carência (o teste também, AD-231). O aviso chega pelo webhook. Além dele, a API confere as cobranças do escritório no Asaas (AD-402): uma vez por dia, quando alguém abre o sistema, e a cada 30 s na tela de planos ou de pagamento enquanto houver pagamento a esperar (acesso fechado ou cobrança dos últimos 7 dias), o que basta em dev, sem túnel. Acabou o período, toda entrada volta à tela de planos.
+- Estorno ou chargeback, avisado pelo webhook ou achado na conferência, tira o que aquele pagamento dava e mantém o que outra cobrança paga ainda cobre (AD-402); disputa vencida devolve. Estorno parcial não muda o acesso.
 - Feed iCal e aviso diário de prazos param junto com o acesso.
 
 ## Por que
@@ -31,9 +32,9 @@ O cadastro aberto e gratuito (AD-155) passa a acontecer junto do pagamento (AD-2
 
 ## Como
 
-- Banco: `Tenant.accessUntil` e `Tenant.billing`; regra única `isTenantOpen`/`openTenantFilter` (`packages/db/src/models/tenant.model.ts`).
+- Banco: `Tenant.accessUntil` e `Tenant.billing` (`subscriptionId` é a assinatura que renova, `pendingSubscriptionId` a nova ainda não paga); regra única `isTenantOpen`/`openTenantFilter` (`packages/db/src/models/tenant.model.ts`).
 - Contrato: `packages/contracts/src/schemas/billing.schema.ts` (planos, valores, dias).
-- API: `apps/api/src/modules/identity/billing.*` (`GET /billing` com a conferência, `POST /billing/pay`, `GET /billing/payments/:id?method=pix|boleto`, `POST /billing/webhook`), `validSession` em `apps/api/src/middlewares/authentication.middleware.ts`, cliente em `apps/api/src/providers/asaas-client.ts`. Variáveis `ASAAS_*` em `apps/api/src/config/env.config.ts` e `.env.example`.
+- API: `apps/api/src/modules/identity/billing.*` (a regra das cobranças é `applyCharges`, em `billing.service.ts`; `GET /billing` com a conferência, que `GET /auth/session` também pede, `POST /billing/pay`, `GET /billing/payments/:id?method=pix|boleto`, `POST /billing/webhook`), `validSession` em `apps/api/src/middlewares/authentication.middleware.ts`, cliente em `apps/api/src/providers/asaas-client.ts`. Variáveis `ASAAS_*` em `apps/api/src/config/env.config.ts` e `.env.example`.
 - Web: `apps/web/src/routes/_public/auth/` (Criar conta), `apps/web/src/routes/_public/billing/` (planos, Pagar e a forma de pagamento) e `apps/web/src/routes/_public/billing/payment/$paymentId/` (PIX e boleto), carrossel em `packages/ui/src/components/carousel.tsx`.
 
 ## Como testar
@@ -49,11 +50,13 @@ Configurada em 2026-11-21: variáveis do Asaas na Railway (`.env.example`, retor
 
 - [ ] Conferir o webhook real chegando em produção e liberando o acesso (`.specs/features/cadastro-checkout/validation.md`).
 - [x] QR Code do PIX conferido no sandbox e pago pela tela do Field Desk, com o acesso abrindo sozinho (2026-12-06).
-- [ ] Estorno de outro pagamento não devolve o período do teste ainda pago (a regra do teste velho barra a reaplicação na conferência do Asaas); caso raro, anotado.
+- [x] Estorno de outro pagamento mantém o período do teste ainda pago (AD-402, 2026-12-19).
+- [ ] Ver no Asaas o status de uma cobrança depois de um estorno parcial concluído: o pedido a deixa `RECEIVED` (PIX, sandbox), mas a conclusão pede autorização e, no cartão, só sai no dia seguinte.
 - [ ] Trocar de plano, cancelar a assinatura e ver faturas pelo Field Desk (fora desta entrega).
 
 ## Histórico
 
+- 2026-12-19 — Troca de plano deixa de cancelar a assinatura atual antes de a nova ser paga (AD-401), e a conferência no Asaas passa a ser diária e a retirar o estorno que o webhook não trouxe (AD-402). Sai `billing.subscriptionPlan`. Conferido no sandbox, sem webhook: upgrade abandonado, upgrade pago e estorno. Plano em `.specs/features/cadastro-checkout/plans/2026-12-19-troca-e-conferencia-diaria.md`.
 - 2026-12-06 — Teste pela tela (web e API locais, sandbox): Teste por PIX e por boleto entram sozinhos depois da confirmação; operador vê os planos sem botão de pagar; período vencido volta à tela de planos sem o Teste; upgrade para o Completo pago no cartão. Corrigido: o upgrade com o acesso aberto só entrava pelo webhook (AD-352), e a tela de planos sem sessão mostrava "conta suspensa" em vez de levar ao login. A fatura do Asaas tem reCAPTCHA: o cartão foi pago pela API do sandbox.
 - 2026-12-06 — Assinatura trocada deixa de ser ignorada (AD-351): o plano vai na referência da assinatura no Asaas e cada cobrança vale pelo plano que traz. Conferido no sandbox: o completo pago e trocado antes da confirmação libera a Prospecção, e o anual estornado depois do upgrade tira o ano e volta ao que o completo ainda paga.
 - 2026-12-06 — Bateria no sandbox (50 casos: papéis, PIX, boleto, cartão aprovado, webhook sem token e com lixo, conferência sem webhook, troca de assinatura, estorno e chargeback). Corrigido: o teste confirmado de novo (o cartão manda CONFIRMED e depois RECEIVED) ia ao log como `trial_after_payment`, falso alarme de dinheiro sem acesso; a regra do teste velho passou a valer só depois de conferir que o período não está aplicado. Achado: cobrança de uma assinatura já trocada era ignorada nos dois sentidos, resolvido na AD-351.
