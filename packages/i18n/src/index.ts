@@ -123,46 +123,11 @@ const translations: Record<string, string> = {
   page_not_found_text: 'O endereço pode ter mudado. Volte ao início para continuar.',
   back_to_home: 'Voltar ao início',
   // Presentation page of the site (SIT-01, SIT-02): services in general, from hiring to payment (AD-308, AD-385).
-  services_from_hiring_to_payment: 'Seus serviços técnicos, da contratação ao recebimento, num lugar só.',
-  services_organized_less_bureaucracy:
-    'Prazos, vistorias, laudos e honorários de todos os seus serviços organizados. Menos burocracia, mais tempo para o trabalho técnico.',
-  technical_work_is_the_easy_part: 'O trabalho técnico é a parte fácil.',
-  management_is_what_weighs:
-    'O que pesa é a gestão: processos, prazos, vistorias, honorários e documentos espalhados em planilhas, agendas e pastas.',
   missed_deadline: 'Prazo que escapa',
-  missed_deadline_costs_reputation: 'Um prazo perdido custa a reputação com as varas e com os clientes.',
   inspection_on_paper: 'Vistoria no papel',
-  inspection_on_paper_text:
-    'Fotos e anotações espalhadas na hora de escrever o laudo, e aplicativos que travam onde não há internet.',
   forgotten_fees: 'Honorário esquecido',
-  forgotten_fees_text: 'Valores a receber passam despercebidos entre tantas movimentações.',
-  what_field_desk_does_for_you: 'O que o Field Desk faz por você',
-  services_and_deadlines: 'Serviços e prazos',
-  services_and_deadlines_text:
-    'Cada serviço com tipo, fase, partes, prazos e documentos. O próximo prazo aparece na lista e os da semana chegam por e-mail todo dia.',
-  agenda_and_inspections: 'Agenda e vistorias',
-  agenda_and_inspections_text:
-    'Vistorias, audiências e prazos num calendário só, com a rota do dia e o registro da vistoria no celular, mesmo sem internet.',
-  finance_and_fees: 'Financeiro e honorários',
-  finance_and_fees_text:
-    'Honorários propostos, fixados e recebidos, despesas e fluxo de caixa: você sabe quanto e de quem tem a receber.',
-  plans_and_prices: 'Planos e preços',
-  same_plans_when_creating_account:
-    'Os mesmos planos que você escolhe ao criar a conta. A equipe entra sem custo a mais.',
   on_yearly_plan: 'no plano anual',
-  start_organizing_your_services_today: 'Comece hoje a organizar os seus serviços',
   create_account_with_email_then_plan: 'Crie a conta com o seu e-mail e escolha o plano em seguida.',
-  services_screen_alt: 'Tela de serviços do Field Desk, com o tipo, o cliente e a fase de cada serviço',
-  agenda_screen_alt: 'Agenda do Field Desk com vistorias, audiências e prazos do mês',
-  finance_screen_alt: 'Financeiro do Field Desk com honorários a receber, despesas e a situação de cada lançamento',
-  notifications_screen_alt: 'Notificações do Field Desk com os prazos dos serviços e a situação de cada um',
-  field_and_office_work_alt:
-    'Profissional técnico numa vistoria em campo com tablet, ligado por uma rota ao escritório onde a agenda segue em dia',
-  scattered_papers_alt: 'Mesa com pastas, recibos, bilhetes e um calendário de papel espalhados',
-  professional_measuring_alt: 'Profissional medindo uma peça numa fábrica, com o tablet na mão',
-  field_photo_alt: 'Profissional fotografando trincas na fachada de um prédio',
-  office_team_alt: 'Equipe do escritório dividindo o trabalho em volta da mesa',
-  organized_desk_alt: 'Mesa de trabalho arrumada no fim do dia, com o notebook fechado e uma pasta só',
   // Home page of the site (MKT, AD-386): `\n` marks where the second, lighter half of a title begins.
   technical_services_management: 'gestão de serviços técnicos',
   prospecting_hiring_planning_execution: 'Prospecção, contratação, planejamento e\u00a0execução em um lugar só',

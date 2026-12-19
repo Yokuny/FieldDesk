@@ -2,10 +2,9 @@
 
 **Slug**: `pagina-marketing` · **Data**: 2026-12-18 · Spec: `.specs/features/pagina-marketing/spec.md` · Design: `design.md`
 
-Tasks T1 a T11 executadas na `main`, com a página em `/preview`, fora dos buscadores. Esta é a conferência da T12, feita
-no site construído (`pnpm --filter site run build`). As páginas no ar seguem com o cabeçalho de antes; mudaram o
-carregamento antecipado da fonte e o logo, que agora é a placa `field-desk-tab.svg` com o nome (AD-393). A troca da página no ar (T13) espera a aprovação do usuário; a busca
-nos recursos (T14, MKT-07) vem depois dela.
+Tasks T1 a T13 executadas na `main`. A conferência da T12 foi feita no site construído
+(`pnpm --filter site run build`), com a página em `/preview`. O usuário aprovou em 2026-12-18 e a página virou a inicial
+(T13, AD-399). A busca nos recursos (T14, MKT-07) está em aberto.
 
 ## Gate
 
@@ -59,3 +58,13 @@ o custo, e lançar a despesa é um clique da pessoa: por isso a faixa diz "Custo
 
 Chromium em todos os testes acima e WebKit do macOS (o motor do Safari) em 1440 e 390 px: sem erro, sem rolagem lateral,
 cenas, cena presa e cartões levados pela rolagem andando. **Não conferido**: iPhone e Android de verdade, que ficam com o usuário na aprovação.
+
+## Troca da página no ar (T13)
+
+- Conferência da página inicial repetida no endereço novo: tamanhos, abas, lista, cartões, cena presa, menu e parceiros.
+- As outras oito páginas em 1440, 768 e 375 px: um menu fixo e um rodapé de ponta a ponta, fundo branco, nada cortado,
+  título abaixo do menu, textos alinhados ao logo, sem erro e abertas aos buscadores.
+- Menu a partir de outra página e da própria inicial, no computador e no celular: Planos, Segurança, Recursos e três cartões
+  do painel chegam ao lugar certo; na inicial, sem recarregar.
+- Termos e privacidade: a seção aberta pelo índice e o próprio índice param abaixo do menu fixo.
+- `/preview`, as capturas de tela e as ilustrações antigas não existem mais no site construído.

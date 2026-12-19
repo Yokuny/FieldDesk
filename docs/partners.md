@@ -1,6 +1,6 @@
 # Parceiros
 
-Serviços e dados de terceiros que o Field Desk usa. A lista é a base da seção "Parceiros" da página de marketing (`apps/site/src/components/home/partners.astro`, AD-391): o crédito sai das telas do sistema. Por enquanto a seção está em `/preview`, com os logos de `brand/partners/` (AD-397) e um texto por área ampla, sem o nome do serviço, menos o IBGE (AD-398). Esta lista completa é interna. Serviço que entrar ou sair daqui muda a seção também, e a política de privacidade quando recebe dado de usuário.
+Serviços e dados de terceiros que o Field Desk usa. A lista é a base da seção "Parceiros" da página de marketing (`apps/site/src/components/home/partners.astro`, AD-391): o crédito sai das telas do sistema. A seção está na página inicial do site, com os logos de `brand/partners/` (AD-397) e um texto por área ampla, sem o nome do serviço, menos o IBGE (AD-398). Esta lista completa é interna: ao adicionar ou encontrar no código um serviço ou dado de terceiro, registre aqui. Serviço que entrar ou sair daqui muda a seção também, e a política de privacidade quando recebe dado de usuário.
 
 Exceção: a atribuição que a licença exige no próprio recurso continua nele (o "© OpenStreetMap" no canto do mapa, `apps/web/src/routes/_private/field/@components/map-leaflet.tsx`).
 
@@ -35,4 +35,4 @@ Descarte domínios de teste (`example`, `evil.com`, `web.test`) e os do próprio
 | Google Agenda (Calendar API e OAuth do Google) | Cópia da agenda no calendário "Field Desk" do Google de cada pessoa vinculada | `packages/google-calendar/src/client.ts` |
 | Google, Instagram e LinkedIn (busca do Google) | Atalhos de busca do advogado (nome + OAB) na página do processo da Prospecção | `apps/web/src/routes/_private/prospecting/details/@components/process-panels.tsx` |
 | Vercel | Hospedagem do site de divulgação (`fielddesk.com.br`) e repasse de `/api/*` para a API (AD-380, AD-381) | `apps/site/vercel.json` |
-| ElevenLabs (geração de imagens) | Ilustrações do site de divulgação, geradas uma vez e guardadas no repositório (AD-383) | `apps/site/public/images/` |
+| ElevenLabs (geração de imagens) | Ilustração da página Segurança do site, gerada uma vez e guardada no repositório (AD-383) | `apps/site/public/images/security.webp` |

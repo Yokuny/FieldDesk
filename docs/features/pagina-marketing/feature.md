@@ -3,15 +3,15 @@ feature: Página de marketing a partir do clickup.com
 slug: pagina-marketing
 descricao: A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base
 data: 2026-12-18
-status: em-andamento
+status: parcial
 areas: [apps/site, packages/i18n, packages/ui]
-decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388, AD-390, AD-391, AD-392, AD-393, AD-394, AD-395, AD-396, AD-397, AD-398]
+decisoes: [AD-308, AD-377, AD-379, AD-383, AD-384, AD-385, AD-386, AD-387, AD-388, AD-390, AD-391, AD-392, AD-393, AD-394, AD-395, AD-396, AD-397, AD-398, AD-399]
 spec: [.specs/features/pagina-marketing]
 ---
 
 # Página de marketing a partir do clickup.com
 
-**Status**: em andamento · **Atualizado**: 2026-12-18 · **Áreas**: `apps/site`, `packages/i18n`, `packages/ui`
+**Status**: parcial · **Atualizado**: 2026-12-18 · **Áreas**: `apps/site`, `packages/i18n`, `packages/ui`
 
 > Documento vivo. A intenção está em `.specs/features/pagina-marketing/spec.md`.
 > Correlação com o git: `git log --oneline -i --grep='pagina-marketing'`.
@@ -25,8 +25,9 @@ spec: [.specs/features/pagina-marketing]
   textos, roteiro das cenas, regras de movimento, celular e a proposta de tecnologia.
 - Design e tasks (`design.md`, `tasks.md`): respostas do usuário, telas em HTML escritas no quadro final (AD-386), GSAP em
   duas cenas (AD-387), cores do bloco escuro testadas e construção em `/preview` até a aprovação.
-- Página nova em construção em `/preview` (`apps/site/src/pages/preview.astro`), uma seção por arquivo em
+- Página nova no ar em `https://fielddesk.com.br` (`apps/site/src/pages/index.astro`), uma seção por arquivo em
   `apps/site/src/components/home/`.
+- O menu fixo, o fundo branco e o rodapé em bloco valem para todas as páginas do site (AD-399).
 
 ## Por que
 
@@ -37,8 +38,9 @@ entra, porque o Field Desk não tem; essas seções viram outra coisa verdadeira
 
 ## Como
 
-A página nova cresce em `/preview`, fora dos buscadores, e troca a atual de uma vez depois de o usuário
-aprovar (`design.md`, D9), porque cada envio para a `main` publica o site.
+A página cresceu em `/preview`, fora dos buscadores, e trocou a anterior de uma vez depois da aprovação do usuário
+(`design.md`, D9), porque cada envio para a `main` publica o site. O menu está em `apps/site/src/components/site-menu.tsx`
+e o rodapé em `apps/site/src/components/site-footer.astro`.
 
 As imagens do estudo ficam só no computador do usuário, em `.specs/features/pagina-marketing/clickup-prints.local/`
 (`*.local` está no `.gitignore`): são telas de outra empresa e o repositório é público.
@@ -51,15 +53,15 @@ Lighthouse no celular.
 ## Pendências
 
 - [ ] Quando o editor de laudos ou o resumo do processo for ao ar, mover o cartão de "Em breve" para o carrossel.
-- [ ] O usuário aprova `https://fielddesk.com.br/preview`, no computador e no celular (T12).
-- [ ] Código, T13 (troca da página no ar) e T14 (busca nos recursos). Na T13, os links do menu (`site-menu.tsx`) passam de `#plans` para `/#plans`,
-  porque ele vai para todas as páginas.
-  Na T13 também sai a linha temporária "Parceiros" do `AGENTS.md`, porque a seção passa a estar no ar (AD-391),
-  e o fundo branco e o rodapé `footer.astro` passam a valer para todas as páginas, no lugar de `site-footer.tsx` (AD-395).
+- [x] 2026-12-18 — O usuário aprovou a troca (T12) e a página nova virou a inicial (T13).
+- [ ] Conferir a página num iPhone e num Android de verdade; até aqui foram os motores do Chrome e do Safari no computador.
 - [ ] Rever a T14: com a rolagem levando os cartões e o painel de recursos no menu, a busca pode não fazer falta (AD-392).
 
 ## Histórico
 
+- 2026-12-18 — Troca aprovada pelo usuário (AD-399): a página de `/preview` virou a inicial, e as outras oito páginas ganharam
+  o menu, o fundo branco e o rodapé novos. Saíram a página anterior, as capturas de tela, seis ilustrações, o cabeçalho e o
+  rodapé antigos e 27 textos sem uso.
 - 2026-12-18 — Textos dos parceiros por área ampla, no modelo dado pelo usuário, com link para a página da LGPD (AD-398).
 - 2026-12-18 — Logos nas placas de parceiros, com os SVGs do usuário em `brand/partners/`, e textos de uma ou duas palavras,
   sem detalhe de como o sistema é feito (AD-397). A seção de segurança deixou de citar São Paulo.

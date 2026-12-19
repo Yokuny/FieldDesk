@@ -6,19 +6,19 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@fielddesk/ui/com
 import { cn } from '@fielddesk/ui/lib/utils';
 import { ChevronDownIcon, MenuIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Brand } from '../brand.js';
-import { FEATURES, MODULE_PLANS } from './features.js';
-import { largeButton } from './start-button.js';
+import { Brand } from './brand.js';
+import { FEATURES, MODULE_PLANS } from './home/features.js';
+import { largeButton } from './home/start-button.js';
 
 const LINKS = [
-  { href: '#plans', label: t('plans') },
-  { href: '#security', label: t('security') },
+  { href: '/#plans', label: t('plans') },
+  { href: '/#security', label: t('security') },
   { href: '/news', label: t('news') },
   { href: '/support', label: t('support') },
 ];
 const link = buttonVariants({ variant: 'ghost', className: 'h-9 px-3 text-[14px] font-medium' });
 
-// Fixed bar of the site (MKT-06): the features open in a panel, and on the phone everything opens in the whole screen.
+// Fixed bar of every page (MKT-06): the features open in a panel, and on the phone everything opens in the whole screen.
 export function SiteMenu() {
   const [panel, setPanel] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -41,7 +41,7 @@ export function SiteMenu() {
               {FEATURES.map(({ id, title, text, module }) => (
                 <a
                   key={id}
-                  href={`#${id}`}
+                  href={`/#${id}`}
                   onClick={() => setPanel(false)}
                   className="flex flex-col gap-1 rounded-md p-3 outline-none hover:bg-surface-raised focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
@@ -82,7 +82,7 @@ export function SiteMenu() {
                 </Button>
               </div>
               <nav className="flex flex-col px-5 pb-8" aria-label={t('menu')}>
-                {[{ href: '#features', label: t('features') }, ...LINKS].map(({ href, label }) => (
+                {[{ href: '/#features', label: t('features') }, ...LINKS].map(({ href, label }) => (
                   <a
                     key={href}
                     href={href}

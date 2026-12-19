@@ -9,7 +9,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 ## Em andamento
 
 - [`editor-laudos`](features/editor-laudos/feature.md) — **planejado** — A tela Laudos vira um editor com áudios, documentos, fotos e assinaturas do serviço, e o PDF do processo vira resumo em texto e áudio
-- [`pagina-marketing`](features/pagina-marketing/feature.md) — **em-andamento** — A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base
+- [`pagina-marketing`](features/pagina-marketing/feature.md) — **parcial** — A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base
 - [`site-divulgacao`](features/site-divulgacao/feature.md) — **parcial** — A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva ao cadastro; as páginas públicas saem do app para o site
 - [`google-agenda`](features/google-agenda/feature.md) — **parcial** — A pessoa vincula a conta do Google e os compromissos e prazos do escritório chegam ao Google Agenda dela na hora
 - [`intimacoes-djen`](features/intimacoes-djen/feature.md) — **planejado** — A intimação do DJEN que pede algo do escritório vira sugestão de prazo no serviço, com a aprovação da pessoa
@@ -38,7 +38,7 @@ _Nenhum._
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Editor de laudos e resumo do processo](features/editor-laudos/feature.md) | A tela Laudos vira um editor com áudios, documentos, fotos e assinaturas do serviço, e o PDF do processo vira resumo em texto e áudio | planejado | 2026-12-18 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/editor-laudos) | — |
-| [Página de marketing a partir do clickup.com](features/pagina-marketing/feature.md) | A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base | em-andamento | 2026-12-18 | `apps/site` `packages/i18n` `packages/ui` | [spec](../.specs/features/pagina-marketing) | — |
+| [Página de marketing a partir do clickup.com](features/pagina-marketing/feature.md) | A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base | parcial | 2026-12-18 | `apps/site` `packages/i18n` `packages/ui` | [spec](../.specs/features/pagina-marketing) | — |
 | [Site de divulgação na raiz do domínio](features/site-divulgacao/feature.md) | A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva ao cadastro; as páginas públicas saem do app para o site | parcial | 2026-12-18 | `apps/site` `apps/web` `apps/api` `packages/contracts` `packages/ui` | [spec](../.specs/features/site-divulgacao) | — |
 | [Google Agenda na agenda](features/google-agenda/feature.md) | A pessoa vincula a conta do Google e os compromissos e prazos do escritório chegam ao Google Agenda dela na hora | parcial | 2026-12-12 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` `packages/google-calendar` | [spec](../.specs/features/google-agenda) | 2 |
 | [Agenda por eventos](features/agenda-eventos/feature.md) | Perícia, prazos, vencimentos e recebimentos do financeiro chegam à agenda por evento, com tipo, estado e filtro | concluido | 2026-12-11 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/agenda-eventos) | 1 |
@@ -121,6 +121,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-399** (2026-12-18, active) — A página nova é a inicial do site desde 2026-12-18, e todas as páginas usam a mesma moldura: menu fixo, fundo branco e rodapé em bloco, sem
 - **AD-398** (2026-12-18, active) — Cada placa de parceiro tem como título uma área ampla do trabalho (Agenda, Arquivos, Logística, Financeiro, Comunicação…) e como descrição u
 - **AD-397** (2026-12-18, active) — As placas de parceiros levam os logos que o usuário forneceu, em `brand/partners/`: Google, AWS, IBGE, Google Maps (Mapa), ícone de rotas da
 - **AD-396** (2026-12-18, active) — A seção de parceiros mostra pelo nome só o que todo mundo conhece: Google, AWS e IBGE. Os outros aparecem pelo que fazem, em linguagem comum
@@ -130,7 +131,6 @@ _Nenhum._
 - **AD-392** (2026-12-18, active) — Os cartões de recursos da página inicial andam de lado com a rolagem da página: a seção fica parada e cada pixel para baixo leva os cartões
 - **AD-391** (2026-12-18, active) — A página inicial do site ganha a seção "Parceiros": os serviços e as bases públicas que o sistema usa, cada um com o que faz aqui. É o único
 - **AD-390** (2026-12-18, active) — O visual da página inicial do site é técnico e sóbrio, com a skill `apple-design` como guia. A tela do produto se parece com o app: linha fi
-- **AD-389** (2026-12-18, active) — Transcrição de áudio e resumo dos documentos do serviço com inteligência artificial deixam de estar adiados e viram a feature `editor-laudos
 
 ## Outros documentos
 

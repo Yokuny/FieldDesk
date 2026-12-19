@@ -5,7 +5,7 @@ descricao: A raiz fielddesk.com.br apresenta o Field Desk, mostra planos e leva 
 data: 2026-12-18
 status: parcial
 areas: [apps/site, apps/web, apps/api, packages/contracts, packages/ui]
-decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381, AD-382, AD-383, AD-385, AD-393, AD-396]
+decisoes: [AD-308, AD-339, AD-363, AD-377, AD-378, AD-379, AD-380, AD-381, AD-382, AD-383, AD-385, AD-393, AD-396, AD-399]
 spec: [.specs/features/site-divulgacao]
 ---
 
@@ -20,12 +20,9 @@ spec: [.specs/features/site-divulgacao]
 
 - `apps/site`: site estático em Astro com ilhas React (AD-377), no ar em `https://fielddesk.com.br` (projeto
   `fielddesk-site` na Vercel, `www` redirecionando para a raiz).
-- **Página de apresentação** (`/`): topo com "Começar" (leva ao `/auth` do app), o problema da gestão, quatro blocos
-  com telas reais de um escritório de demonstração (serviços, agenda, financeiro, notificações), "Para quem é" (perito,
-  assistente técnico, equipe), os três planos com o preço do contrato e o anual por mês, perguntas frequentes e a
-  chamada final. Textos falando de serviço (AD-308), primeira versão para revisão do usuário e da usuária de validação.
-- Ilustrações do topo, do problema, dos perfis e da chamada final geradas uma vez na ElevenLabs com o mesmo estilo
-  base e guardadas no repositório (AD-383).
+- **Página de apresentação** (`/`): é a da feature `pagina-marketing`, no ar desde 2026-12-18 (AD-399). A primeira versão,
+  com capturas de tela e ilustrações, saiu.
+- Ilustração da página Segurança gerada uma vez na ElevenLabs e guardada no repositório (AD-383).
 - **Páginas públicas** que saíram do app para o site, com o mesmo texto: Sobre (sem a grade de parceiros), Novidades,
   Segurança, Suporte, Contato, Termos de uso e Política de privacidade, mais a página 404.
 - O rodapé do app (Entrar, convite, planos) leva às páginas do site; as rotas antigas saíram do app, sem
@@ -41,12 +38,11 @@ sistema.
 ## Como
 
 - `apps/site/src/pages/` — uma página `.astro` por endereço; `index.astro` é a apresentação.
-- `apps/site/src/layouts/` — `page.astro` (cabeçalho, rodapé, título, descrição e Open Graph por página) e
+- `apps/site/src/layouts/` — `page.astro` (menu, rodapé, título, descrição e Open Graph por página) e
   `document.astro` (molde das páginas de texto) e `legal.astro` (termos e privacidade, com índice das seções).
-- `apps/site/src/components/` — `plans.tsx` (planos a partir de `BILLING_PLAN_CENTS`), `contact-form.tsx` (ilha do
-  Contato), cabeçalho, rodapé e marca.
-- `apps/site/public/screens/` — telas do escritório de demonstração local (`seed:demo`, dados inventados);
-  `apps/site/public/images/` — ilustrações da ElevenLabs.
+- `apps/site/src/components/` — `contact-form.tsx` (ilha do Contato), `site-menu.tsx`, `site-footer.astro` e `brand.tsx`;
+  as seções da apresentação, com os planos a partir de `BILLING_PLAN_CENTS`, ficam em `home/`.
+- `apps/site/public/images/` — a ilustração da página Segurança e as fotos calculadas da apresentação.
 - `apps/site/vercel.json` — repasse de `/api/*` para `api.fielddesk.com.br`: o Contato fala com a mesma origem, sem
   CORS (AD-380). Em desenvolvimento o `astro.config.mjs` faz o mesmo para a API local.
 - `packages/contracts/src/site.ts` — `SITE_URL`, `APP_URL` e `SITE_FOOTER`, o rodapé comum do app e do site.
@@ -54,7 +50,7 @@ sistema.
 
 ## Como testar
 
-- `apps/site/src/components/plans.unit.test.tsx` — preços do contrato e "Começar" levando ao cadastro.
+- `apps/site/src/components/home/plans.unit.test.tsx` — preços do contrato e "Começar" levando ao cadastro.
 - `apps/site/src/components/contact-form.unit.test.tsx` — envio e erro traduzido do Contato.
 - `apps/web/src/routes/_public/route.unit.test.tsx` — rodapé do app com os endereços do site.
 - `packages/i18n/src/index.unit.test.ts` — chave usada no app e no site (inclusive `.astro`) existe no dicionário.
@@ -69,11 +65,12 @@ sistema.
 - [x] 2026-12-16 — Agente: T1 a T9 (pacotes, site, páginas, apresentação, telas, ilustrações, conferência e registro).
 - [x] 2026-12-16 — Usuário: projeto `fielddesk-site` na Vercel e DNS no registro.br; site no ar.
 - [x] 2026-12-16 — Usuário: endereços do Google Cloud na raiz e o `www` com 308.
-- [ ] Recriar a página de apresentação a partir do clickup.com: feature própria, `pagina-marketing`.
-- [ ] Seção de parceiros no site: pronta em `/preview` pela `pagina-marketing` (AD-391), vai ao ar com a página nova.
+- [x] 2026-12-18 — Página de apresentação refeita a partir do clickup.com e seção de parceiros no ar (`pagina-marketing`).
 
 ## Histórico
 
+- 2026-12-18 — A página de apresentação nova (`pagina-marketing`) entrou no ar, e todas as páginas ganharam o menu fixo, o
+  fundo branco e o rodapé em bloco (AD-399). O índice dos termos e da privacidade para abaixo do menu fixo.
 - 2026-12-18 — As páginas Início, Segurança, Novidades e Suporte deixam de citar o serviço de pagamento pelo nome (AD-396).
 - 2026-12-18 — O logo do cabeçalho e do rodapé passa a ser a placa `field-desk-tab.svg` com o nome ao lado, por escolha do
   usuário (AD-393).

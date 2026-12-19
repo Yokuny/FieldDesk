@@ -25,7 +25,7 @@ const updatedOn = new Date(`${updated}T12:00:00Z`).toLocaleDateString('pt-BR', {
     </header>
     <div class="mt-12 grid gap-12 md:grid-cols-[13rem_1fr] lg:gap-16">
       <nav aria-label={t('on_this_page')} class="hidden md:block">
-        <div class="sticky top-6">
+        <div class="sticky top-24">
           <p class="mb-3 text-sm font-medium">{t('on_this_page')}</p>
           <ul class="flex flex-col border-l" data-toc>
             {
@@ -46,7 +46,7 @@ const updatedOn = new Date(`${updated}T12:00:00Z`).toLocaleDateString('pt-BR', {
       <div class="flex max-w-2xl flex-col gap-12">
         {
           sections.map((section) => (
-            <article id={section.id} class="scroll-mt-6">
+            <article id={section.id} class="scroll-mt-24">
               <h2 class="text-xl font-semibold tracking-tight">{section.title}</h2>
               <p class="mt-4 leading-7 text-muted-foreground">{section.text}</p>
             </article>

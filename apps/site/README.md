@@ -1,11 +1,13 @@
 # Site do Field Desk
 
-Página de divulgação e páginas públicas (Sobre, Novidades, Segurança, Suporte, Contato, Termos de uso, Política de
-privacidade), na raiz `fielddesk.com.br` (AD-363). Feature: `docs/features/site-divulgacao/feature.md`.
+Página inicial e páginas públicas (Sobre, Novidades, Segurança, Suporte, Contato, Termos de uso, Política de
+privacidade), na raiz `fielddesk.com.br` (AD-363). Features: `docs/features/site-divulgacao/feature.md` e, para a página
+inicial, `docs/features/pagina-marketing/feature.md`.
 
 - O sistema fica em `app.fielddesk.com.br` (`apps/web`) e a API em `api.fielddesk.com.br` (`apps/api`).
-- Astro 6 estático com ilhas React (AD-377): cada página sai como HTML pronto na publicação; só o formulário de
-  contato e as perguntas que abrem rodam JavaScript no navegador.
+- Astro 6 estático com ilhas React (AD-377): cada página sai como HTML pronto na publicação; o JavaScript do
+  navegador fica para o menu, o formulário de contato, as perguntas que abrem e as cenas da inicial, que sem ele aparecem
+  prontas.
 - O que o site divide com o sistema vem dos pacotes, sem cópia: identidade visual, marca e componentes do
   `packages/ui` (AD-379), textos do `packages/i18n` (AD-378), planos, preços, endereços e rodapé do
   `packages/contracts` (`SITE_FOOTER`, AD-381).
@@ -13,7 +15,8 @@ privacidade), na raiz `fielddesk.com.br` (AD-363). Feature: `docs/features/site-
   a Vercel repassa `/api/*` para a API (`vercel.json`, AD-380); em desenvolvimento o `astro.config.mjs` repassa para
   a API local.
 - As páginas `.astro` montam marcação e textos do dicionário; o que tem cálculo ou estado (planos, contato) é
-  componente React em `src/components/`, que o `tsc` e os testes conferem.
+  componente React em `src/components/`, que o `tsc` e os testes conferem. As seções da inicial ficam em
+  `src/components/home/`, e as telas do sistema desenhadas em HTML, em `src/components/screens/`.
 
 ## Desenvolver
 

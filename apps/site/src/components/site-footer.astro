@@ -1,14 +1,14 @@
 ---
-// Section 12 and footer, in one navy block from a shadcnblocks model (AD-395): the last call, the links, the contact and
-// the legal line. The links are the same as in the footer of the app (SITE_FOOTER, AD-381).
+// Footer of every page, in one navy block from a shadcnblocks model (AD-395): the last call, the links, the contact and the
+// legal line. The links are the same as in the footer of the app (SITE_FOOTER, AD-381).
 import { APP_URL, SITE_FOOTER } from '@fielddesk/contracts';
 import { t } from '@fielddesk/i18n';
 import { buttonVariants } from '@fielddesk/ui/components/button';
 import { cn } from '@fielddesk/ui/lib/utils';
 import { MailIcon, MapPinIcon } from 'lucide-react';
-import { Brand } from '../brand.js';
-import SplitTitle from './split-title.astro';
-import { largeButton, StartButton } from './start-button.js';
+import { Brand } from './brand.js';
+import SplitTitle from './home/split-title.astro';
+import { largeButton, StartButton } from './home/start-button.js';
 
 const [product, help, legal] = SITE_FOOTER;
 const EMAIL = 'contato@fielddesk.com.br';

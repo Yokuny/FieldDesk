@@ -35,7 +35,7 @@
       "feature": "Página de marketing a partir do clickup.com",
       "descricao": "A página inicial do site refeita com o produto em movimento, em componentes HTML, tendo o clickup.com como base",
       "data": "2026-12-18",
-      "status": "em-andamento",
+      "status": "parcial",
       "areas": [
         "apps/site",
         "packages/i18n",
@@ -59,7 +59,8 @@
         "AD-395",
         "AD-396",
         "AD-397",
-        "AD-398"
+        "AD-398",
+        "AD-399"
       ],
       "spec": [
         ".specs/features/pagina-marketing"
@@ -93,7 +94,8 @@
         "AD-383",
         "AD-385",
         "AD-393",
-        "AD-396"
+        "AD-396",
+        "AD-399"
       ],
       "spec": [
         ".specs/features/site-divulgacao"
@@ -3710,6 +3712,12 @@
     {
       "id": "AD-398",
       "decisao": "Cada placa de parceiro tem como título uma área ampla do trabalho (Agenda, Arquivos, Logística, Financeiro, Comunicação…) e como descrição u",
+      "data": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "AD-399",
+      "decisao": "A página nova é a inicial do site desde 2026-12-18, e todas as páginas usam a mesma moldura: menu fixo, fundo branco e rodapé em bloco, sem",
       "data": "2026-12-18",
       "status": "active"
     }
