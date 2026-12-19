@@ -7,7 +7,7 @@ import { hasModuleSession, sessionQuery } from '@/query/session.js';
 
 // Layout of the Prospecção: without the complete package (AD-329) the office sees the offer in place of the lists and
 // the areas, and nothing asks the API (it would answer `prospecting_required`).
-export function ProspectingLayout() {
+function ProspectingLayout() {
   const session = useQuery(sessionQuery).data;
   if (!session || hasModuleSession(session, 'prospecting')) return <Outlet />;
   return (

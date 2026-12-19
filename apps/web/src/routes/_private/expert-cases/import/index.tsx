@@ -13,7 +13,7 @@ import { CsvColumnsReview } from './@components/csv-columns-review.js';
 import { useCsvImport } from './@hooks/use-csv-import.js';
 
 // Batch import of any spreadsheet (IMP-02, RSV-04): upload, check the columns and per-row report.
-export function CasesImportPage() {
+function CasesImportPage() {
   const { handleFile, columns, fields, setField, submit, result, fileError, isPending } = useCsvImport();
   const inputRef = useRef<HTMLInputElement>(null);
 

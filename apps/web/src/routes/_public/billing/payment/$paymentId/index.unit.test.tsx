@@ -16,14 +16,15 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
     useNavigate: () => navigateMock,
     Link: ({ children }: { children?: unknown }) => <a href="/">{children as string}</a>,
     createFileRoute: () => (options: object) => ({
-      ...options,
+      options,
       useParams: () => ({ paymentId: 'pay_1' }),
       useSearch: () => search,
     }),
   };
 });
 
-const { BillingPaymentPage } = await import('./index.js');
+const { Route } = await import('./index.js');
+const BillingPaymentPage = Route.options.component as React.FC;
 
 const closed = { success: true, data: { firstPayment: true, trialAvailable: true, canPay: true } };
 const charge = (extra: object) => ({

@@ -24,7 +24,8 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   };
 });
 
-const { PrivateIndexPage } = await import('./index.js');
+const { Route } = await import('./index.js');
+const PrivateIndexPage = Route.options.component as React.FC;
 
 const renderHome = (role: Role[]) => {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });

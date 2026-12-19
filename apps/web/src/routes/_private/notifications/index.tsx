@@ -26,7 +26,7 @@ type Dialog = { kind: 'create' } | { kind: 'detail'; item: DatedNotificationReco
 
 // Notifications (AD-282): one list of everything that asks for someone — deadlines, alerts, suggestions and
 // notices — open until someone acts on it, the oldest day on top.
-export function NotificationsPage() {
+function NotificationsPage() {
   const search = useSearch({ strict: false }) as NotificationsSearch;
   const navigate = useNavigate({ from: '/notifications/' });
   const session = useQuery(sessionQuery).data;

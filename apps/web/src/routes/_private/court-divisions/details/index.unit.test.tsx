@@ -22,7 +22,9 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   };
 });
 
-import { CourtDivisionDetailsPage } from './index.js';
+import { Route } from './index.js';
+
+const CourtDivisionDetailsPage = Route.options.component as React.FC;
 
 const DIVISION: CourtDivisionRecord = {
   id: 'd1',

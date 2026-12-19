@@ -34,7 +34,7 @@ const weekdayName = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', timeZone
 const monthYearName = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const VIEW_ITEMS = CALENDAR_VIEWS.map((value) => ({ value, label: t(value) }));
 
-export function AgendaIndexPage() {
+function AgendaIndexPage() {
   const {
     panel,
     setPanel,

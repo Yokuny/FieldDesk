@@ -34,7 +34,7 @@ const day = (value: string) => formatDate(new Date(`${value}T12:00:00`));
 // court (AD-269) stands beside the balance and in the header; the click shows it under the strip (AD-318), where
 // approving it opens the receipt dialog. Whoever
 // edits finance gets the edit form under the reading, saved from the header and the footer (AD-312).
-export function TransactionDetailsPage() {
+function TransactionDetailsPage() {
   const search = useSearch({ strict: false }) as TransactionDetailsSearch;
   const { data: session } = useSuspenseQuery(sessionQuery);
   const queryClient = useQueryClient();

@@ -31,7 +31,7 @@ const TABS_BY_PRACTICE: Record<Practice, ProspectingTab[]> = {
 
 // Prospecção: processes of the person's areas ("Para assistente técnico") and publications naming the office's
 // experts ("Para perito"), one tab each; the first tab follows the practice.
-export function ProspectingPage() {
+function ProspectingPage() {
   const { search, update } = useProspectingSearch();
   const profile = useQuery(profileQuery);
   const tabs = TABS_BY_PRACTICE[profile.data?.practice ?? 'none'];

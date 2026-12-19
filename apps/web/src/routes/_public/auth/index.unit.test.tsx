@@ -32,7 +32,8 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   };
 });
 
-const { AuthPage } = await import('./index.js');
+const { Route } = await import('./index.js');
+const AuthPage = Route.options.component as React.FC;
 
 describe('AuthPage', () => {
   afterEach(() => {

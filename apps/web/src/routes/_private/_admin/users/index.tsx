@@ -9,7 +9,8 @@ import { PendingInvites } from './@components/pending-invites.js';
 import { UsersList } from './@components/users-list.js';
 
 import { useUsersPage } from './@hooks/use-users-page.js';
-export function UsersPage() {
+
+function UsersPage() {
   const { query, invites } = useUsersPage();
   const navigate = useNavigate();
   return (

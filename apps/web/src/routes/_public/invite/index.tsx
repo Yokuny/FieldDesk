@@ -11,7 +11,7 @@ import { useInviteForm } from './@hooks/use-invite-form.js';
 import { inviteSearchSchema } from './@interface/invite.interface.js';
 import { invitePeekQuery } from './@query/invite.js';
 
-export function InvitePage() {
+function InvitePage() {
   const { token } = useSearch({ strict: false }) as { token?: string };
   const peekQuery = useQuery({ ...invitePeekQuery(token ?? ''), enabled: Boolean(token), retry: false });
   const { form, submitError, passkeyToken, onSubmit } = useInviteForm(token ?? '');

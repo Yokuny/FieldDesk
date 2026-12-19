@@ -15,7 +15,7 @@ import { PartyForm } from '../@components/party-form.js';
 import { PartyCases } from './@components/party-cases.js';
 import { type PartyDetailsSearch, partyDetailsSearchSchema } from './@interface/party-details.interface.js';
 
-export function PartyDetailsPage() {
+function PartyDetailsPage() {
   const search = useSearch({ strict: false }) as PartyDetailsSearch;
   const query = useQuery({ ...partyQuery(search.id), retry: false });
   const party = query.data;

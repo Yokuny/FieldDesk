@@ -28,7 +28,7 @@ import { useCasesSearch } from './@hooks/use-cases-search.js';
 import { type CasesSearch, casesSearchSchema } from './@interface/cases.interface.js';
 import { caseExportColumns } from './@utils/case-columns.js';
 
-export function CasesIndexPage() {
+function CasesIndexPage() {
   const {
     search,
     searchInput,

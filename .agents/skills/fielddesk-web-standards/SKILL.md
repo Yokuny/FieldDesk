@@ -82,7 +82,7 @@ TanStack Query é a única fonte de dados — sem Zustand/estado global; filtro 
 ## 3. Página
 
 ```tsx
-export function XPage() {                       // exportada: o teste renderiza sem router real
+function XPage() {                              // sem `export` (AD-404): exportada, a tela vai para o arquivo inicial do app; o teste usa `Route.options.component`
   const search = useSearch({ strict: false }) as XSearch;
   const query = useQuery(xQuery(search));
   return (

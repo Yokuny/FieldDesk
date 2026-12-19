@@ -29,7 +29,9 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   };
 });
 
-import { ProspectingDetailsPage } from './index.js';
+import { Route } from './index.js';
+
+const ProspectingDetailsPage = Route.options.component as React.FC;
 
 const today = formatDisplayDate(new Date());
 const USER_ID = '6650a1b2c3d4e5f6a7b8c9d0';

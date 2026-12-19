@@ -15,7 +15,7 @@ import { useQuickStatus } from './@hooks/use-quick-status.js';
 
 // Scheduled services of the range (AD-239, LOG-05), designed for the phone (AD-195): the days side by side on top
 // (AD-242), the range on the left, fixed on large screens, and the appointments as rows on the right.
-export function FieldInspectionsPage() {
+function FieldInspectionsPage() {
   const { from, to, update, query, items } = useFieldRange();
   const { mark } = useQuickStatus();
 

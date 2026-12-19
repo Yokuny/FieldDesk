@@ -27,7 +27,7 @@ import { billingQuery, payPlan } from './@query/billing.js';
 // AD-329) and goes back to the app once the module is on.
 // Paying opens the Asaas invoice; the access comes back when Asaas confirms the payment. Signing out
 // does not go through validToken, so it works with the office closed.
-export function BillingPage() {
+function BillingPage() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const billing = useQuery(billingQuery);

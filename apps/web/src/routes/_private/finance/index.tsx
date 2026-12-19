@@ -19,7 +19,7 @@ import { type TransactionsSearch, transactionsSearchSchema } from './@interface/
 import { transactionExportColumns } from './@utils/transaction-columns.js';
 
 // Finance is the list of income and expense entries; the totals and charts live in the Dashboard.
-export function TransactionsIndexPage() {
+function TransactionsIndexPage() {
   const {
     search,
     update,

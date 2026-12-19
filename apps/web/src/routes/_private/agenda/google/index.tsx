@@ -18,7 +18,7 @@ const text = (value: unknown) => (typeof value === 'string' && value ? value : u
 // mode double effect from sending it twice, and the used code leaves the URL (and the history) right after, so a
 // reload does not send it again: without a code, the page shows the link that already exists. Ends linked,
 // permission refused or error.
-export function AgendaGooglePage() {
+function AgendaGooglePage() {
   const { code, state, error } = useSearch({ strict: false }) as GoogleReturnSearch;
   const queryClient = useQueryClient();
   const { mutate: complete, ...completion } = useMutation(completeCalendarLinkMutation(queryClient));

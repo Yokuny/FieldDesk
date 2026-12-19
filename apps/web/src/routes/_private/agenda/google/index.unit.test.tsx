@@ -30,7 +30,8 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   };
 });
 
-const { AgendaGooglePage } = await import('./index.js');
+const { Route } = await import('./index.js');
+const AgendaGooglePage = Route.options.component as React.FC;
 
 // Strict mode runs the effect twice: the test proves the code goes to the API only once.
 const renderPage = () =>

@@ -28,7 +28,9 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   };
 });
 
-import { CaseAddPage } from './index.js';
+import { Route } from './index.js';
+
+const CaseAddPage = Route.options.component as React.FC;
 
 // What GET /prospecting/leads/:processNumber/prefill returns (already cut to the case limits by the API).
 const PREFILL: CreateCase = {

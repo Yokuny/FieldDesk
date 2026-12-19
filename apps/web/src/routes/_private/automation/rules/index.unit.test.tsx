@@ -16,7 +16,8 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   };
 });
 
-const { AutomationRulesPage } = await import('./index.js');
+const { Route } = await import('./index.js');
+const AutomationRulesPage = Route.options.component as React.FC;
 
 describe('AutomationRulesPage', () => {
   afterEach(cleanup);

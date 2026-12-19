@@ -85,7 +85,7 @@ const typeSlices = (byType: CaseDashboard['byType']) =>
 // the alerts that need action; (2) money — cash flow over time and where it comes from and goes to; (2) work —
 // service intake over time and the mix of services; the exact month by month one click below. One period for the
 // whole page. Money only for whoever sees Finance (AD-137).
-export function DashboardPage() {
+function DashboardPage() {
   const { data: session } = useSuspenseQuery(sessionQuery);
   const canSeeFinance = can(session, 'finance');
   const search = useSearch({ strict: false }) as DashboardSearch;

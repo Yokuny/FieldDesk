@@ -24,7 +24,7 @@ import { CourtDivisionSuggestions } from './@components/court-division-suggestio
 // The division page (AD-331): court and city in the header, its contacts in the strip (at most two rows), filled ones first and the empty ones dimmed (AD-238), the
 // suggestions of the offices and, for who edits the divisions, the form under it saved from the header and the
 // footer (AD-312).
-export function CourtDivisionDetailsPage() {
+function CourtDivisionDetailsPage() {
   const search = useSearch({ strict: false }) as CourtDivisionDetailsSearch;
   const { data: session } = useSuspenseQuery(sessionQuery);
   const query = useQuery({ ...courtDivisionQuery(search.id), enabled: Boolean(search.id), retry: false });

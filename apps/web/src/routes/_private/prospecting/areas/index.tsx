@@ -32,7 +32,7 @@ const placeText = (area: ProspectAreaRecord) => {
 };
 
 // "Minhas áreas": where the person looks for services (a radius, a state or cities; specialties) and the organs to place in a city.
-export function ProspectAreasPage() {
+function ProspectAreasPage() {
   const queryClient = useQueryClient();
   const session = useQuery(sessionQuery).data;
   const query = useQuery(prospectAreasQuery);

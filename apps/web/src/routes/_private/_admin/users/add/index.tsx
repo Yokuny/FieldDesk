@@ -4,7 +4,7 @@ import { Card } from '@/components/page-card.js';
 import { InviteForm } from './@components/invite-form.js';
 import { usersAddSearchSchema } from './@interface/users-add.interface.js';
 
-export function UserInvitePage() {
+function UserInvitePage() {
   return (
     <Card asPage>
       <InviteForm />

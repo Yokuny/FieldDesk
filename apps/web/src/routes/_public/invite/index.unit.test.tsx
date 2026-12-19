@@ -33,7 +33,8 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
 });
 
 const { inviteSearchSchema } = await import('./@interface/invite.interface.js');
-const { InvitePage } = await import('./index.js');
+const { Route } = await import('./index.js');
+const InvitePage = Route.options.component as React.FC;
 
 const renderInvitePage = () => {
   const queryClient = new QueryClient();

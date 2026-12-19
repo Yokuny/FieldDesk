@@ -16,7 +16,7 @@ import { activityLogQuery } from './@query/activityLog.js';
 import { activityLogExportColumns } from './@utils/activity-log-columns.js';
 
 // Activity log (GES-01, AD-134): who did what, admin only.
-export function ActivityLogPage() {
+function ActivityLogPage() {
   const { search, update, handlePaginationChange, active } = useActivityLogSearch();
   const filters = useActivityLogFilters(search, update);
   const query = useQuery(activityLogQuery(search));

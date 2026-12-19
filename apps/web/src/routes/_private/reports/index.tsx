@@ -9,7 +9,7 @@ import { PdfActions } from './@components/pdf-actions.js';
 
 // DOC-03: every management report on one page, in steps like the office page (AD-224, AD-227).
 // Finance only for who sees finance (AD-107).
-export function ReportsPage() {
+function ReportsPage() {
   const session = useQuery(sessionQuery).data;
   return (
     <Card asPage>

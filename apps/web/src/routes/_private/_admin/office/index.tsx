@@ -19,7 +19,7 @@ import { officeQuery } from './@query/office.js';
 
 // DOC-01 and DOC-04 (admin only): every office setting on one page, in steps (AD-224).
 // Each step saves through its own API route, so each one keeps its own save button.
-export function OfficePage() {
+function OfficePage() {
   const query = useQuery(officeQuery);
   const office = query.data;
   return (

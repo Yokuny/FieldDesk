@@ -48,7 +48,7 @@ type Dialog =
   | { kind: 'add-section'; sectionId: string; level: number }
   | null;
 
-export function ReportDetailsPage() {
+function ReportDetailsPage() {
   const search = useSearch({ strict: false }) as ReportDetailsSearch;
   const navigate = useNavigate({ from: '/expert-reports/details/' });
   const queryClient = useQueryClient();

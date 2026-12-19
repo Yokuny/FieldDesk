@@ -52,7 +52,7 @@ type PanelState =
 
 // LAU-01.2: sections numbered by position and level, in the same list as the report; the default is read-only
 // and gets duplicated.
-export function TemplateDetailsPage() {
+function TemplateDetailsPage() {
   const search = useSearch({ strict: false }) as TemplateDetailsSearch;
   const navigate = useNavigate({ from: '/expert-reports/templates/details/' });
   const queryClient = useQueryClient();

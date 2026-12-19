@@ -30,7 +30,7 @@ import { RemoveCaseDialog } from './@components/remove-case-dialog.js';
 import { useCaseActions } from './@hooks/use-case-actions.js';
 import { type CaseDetailsSearch, caseDetailsSearchSchema } from './@interface/case-details.interface.js';
 
-export function CaseDetailsPage() {
+function CaseDetailsPage() {
   const search = useSearch({ strict: false }) as CaseDetailsSearch;
   const { data: session } = useSuspenseQuery(sessionQuery);
   const query = useQuery({ ...caseQuery(search.id), retry: false });

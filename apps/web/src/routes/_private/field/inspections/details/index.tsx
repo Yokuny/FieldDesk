@@ -20,7 +20,7 @@ import { RecordForm } from './@components/record-form.js';
 import { type InspectionSearch, inspectionSearchSchema } from './@interface/inspection.interface.js';
 
 // Inspection record on the phone (CAM-02 to CAM-07), working without a connection (AD-128).
-export function InspectionPage() {
+function InspectionPage() {
   const search = useSearch({ strict: false }) as InspectionSearch;
   const queryClient = useQueryClient();
   const query = useQuery({ ...inspectionQuery(search.id), networkMode: 'always', retry: false });

@@ -10,7 +10,7 @@ import { PageIntro } from '@/components/page-intro.js';
 import { can, sessionQuery } from '@/query/session.js';
 
 // Module hub: drafted reports and opinions and the office templates.
-export function ReportsIndexPage() {
+function ReportsIndexPage() {
   const session = useQuery(sessionQuery).data;
   return (
     <Card asPage>

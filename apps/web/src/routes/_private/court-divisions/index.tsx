@@ -28,7 +28,7 @@ type Dialog = 'form' | 'import';
 
 // Contact book of court divisions (VAR-01): filter state and city and see the contacts; the row opens the division
 // page (AD-331), registering and importing stay in dialogs.
-export function CourtDivisionsPage() {
+function CourtDivisionsPage() {
   const search = useSearch({ strict: false }) as CourtDivisionsSearch;
   const navigate = useNavigate({ from: '/court-divisions/' });
   const session = useQuery(sessionQuery).data;

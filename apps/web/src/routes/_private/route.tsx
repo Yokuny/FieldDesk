@@ -1,7 +1,8 @@
 import { t } from '@fielddesk/i18n';
 import { SidebarInset, SidebarProvider } from '@fielddesk/ui/components/sidebar';
 import type { QueryClient } from '@tanstack/react-query';
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
+import { type AnyRoute, createFileRoute, Outlet, redirect, useRouter } from '@tanstack/react-router';
+import { useEffect } from 'react';
 import { MobileDock } from '../../components/mobile-dock.js';
 import { can, type SessionView, sessionQuery } from '../../query/session.js';
 import { FailureFeedback } from './@components/failure-feedback.js';
@@ -35,13 +36,22 @@ export const beforeLoad = async ({
   if (module && !can(session, module)) throw redirect({ to: '/' });
 };
 
-// The session is guaranteed by beforeLoad. The shell shares the side navigation
+// The session is guaranteed by beforeLoad. Each page is a file of its own (AD-404): after the first one shows, the
+// others come in the background, so the service worker keeps them all and the field opens without a connection (AD-128).
+// The shell shares the side navigation
 // on desktop and keeps the dock for smaller screens; the guided tour (AD-233) lives
 // here so it opens on whatever route the first access lands. `FailureFeedback` opens the feedback dialog when a toast
 // offers "Enviar erro" (AD-357).
-export const Route = createFileRoute('/_private')({
-  beforeLoad,
-  component: () => (
+function PrivateLayout() {
+  const router = useRouter();
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      for (const route of Object.values<AnyRoute>(router.routesById)) void router.loadRouteChunk(route);
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [router]);
+
+  return (
     <SidebarProvider data-app-experience>
       <WorkspaceNavigation />
       <SidebarInset className="min-w-0 pb-16 md:pb-0">
@@ -51,5 +61,10 @@ export const Route = createFileRoute('/_private')({
       <GuidedTour />
       <FailureFeedback />
     </SidebarProvider>
-  ),
+  );
+}
+
+export const Route = createFileRoute('/_private')({
+  beforeLoad,
+  component: PrivateLayout,
 });

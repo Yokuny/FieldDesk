@@ -32,7 +32,7 @@ const number = new Intl.NumberFormat('pt-BR');
 
 // Home configurable per user (AD-136): only the blocks the matrix allows viewing (AD-137),
 // minus those the person hid.
-export function PrivateIndexPage() {
+function PrivateIndexPage() {
   const { session, canSeeFinance } = useHomePage();
   const preferences = useQuery(preferencesQuery);
   const [customizing, setCustomizing] = useState(false);

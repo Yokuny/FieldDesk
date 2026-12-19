@@ -22,7 +22,7 @@ const day = (value: string) => formatDate(new Date(`${value}T12:00:00`));
 // The process page of the Prospecção (AD-330): what the reading knows (division, open stage, parties, lawyers,
 // experts, stages and publications) and, for who edits the Prospecção, the office's lead form under it, saved from
 // the header and the footer (AD-312). Both lists open it.
-export function ProspectingDetailsPage() {
+function ProspectingDetailsPage() {
   const search = useSearch({ strict: false }) as ProspectingDetailsSearch;
   const { data: session } = useSuspenseQuery(sessionQuery);
   const query = useQuery({

@@ -23,7 +23,7 @@ import { reportExportColumns } from './@utils/report-columns.js';
 
 const ALL = 'all';
 
-export function ReportsListPage() {
+function ReportsListPage() {
   const search = useSearch({ strict: false }) as ReportsSearch;
   const navigate = useNavigate({ from: '/expert-reports/list/' });
   const params = { status: search.status, sort: search.sort, order: search.order };

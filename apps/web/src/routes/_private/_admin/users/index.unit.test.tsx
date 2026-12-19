@@ -20,7 +20,8 @@ vi.mock('@tanstack/react-router', async (importOriginal) => ({
   useRouter: () => ({ history: { back: vi.fn() } }),
   Link: ({ to, children }: { to: string; children?: ReactNode }) => <a href={to}>{children}</a>,
 }));
-const { UsersPage } = await import('./index.js');
+const { Route } = await import('./index.js');
+const UsersPage = Route.options.component as React.FC;
 const mount = (children: ReactNode) =>
   render(
     <QueryClientProvider

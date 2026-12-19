@@ -22,7 +22,7 @@ import { ACCOUNT_OWNER, SignatoryPicker } from './@components/signatory-picker.j
 import { type ReportAddSearch, reportAddSearchSchema } from './@interface/report-add.interface.js';
 
 // LAU-02: case → template of the right type (report or opinion, LAU-06) → sections and variants.
-export function ReportAddPage() {
+function ReportAddPage() {
   const search = useSearch({ strict: false }) as ReportAddSearch;
   const navigate = useNavigate({ from: '/expert-reports/add/' });
   const queryClient = useQueryClient();

@@ -15,7 +15,7 @@ import { AccountProfileForm } from './@components/account-profile-form.js';
 
 // ACC-01: the signed-in person's account, in steps like the office page (AD-224). Each step saves on its own; the session
 // (guaranteed by the _private guard) gives the current name and photo.
-export function AccountPage() {
+function AccountPage() {
   const { data: session } = useSuspenseQuery(sessionQuery);
   const { name, avatar } = session.user;
   const profile = useQuery(profileQuery);

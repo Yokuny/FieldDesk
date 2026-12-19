@@ -77,7 +77,7 @@ function TemplateList({
 }
 
 // BIB-01 to BIB-04: standard library (read-only, "Usar no escritório" in the detail) and office library by area.
-export function TemplatesPage() {
+function TemplatesPage() {
   const navigate = useNavigate({ from: '/expert-reports/templates/' });
   const search = useSearch({ from: '/_private/expert-reports/templates/' });
   const library = search.library ?? 'standard';

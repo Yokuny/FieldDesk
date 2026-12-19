@@ -16,7 +16,8 @@ vi.mock('@tanstack/react-router', async (importOriginal) => ({
   Link: ({ children }: { children?: unknown }) => <a href="/">{children as string}</a>,
 }));
 
-const { ProspectingLayout } = await import('./route.js');
+const { Route } = await import('./route.js');
+const ProspectingLayout = Route.options.component as React.FC;
 
 const renderLayout = (prospectingUntil?: string) => {
   const session: SessionView = {

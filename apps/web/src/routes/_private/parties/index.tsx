@@ -19,7 +19,7 @@ import { type PartiesSearch, partiesSearchSchema } from './@interface/parties.in
 import { partyExportColumns } from './@utils/party-columns.js';
 
 // Registry of parties and lawyers reusable across cases (IMP-03, AD-117).
-export function PartiesIndexPage() {
+function PartiesIndexPage() {
   const {
     search,
     update,

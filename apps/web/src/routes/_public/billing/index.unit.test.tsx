@@ -41,7 +41,8 @@ vi.stubGlobal('matchMedia', () => ({
   removeEventListener() {},
 }));
 
-const { BillingPage } = await import('./index.js');
+const { Route } = await import('./index.js');
+const BillingPage = Route.options.component as React.FC;
 
 const renderPage = () =>
   render(

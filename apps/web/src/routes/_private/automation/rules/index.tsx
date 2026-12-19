@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { RULE_ITEMS } from './@utils/rule-items.js';
 
 // What each court movement brings (AD-268), reached from the "…" menu of the Automação page.
-export function AutomationRulesPage() {
+function AutomationRulesPage() {
   return (
     <Card asPage>
       <CardHeader title={t('automation_rules')} description={t('automation_rules_description')} />

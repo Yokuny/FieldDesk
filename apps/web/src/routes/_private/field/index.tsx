@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { PageIntro } from '@/components/page-intro.js';
 
 // Logistics hub (AD-239): one page per intention — see the map, plan the route, follow the scheduled services.
-export function FieldPage() {
+function FieldPage() {
   return (
     <Card asPage>
       <CardHeader title={t('logistics')} />

@@ -13,7 +13,7 @@ import { useCaseForm } from './@hooks/use-case-form.js';
 import { usePdfFill } from './@hooks/use-pdf-fill.js';
 import { type CaseAddSearch, caseAddSearchSchema } from './@interface/add.interface.js';
 
-export function CaseAddPage() {
+function CaseAddPage() {
   const { form, onSubmit, isPending, errorMessage, attachments, leadFilled, leadLoading } = useCaseForm();
   const pdf = usePdfFill(form);
   const formActions = (

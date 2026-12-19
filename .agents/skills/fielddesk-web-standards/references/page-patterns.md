@@ -10,7 +10,7 @@ Referência: `finance/index.tsx`, `expert-reports/index.tsx`.
 ```tsx
 // SECTIONS vem de ./@consts/sections.js (um destino por sub-rota; `icon` é LucideIcon).
 
-export function XIndexPage() {
+function XIndexPage() {
   return (
     <Card asPage>
       <CardHeader title={t('x')} />

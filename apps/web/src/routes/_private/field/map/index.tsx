@@ -27,7 +27,7 @@ const NO_ROUTE: Point[] = [];
 // Map of the range (AD-239, LOG-03), with the days side by side above it (AD-242): the stops numbered in date and time order and, below, the table of what is on the
 // map. It opens on `focus` ("Ver no mapa"), otherwise on the next scheduled stop, otherwise on the first one. The row
 // opens the inspection record of the commitment.
-export function FieldMapPage() {
+function FieldMapPage() {
   const navigate = useNavigate();
   const { from, to, focus, update, query, items: all } = useFieldRange();
   const items = all.filter((item) => item.appointment.status !== 'canceled');

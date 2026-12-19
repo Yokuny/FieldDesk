@@ -25,7 +25,9 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   };
 });
 
-import { ProspectingPage } from './index.js';
+import { Route } from './index.js';
+
+const ProspectingPage = Route.options.component as React.FC;
 
 const SESSION: SessionView = {
   user: { id: 'u1', name: 'Bia', email: 'bia@fielddesk.test' },

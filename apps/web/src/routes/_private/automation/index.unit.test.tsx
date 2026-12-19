@@ -25,7 +25,8 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   };
 });
 
-const { AutomationPage } = await import('./index.js');
+const { Route } = await import('./index.js');
+const AutomationPage = Route.options.component as React.FC;
 
 // 12 complete months up to 2026-10 (the 6-month period and the previous 6) and 2026-11 in progress, left out.
 const MONTHS = Array.from({ length: 13 }, (_, index) =>

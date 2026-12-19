@@ -15,7 +15,7 @@ import { authSearchSchema } from './@interface/auth.interface.js';
 // AD-155: no password — access and sign-up by the key sent to the person's e-mail.
 // AD-220: the session is born from the passkey of this device; two columns with the product beside.
 // On the phone: one centered column, the showcase below the form.
-export function AuthPage() {
+function AuthPage() {
   const { token } = useSearch({ strict: false }) as { token?: string };
   const access = useAccess(token);
 

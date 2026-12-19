@@ -10,7 +10,7 @@ import { type FieldSearch, fieldSearchSchema } from '../@interface/field.interfa
 import { FieldRoute } from './@components/field-route.js';
 
 // Route planning of the range (AD-239, LOG-04), with the days side by side above the map (AD-242).
-export function FieldRoutePage() {
+function FieldRoutePage() {
   const { from, to, update, query, items } = useFieldRange();
 
   return (

@@ -25,7 +25,8 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   };
 });
 
-const { DashboardPage } = await import('./index.js');
+const { Route } = await import('./index.js');
+const DashboardPage = Route.options.component as React.FC;
 
 // 12 complete months up to 2026-11 (the 6-month period and the previous 6) and 2026-12 in progress, which the page
 // leaves out of every number.
