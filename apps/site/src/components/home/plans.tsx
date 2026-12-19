@@ -12,7 +12,7 @@ import { Popover, PopoverContent, PopoverDescription, PopoverTrigger } from '@fi
 import { Switch } from '@fielddesk/ui/components/switch';
 import { cn } from '@fielddesk/ui/lib/utils';
 import { CheckIcon, InfoIcon, MinusIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { FEATURES } from './features.js';
 import { largeButton } from './start-button.js';
 
@@ -70,14 +70,20 @@ const has = (plan: Plan | undefined, row: Row) => Boolean(plan && (!row.plans ||
 type PeriodSwitchProps = { period: Period; onChange: (period: Period) => void; className?: string };
 
 function PeriodSwitch({ period, onChange, className }: PeriodSwitchProps) {
+  const yearly = useId();
+
   return (
     <div className={cn('flex flex-col gap-1 font-normal', className)}>
       <div className="flex h-11 items-center gap-3 text-base font-medium text-impact">
         {t('billing_monthly')}
         {/* biome-ignore lint/a11y/noLabelWithoutControl: the Switch inside is the control */}
         <label className="flex h-full cursor-pointer items-center gap-3">
-          <Switch checked={period === 'yearly'} onCheckedChange={(yearly) => onChange(yearly ? 'yearly' : 'monthly')} />
-          {t('billing_yearly')}
+          <Switch
+            aria-labelledby={yearly}
+            checked={period === 'yearly'}
+            onCheckedChange={(checked) => onChange(checked ? 'yearly' : 'monthly')}
+          />
+          <span id={yearly}>{t('billing_yearly')}</span>
         </label>
       </div>
       <p className="text-[13px] text-muted-foreground">{`${discount}% ${t('billing_discount')} ${t('on_yearly_plan')}`}</p>

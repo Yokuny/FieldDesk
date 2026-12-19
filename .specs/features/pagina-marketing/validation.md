@@ -76,3 +76,5 @@ cenas, cena presa e cartões levados pela rolagem andando. **Não conferido**: i
 - Os catorze detalhes abrem com mouse, toque e teclado, cada um com o seu texto e dentro da tela; Esc fecha e devolve o foco.
 - As marcas da tabela batem com os planos do contrato (`AUTOMATION_PLANS`, `PROSPECTING_PLANS`).
 - Rodapé: colunas Produto, Ajuda e Legal, links legais uma vez só, "Entrar" na linha da conta e o WhatsApp clicável também no símbolo.
+- Lighthouse no celular: acessibilidade 100 e nada se mexe no carregamento. A primeira medida deu 97, porque a chave
+  Mensal/Anual só ganhava nome depois do JavaScript; o nome agora está no HTML.
